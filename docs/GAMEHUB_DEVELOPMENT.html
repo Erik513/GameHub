@@ -237,7 +237,7 @@
     "id": "gamehub",
     "name": "GameHub",
     "stage": "first_release_accepted",
-    "updatedAt": "2026-11-25T19:15:32.831Z",
+    "updatedAt": "2026-11-28T18:12:17.116Z",
     "statusValues": [
       "planned",
       "in_progress",
@@ -822,7 +822,7 @@
           "title": "LAN-Mehrspieler mit Host-Gerät planen, umsetzen und abnehmen",
           "status": "in_progress",
           "document": "GAMEHUB_MULTIPLAYER.md",
-          "validation": "Host-Modell bestätigt. Planung dokumentiert. Der direkte Beitritt und die Hostübergabe müssen auf Smartphones geprüft und umgesetzt werden."
+          "validation": "Zentralen HTTP-/SQLite-Pfad entfernt. LAN-Verbindungsprototyp mit manuellem Austausch von Angebot und Antwort umgesetzt und auf einem Rechner in zwei Edge-Browserkontexten geprüft. Nachrichten in beide Richtungen und erneute Kopplung funktionieren bei blockierten HTTP-Anfragen nach dem Laden. 662 Tests, Abdeckungsschwellen, Typ-, Lint-, Format- und Schichtprüfung sowie Produktionsbuild bestanden. Geräteabnahme mit PC und Handy, zwei Handys und Hotspot, kurzer Lobby-Code, Synchronisierung und Hostübergabe sind offen."
         },
         {
           "id": "Al-06-07",
@@ -847,7 +847,7 @@
         }
       ],
       "document": "GAMEHUB_MULTIPLAYER.md",
-      "description": "Die gemeinsame Mehrspieler-Grundlage ist im Multiplayer-Branch geprüft. Der nächste Schritt ist eine LAN-Lobby, bei der das Gerät des Lobby-Erstellers die Partie führt."
+      "description": "LAN-Verbindungsprototyp umgesetzt. Direkte Kopplung, Nachrichtenaustausch und erneute Kopplung in zwei Browserkontexten auf einem Rechner geprüft. Abnahme auf zwei Handys im WLAN und per Hotspot offen."
     },
     {
       "id": "Ta-01",
@@ -3578,6 +3578,10 @@
     }
   ],
   "recentChanges": [
+    {
+      "date": "2026-11-28",
+      "summary": "LAN-Verbindungsprototyp umgesetzt. Direkte Kopplung, Nachrichtenaustausch und erneute Kopplung in zwei Browserkontexten auf einem Rechner geprüft. Abnahme auf zwei Handys im WLAN und per Hotspot offen."
+    },
     {
       "date": "2026-11-25",
       "summary": "Werwolf: Unmögliche Bürgermeister-Stimmensummen werden abgewiesen. Alte Spielstände stellen die ursprüngliche Wolfswahl anhand des Nachtprotokolls wieder her."

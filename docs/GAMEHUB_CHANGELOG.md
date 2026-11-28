@@ -2,6 +2,10 @@
 
 ## 2026-11-28 (Werwolf am Handy)
 
+### Plan: LAN-Lobby auf dem Host-Gerät (Claude)
+
+- Vorstellung des Auftraggebers für lokale Mehrspieler-Partien ohne Server festgehalten (docs/GAMEHUB_WERWOLF_LAN_LOBBY.md), mit offenen Punkten. Nur geplant; der Liveticker hat Vorrang.
+
 ### We-01-252: Neue Skript-Texte und Amulett-Träger oben (Claude)
 
 - „Tippe … unauffällig an“ bei Amor und beim Amulett, „Die Verliebten sehen sich an“ und „Die Werwölfe sehen sich an“; oben steht beim Amulett „Amulett-Träger“ mit Name und Rolle in Klammern.
