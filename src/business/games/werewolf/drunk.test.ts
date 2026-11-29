@@ -151,9 +151,12 @@ it.each(["optional", "required"] as const)(
   },
 );
 
-it("does not activate a masked tough guy when the wolves attack before the reveal", () => {
+it("lets a masked tough guy survive the attack of the wolves like every tough guy (his toughness is bodily)", () => {
   const night = dusk(firstDay(deal(3 / 9, ["toughGuy"])));
   const morning = vision(play(night, { type: "attack", night: 2, target: "Dan" }));
-  expect(werewolfAnnouncement(morning)).toEqual([{ name: "Dan" }]);
-  expect(dusk(dawn(morning)).status).toBe("wolves");
+  // Nobody dies in the morning: he is wounded and dies at the end of the following night.
+  expect(werewolfAnnouncement(morning)).toEqual([]);
+  const day = dawn(morning);
+  expect(day).toMatchObject({ status: "day", toughGuyDiesOn: 3 });
+  expect(day.alive.some((player) => player.name === "Dan")).toBe(true);
 });

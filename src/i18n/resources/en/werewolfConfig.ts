@@ -194,7 +194,7 @@ export const werewolfConfigTexts = {
         tasks:
           "At the start of the third night he sobers up and remembers his real role.\nUntil then his ability rests.",
         notes:
-          "The seer and the investigator learn the real role before.\nIf he is really a wolf, he wakes up with the wolves only after the reveal; until then the other wolves may attack him by mistake.\nIf he is really the hunter and about to die, the adrenaline sobers him up and he may or must still shoot, depending on the option of the hunter.\nIf he is really the tanner, the winning condition of the tanner holds before the reveal: if he dies before, he wins for himself.",
+          "The seer and the investigator learn the real role before.\nIf he is really a wolf, he wakes up with the wolves only after the reveal; until then the other wolves may attack him by mistake.\nIf he is really the hunter and about to die, the adrenaline sobers him up and he may or must still shoot, depending on the option of the hunter.\nIf he is really the tanner, the winning condition of the tanner holds before the reveal: if he dies before, he wins for himself.\nIf he is really the tough guy, he survives an attack before the reveal like every tough guy: his toughness is bodily.",
       },
       guard: {
         general:
@@ -254,7 +254,7 @@ export const werewolfConfigTexts = {
         options:
           "Wolf attack only: Only a wolf attack works like this.\nEvery attack: Poison, a death spell and the hunter shot work like this, too.",
         notes:
-          "In the night of the attack, only a wolf attack can still be healed.\nThe hammer, the vote and the death of his lover kill him at once.",
+          "In the night of the attack, only a wolf attack can still be healed.\nThe hammer, the vote and the death of his lover kill him at once.\nThis also holds while he is the drunk who does not know his role yet.",
       },
       villagers: {
         general: "Plain villagers have no special ability. They play with the village.",

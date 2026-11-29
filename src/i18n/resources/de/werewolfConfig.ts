@@ -196,7 +196,7 @@ export const werewolfConfigTexts = {
         tasks:
           "Zu Beginn der dritten Nacht nüchtert er aus und erinnert sich an seine wahre Rolle.\nBis dahin ruht seine Fähigkeit.",
         notes:
-          "Seherin und Ermittler erfahren die wahre Rolle schon vorher.\nIst er in Wahrheit ein Werwolf, wacht er erst nach der Enthüllung mit den Wölfen auf; bis dahin dürfen die anderen Wölfe ihn versehentlich angreifen.\nIst er in Wahrheit der Jäger und kurz vor dem Tod, nüchtert er vor Adrenalin aus und darf oder muss noch schießen, je nach Option des Jägers.\nIst er in Wahrheit der Gerber, gilt dessen Siegbedingung schon vor der Enthüllung: Stirbt er vorher, gewinnt er für sich.",
+          "Seherin und Ermittler erfahren die wahre Rolle schon vorher.\nIst er in Wahrheit ein Werwolf, wacht er erst nach der Enthüllung mit den Wölfen auf; bis dahin dürfen die anderen Wölfe ihn versehentlich angreifen.\nIst er in Wahrheit der Jäger und kurz vor dem Tod, nüchtert er vor Adrenalin aus und darf oder muss noch schießen, je nach Option des Jägers.\nIst er in Wahrheit der Gerber, gilt dessen Siegbedingung schon vor der Enthüllung: Stirbt er vorher, gewinnt er für sich.\nIst er in Wahrheit der Harte Bursche, übersteht er einen Angriff schon vor der Enthüllung wie jeder Harte Bursche: Seine Zähigkeit ist körperlich.",
       },
       guard: {
         general:
@@ -260,7 +260,7 @@ export const werewolfConfigTexts = {
         options:
           "Nur Wolfsangriff: Nur ein Wolfsangriff wirkt so.\nJeder Angriff: Auch Gift, Todeszauber und Jägerschuss wirken so.",
         notes:
-          "In der Angriffsnacht lässt sich nur ein Wolfsangriff noch heilen.\nHammer, Abstimmung und der Tod des Liebespartners töten ihn sofort.",
+          "In der Angriffsnacht lässt sich nur ein Wolfsangriff noch heilen.\nHammer, Abstimmung und der Tod des Liebespartners töten ihn sofort.\nDas gilt auch, wenn er der Trunkenbold ist und seine Rolle noch nicht kennt.",
       },
       villagers: {
         general:
