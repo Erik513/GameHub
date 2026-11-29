@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-11-29 (Werwolf-Regeln)
+
+### We-01-253: Harter Bursche auch als Trunkenbold zäh (Claude)
+
+- Ein Trunkenbold, der in Wahrheit Harter Bursche ist, übersteht einen Angriff schon vor der Enthüllung und stirbt erst am Ende der folgenden Nacht.
+
 ## 2026-11-28 (Werwolf am Handy)
 
 ### Plan: LAN-Lobby auf dem Host-Gerät (Claude)
