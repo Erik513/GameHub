@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-01 (Werwolf)
+
+### We-01-254: Legende bleibt offen (Claude)
+
+- Die Legende merkt sich, ob sie auf- oder zugeklappt ist.
+
 ## 2026-11-29 (Werwolf-Regeln)
 
 ### We-01-253: Harter Bursche auch als Trunkenbold zäh (Claude)

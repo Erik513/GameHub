@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 472,
-      "totalTasks": 529,
+      "completedTasks": 473,
+      "totalTasks": 530,
       "percent": 89.2
     }
   },
@@ -2623,6 +2623,12 @@
           "title": "Harter Bursche als verdeckter Trunkenbold übersteht den Angriff (Variante B)",
           "status": "done",
           "validation": "Sonderfall: Ein Trunkenbold, der in Wahrheit Harter Bursche ist, starb bisher beim Angriff sofort (verdeckte Rolle ohne Verteidigung). Entscheidung des Auftraggebers (B): Die Zähigkeit ist körperlich und wirkt auch verdeckt; er stirbt wie jeder Harte Bursche erst am Ende der Folgenacht. delaysToughGuyAttack ohne Trunkenbold-Ausnahme, Test in drunk.test.ts umgestellt, Regeltexte (Trunkenbold, Harter Bursche) de/en ergänzt, Notiz für Codex und Erzähler-API. Alle 1871 Tests, tsc, eslint und prettier grün. Offen: Behandlung des verdeckten Dorftrottels."
+        },
+        {
+          "id": "We-01-254",
+          "title": "Legende merkt sich, ob sie aufgeklappt ist",
+          "status": "done",
+          "validation": "Wunsch des Auftraggebers: In „Alle Spieler und Rollen“ musste die Legende jedes Mal neu aufgeklappt werden. Der Zustand wird jetzt wie die übrigen Spieleinstellungen gespeichert (usePersistentState, werewolf.legendOpen) und gilt auch am Spielende. Test in PlayerRows.test.tsx; alle 1872 Tests, tsc, eslint und prettier grün; nicht im Browser angesehen."
         }
       ]
     },
@@ -4293,5 +4299,5 @@
     "open": "UI-Anbindung und Spielstart laut We-01-49 bleiben bei Claude. Fünf bestehende UI-Typfehler aus VariableRoles und WerewolfGame-Tests beheben; Fundstellen in der Nacht-Aufgabe und technischen Übergabe. Keine UI in We-03-68 geändert.",
     "document": "GAMEHUB_WERWOLF_VARIABLE_API.md"
   },
-  "updatedAt": "2026-11-29T18:35:21.666Z"
+  "updatedAt": "2026-12-01T11:35:36.143Z"
 }
