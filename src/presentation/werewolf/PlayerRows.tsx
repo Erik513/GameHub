@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type RefObject } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import {
   causesOf,
@@ -14,7 +14,7 @@ import type { DeathCause } from "../../business/games/werewolf/eventLog";
 import { effectsOfPerson, type CardEffect } from "../../business/games/werewolf/narratorCard";
 import { stateIds } from "../../business/games/werewolf/roles/stateIds";
 import { Icon } from "../components";
-import { useIsDesktop } from "../game-kit";
+import { useIsDesktop, usePersistentState } from "../game-kit";
 import { VariantMark } from "./VariantMark";
 import type { SymbolId } from "./symbols/catalog";
 import {
@@ -212,7 +212,12 @@ export function PlayerLegend({
 }) {
   const { t } = useTranslation();
   const desktop = useIsDesktop();
-  const [open, setOpen] = useState(false);
+  // Open or folded is remembered (like the other settings of the game), so the legend stays as the narrator left it.
+  const [open, setOpen] = usePersistentState<boolean>(
+    "werewolf.legendOpen",
+    () => false,
+    (raw) => (typeof raw === "boolean" ? raw : undefined),
+  );
   const shown = desktop || open;
   const tones = allTones.filter((tone) => players.some((player) => player.tone === tone));
   const frames = allFrames.filter((frame) => players.some((player) => player[frame]));

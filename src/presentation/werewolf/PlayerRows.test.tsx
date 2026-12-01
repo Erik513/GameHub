@@ -6,7 +6,9 @@ import {
   transitionWerewolf,
   type WerewolfState,
 } from "../../business/games/werewolf/stateMachine";
+import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
 import { createGameHubI18n } from "../../i18n";
+import { GameSettingsMemoryProvider } from "../game-kit";
 import { WinnerList } from "./GuidePlainBox";
 import { WerewolfEndScreen } from "./WerewolfEndScreen";
 import { PlayerRows } from "./PlayerRows";
@@ -406,4 +408,29 @@ it("keeps the frame of the amulet on the row of the person who died with it", as
   expect(document.querySelector(".ww-overview__legend")?.textContent).toContain(
     "Amulet (when dead: died with it)",
   );
+});
+
+it("remembers whether the legend is open, so it stays open the next time the overview is shown", async () => {
+  setDesktop(false);
+  const data = new Map<string, unknown>();
+  const memory: GameSettingsMemory = {
+    read: (key) => data.get(key),
+    write: (key, value) => data.set(key, value),
+  };
+  const i18n = await createGameHubI18n("en");
+  const show = () =>
+    render(
+      <I18nextProvider i18n={i18n}>
+        <GameSettingsMemoryProvider memory={memory}>
+          <PlayerRows state={game()} />
+        </GameSettingsMemoryProvider>
+      </I18nextProvider>,
+    );
+  const first = show();
+  fireEvent.click(screen.getByRole("button", { name: "Legend" }));
+  expect(data.get("werewolf.legendOpen")).toBe(true);
+  first.unmount();
+  // Shown again: the legend is open at once.
+  show();
+  expect(screen.getByRole("button", { name: "Legend" })).toHaveAttribute("aria-expanded", "true");
 });
