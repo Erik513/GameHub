@@ -91,7 +91,7 @@ function Roles({
             {reveal.clue !== null && (
               <>
                 <span className="im-label">{t("imposterGame.roles.clue")}</span>
-                <strong className="im-clue" lang={lang}>
+                <strong className="im-word" lang={lang}>
                   {reveal.clue}
                 </strong>
               </>

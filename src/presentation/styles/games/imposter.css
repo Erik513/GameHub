@@ -77,11 +77,6 @@
   color: var(--color-danger);
 }
 
-.im-clue {
-  font-size: var(--text-xl, 1.5rem);
-  overflow-wrap: anywhere;
-}
-
 .im-solution {
   display: grid;
   gap: var(--space-1);
