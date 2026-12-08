@@ -12,7 +12,7 @@ import {
 import { Button } from "../components";
 import { useGameRulesButton, useGameScreen, type GameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
-import { ActionRow, ScoreScreen, usePersistentState } from "../game-kit";
+import { ScoreScreen, usePersistentState } from "../game-kit";
 import { WordBombConfiguration } from "./WordBombConfiguration";
 import { WordBombLineup } from "./WordBombLineup";
 import { WordBombRound } from "./WordBombRound";
@@ -61,11 +61,7 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
   return (
     <>
       {game ? (
-        <RunningWordBomb
-          game={game}
-          onNewGame={() => setGame(null)}
-          onSamePlayers={() => void start()}
-        />
+        <RunningWordBomb game={game} onLeave={() => setGame(null)} />
       ) : configuring ? (
         <SettingsScreen
           onDone={() => setConfiguring(false)}
@@ -104,17 +100,15 @@ function SettingsScreen(props: Parameters<typeof WordBombConfiguration>[0]) {
 
 function RunningWordBomb({
   game,
-  onNewGame,
-  onSamePlayers,
+  onLeave,
 }: {
   readonly game: Controller;
-  readonly onNewGame: () => void;
-  readonly onSamePlayers: () => void;
+  readonly onLeave: () => void;
 }) {
   const { t } = useTranslation();
   const view = useSyncExternalStore(game.subscribe, game.getSnapshot);
   const screen: GameScreen = view.status === "finished" ? "end" : "game";
-  useGameScreen(screen, onNewGame, {
+  useGameScreen(screen, onLeave, {
     status: t("wordBombGame.round.status", { round: view.round }),
   });
 
@@ -122,20 +116,25 @@ function RunningWordBomb({
     return (
       <ScoreScreen
         actions={
-          <ActionRow>
-            <Button onClick={onSamePlayers} variant="secondary">
-              {t("wordBombGame.end.samePlayers")}
-            </Button>
-            <Button onClick={onNewGame} variant="success">
-              {t("wordBombGame.end.newGame")}
-            </Button>
-          </ActionRow>
+          <Button onClick={onLeave} variant="success">
+            {t("wordBombGame.end.again")}
+          </Button>
         }
         ariaLabel={t("wordBombGame.end.title")}
         celebrate
         eyebrow={t("wordBombGame.end.title")}
         winner={{ label: t("wordBombGame.end.winner"), names: view.winner }}
-      />
+      >
+        {/* Whoever left last is second. */}
+        <ol aria-label={t("wordBombGame.end.ranking")} className="wb-ranking">
+          {[...view.eliminated].reverse().map((player, index) => (
+            <li key={player}>
+              <span className="wb-ranking__place">{index + 2}</span>
+              <strong>{player}</strong>
+            </li>
+          ))}
+        </ol>
+      </ScoreScreen>
     );
   }
   return <WordBombRound dispatch={(action) => void game.dispatch(action)} view={view} />;

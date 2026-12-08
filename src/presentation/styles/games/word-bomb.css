@@ -179,3 +179,43 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* The places behind the winner, one below the other; second and third place in silver and bronze. */
+.wb-ranking {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wb-ranking li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  overflow-wrap: anywhere;
+}
+
+.wb-ranking li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.wb-ranking__place {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  font-weight: var(--weight-bold);
+}
+
+.wb-ranking li:nth-child(1) .wb-ranking__place {
+  border-color: #c9ced8;
+  color: #c9ced8;
+}
+
+.wb-ranking li:nth-child(2) .wb-ranking__place {
+  border-color: #c98a55;
+  color: #e0a672;
+}

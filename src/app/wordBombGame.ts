@@ -42,7 +42,12 @@ export type WordBombView = {
       readonly activePlayer: string;
       readonly challengePlayer: string | null;
     }
-  | { readonly status: "finished"; readonly winner: string }
+  | {
+      readonly status: "finished";
+      readonly winner: string;
+      /** The players who are out, in the order in which they left the game. */
+      readonly eliminated: readonly string[];
+    }
 );
 
 export interface WordBombGame {
@@ -56,10 +61,11 @@ function viewOf(
   state: WordBombState,
   settings: WordBombSettings,
   lastElimination: WordBombElimination | null,
+  eliminated: readonly string[],
 ): WordBombView {
   const { players, round, status } = state;
   const common = { settings, players, round, lastElimination };
-  if (status === "finished") return { ...common, status, winner: state.winner };
+  if (status === "finished") return { ...common, status, winner: state.winner, eliminated };
   const activePlayer = players[state.active]!;
   if (status === "running") {
     const { turn, prompt, previous } = state;
@@ -106,7 +112,8 @@ export function createWordBombGame(
   const listeners = new Set<() => void>();
   let state: WordBombState = { ...initial, used: history?.used ?? [] };
   let lastElimination: WordBombElimination | null = null;
-  let view = viewOf(state, configuration, lastElimination);
+  let eliminated: readonly string[] = [];
+  let view = viewOf(state, configuration, lastElimination, eliminated);
   let stopTimer: (() => void) | undefined;
   let disposed = false;
 
@@ -120,6 +127,7 @@ export function createWordBombGame(
         round: state.round,
         challenged: event.challenge,
       };
+      eliminated = [...eliminated, lastElimination.player];
     }
     const startsTimer = state.status !== "running" && next.status === "running";
     state = next;
@@ -129,7 +137,7 @@ export function createWordBombGame(
     } else if (startsTimer) {
       armTimer(state);
     }
-    view = viewOf(state, configuration, lastElimination);
+    view = viewOf(state, configuration, lastElimination, eliminated);
     for (const listener of listeners) listener();
     return true;
   }

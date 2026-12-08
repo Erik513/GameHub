@@ -61,8 +61,8 @@ export const wordBombTexts = {
     end: {
       title: "Game over",
       winner: "Winner",
-      samePlayers: "Same players",
-      newGame: "New game",
+      again: "Play again",
+      ranking: "Ranking",
     },
     pool: {
       title: "Task pool",

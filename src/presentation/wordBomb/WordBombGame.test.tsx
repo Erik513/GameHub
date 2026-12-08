@@ -14,8 +14,8 @@ const names = {
     back: "Back",
     boom: "Boom!",
     over: "Game over",
-    same: "Same players",
-    fresh: "New game",
+    again: "Play again",
+    ranking: "Ranking",
   },
   de: {
     start: "Spiel starten",
@@ -24,8 +24,8 @@ const names = {
     back: "Zurück",
     boom: "Bumm!",
     over: "Spielende",
-    same: "Gleiche Spieler",
-    fresh: "Neues Spiel",
+    again: "Erneut spielen",
+    ranking: "Platzierungen",
   },
 } as const;
 
@@ -68,7 +68,7 @@ afterEach(() => {
 describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
   const text = names[language];
 
-  it("plays a game of two to the winner and starts again with the same players", async () => {
+  it("plays a game of two to the winner and leads back to the line-up", async () => {
     await renderGame(language, "Lea\nBen");
     press(text.start);
     expect(screen.getByRole("heading", { name: /Lea/ })).toBeInTheDocument();
@@ -87,8 +87,10 @@ describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
     expect(out).toHaveLength(2);
     fireEvent.click(out[1]!);
     expect(screen.getByRole("region", { name: text.over })).toHaveTextContent("Lea");
-    press(text.same);
-    expect(screen.getByRole("button", { name: text.startRound })).toBeInTheDocument();
+    // The loser is second; "play again" leads to the line-up, where the names are still there.
+    expect(screen.getByRole("list", { name: text.ranking })).toHaveTextContent("2Ben");
+    press(text.again);
+    expect(screen.getByRole("button", { name: text.start })).toBeInTheDocument();
   });
 });
 

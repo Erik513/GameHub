@@ -67,3 +67,7 @@ Hinweis für Codex, weil Claude hier die Logik angefasst hat:
 - Oberfläche: Einstellungen zeigen die offenen Aufgaben, ein Fenster mit dem Pool je Typ und „Gespielte Aufgaben vergessen“ (nur Kartensprache).
 - Prüfungen: `playedPrompts.test.ts`, `WordBombGame.test.tsx`, Wortbombe- und Übersetzungstests (38 grün), tsc, eslint, Schichtprüfung.
 - Offen: Abnahme des Auftraggebers.
+
+## Platzierungen am Spielende (Claude, 08.12.2026, Wb-01-32, Branch game/wortbombe-ui)
+
+Hinweis für Codex: `app/wordBombGame.ts` führt jetzt die Ausgeschiedenen in der Reihenfolge ihres Ausscheidens; die Ansicht `finished` liefert sie als `eliminated`. Der Reducer ist unverändert. Die Ergebnisseite zeigt darunter die Plätze ab 2 und nur noch den Knopf „Erneut spielen“, der ins Hauptmenü führt.
