@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Aufgabenkarte (Claude)
+
+- Karte im Stil von Tabu: Art der Aufgabe oben, der Begriff groß in der Mitte.
+
 ### Wb-01-09: Startperson ausgelost (Claude)
 
 - Wer eine Partie beginnt, wird ausgelost; die Sitzreihenfolge bleibt.
