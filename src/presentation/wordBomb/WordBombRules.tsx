@@ -28,7 +28,7 @@ export function WordBombKindList() {
   );
 }
 
-const parts = ["goal", "setup", "turn", "mistake", "explosion"] as const;
+const parts = ["goal", "setup", "turn", "phone", "mistake", "explosion"] as const;
 
 /** The rules of the word bomb: how a game goes in one tab, the task types in the other. */
 export function WordBombRules({
@@ -41,7 +41,16 @@ export function WordBombRules({
   const { t } = useTranslation();
   const game = parts.map((part) => (
     <RulesSection key={part} title={t(`wordBombGame.rules.${part}Title`)}>
-      <p>{t(`wordBombGame.rules.${part}`)}</p>
+      {part === "phone" ? (
+        // Both ways to play: the phone goes round, or it stays on the table.
+        (["phonePass", "phoneCenter"] as const).map((way) => (
+          <p key={way}>
+            <strong>{t(`wordBombGame.rules.${way}Name`)}:</strong> {t(`wordBombGame.rules.${way}`)}
+          </p>
+        ))
+      ) : (
+        <p>{t(`wordBombGame.rules.${part}`)}</p>
+      )}
     </RulesSection>
   ));
   return (

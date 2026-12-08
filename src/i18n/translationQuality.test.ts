@@ -40,7 +40,6 @@ const allowedIdenticalValues = [
   "werewolfSymbols.items.hammer.name",
   "wordBombGame.examples.contains",
   "wordBombGame.examples.startsWith",
-  "wordBombGame.rules.explosionTitle",
 ];
 
 /** Keys that are only read by tests or kept for the project foundation. */
