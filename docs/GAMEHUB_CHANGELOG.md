@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Hilfswort)
+
+### Im-01: Hilfswort kleiner (Auftraggeber)
+
+- Das Hilfswort ist auf der Rollenkarte so groß wie das geheime Wort.
+
 ## 2026-12-08 (Imposter, Rollenkarte)
 
 ### Im-01: Weiter ohne Verdecken (Auftraggeber)
