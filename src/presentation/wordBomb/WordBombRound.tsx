@@ -1,11 +1,36 @@
 import { useTranslation } from "react-i18next";
-import type { WordBombAction, WordBombView } from "../../app/wordBombGame";
+import type { WordBombAction, WordBombPromptKind, WordBombView } from "../../app/wordBombGame";
 import { Button } from "../components";
 import { ActionRow, StartBar, useFocusOnShow } from "../game-kit";
+import { taskParts } from "./taskParts";
 
 interface WordBombRoundProps {
   readonly view: Exclude<WordBombView, { status: "finished" }>;
   readonly dispatch: (action: WordBombAction) => void;
+}
+
+/** The task as a card like in Taboo: its kind on top, what it asks for large in the middle. */
+function TaskCard({
+  prompt,
+}: {
+  readonly prompt: Extract<WordBombView, { status: "running" }>["prompt"];
+}) {
+  const { t } = useTranslation();
+  const { lead, value } = taskParts(prompt.text);
+  return (
+    <div className="wb-stage wb-card" lang={prompt.language}>
+      <p className="wb-card__lead">
+        {lead ??
+          t(`wordBombGame.kinds.${prompt.kind as WordBombPromptKind}`, { lng: prompt.language })}
+      </p>
+      <p className="wb-card__value" data-long={value.length > 10 || undefined}>
+        {value}
+      </p>
+      <span aria-hidden="true" className="wb-symbol">
+        💣
+      </span>
+    </div>
+  );
 }
 
 /**
@@ -52,12 +77,7 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
             <span>{t("wordBombGame.round.turnOf")}</span>
             <h2>{view.activePlayer}</h2>
           </div>
-          <div className="wb-stage wb-card">
-            <span aria-hidden="true" className="wb-symbol">
-              💣
-            </span>
-            <p className="wb-big">{view.prompt.text}</p>
-          </div>
+          <TaskCard prompt={view.prompt} />
           <StartBar>
             <ActionRow>
               <Button

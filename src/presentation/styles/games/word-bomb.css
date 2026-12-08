@@ -28,11 +28,37 @@
   margin: 0;
 }
 
+/* The card of the task, framed like the card of Taboo. */
 .wb-card {
   padding: var(--space-4);
-  border: 2px solid var(--color-warning);
-  border-radius: var(--radius-lg, var(--radius-md));
+  border: 1px solid var(--color-line);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
+}
+
+.wb-card .wb-card__lead {
+  width: 100%;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink-muted);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wb-card .wb-card__value {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  font-size: clamp(2.75rem, 16vw, 4.5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.wb-card .wb-card__value[data-long] {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
 }
 
 /* Whose turn it is, in its own box above the task. */
@@ -154,8 +180,8 @@
 }
 
 .wb-types__task {
-  border-color: var(--color-warning);
-  color: var(--color-warning);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
   font-weight: var(--weight-bold);
 }
 
