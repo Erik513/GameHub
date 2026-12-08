@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-32: Platzierungen am Spielende (Claude)
+
+- Unter dem Gewinner stehen die Plätze ab 2; „Erneut spielen“ führt ins Hauptmenü.
+
 ### Wb-01-09: Knöpfe des Aufgabenpools (Claude)
 
 - „Aufgaben ansehen“ und „Pool zurücksetzen“ stehen nebeneinander; Zurücksetzen ist gesperrt, solange nichts gespielt wurde.
