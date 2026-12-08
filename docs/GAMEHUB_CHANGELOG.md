@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Rollenkarte)
+
+### Im-01: Weiter ohne Verdecken (Auftraggeber)
+
+- „Weiter“ geht direkt nach dem Aufdecken; die nächste Person startet mit verdeckter Karte.
+
 ## 2026-12-08 (Imposter, Spielerzahl)
 
 ### Im-01: 3 bis 12 Spieler (Auftraggeber)
