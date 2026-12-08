@@ -1,5 +1,15 @@
 # GameHub Changelog
 
+## 2026-12-08 (Wortbombe)
+
+### Al-09-22: Sitzplätze als gemeinsamer Baustein (Claude)
+
+- Sitzkreis, Info und Beispiel stehen jetzt allen Spielen zur Verfügung; Werwolf und Wortbombe nutzen denselben Reiter.
+
+### Wb-01: Oberfläche der Wortbombe (Claude)
+
+- Wortbombe ist spielbar: Aufstellung mit Sitzplätzen, Einstellungen (Handy weiterreichen oder in die Mitte, Kartensprache, Aufgabentypen), Runde mit geheimer Zündschnur, Explosion mit Einspruch und gemeinsame Ergebnisseite. Logik und Karten von Codex, auf den aktuellen Stand übernommen.
+
 ## 2026-12-08 (Werwolf-Abnahme)
 
 ### We-01-05: Werwolf abgenommen (Auftraggeber)

@@ -13,9 +13,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 479,
-      "totalTasks": 533,
-      "percent": 89.9
+      "completedTasks": 487,
+      "totalTasks": 534,
+      "percent": 91.2
     }
   },
   "environment": {
@@ -415,6 +415,12 @@
           "title": "Spielleiste an der Stelle der Kopfzeile so hoch wie die Kopfzeile (e2e-Fehler Tabu-Countdown, kleinstes Handy)",
           "status": "done",
           "validation": "CI-Fehler nach dem Push von 76a67b5: e2e mobile-layout.spec.ts „the countdown with the automatic team change fits a small phone (tiny phone)“ schlug fehl. Ursache (aus dem Vergleich ermittelt, lokal kein e2e): Die neue Spielleiste (Al-09-19) war an der Stelle der Kopfzeile 64 px hoch statt 61 px (Knöpfe 48 statt 44 px); auf 320×568 fehlte dem Countdown mit allen Konten der Platz. Die Leiste hat dort jetzt die Maße der Kopfzeile: Knöpfe und Status 2.75rem, gleicher Innenabstand, Linie unten, Handybreite. Werwolf (eigene Leiste) unverändert. Unit-Tests, tsc, eslint und prettier grün; Der CI-Lauf nach dem Push von 508ed67 (mit e2e) ist durchgelaufen."
+        },
+        {
+          "id": "Al-09-22",
+          "title": "Gemeinsamer Baustein „Sitzplätze“ mit Sitzkreis und Beispiel für alle Spiele",
+          "status": "done",
+          "validation": "Rückmeldung des Auftraggebers: Die Wortbombe hatte nur die Sortierliste, nicht Sitzkreis und Beispiel wie der Werwolf. SeatsTab, SeatCircle, SeatExample, ihre Stile und Texte liegen jetzt im game-kit; ein Erzähler ist optional (ohne ihn sitzt Platz 1 unten). Werwolf unverändert, Wortbombe nutzt den Baustein. SeatCircle.test.tsx im game-kit, neuer Test bei der Wortbombe; alle 1897 Tests, tsc, eslint und Schichtprüfung grün."
         }
       ]
     },
@@ -1118,7 +1124,8 @@
         {
           "id": "Wb-01-01",
           "title": "Weitergabe und Rücknahme im Spielerkreis",
-          "status": "planned"
+          "status": "done",
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Weiter/Zurück mit Runden- und Zugkennung in der laufenden Runde; „Zurück“ gesperrt, wenn nichts zurückzunehmen ist. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
         },
         {
           "id": "Wb-01-02",
@@ -1130,37 +1137,44 @@
         {
           "id": "Wb-01-03",
           "title": "Laufende Wortbombe-Runde",
-          "status": "planned"
+          "status": "done",
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Laufende Runde: Name, Aufgabe auf der Karte, keine Restzeit; gemeinsame Spielleiste mit „Runde n“, Regeln und Beenden. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
         },
         {
           "id": "Wb-01-04",
           "title": "Bombentimer und Explosion",
-          "status": "planned"
+          "status": "done",
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Die Bombe läuft in der Logik (Controller); die Oberfläche zeigt nur die Explosion. Test mit künstlicher Uhr. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
         },
         {
           "id": "Wb-01-06",
           "title": "Einspruch, Ausscheiden und Rundenende",
-          "status": "planned"
+          "status": "done",
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Bestätigung des Ausscheidens, nächste Runde nennt Ausgeschiedene und wer beginnt. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
         },
         {
           "id": "Wb-01-08",
           "title": "Einrichtung für Wortbombe",
-          "status": "planned"
+          "status": "done",
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Hauptmenü mit gemeinsamer Spielerliste (2–20) und Reiter „Sitzplätze“ zum Sortieren; Einstellungen (Handy, Kartensprache, neun Aufgabentypen) werden gemerkt. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
         },
         {
           "id": "Wb-01-09",
           "title": "Spielmenü und mobile Abnahme",
-          "status": "planned"
+          "status": "in_progress",
+          "validation": "Wortbombe ist im GameHub als „In Entwicklung“ spielbar (Branch game/wortbombe-ui). Offen: Abnahme des Auftraggebers am Handy."
         },
         {
           "id": "Wb-01-31",
           "title": "Explosionsansicht mit Einspruch",
-          "status": "planned"
+          "status": "done",
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Explosionsansicht mit Einspruch gegen die Person davor, falls es eine Übergabe gab. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
         },
         {
           "id": "Wb-01-32",
           "title": "Ergebnisansicht für Wortbombe",
-          "status": "planned"
+          "status": "done",
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Spielende auf der gemeinsamen Ergebnisseite mit „Gleiche Spieler“ und „Neues Spiel“. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
         },
         {
           "id": "Wb-01-33",
@@ -4345,5 +4359,5 @@
     "open": "UI-Anbindung und Spielstart laut We-01-49 bleiben bei Claude. Fünf bestehende UI-Typfehler aus VariableRoles und WerewolfGame-Tests beheben; Fundstellen in der Nacht-Aufgabe und technischen Übergabe. Keine UI in We-03-68 geändert.",
     "document": "GAMEHUB_WERWOLF_VARIABLE_API.md"
   },
-  "updatedAt": "2026-12-08T12:57:27.350Z"
+  "updatedAt": "2026-12-08T13:50:10.163Z"
 }
