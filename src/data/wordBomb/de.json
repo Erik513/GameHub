@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "de-category-01",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Tiere"
+  },
+  {
+    "id": "de-category-02",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Obst"
+  },
+  {
+    "id": "de-category-03",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Gemüse"
+  },
+  {
+    "id": "de-category-04",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Küchenutensilien"
+  },
+  {
+    "id": "de-category-05",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Musikinstrumente"
+  },
+  {
+    "id": "de-category-06",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Sportarten"
+  },
+  {
+    "id": "de-category-07",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Schulfächer"
+  },
+  {
+    "id": "de-category-08",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Verkehrsmittel"
+  },
+  {
+    "id": "de-category-09",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Kleidungsstücke"
+  },
+  {
+    "id": "de-category-10",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Berufe"
+  },
+  {
+    "id": "de-category-11",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Gewürze und Kräuter"
+  },
+  {
+    "id": "de-category-12",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Möbel"
+  },
+  {
+    "id": "de-category-13",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Werkzeuge"
+  },
+  {
+    "id": "de-category-14",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Süßigkeiten"
+  },
+  {
+    "id": "de-category-15",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Getränke"
+  },
+  {
+    "id": "de-category-16",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Länder"
+  },
+  {
+    "id": "de-category-17",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Pflanzen"
+  },
+  {
+    "id": "de-category-18",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Brett- und Kartenspiele"
+  },
+  {
+    "id": "de-category-19",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Körperteile"
+  },
+  {
+    "id": "de-category-20",
+    "kind": "category",
+    "language": "de",
+    "text": "Kategorie: Wettererscheinungen"
+  },
+  {
+    "id": "de-startsWith-01",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit BE"
+  },
+  {
+    "id": "de-startsWith-02",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit AN"
+  },
+  {
+    "id": "de-startsWith-03",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit AUF"
+  },
+  {
+    "id": "de-startsWith-04",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit AB"
+  },
+  {
+    "id": "de-startsWith-05",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit EIN"
+  },
+  {
+    "id": "de-startsWith-06",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit ER"
+  },
+  {
+    "id": "de-startsWith-07",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit GE"
+  },
+  {
+    "id": "de-startsWith-08",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit HA"
+  },
+  {
+    "id": "de-startsWith-09",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit KA"
+  },
+  {
+    "id": "de-startsWith-10",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit LA"
+  },
+  {
+    "id": "de-startsWith-11",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit MA"
+  },
+  {
+    "id": "de-startsWith-12",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit NA"
+  },
+  {
+    "id": "de-startsWith-13",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit RA"
+  },
+  {
+    "id": "de-startsWith-14",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit RE"
+  },
+  {
+    "id": "de-startsWith-15",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit SA"
+  },
+  {
+    "id": "de-startsWith-16",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit SCH"
+  },
+  {
+    "id": "de-startsWith-17",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit SP"
+  },
+  {
+    "id": "de-startsWith-18",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit ST"
+  },
+  {
+    "id": "de-startsWith-19",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit VER"
+  },
+  {
+    "id": "de-startsWith-20",
+    "kind": "startsWith",
+    "language": "de",
+    "text": "Beginnt mit ZU"
+  },
+  {
+    "id": "de-endsWith-01",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit EN"
+  },
+  {
+    "id": "de-endsWith-02",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit ER"
+  },
+  {
+    "id": "de-endsWith-03",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit EL"
+  },
+  {
+    "id": "de-endsWith-04",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit IG"
+  },
+  {
+    "id": "de-endsWith-05",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit UNG"
+  },
+  {
+    "id": "de-endsWith-06",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit HEIT"
+  },
+  {
+    "id": "de-endsWith-07",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit KEIT"
+  },
+  {
+    "id": "de-endsWith-08",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit LICH"
+  },
+  {
+    "id": "de-endsWith-09",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit ISCH"
+  },
+  {
+    "id": "de-endsWith-10",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit LOS"
+  },
+  {
+    "id": "de-endsWith-11",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit BAR"
+  },
+  {
+    "id": "de-endsWith-12",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit CH"
+  },
+  {
+    "id": "de-endsWith-13",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit ND"
+  },
+  {
+    "id": "de-endsWith-14",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit RN"
+  },
+  {
+    "id": "de-endsWith-15",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit SE"
+  },
+  {
+    "id": "de-endsWith-16",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit TE"
+  },
+  {
+    "id": "de-endsWith-17",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit TEN"
+  },
+  {
+    "id": "de-endsWith-18",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit GEN"
+  },
+  {
+    "id": "de-endsWith-19",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit TER"
+  },
+  {
+    "id": "de-endsWith-20",
+    "kind": "endsWith",
+    "language": "de",
+    "text": "Endet mit ST"
+  },
+  {
+    "id": "de-contains-01",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält CH"
+  },
+  {
+    "id": "de-contains-02",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält SCH"
+  },
+  {
+    "id": "de-contains-03",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält EI"
+  },
+  {
+    "id": "de-contains-04",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält IE"
+  },
+  {
+    "id": "de-contains-05",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält AU"
+  },
+  {
+    "id": "de-contains-06",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält EU"
+  },
+  {
+    "id": "de-contains-07",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält NG"
+  },
+  {
+    "id": "de-contains-08",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält NK"
+  },
+  {
+    "id": "de-contains-09",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält RT"
+  },
+  {
+    "id": "de-contains-10",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält TR"
+  },
+  {
+    "id": "de-contains-11",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält ST"
+  },
+  {
+    "id": "de-contains-12",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält BR"
+  },
+  {
+    "id": "de-contains-13",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält BL"
+  },
+  {
+    "id": "de-contains-14",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält PF"
+  },
+  {
+    "id": "de-contains-15",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält FL"
+  },
+  {
+    "id": "de-contains-16",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält KL"
+  },
+  {
+    "id": "de-contains-17",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält KR"
+  },
+  {
+    "id": "de-contains-18",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält PR"
+  },
+  {
+    "id": "de-contains-19",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält GL"
+  },
+  {
+    "id": "de-contains-20",
+    "kind": "contains",
+    "language": "de",
+    "text": "Enthält GR"
+  },
+  {
+    "id": "de-rhymesWith-01",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Haus“"
+  },
+  {
+    "id": "de-rhymesWith-02",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Nacht“"
+  },
+  {
+    "id": "de-rhymesWith-03",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Licht“"
+  },
+  {
+    "id": "de-rhymesWith-04",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Wind“"
+  },
+  {
+    "id": "de-rhymesWith-05",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Feuer“"
+  },
+  {
+    "id": "de-rhymesWith-06",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Stein“"
+  },
+  {
+    "id": "de-rhymesWith-07",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Wand“"
+  },
+  {
+    "id": "de-rhymesWith-08",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Brot“"
+  },
+  {
+    "id": "de-rhymesWith-09",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Meer“"
+  },
+  {
+    "id": "de-rhymesWith-10",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Maus“"
+  },
+  {
+    "id": "de-rhymesWith-11",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Baum“"
+  },
+  {
+    "id": "de-rhymesWith-12",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Buch“"
+  },
+  {
+    "id": "de-rhymesWith-13",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Hut“"
+  },
+  {
+    "id": "de-rhymesWith-14",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Zeit“"
+  },
+  {
+    "id": "de-rhymesWith-15",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Bahn“"
+  },
+  {
+    "id": "de-rhymesWith-16",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Hand“"
+  },
+  {
+    "id": "de-rhymesWith-17",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Weg“"
+  },
+  {
+    "id": "de-rhymesWith-18",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Tisch“"
+  },
+  {
+    "id": "de-rhymesWith-19",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Berg“"
+  },
+  {
+    "id": "de-rhymesWith-20",
+    "kind": "rhymesWith",
+    "language": "de",
+    "text": "Reimt sich auf „Zelt“"
+  },
+  {
+    "id": "de-oppositeOf-01",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „laut“"
+  },
+  {
+    "id": "de-oppositeOf-02",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „heiß“"
+  },
+  {
+    "id": "de-oppositeOf-03",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „schnell“"
+  },
+  {
+    "id": "de-oppositeOf-04",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „hell“"
+  },
+  {
+    "id": "de-oppositeOf-05",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „groß“"
+  },
+  {
+    "id": "de-oppositeOf-06",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „schwer“"
+  },
+  {
+    "id": "de-oppositeOf-07",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „neu“"
+  },
+  {
+    "id": "de-oppositeOf-08",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „sauber“"
+  },
+  {
+    "id": "de-oppositeOf-09",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „weich“"
+  },
+  {
+    "id": "de-oppositeOf-10",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „leer“"
+  },
+  {
+    "id": "de-oppositeOf-11",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „freundlich“"
+  },
+  {
+    "id": "de-oppositeOf-12",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „mutig“"
+  },
+  {
+    "id": "de-oppositeOf-13",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „langweilig“"
+  },
+  {
+    "id": "de-oppositeOf-14",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „traurig“"
+  },
+  {
+    "id": "de-oppositeOf-15",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „stark“"
+  },
+  {
+    "id": "de-oppositeOf-16",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „glatt“"
+  },
+  {
+    "id": "de-oppositeOf-17",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „trocken“"
+  },
+  {
+    "id": "de-oppositeOf-18",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „einfach“"
+  },
+  {
+    "id": "de-oppositeOf-19",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „sparsam“"
+  },
+  {
+    "id": "de-oppositeOf-20",
+    "kind": "oppositeOf",
+    "language": "de",
+    "text": "Gegenteil von „eng“"
+  },
+  {
+    "id": "de-startsWithEither-01",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit A oder M"
+  },
+  {
+    "id": "de-startsWithEither-02",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit B oder S"
+  },
+  {
+    "id": "de-startsWithEither-03",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit D oder K"
+  },
+  {
+    "id": "de-startsWithEither-04",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit E oder T"
+  },
+  {
+    "id": "de-startsWithEither-05",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit F oder L"
+  },
+  {
+    "id": "de-startsWithEither-06",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit G oder W"
+  },
+  {
+    "id": "de-startsWithEither-07",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit H oder R"
+  },
+  {
+    "id": "de-startsWithEither-08",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit I oder N"
+  },
+  {
+    "id": "de-startsWithEither-09",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit J oder P"
+  },
+  {
+    "id": "de-startsWithEither-10",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit K oder V"
+  },
+  {
+    "id": "de-startsWithEither-11",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit L oder Z"
+  },
+  {
+    "id": "de-startsWithEither-12",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit M oder T"
+  },
+  {
+    "id": "de-startsWithEither-13",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit N oder S"
+  },
+  {
+    "id": "de-startsWithEither-14",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit O oder P"
+  },
+  {
+    "id": "de-startsWithEither-15",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit R oder U"
+  },
+  {
+    "id": "de-startsWithEither-16",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit S oder W"
+  },
+  {
+    "id": "de-startsWithEither-17",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit T oder B"
+  },
+  {
+    "id": "de-startsWithEither-18",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit W oder A"
+  },
+  {
+    "id": "de-startsWithEither-19",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit Z oder F"
+  },
+  {
+    "id": "de-startsWithEither-20",
+    "kind": "startsWithEither",
+    "language": "de",
+    "text": "Beginnt mit H oder F"
+  },
+  {
+    "id": "de-doubleLetters-01",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält zwei gleiche Buchstaben direkt hintereinander"
+  },
+  {
+    "id": "de-doubleLetters-02",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben AA"
+  },
+  {
+    "id": "de-doubleLetters-03",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben BB"
+  },
+  {
+    "id": "de-doubleLetters-04",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben DD"
+  },
+  {
+    "id": "de-doubleLetters-05",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben EE"
+  },
+  {
+    "id": "de-doubleLetters-06",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben FF"
+  },
+  {
+    "id": "de-doubleLetters-07",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben GG"
+  },
+  {
+    "id": "de-doubleLetters-08",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben LL"
+  },
+  {
+    "id": "de-doubleLetters-09",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben MM"
+  },
+  {
+    "id": "de-doubleLetters-10",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben NN"
+  },
+  {
+    "id": "de-doubleLetters-11",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben OO"
+  },
+  {
+    "id": "de-doubleLetters-12",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben PP"
+  },
+  {
+    "id": "de-doubleLetters-13",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben RR"
+  },
+  {
+    "id": "de-doubleLetters-14",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben SS"
+  },
+  {
+    "id": "de-doubleLetters-15",
+    "kind": "doubleLetters",
+    "language": "de",
+    "text": "Enthält den Doppelbuchstaben TT"
+  },
+  {
+    "id": "de-commonTrait-01",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man öffnen kann"
+  },
+  {
+    "id": "de-commonTrait-02",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man zusammenfalten kann"
+  },
+  {
+    "id": "de-commonTrait-03",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man aufladen kann"
+  },
+  {
+    "id": "de-commonTrait-04",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man ausschalten kann"
+  },
+  {
+    "id": "de-commonTrait-05",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man waschen kann"
+  },
+  {
+    "id": "de-commonTrait-06",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man reparieren kann"
+  },
+  {
+    "id": "de-commonTrait-07",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man ausleihen kann"
+  },
+  {
+    "id": "de-commonTrait-08",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man pflanzen kann"
+  },
+  {
+    "id": "de-commonTrait-09",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man schälen kann"
+  },
+  {
+    "id": "de-commonTrait-10",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man sammeln kann"
+  },
+  {
+    "id": "de-commonTrait-11",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man kleben kann"
+  },
+  {
+    "id": "de-commonTrait-12",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man rollen kann"
+  },
+  {
+    "id": "de-commonTrait-13",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man schmelzen kann"
+  },
+  {
+    "id": "de-commonTrait-14",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man aufhängen kann"
+  },
+  {
+    "id": "de-commonTrait-15",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man stapeln kann"
+  },
+  {
+    "id": "de-commonTrait-16",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man wiegen kann"
+  },
+  {
+    "id": "de-commonTrait-17",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man werfen kann"
+  },
+  {
+    "id": "de-commonTrait-18",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man verschließen kann"
+  },
+  {
+    "id": "de-commonTrait-19",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man tragen kann"
+  },
+  {
+    "id": "de-commonTrait-20",
+    "kind": "commonTrait",
+    "language": "de",
+    "text": "Etwas, das man aufblasen kann"
+  }
+]

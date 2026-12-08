@@ -1,3 +1,4 @@
+import { randomIndex } from "../../shared/randomIndex";
 import { validateCard, type Difficulty, type TabooCard } from "./model";
 
 export interface DeckCriteria {
@@ -36,11 +37,7 @@ export function buildDeck(
 
   if (deck.length === 0) return { status: "empty", cards: [] };
   for (let index = deck.length - 1; index > 0; index -= 1) {
-    const sample = random();
-    if (!Number.isFinite(sample) || sample < 0 || sample >= 1) {
-      throw new RangeError("Random values must be in [0, 1).");
-    }
-    const target = Math.floor(sample * (index + 1));
+    const target = randomIndex(index + 1, random);
     [deck[index], deck[target]] = [deck[target]!, deck[index]!];
   }
   return { status: deck.length < criteria.minimumCards ? "insufficient" : "ready", cards: deck };

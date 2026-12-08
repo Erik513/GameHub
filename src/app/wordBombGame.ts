@@ -1,0 +1,187 @@
+import { wordBombPromptsFor } from "../data/wordBombPrompts";
+import { browserWordBombRuntime, type WordBombRuntime } from "../infrastructure/wordBombRuntime";
+import { wordBombPromptKinds, type WordBombSettings } from "../business/games/word-bomb/settings";
+import {
+  createWordBomb,
+  drawFuseSeconds,
+  drawPrompt,
+  transitionWordBomb,
+  type Prompt,
+  type WordBombEvent,
+  type WordBombState,
+} from "../business/games/word-bomb/stateMachine";
+
+export type WordBombAction =
+  | { readonly type: "start"; readonly round: number }
+  | { readonly type: "pass" | "undo"; readonly round: number; readonly turn: number }
+  | { readonly type: "confirm"; readonly round: number; readonly challenge: boolean };
+
+export interface WordBombElimination {
+  readonly player: string;
+  readonly round: number;
+  readonly challenged: boolean;
+}
+
+export type WordBombView = {
+  readonly settings: WordBombSettings;
+  readonly players: readonly string[];
+  readonly round: number;
+  readonly lastElimination: WordBombElimination | null;
+} & (
+  | { readonly status: "ready"; readonly activePlayer: string }
+  | {
+      readonly status: "running";
+      readonly activePlayer: string;
+      readonly prompt: Prompt;
+      readonly turn: number;
+      readonly canUndo: boolean;
+    }
+  | {
+      readonly status: "exploded";
+      readonly activePlayer: string;
+      readonly challengePlayer: string | null;
+    }
+  | { readonly status: "finished"; readonly winner: string }
+);
+
+export interface WordBombGame {
+  readonly getSnapshot: () => WordBombView;
+  readonly subscribe: (listener: () => void) => () => void;
+  readonly dispatch: (action: WordBombAction) => boolean;
+  readonly dispose: () => void;
+}
+
+function viewOf(
+  state: WordBombState,
+  settings: WordBombSettings,
+  lastElimination: WordBombElimination | null,
+): WordBombView {
+  const { players, round, status } = state;
+  const common = { settings, players, round, lastElimination };
+  if (status === "finished") return { ...common, status, winner: state.winner };
+  const activePlayer = players[state.active]!;
+  if (status === "running") {
+    const { turn, prompt, previous } = state;
+    return { ...common, status, activePlayer, turn, prompt, canUndo: previous !== null };
+  }
+  if (status === "exploded") {
+    const challengePlayer = state.previous === null ? null : players[state.previous]!;
+    return { ...common, status, activePlayer, challengePlayer };
+  }
+  return { ...common, status, activePlayer };
+}
+
+/** A local match. Create one controller per match and dispose it when leaving the game. */
+export function createWordBombGame(
+  playersText: string,
+  settings: WordBombSettings,
+  runtime: WordBombRuntime = browserWordBombRuntime,
+): WordBombGame | null {
+  const initial = createWordBomb(playersText);
+  if (
+    !initial ||
+    (settings.phoneMode !== "passPhone" && settings.phoneMode !== "centerPhone") ||
+    (settings.language !== "de" && settings.language !== "en")
+  )
+    return null;
+  const kinds = wordBombPromptKinds.filter((kind) => settings.kinds.includes(kind));
+  if (kinds.length === 0 || kinds.length !== settings.kinds.length) return null;
+
+  const configuration = { ...settings, kinds };
+  const prompts = wordBombPromptsFor(configuration.language);
+  const listeners = new Set<() => void>();
+  let state = initial;
+  let lastElimination: WordBombElimination | null = null;
+  let view = viewOf(state, configuration, lastElimination);
+  let stopTimer: (() => void) | undefined;
+  let disposed = false;
+
+  function apply(event: WordBombEvent): boolean {
+    const next = transitionWordBomb(state, event);
+    if (next === state) return false;
+    if (event.type === "confirm" && state.status === "exploded") {
+      const index = event.challenge ? state.previous! : state.active;
+      lastElimination = {
+        player: state.players[index]!,
+        round: state.round,
+        challenged: event.challenge,
+      };
+    }
+    const startsTimer = state.status !== "running" && next.status === "running";
+    state = next;
+    if (state.status !== "running") {
+      stopTimer?.();
+      stopTimer = undefined;
+    } else if (startsTimer) {
+      armTimer(state);
+    }
+    view = viewOf(state, configuration, lastElimination);
+    for (const listener of listeners) listener();
+    return true;
+  }
+
+  function tick() {
+    if (!disposed && state.status === "running") {
+      apply({ type: "tick", round: state.round, now: runtime.now() });
+    }
+  }
+
+  function armTimer(running: Extract<WordBombState, { status: "running" }>) {
+    const { round, deadline } = running;
+    stopTimer = runtime.schedule(
+      () => {
+        if (disposed || state.status !== "running" || state.round !== round) return;
+        stopTimer = undefined;
+        tick();
+        if (state.status === "running" && state.round === round) armTimer(state);
+      },
+      Math.max(0, deadline - runtime.now()),
+    );
+  }
+
+  function dispatch(action: WordBombAction): boolean {
+    if (disposed || action.round !== state.round) return false;
+    if (action.type === "start") {
+      if (state.status !== "ready") return false;
+      const now = runtime.now();
+      if (!Number.isFinite(now)) return false;
+      const prompt = drawPrompt(prompts, kinds, configuration.language, state.used, runtime.random);
+      if (!prompt) return false;
+      const seconds = drawFuseSeconds(runtime.random);
+      return apply({ ...action, now, prompt, seconds });
+    }
+    if (action.type === "confirm") return apply(action);
+    return apply({ ...action, now: runtime.now() });
+  }
+
+  const stopWake = runtime.onWake(tick);
+
+  return {
+    getSnapshot: () => view,
+    subscribe(listener) {
+      if (!disposed) listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    dispatch,
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      stopTimer?.();
+      stopWake();
+      listeners.clear();
+    },
+  };
+}
+
+export {
+  defaultWordBombSettings,
+  toggleWordBombKind,
+  wordBombPromptKinds,
+} from "../business/games/word-bomb/settings";
+export type {
+  WordBombSettings,
+  WordBombPhoneMode,
+  WordBombPromptKind,
+} from "../business/games/word-bomb/settings";

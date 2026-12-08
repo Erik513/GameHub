@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "en-category-01",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Animals"
+  },
+  {
+    "id": "en-category-02",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Fruit"
+  },
+  {
+    "id": "en-category-03",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Vegetables"
+  },
+  {
+    "id": "en-category-04",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Kitchen utensils"
+  },
+  {
+    "id": "en-category-05",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Musical instruments"
+  },
+  {
+    "id": "en-category-06",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Sports"
+  },
+  {
+    "id": "en-category-07",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: School subjects"
+  },
+  {
+    "id": "en-category-08",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Vehicles"
+  },
+  {
+    "id": "en-category-09",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Clothing"
+  },
+  {
+    "id": "en-category-10",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Jobs"
+  },
+  {
+    "id": "en-category-11",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Herbs and spices"
+  },
+  {
+    "id": "en-category-12",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Furniture"
+  },
+  {
+    "id": "en-category-13",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Tools"
+  },
+  {
+    "id": "en-category-14",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Sweets"
+  },
+  {
+    "id": "en-category-15",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Drinks"
+  },
+  {
+    "id": "en-category-16",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Countries"
+  },
+  {
+    "id": "en-category-17",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Plants"
+  },
+  {
+    "id": "en-category-18",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Board and card games"
+  },
+  {
+    "id": "en-category-19",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Body parts"
+  },
+  {
+    "id": "en-category-20",
+    "kind": "category",
+    "language": "en",
+    "text": "Category: Types of weather"
+  },
+  {
+    "id": "en-startsWith-01",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with AN"
+  },
+  {
+    "id": "en-startsWith-02",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with BA"
+  },
+  {
+    "id": "en-startsWith-03",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with BE"
+  },
+  {
+    "id": "en-startsWith-04",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with CH"
+  },
+  {
+    "id": "en-startsWith-05",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with CL"
+  },
+  {
+    "id": "en-startsWith-06",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with CO"
+  },
+  {
+    "id": "en-startsWith-07",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with DE"
+  },
+  {
+    "id": "en-startsWith-08",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with DR"
+  },
+  {
+    "id": "en-startsWith-09",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with FL"
+  },
+  {
+    "id": "en-startsWith-10",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with FR"
+  },
+  {
+    "id": "en-startsWith-11",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with GR"
+  },
+  {
+    "id": "en-startsWith-12",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with IN"
+  },
+  {
+    "id": "en-startsWith-13",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with PL"
+  },
+  {
+    "id": "en-startsWith-14",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with PR"
+  },
+  {
+    "id": "en-startsWith-15",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with RE"
+  },
+  {
+    "id": "en-startsWith-16",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with SH"
+  },
+  {
+    "id": "en-startsWith-17",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with SK"
+  },
+  {
+    "id": "en-startsWith-18",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with SL"
+  },
+  {
+    "id": "en-startsWith-19",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with ST"
+  },
+  {
+    "id": "en-startsWith-20",
+    "kind": "startsWith",
+    "language": "en",
+    "text": "Starts with TR"
+  },
+  {
+    "id": "en-endsWith-01",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ING"
+  },
+  {
+    "id": "en-endsWith-02",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ED"
+  },
+  {
+    "id": "en-endsWith-03",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ER"
+  },
+  {
+    "id": "en-endsWith-04",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with EST"
+  },
+  {
+    "id": "en-endsWith-05",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with LY"
+  },
+  {
+    "id": "en-endsWith-06",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with NESS"
+  },
+  {
+    "id": "en-endsWith-07",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with LESS"
+  },
+  {
+    "id": "en-endsWith-08",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with FUL"
+  },
+  {
+    "id": "en-endsWith-09",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ABLE"
+  },
+  {
+    "id": "en-endsWith-10",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with TION"
+  },
+  {
+    "id": "en-endsWith-11",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with MENT"
+  },
+  {
+    "id": "en-endsWith-12",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with AL"
+  },
+  {
+    "id": "en-endsWith-13",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with OUS"
+  },
+  {
+    "id": "en-endsWith-14",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ISH"
+  },
+  {
+    "id": "en-endsWith-15",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ATE"
+  },
+  {
+    "id": "en-endsWith-16",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with CH"
+  },
+  {
+    "id": "en-endsWith-17",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with CK"
+  },
+  {
+    "id": "en-endsWith-18",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with SH"
+  },
+  {
+    "id": "en-endsWith-19",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ND"
+  },
+  {
+    "id": "en-endsWith-20",
+    "kind": "endsWith",
+    "language": "en",
+    "text": "Ends with ST"
+  },
+  {
+    "id": "en-contains-01",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains CH"
+  },
+  {
+    "id": "en-contains-02",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains SH"
+  },
+  {
+    "id": "en-contains-03",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains TH"
+  },
+  {
+    "id": "en-contains-04",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains CK"
+  },
+  {
+    "id": "en-contains-05",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains EA"
+  },
+  {
+    "id": "en-contains-06",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains OO"
+  },
+  {
+    "id": "en-contains-07",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains OU"
+  },
+  {
+    "id": "en-contains-08",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains AI"
+  },
+  {
+    "id": "en-contains-09",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains OW"
+  },
+  {
+    "id": "en-contains-10",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains NG"
+  },
+  {
+    "id": "en-contains-11",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains NK"
+  },
+  {
+    "id": "en-contains-12",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains AR"
+  },
+  {
+    "id": "en-contains-13",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains ER"
+  },
+  {
+    "id": "en-contains-14",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains OR"
+  },
+  {
+    "id": "en-contains-15",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains ST"
+  },
+  {
+    "id": "en-contains-16",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains TR"
+  },
+  {
+    "id": "en-contains-17",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains CL"
+  },
+  {
+    "id": "en-contains-18",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains PL"
+  },
+  {
+    "id": "en-contains-19",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains BR"
+  },
+  {
+    "id": "en-contains-20",
+    "kind": "contains",
+    "language": "en",
+    "text": "Contains GR"
+  },
+  {
+    "id": "en-rhymesWith-01",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “cat”"
+  },
+  {
+    "id": "en-rhymesWith-02",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “light”"
+  },
+  {
+    "id": "en-rhymesWith-03",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “rain”"
+  },
+  {
+    "id": "en-rhymesWith-04",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “blue”"
+  },
+  {
+    "id": "en-rhymesWith-05",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “day”"
+  },
+  {
+    "id": "en-rhymesWith-06",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “tree”"
+  },
+  {
+    "id": "en-rhymesWith-07",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “chair”"
+  },
+  {
+    "id": "en-rhymesWith-08",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “sound”"
+  },
+  {
+    "id": "en-rhymesWith-09",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “boat”"
+  },
+  {
+    "id": "en-rhymesWith-10",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “cake”"
+  },
+  {
+    "id": "en-rhymesWith-11",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “bell”"
+  },
+  {
+    "id": "en-rhymesWith-12",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “ring”"
+  },
+  {
+    "id": "en-rhymesWith-13",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “stone”"
+  },
+  {
+    "id": "en-rhymesWith-14",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “road”"
+  },
+  {
+    "id": "en-rhymesWith-15",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “star”"
+  },
+  {
+    "id": "en-rhymesWith-16",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “snow”"
+  },
+  {
+    "id": "en-rhymesWith-17",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “fish”"
+  },
+  {
+    "id": "en-rhymesWith-18",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “book”"
+  },
+  {
+    "id": "en-rhymesWith-19",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “door”"
+  },
+  {
+    "id": "en-rhymesWith-20",
+    "kind": "rhymesWith",
+    "language": "en",
+    "text": "Rhymes with “town”"
+  },
+  {
+    "id": "en-oppositeOf-01",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “loud”"
+  },
+  {
+    "id": "en-oppositeOf-02",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “hot”"
+  },
+  {
+    "id": "en-oppositeOf-03",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “fast”"
+  },
+  {
+    "id": "en-oppositeOf-04",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “bright”"
+  },
+  {
+    "id": "en-oppositeOf-05",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “large”"
+  },
+  {
+    "id": "en-oppositeOf-06",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “heavy”"
+  },
+  {
+    "id": "en-oppositeOf-07",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “new”"
+  },
+  {
+    "id": "en-oppositeOf-08",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “clean”"
+  },
+  {
+    "id": "en-oppositeOf-09",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “soft”"
+  },
+  {
+    "id": "en-oppositeOf-10",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “empty”"
+  },
+  {
+    "id": "en-oppositeOf-11",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “kind”"
+  },
+  {
+    "id": "en-oppositeOf-12",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “brave”"
+  },
+  {
+    "id": "en-oppositeOf-13",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “boring”"
+  },
+  {
+    "id": "en-oppositeOf-14",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “sad”"
+  },
+  {
+    "id": "en-oppositeOf-15",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “strong”"
+  },
+  {
+    "id": "en-oppositeOf-16",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “smooth”"
+  },
+  {
+    "id": "en-oppositeOf-17",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “dry”"
+  },
+  {
+    "id": "en-oppositeOf-18",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “easy”"
+  },
+  {
+    "id": "en-oppositeOf-19",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “generous”"
+  },
+  {
+    "id": "en-oppositeOf-20",
+    "kind": "oppositeOf",
+    "language": "en",
+    "text": "Opposite of “narrow”"
+  },
+  {
+    "id": "en-startsWithEither-01",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with A or M"
+  },
+  {
+    "id": "en-startsWithEither-02",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with B or S"
+  },
+  {
+    "id": "en-startsWithEither-03",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with D or K"
+  },
+  {
+    "id": "en-startsWithEither-04",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with E or T"
+  },
+  {
+    "id": "en-startsWithEither-05",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with F or L"
+  },
+  {
+    "id": "en-startsWithEither-06",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with G or W"
+  },
+  {
+    "id": "en-startsWithEither-07",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with H or R"
+  },
+  {
+    "id": "en-startsWithEither-08",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with I or N"
+  },
+  {
+    "id": "en-startsWithEither-09",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with J or P"
+  },
+  {
+    "id": "en-startsWithEither-10",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with K or V"
+  },
+  {
+    "id": "en-startsWithEither-11",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with L or Z"
+  },
+  {
+    "id": "en-startsWithEither-12",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with M or T"
+  },
+  {
+    "id": "en-startsWithEither-13",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with N or S"
+  },
+  {
+    "id": "en-startsWithEither-14",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with O or P"
+  },
+  {
+    "id": "en-startsWithEither-15",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with R or U"
+  },
+  {
+    "id": "en-startsWithEither-16",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with S or W"
+  },
+  {
+    "id": "en-startsWithEither-17",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with T or B"
+  },
+  {
+    "id": "en-startsWithEither-18",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with W or A"
+  },
+  {
+    "id": "en-startsWithEither-19",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with Z or F"
+  },
+  {
+    "id": "en-startsWithEither-20",
+    "kind": "startsWithEither",
+    "language": "en",
+    "text": "Starts with H or F"
+  },
+  {
+    "id": "en-doubleLetters-01",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains two identical letters in a row"
+  },
+  {
+    "id": "en-doubleLetters-02",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter BB"
+  },
+  {
+    "id": "en-doubleLetters-03",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter CC"
+  },
+  {
+    "id": "en-doubleLetters-04",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter DD"
+  },
+  {
+    "id": "en-doubleLetters-05",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter EE"
+  },
+  {
+    "id": "en-doubleLetters-06",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter FF"
+  },
+  {
+    "id": "en-doubleLetters-07",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter GG"
+  },
+  {
+    "id": "en-doubleLetters-08",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter LL"
+  },
+  {
+    "id": "en-doubleLetters-09",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter MM"
+  },
+  {
+    "id": "en-doubleLetters-10",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter NN"
+  },
+  {
+    "id": "en-doubleLetters-11",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter OO"
+  },
+  {
+    "id": "en-doubleLetters-12",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter PP"
+  },
+  {
+    "id": "en-doubleLetters-13",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter RR"
+  },
+  {
+    "id": "en-doubleLetters-14",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter SS"
+  },
+  {
+    "id": "en-doubleLetters-15",
+    "kind": "doubleLetters",
+    "language": "en",
+    "text": "Contains the double letter TT"
+  },
+  {
+    "id": "en-commonTrait-01",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can open"
+  },
+  {
+    "id": "en-commonTrait-02",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can fold"
+  },
+  {
+    "id": "en-commonTrait-03",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can recharge"
+  },
+  {
+    "id": "en-commonTrait-04",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can switch off"
+  },
+  {
+    "id": "en-commonTrait-05",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can wash"
+  },
+  {
+    "id": "en-commonTrait-06",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can repair"
+  },
+  {
+    "id": "en-commonTrait-07",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can borrow"
+  },
+  {
+    "id": "en-commonTrait-08",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can plant"
+  },
+  {
+    "id": "en-commonTrait-09",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can peel"
+  },
+  {
+    "id": "en-commonTrait-10",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can collect"
+  },
+  {
+    "id": "en-commonTrait-11",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can glue"
+  },
+  {
+    "id": "en-commonTrait-12",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can roll"
+  },
+  {
+    "id": "en-commonTrait-13",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can melt"
+  },
+  {
+    "id": "en-commonTrait-14",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can hang up"
+  },
+  {
+    "id": "en-commonTrait-15",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can stack"
+  },
+  {
+    "id": "en-commonTrait-16",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can weigh"
+  },
+  {
+    "id": "en-commonTrait-17",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can throw"
+  },
+  {
+    "id": "en-commonTrait-18",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can lock"
+  },
+  {
+    "id": "en-commonTrait-19",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can wear"
+  },
+  {
+    "id": "en-commonTrait-20",
+    "kind": "commonTrait",
+    "language": "en",
+    "text": "Something you can inflate"
+  }
+]
