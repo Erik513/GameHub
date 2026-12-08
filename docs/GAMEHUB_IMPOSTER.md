@@ -106,3 +106,7 @@ Wunsch des Auftraggebers: In src/app/imposterGame.ts ist „Weiter“ möglich, 
 ## Zurück bei der geheimen Abstimmung (Claude, 08.12.2026, Branch game/imposter-ui)
 
 Neues Ereignis ballotBack: nimmt die letzte Stimme zurück, die vorherige Person stimmt neu ab (ihre Wahl wird nicht angezeigt). Die Ansicht liefert canGoBack. Nach der letzten Stimme gibt es kein Zurück.
+
+## Zurück zu den Hinweisen (Claude, 08.12.2026, Branch game/imposter-ui)
+
+ballotBack heißt jetzt voteBack (voter ist beim Abstimmen am Tisch null). Vor der ersten Stimme führt es zurück in dieselbe Hinweisrunde, danach nimmt es die letzte Stimme zurück. In der Stichwahl gibt es vor der ersten Stimme kein Zurück. Der Abstimmungszustand merkt sich dafür die Runde.

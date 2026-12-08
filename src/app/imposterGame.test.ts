@@ -210,10 +210,13 @@ it("takes the vote of the person before back, so they can vote again", () => {
     game.dispatch({ type: "roleSeen", player });
   }
   game.dispatch({ type: "vote", round: 1 });
-  expect(game.dispatch({ type: "ballotBack", kind: "early", voter: "A" })).toBe(false);
+  // Called by mistake: back to the same hint round.
+  expect(game.dispatch({ type: "voteBack", kind: "early", voter: "A" })).toBe(true);
+  expect(game.getSnapshot()).toMatchObject({ status: "hints", round: 1 });
+  game.dispatch({ type: "vote", round: 1 });
   game.dispatch({ type: "ballot", kind: "early", voter: "A", candidate: "B" });
   expect(game.getSnapshot()).toMatchObject({ voter: "B", canGoBack: true });
-  expect(game.dispatch({ type: "ballotBack", kind: "early", voter: "B" })).toBe(true);
-  expect(game.getSnapshot()).toMatchObject({ voter: "A", canGoBack: false });
+  expect(game.dispatch({ type: "voteBack", kind: "early", voter: "B" })).toBe(true);
+  expect(game.getSnapshot()).toMatchObject({ voter: "A", canGoBack: true });
   game.dispose();
 });

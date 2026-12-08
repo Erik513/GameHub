@@ -117,7 +117,7 @@ function viewOf(
         kind: state.kind,
         candidates: state.candidates.filter((candidate) => candidate !== voter),
         voter,
-        canGoBack: state.votes.length > 0,
+        canGoBack: state.votes.length > 0 || state.kind !== "runoff",
       };
     }
     case "guess":

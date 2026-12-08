@@ -13,6 +13,7 @@ const texts = {
     show: /Tap: show/,
     imposter: "Imposter",
     next: "Next",
+    back: "Back",
     vote: "Vote",
     round2: "Round 2",
     confirm: "Confirm result",
@@ -26,6 +27,7 @@ const texts = {
     show: /Tippen: Karte anzeigen/,
     imposter: "Imposter",
     next: "Weiter",
+    back: "Zurück",
     vote: "Abstimmen",
     round2: "Runde 2",
     confirm: "Ergebnis bestätigen",
@@ -82,6 +84,8 @@ it.each(["en", "de"] as const)("plays a game with a vote at the table (%s)", asy
   const imposter = deal(language);
   press(text.round2);
   press(text.vote);
+  press(text.back);
+  press(text.vote);
   expect(screen.getByRole("button", { name: text.confirm })).toBeDisabled();
   pick(imposter);
   press(text.confirm);
@@ -98,7 +102,9 @@ it("collects secret votes and shows them at the end", async () => {
   const other = names.find((name) => name !== imposter)!;
   press("Vote");
   // Back asks the person before again, without showing what they chose.
-  expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
+  // Before the first vote it leads back to the hints.
+  press("Back");
+  press("Vote");
   pick(names[1]!);
   press("Cast vote");
   press("Back");

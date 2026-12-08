@@ -34,6 +34,8 @@ export type ImposterState = Match &
         readonly kind: VoteKind;
         readonly candidates: readonly string[];
         readonly votes: readonly string[];
+        /** The hint round the vote was called in. */
+        readonly round: Round;
       }
     | { readonly status: "guess" }
     | { readonly status: "finished"; readonly winner: "imposter" | "group" }
@@ -49,7 +51,7 @@ export type ImposterEvent =
       readonly voter: string;
       readonly candidate: string;
     }
-  | { readonly type: "ballotBack"; readonly kind: VoteKind; readonly voter: string }
+  | { readonly type: "voteBack"; readonly kind: VoteKind; readonly voter: string | null }
   | { readonly type: "guess"; readonly correct: boolean };
 
 export function createImposter(
@@ -103,8 +105,13 @@ export function roleForCurrentPlayer(state: ImposterState) {
   return { role: "group" as const, word: state.words.word };
 }
 
-function voting(state: Match, kind: VoteKind, candidates = state.players): ImposterState {
-  return { ...state, status: "vote", kind, candidates: [...candidates], votes: [] };
+function voting(
+  state: Match,
+  kind: VoteKind,
+  round: Round,
+  candidates = state.players,
+): ImposterState {
+  return { ...state, status: "vote", kind, round, candidates: [...candidates], votes: [] };
 }
 
 function resolveVote(
@@ -118,7 +125,7 @@ function resolveVote(
       ? { ...resolved, status: "guess" }
       : { ...resolved, status: "finished", winner: "imposter" };
   if (state.kind === "early") return { ...resolved, status: "hints", round: 2 };
-  if (state.kind === "final") return voting(resolved, "runoff", leaders);
+  if (state.kind === "final") return voting(resolved, "runoff", state.round, leaders);
   return { ...resolved, status: "finished", winner: "imposter" };
 }
 
@@ -145,7 +152,8 @@ export function transitionImposter(state: ImposterState, event: ImposterEvent): 
     (event.type === "continue" || event.type === "vote") &&
     event.round === state.round
   ) {
-    if (event.type === "vote") return voting(state, state.round === 1 ? "early" : "final");
+    if (event.type === "vote")
+      return voting(state, state.round === 1 ? "early" : "final", state.round);
     if (state.round !== 3) return { ...state, round: state.round === 1 ? 2 : 3 };
   }
   if (
@@ -188,15 +196,13 @@ export function transitionImposter(state: ImposterState, event: ImposterEvent): 
       totals,
     );
   }
-  // The person before votes again; their vote is taken back and stays secret.
-  if (
-    state.status === "vote" &&
-    event.type === "ballotBack" &&
-    event.kind === state.kind &&
-    state.votes.length > 0 &&
-    state.players[state.votes.length] === event.voter
-  ) {
-    return { ...state, votes: state.votes.slice(0, -1) };
+  if (state.status === "vote" && event.type === "voteBack" && event.kind === state.kind) {
+    const voter = state.mode === "secret" ? state.players[state.votes.length] : null;
+    if (event.voter !== voter) return state;
+    // The person before votes again; their vote is taken back and stays secret.
+    if (state.votes.length > 0) return { ...state, votes: state.votes.slice(0, -1) };
+    // Nobody has voted yet: the vote was called by mistake. A runoff follows a result and stays.
+    if (state.kind !== "runoff") return { ...state, status: "hints", round: state.round };
   }
   if (state.status === "guess" && event.type === "guess") {
     return { ...state, status: "finished", winner: event.correct ? "imposter" : "group" };
