@@ -51,21 +51,14 @@ it("frames the sections with messages and a start button that submits the form, 
   expect(onSubmit).toHaveBeenCalledOnce();
 });
 
-it("lets every chapter be collapsed and expanded", async () => {
+it("keeps the box of a setup always open", async () => {
   render(
     <SetupScreen formId="demo" onSubmit={vi.fn()} startLabel="Start">
-      <SetupSection title="Teams">
-        <input aria-label="Team name" />
-      </SetupSection>
-      <SetupSection defaultOpen={false} title="Settings">
+      <SetupSection title="Settings">
         <input aria-label="Setting" />
       </SetupSection>
     </SetupScreen>,
   );
-  expect(screen.getByRole("textbox", { name: "Team name" })).toBeVisible();
-  expect(screen.getByRole("textbox", { name: "Setting" })).not.toBeVisible();
-  await userEvent.click(screen.getByRole("heading", { name: "Teams" }));
-  expect(screen.getByRole("textbox", { name: "Team name" })).not.toBeVisible();
   await userEvent.click(screen.getByRole("heading", { name: "Settings" }));
   expect(screen.getByRole("textbox", { name: "Setting" })).toBeVisible();
 });

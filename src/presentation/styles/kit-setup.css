@@ -67,61 +67,41 @@
   flex: none;
 }
 
+/* The box of a setup screen takes the room down to the main button; only its content scrolls. */
 .kit-setup-section {
-  margin-bottom: var(--space-4);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin-bottom: 0;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
-.kit-setup-section__body {
-  display: grid;
-  gap: var(--space-4);
-  padding: var(--space-4);
-  border-top: 1px solid var(--color-line);
-}
-
-.kit-chapter > summary {
+.kit-setup-section > h2 {
   display: flex;
+  flex: none;
   align-items: center;
-  justify-content: space-between;
   min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  list-style: none;
-  cursor: pointer;
-}
-
-.kit-chapter > summary::-webkit-details-marker {
-  display: none;
-}
-
-.kit-chapter > summary h2 {
   margin: 0;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-line);
   font-size: var(--text-lg);
 }
 
-/* The short status next to the heading pushes the arrow to the edge. */
-.kit-chapter__summary {
-  margin-left: auto;
-  padding-right: var(--space-3);
-  color: var(--color-ink-muted);
-  font-size: var(--text-sm);
+.kit-setup-section__body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.kit-chapter > summary::after {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-right: 2px solid currentcolor;
-  border-bottom: 2px solid currentcolor;
-  transform: rotate(-135deg);
-  content: "";
-}
-
-.kit-chapter:not([open]) > summary::after {
-  transform: rotate(45deg);
-}
-
-/* Buttons right in a chapter of the setup (rules, editor) have the full width and a gap to the icon. */
+/* Buttons right in the box of a setup (rules, editor) have the full width and a gap to the icon. */
 .game-preview .kit-setup-section__body > .button,
 .kit-setup-section__body > .button {
   width: 100%;
