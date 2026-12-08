@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Spielregeln mit allen Aufgabentypen (Claude)
+
+- Spielregeln in zwei Reitern („Spiel“, „Aufgaben“); die Aufgabentypen stehen mit Trennlinien, Beispielaufgabe und passenden Wörtern dort und im „i“ der Einstellungen.
+
 ### Wb-01-09: Aufgabentypen verständlicher (Claude)
 
 - Die neun Aufgabentypen sind gleich große Kacheln mit Beispiel; ein „i“ erklärt jeden Typ auf Deutsch und Englisch.
