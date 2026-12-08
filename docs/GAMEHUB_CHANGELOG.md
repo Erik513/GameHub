@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Aufräumen (Claude)
+
+- Code der Wortbombe sortiert; Kacheln als gemeinsamer Baustein, Platzliste nutzt die gemeinsame Ergebnisliste.
+
 ### Wb-01-09: Aufgabenkarte (Claude)
 
 - Karte im Stil von Tabu: Art der Aufgabe oben, der Begriff groß in der Mitte. Die Art der Aufgabe ist größer geschrieben. „Beginnt mit“ und „Endet mit“ zeigen mit Punkten, wo die Buchstaben stehen. Mehr Abstand um die Art der Aufgabe. Spielregeln einfacher formuliert, mit beiden Spielweisen (Handy weitergeben oder in die Mitte).
