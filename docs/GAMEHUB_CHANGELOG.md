@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Spielansicht (Claude)
+
+- Die Person am Zug steht in einer Box; „Zurück“ und „Weiter“ nennen, wer die Bombe bekommt.
+
 ### Wb-01-32: Platzierungen am Spielende (Claude)
 
 - Unter dem Gewinner stehen die Plätze ab 2; „Erneut spielen“ führt ins Hauptmenü.
