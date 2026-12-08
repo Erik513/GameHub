@@ -1,0 +1,482 @@
+[
+  {
+    "word": "Apple",
+    "clue": "Fruit"
+  },
+  {
+    "word": "Banana",
+    "clue": "Tropical"
+  },
+  {
+    "word": "Lemon",
+    "clue": "Sour"
+  },
+  {
+    "word": "Strawberry",
+    "clue": "Summer"
+  },
+  {
+    "word": "Carrot",
+    "clue": "Vegetable"
+  },
+  {
+    "word": "Potato",
+    "clue": "Side dish"
+  },
+  {
+    "word": "Onion",
+    "clue": "Tears"
+  },
+  {
+    "word": "Cucumber",
+    "clue": "Salad"
+  },
+  {
+    "word": "Bread",
+    "clue": "Breakfast"
+  },
+  {
+    "word": "Butter",
+    "clue": "Dairy"
+  },
+  {
+    "word": "Jam",
+    "clue": "Spread"
+  },
+  {
+    "word": "Honey",
+    "clue": "Sweet"
+  },
+  {
+    "word": "Popcorn",
+    "clue": "Snack"
+  },
+  {
+    "word": "Pancake",
+    "clue": "Flip"
+  },
+  {
+    "word": "Pizza",
+    "clue": "Oven"
+  },
+  {
+    "word": "Soup",
+    "clue": "Spoon"
+  },
+  {
+    "word": "Chocolate",
+    "clue": "Treat"
+  },
+  {
+    "word": "Ice cream",
+    "clue": "Dessert"
+  },
+  {
+    "word": "Coffee",
+    "clue": "Morning"
+  },
+  {
+    "word": "Tea",
+    "clue": "Cup"
+  },
+  {
+    "word": "Kettle",
+    "clue": "Steam"
+  },
+  {
+    "word": "Refrigerator",
+    "clue": "Groceries"
+  },
+  {
+    "word": "Toaster",
+    "clue": "Crumbs"
+  },
+  {
+    "word": "Cutting board",
+    "clue": "Kitchen"
+  },
+  {
+    "word": "Rolling pin",
+    "clue": "Dough"
+  },
+  {
+    "word": "Colander",
+    "clue": "Drain"
+  },
+  {
+    "word": "Frying pan",
+    "clue": "Stove"
+  },
+  {
+    "word": "Bottle opener",
+    "clue": "Drinks"
+  },
+  {
+    "word": "Backpack",
+    "clue": "Hike"
+  },
+  {
+    "word": "Umbrella",
+    "clue": "Weather"
+  },
+  {
+    "word": "Glove",
+    "clue": "Cold"
+  },
+  {
+    "word": "Beanie",
+    "clue": "Head"
+  },
+  {
+    "word": "Scarf",
+    "clue": "Winter"
+  },
+  {
+    "word": "Belt",
+    "clue": "Trousers"
+  },
+  {
+    "word": "Shoelace",
+    "clue": "Knot"
+  },
+  {
+    "word": "Sunglasses",
+    "clue": "Glare"
+  },
+  {
+    "word": "Alarm clock",
+    "clue": "Appointment"
+  },
+  {
+    "word": "Wristwatch",
+    "clue": "Time"
+  },
+  {
+    "word": "Calendar",
+    "clue": "Planning"
+  },
+  {
+    "word": "Remote control",
+    "clue": "Couch"
+  },
+  {
+    "word": "Headphones",
+    "clue": "Music"
+  },
+  {
+    "word": "Keyboard",
+    "clue": "Typing"
+  },
+  {
+    "word": "Mouse pad",
+    "clue": "Desk"
+  },
+  {
+    "word": "Charger",
+    "clue": "Power"
+  },
+  {
+    "word": "Bicycle",
+    "clue": "Pedals"
+  },
+  {
+    "word": "Train",
+    "clue": "Station"
+  },
+  {
+    "word": "Tram",
+    "clue": "City"
+  },
+  {
+    "word": "Bus",
+    "clue": "Stop"
+  },
+  {
+    "word": "Airplane",
+    "clue": "Vacation"
+  },
+  {
+    "word": "Ferry",
+    "clue": "Harbor"
+  },
+  {
+    "word": "Escalator",
+    "clue": "Floor"
+  },
+  {
+    "word": "Traffic light",
+    "clue": "Intersection"
+  },
+  {
+    "word": "Library",
+    "clue": "Reading"
+  },
+  {
+    "word": "Cinema",
+    "clue": "Leisure"
+  },
+  {
+    "word": "Museum",
+    "clue": "Exhibition"
+  },
+  {
+    "word": "Swimming pool",
+    "clue": "Water"
+  },
+  {
+    "word": "Bookstore",
+    "clue": "Browsing"
+  },
+  {
+    "word": "Bakery",
+    "clue": "Aroma"
+  },
+  {
+    "word": "Airport",
+    "clue": "Travel"
+  },
+  {
+    "word": "Supermarket",
+    "clue": "Shopping"
+  },
+  {
+    "word": "Playground",
+    "clue": "Children"
+  },
+  {
+    "word": "Campsite",
+    "clue": "Outdoors"
+  },
+  {
+    "word": "Forest",
+    "clue": "Trees"
+  },
+  {
+    "word": "Desert",
+    "clue": "Sand"
+  },
+  {
+    "word": "Glacier",
+    "clue": "Mountains"
+  },
+  {
+    "word": "Volcano",
+    "clue": "Heat"
+  },
+  {
+    "word": "Waterfall",
+    "clue": "Rocks"
+  },
+  {
+    "word": "Beach",
+    "clue": "Holidays"
+  },
+  {
+    "word": "Island",
+    "clue": "Ocean"
+  },
+  {
+    "word": "River",
+    "clue": "Banks"
+  },
+  {
+    "word": "Cloud",
+    "clue": "Sky"
+  },
+  {
+    "word": "Rainbow",
+    "clue": "Colors"
+  },
+  {
+    "word": "Snow",
+    "clue": "Weather"
+  },
+  {
+    "word": "Thunderstorm",
+    "clue": "Lightning"
+  },
+  {
+    "word": "Wind",
+    "clue": "Movement"
+  },
+  {
+    "word": "Moon",
+    "clue": "Night"
+  },
+  {
+    "word": "Cat",
+    "clue": "Pet"
+  },
+  {
+    "word": "Dog",
+    "clue": "Walk"
+  },
+  {
+    "word": "Fox",
+    "clue": "Woods"
+  },
+  {
+    "word": "Hedgehog",
+    "clue": "Garden"
+  },
+  {
+    "word": "Squirrel",
+    "clue": "Nuts"
+  },
+  {
+    "word": "Penguin",
+    "clue": "Cold"
+  },
+  {
+    "word": "Dolphin",
+    "clue": "Water"
+  },
+  {
+    "word": "Kangaroo",
+    "clue": "Jump"
+  },
+  {
+    "word": "Turtle",
+    "clue": "Slow"
+  },
+  {
+    "word": "Parrot",
+    "clue": "Colorful"
+  },
+  {
+    "word": "Butterfly",
+    "clue": "Flowers"
+  },
+  {
+    "word": "Bee",
+    "clue": "Blossom"
+  },
+  {
+    "word": "Cactus",
+    "clue": "Dry"
+  },
+  {
+    "word": "Sunflower",
+    "clue": "Yellow"
+  },
+  {
+    "word": "Rose",
+    "clue": "Bouquet"
+  },
+  {
+    "word": "Bamboo",
+    "clue": "Plant"
+  },
+  {
+    "word": "Guitar",
+    "clue": "Strings"
+  },
+  {
+    "word": "Piano",
+    "clue": "Keys"
+  },
+  {
+    "word": "Drums",
+    "clue": "Rhythm"
+  },
+  {
+    "word": "Trumpet",
+    "clue": "Orchestra"
+  },
+  {
+    "word": "Violin",
+    "clue": "Concert"
+  },
+  {
+    "word": "Flute",
+    "clue": "Melody"
+  },
+  {
+    "word": "Soccer",
+    "clue": "Team"
+  },
+  {
+    "word": "Tennis",
+    "clue": "Net"
+  },
+  {
+    "word": "Basketball",
+    "clue": "Court"
+  },
+  {
+    "word": "Chess",
+    "clue": "Strategy"
+  },
+  {
+    "word": "Jigsaw puzzle",
+    "clue": "Patience"
+  },
+  {
+    "word": "Dice",
+    "clue": "Chance"
+  },
+  {
+    "word": "Yo-yo",
+    "clue": "String"
+  },
+  {
+    "word": "Kite",
+    "clue": "Wind"
+  },
+  {
+    "word": "Chalk",
+    "clue": "Classroom"
+  },
+  {
+    "word": "Eraser",
+    "clue": "Pencil"
+  },
+  {
+    "word": "Ruler",
+    "clue": "Measuring"
+  },
+  {
+    "word": "Magnifying glass",
+    "clue": "Details"
+  },
+  {
+    "word": "Compass",
+    "clue": "Direction"
+  },
+  {
+    "word": "Camera",
+    "clue": "Memories"
+  },
+  {
+    "word": "Candle",
+    "clue": "Light"
+  },
+  {
+    "word": "Broom",
+    "clue": "Housework"
+  },
+  {
+    "word": "Hammer",
+    "clue": "Workshop"
+  },
+  {
+    "word": "Scissors",
+    "clue": "Paper"
+  },
+  {
+    "word": "Key",
+    "clue": "Door"
+  },
+  {
+    "word": "Postcard",
+    "clue": "Greetings"
+  },
+  {
+    "word": "Suitcase",
+    "clue": "Hotel"
+  },
+  {
+    "word": "Soap bubble",
+    "clue": "Air"
+  }
+]

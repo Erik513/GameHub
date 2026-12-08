@@ -43,11 +43,12 @@ test("renders the GameHub game selection", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Choose a game" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Choose a game" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play", exact: true }).first()).toBeEnabled();
-  // Taboo, Werewolf and the word bomb are finished: all three can be played in the published app.
-  // The other games are planned and cannot be opened.
+  // Taboo, Werewolf and the word bomb are finished and Imposter is in development: all four can be played in the
+  // published app. The other games are planned and cannot be opened.
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(1)).toBeEnabled();
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(2)).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Play", exact: true }).nth(3)).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Play", exact: true }).nth(3)).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Play", exact: true }).nth(4)).toBeDisabled();
 });
 
 test("persists the selected UI language", async ({ page }) => {

@@ -1,3 +1,6 @@
+export { CircleLineup } from "./CircleLineup";
+export { RevealCard } from "./RevealCard";
+export { TurnBox } from "./TurnBox";
 export { ChoiceTile } from "./ChoiceTile";
 export { ActionRow } from "./ActionRow";
 export { Confetti } from "./Confetti";

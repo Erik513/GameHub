@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { WordBombAction, WordBombView } from "../../app/wordBombGame";
 import { Button } from "../components";
-import { ActionRow, StartBar, useFocusOnShow } from "../game-kit";
+import { ActionRow, StartBar, TurnBox, useFocusOnShow } from "../game-kit";
 import { TaskCard } from "./TaskCard";
 
 interface WordBombRoundProps {
@@ -49,10 +49,7 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
       )}
       {view.status === "running" && (
         <>
-          <div className="wb-turn">
-            <span>{t("wordBombGame.round.turnOf")}</span>
-            <h2>{view.activePlayer}</h2>
-          </div>
+          <TurnBox label={t("wordBombGame.round.turnOf")} name={view.activePlayer} />
           <TaskCard prompt={view.prompt} />
           <StartBar>
             <ActionRow>

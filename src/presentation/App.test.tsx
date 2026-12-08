@@ -71,7 +71,8 @@ describe("App", () => {
     expect(screen.getAllByRole("button", { name: "Play" })[0]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[1]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[2]).toBeEnabled();
-    expect(screen.getAllByRole("button", { name: "Play" })[3]).toBeDisabled();
+    expect(screen.getAllByRole("button", { name: "Play" })[3]).toBeEnabled();
+    expect(screen.getAllByRole("button", { name: "Play" })[4]).toBeDisabled();
 
     await user.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
 

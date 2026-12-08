@@ -1,5 +1,14 @@
 # GameHub – Imposter
 
+## Aktueller Stand nach Fehlerbehebung am 23.11.2026
+
+Imposter: Ungültige Abstimmungsmodi, Hinweiseinstellungen und Zufallswerte erzeugen keine Partie mehr. Dauerhafte Tests decken erfolgreichen letzten Rateversuch, geheimen Frühgleichstand und erfolgreiche Stichwahl ab. Die öffentlichen Schnittstellen bleiben erhalten; ungültige Konfiguration liefert null.
+
+11 Tests bestanden; TypeScript und ESLint erfolgreich; Coverage der Zustandsmaschine: 100 % Zeilen und Zweige.
+
+Die darunter aufgeführten Prüfberichte beschreiben den damaligen Fundstand; maßgeblich für die behobenen Punkte ist dieser aktuelle Abschnitt. Umsetzung: `C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/imposter` auf `game/imposter`.
+
+
 ## Einrichtung
 
 - Die Gruppe spielt lokal an einem Handy. Für die erste Version sind mindestens drei Personen und ein zufällig ausgewählter Imposter vorgesehen.
@@ -22,3 +31,65 @@
 - Beim Zeigen stimmen alle gleichzeitig auf ein Signal ab. Bei geheimer Abstimmung wird das Handy für die Stimmabgabe herumgereicht. Die App zeigt die Stimmen erst nach Abschluss gesammelt an.
 - Wird eine andere Person beschuldigt, gewinnt der Imposter. Wird der Imposter gefunden, darf er den Begriff einmal mündlich raten. Bei einem Treffer gewinnt er, sonst gewinnt die Gruppe.
 - Bei Gleichstand in der finalen Abstimmung folgt direkt eine Stichwahl. Zur Wahl stehen alle Personen, die gemeinsam die höchste Stimmenzahl erreicht haben. Führt die Stichwahl erneut zu einem Gleichstand, gewinnt der Imposter. Bei einem eindeutigen Ergebnis gelten die normalen Regeln für die Auflösung.
+
+## Spiellogik und Übergabe an Claude Code
+
+Der Einstieg ist `createImposter` mit Spielern, Begriffspaar, Abstimmungsart, Hilfswort-Einstellung und Zufallsquelle. `roleForCurrentPlayer` liefert nur den Inhalt der gerade betrachteten Rolle. Geheime Stimmen werden reihum abgegeben. Selbstwahl ist gesperrt. Bei offener Abstimmung erfasst die Gruppe die gemeinsam ermittelten Erstplatzierten. Die Partie liegt im Arbeitsspeicher. Begriffspaare pro Sprache werden separat gepflegt.
+
+## Prüfstand des ursprünglichen Prototyps
+
+Gezielte Prüfungen: 3 Tests, 98,63 % Zweigabdeckung. Lint, TypeScript und Architekturprüfung bestanden.
+
+
+### Fehlerbehebung Im-02 vom 23.11.2026
+
+Imposter: Ungültige Abstimmungsmodi, Hinweiseinstellungen und Zufallswerte erzeugen keine Partie mehr. Dauerhafte Tests decken erfolgreichen letzten Rateversuch, geheimen Frühgleichstand und erfolgreiche Stichwahl ab. Die öffentlichen Schnittstellen bleiben erhalten; ungültige Konfiguration liefert null.
+
+Prüfung: 11 Tests bestanden; TypeScript und ESLint erfolgreich; Coverage der Zustandsmaschine: 100 % Zeilen und Zweige.
+
+## Fertige Imposter-Logik für die Oberfläche (08.12.2026)
+
+Arbeitsstand: game/imposter. Unter src/data/imposter liegen je 120 deutsche und englische Begriffspaare. Jedes Paar besteht aus Geheimwort und separatem Hilfswort. Die Kartensprache ist unabhängig von der UI-Sprache. Das Spiel nutzt die gemeinsame Namensaufbereitung, den Sprachtyp GameHubLanguage und denselben geprüften Zufallshelfer wie Wortbombe. Die Spiellogik bleibt unter src/business/games/imposter getrennt von Browser und Karte.
+
+### Einrichtung und Lebenszyklus
+
+- Aus der gemeinsamen Spielerliste die Namen in Sitzreihenfolge als playersText übergeben, je Name eine Zeile. Ab drei eindeutigen Personen ist die Partie startbar.
+- defaultImposterSettings(cardLanguage) setzt als Startwert „offene Abstimmung am Tisch“ (table) und „Hilfswort aus“ (hint: false). Geheime Abstimmung heißt secret. Alle drei Einstellungen lassen sich vor dem Spiel ändern.
+- Nach Bestätigung einmal createImposterGame(playersText, settings) aus src/app/imposterGame.ts aufrufen. Bei ungültiger Einrichtung kommt null zurück. Die Logik wählt ein Begriffspaar, einen Imposter und die zufällige erste Person zum Sprechen. getSnapshot() und subscribe(listener) eignen sich für useSyncExternalStore. dispose() beim Verlassen aufrufen. Die Partie bleibt im Arbeitsspeicher.
+
+### Ansichten und Aktionen
+
+| Status | Anzeige aus dem Zustand | Aktion über dispatch |
+| --- | --- | --- |
+| roles | player, position, reveal, canContinue | revealRole mit player erst nach gedrücktem Hochziehen. hideRole mit player bei Loslassen oder Abbruch. roleSeen mit player für Weiter nach dem erneuten Verdecken. |
+| hints | round, speakingOrder, canContinue | continue oder vote mit round. Nach Runde 3 bleibt nur vote. Die Gruppe spricht entlang speakingOrder. |
+| vote, offen | kind und candidates | tableResult mit kind und leaders, also allen gemeinsam führenden Personen. |
+| vote, geheim | kind, voter und für diese Person zulässige candidates | ballot mit kind, voter und candidate. Der Name und die Auswahl wechseln nach jeder gültigen Stimme. |
+| guess | imposter | guess mit correct als Bewertung des einzigen mündlichen Tipps durch die Gruppe. |
+| finished | winner, imposter, word | Bei einer neuen Partie einen neuen Controller anlegen. |
+
+Das Panel startet für jede Person verdeckt. Die Logik verdeckt es zusätzlich bei App-Hintergrund, Seitenwechsel oder Fokusverlust. Die UI steuert die Geste, einschließlich pointercancel und Aufheben einer Eingabe bei Abbruch. Für die Inhalte immer direkt reveal aus dem aktuellen Zustand verwenden. Geheimwort und Rolle erscheinen im öffentlichen Ergebnis erst nach der Auflösung.
+
+lastVote enthält kind, leaders und bei geheimer Abstimmung die Stimmsummen je Kandidat, sobald die Runde vollständig abgestimmt ist. Während einer laufenden Stichwahl kann dort das bereits abgeschlossene Ergebnis der finalen Abstimmung stehen. Einzelstimmen gehen nie an die Oberfläche. Bei offener Abstimmung ist totals null, weil die App nur die führenden Personen erfährt. Stichwahl und die Runde nach einem frühen Gleichstand ergeben sich aus dem Zustandswechsel. Die Oberfläche soll keine eigene Ergebnisrechnung einführen.
+
+17 gezielte und 677 Tests im Gesamtlauf sind grün. Getestet sind beide Sprachstapel, Hilfswort an und aus, App-Hintergrund, sichtbare und verdeckte Rollen, komplette offene und geheime Partien mit Frühgleichstand, dritter Runde, Stichwahl und Rateversuch. Typ-, ESLint-, Format-, Schicht- und Abdeckungsprüfung sowie Produktionsbuild bestanden. Offen sind Ansichten, Gesten, UI-Texte, Spielmenü und mobile Geräteabnahme.
+
+## Eigene Imposter-Karten (08.12.2026, Im-01-33)
+
+Arbeitsstand: game/imposter. Für eine eigene Karte werden Kartensprache und Geheimwort eingetragen. Das Hilfswort ist optional. Ist es leer, sieht der Imposter für diese Karte nur seine Rolle, auch wenn Hilfswörter für die Partie aktiviert sind.
+
+- IndexedDbImposterCardRepository aus src/data/indexedDbImposterCardRepository.ts stellt list, add, update und remove bereit. add(draft) liefert die numerische ID, update(id, draft) liefert false, wenn die Karte inzwischen entfernt wurde. Das Repository bleibt neben dem Tabu-Speicher in der separaten lokalen Datenbank gamehub-imposter.
+- ImposterCardDraft aus src/business/games/imposter/customCards.ts enthält language, word und clue. Für ein weggelassenes Hilfswort die leere Zeichenkette übergeben. validateImposterCard kann für die Formularprüfung genutzt werden. Das Geheimwort muss befüllt sein. Ein eingetragenes Hilfswort muss sich vom Geheimwort unterscheiden. Schreibweise und Leerzeichen werden beim Duplikatvergleich normalisiert. Derselbe Begriff in derselben Sprache ist bei eigenen Karten nur einmal erlaubt. IndexedDB weist den Konflikt mit ConstraintError ab.
+- Die UI übergibt die gespeicherten Karten als viertes Argument an createImposterGame(playersText, settings, undefined, cards). cardSource hat die Werte standard (mitgeliefert), combined (beide, Standardwert) und custom (nur eigene Karten). Die gewählte Sprache filtert beide Stapel. Bei combined ersetzt das eigene Hilfswort für einen identischen Begriff den mitgelieferten Eintrag. Bei custom ohne passende Karten liefert der Start null. Der laufende Spielstand hält das bei Start gezogene Begriffspaar fest.
+- Für Claude bleiben Kartenübersicht, Eingabe- und Bearbeitungsformular, Auswahl der Kartenquelle sowie deutsche und englische UI-Texte. Wo es passt, sollen dieselben Formularbausteine wie in Tabu verwendet werden.
+
+30 gezielte Tests für Imposter und die Tabu-Speicherregression sowie 680 Tests mit Abdeckung im Gesamtlauf bestanden. Getestet sind Wiederöffnen, Bearbeiten, Löschen, parallele Duplikate, nicht mehr vorhandene Karten, Sprachtrennung und eigene Karten im Spiel. Typ-, ESLint-, Format-, Schichtprüfung und Produktionsbuild bestanden.
+
+## Oberfläche (Claude, 08.12.2026, Branch game/imposter-ui)
+
+Die Logik aus game/imposter ist unverändert übernommen. Neu ist die Oberfläche unter src/presentation/imposter (Hauptmenü mit Spielern 3 bis 20 und Sitzordnung, Einstellungen, Rollenkarten, Hinweisrunden, offene und geheime Abstimmung, Rateversuch, Ergebnis, Regeln) in Deutsch und Englisch. Imposter steht im Spielkatalog auf „In Entwicklung“.
+
+- Neue gemeinsame Bausteine: game-kit/CircleLineup (auch Wortbombe), RevealCard (auch Werwolf-Austeilen), TurnBox (auch Wortbombe). Reiner Umbau, deren Verhalten bleibt gleich.
+- Die Kartenquelle steht fest auf standard, bis Auswahl und Editor für eigene Karten gebaut sind.
+- Prüfungen: 1928 Tests, Typ-, ESLint-, Format- und Schichtprüfung sowie Produktionsbuild bestanden.
+- Offen: Ansicht und Abnahme am Gerät, eigene Karten (Im-01-33 Oberfläche).

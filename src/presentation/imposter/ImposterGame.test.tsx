@@ -1,0 +1,111 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { I18nextProvider } from "react-i18next";
+import { afterEach, expect, it, vi } from "vitest";
+import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
+import { createGameHubI18n } from "../../i18n";
+import { GameSettingsMemoryProvider } from "../game-kit";
+import { ImposterGame } from "./ImposterGame";
+
+const names = ["Lea", "Ben", "Kim"];
+const texts = {
+  en: {
+    start: "Start game",
+    show: /Tap to reveal/,
+    hide: /Tap to cover/,
+    imposter: "Imposter",
+    next: "Next",
+    vote: "Vote",
+    round2: "Round 2",
+    confirm: "Confirm result",
+    cast: "Cast vote",
+    wrong: "Wrong",
+    group: "The group",
+    again: "Play again",
+  },
+  de: {
+    start: "Spiel starten",
+    show: /Zum Aufdecken/,
+    hide: /Zum Verdecken/,
+    imposter: "Imposter",
+    next: "Weiter",
+    vote: "Abstimmen",
+    round2: "Runde 2",
+    confirm: "Ergebnis bestätigen",
+    cast: "Stimme abgeben",
+    wrong: "Falsch",
+    group: "Die Gruppe",
+    again: "Erneut spielen",
+  },
+} as const;
+
+afterEach(() => vi.restoreAllMocks());
+
+async function renderGame(language: "en" | "de", entries: Record<string, unknown> = {}) {
+  const data = new Map(
+    Object.entries<unknown>({ "imposter.players": names.join("\n"), ...entries }),
+  );
+  const memory: GameSettingsMemory = {
+    read: (key) => data.get(key),
+    write: (key, value) => data.set(key, value),
+  };
+  const i18n = await createGameHubI18n(language);
+  render(
+    <I18nextProvider i18n={i18n}>
+      <GameSettingsMemoryProvider memory={memory}>
+        <ImposterGame cardLanguage={language} onCardLanguageChange={() => undefined} />
+      </GameSettingsMemoryProvider>
+    </I18nextProvider>,
+  );
+}
+
+const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
+const pick = (name: string) => fireEvent.click(screen.getByRole("checkbox", { name }));
+
+/** Shows every card once and returns who the imposter is. */
+function deal(language: "en" | "de") {
+  const text = texts[language];
+  let imposter = "";
+  for (const name of names) {
+    expect(screen.getByRole("heading", { name })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: text.next })).toBeDisabled();
+    press(text.show);
+    if (screen.queryByText(text.imposter, { selector: "strong" })) imposter = name;
+    press(text.hide);
+    press(text.next);
+  }
+  expect(imposter).not.toBe("");
+  return imposter;
+}
+
+it.each(["en", "de"] as const)("plays a game with a vote at the table (%s)", async (language) => {
+  const text = texts[language];
+  await renderGame(language);
+  press(text.start);
+  const imposter = deal(language);
+  press(text.round2);
+  press(text.vote);
+  expect(screen.getByRole("button", { name: text.confirm })).toBeDisabled();
+  pick(imposter);
+  press(text.confirm);
+  press(text.wrong);
+  expect(screen.getByRole("status")).toHaveTextContent(text.group);
+  press(text.again);
+  expect(screen.getByRole("button", { name: text.start })).toBeInTheDocument();
+});
+
+it("collects secret votes and shows them at the end", async () => {
+  await renderGame("en", { "imposter.mode": "secret" });
+  press("Start game");
+  const imposter = deal("en");
+  const other = names.find((name) => name !== imposter)!;
+  press("Vote");
+  for (const voter of names) {
+    // Nobody can vote for themselves, and nobody sees the choice of the one before.
+    expect(screen.queryByRole("checkbox", { name: voter })).toBeNull();
+    expect(screen.queryByRole("checkbox", { checked: true })).toBeNull();
+    pick(voter === other ? imposter : other);
+    press("Cast vote");
+  }
+  expect(screen.getByRole("status")).toHaveTextContent("The imposter");
+  expect(screen.getByRole("list", { name: "Votes" })).toHaveTextContent("2");
+});

@@ -19,6 +19,7 @@ import { createLocalStorageTeamSetupMemory } from "./infrastructure/localStorage
 import { createTabooModule } from "./presentation/taboo/tabooModule";
 import { createWerewolfModule } from "./presentation/werewolf/werewolfModule";
 import { createWordBombModule } from "./presentation/wordBomb/wordBombModule";
+import { createImposterModule } from "./presentation/imposter/imposterModule";
 import "./presentation/styles/global.css";
 import "./presentation/styles/kit-screen.css";
 import "./presentation/styles/kit-hud.css";
@@ -30,6 +31,7 @@ import "./presentation/styles/kit-desktop.css";
 import "./presentation/styles/games/taboo.css";
 import "./presentation/styles/games/werewolf.css";
 import "./presentation/styles/games/word-bomb.css";
+import "./presentation/styles/games/imposter.css";
 
 const rootElement = document.getElementById("root");
 
@@ -70,6 +72,7 @@ createRoot(rootElement).render(
         }),
         createWerewolfModule(),
         createWordBombModule(),
+        createImposterModule(),
       ]}
       cardLanguagePreferenceStore={cardLanguagePreferenceStore}
       initialCardLanguage={initialCardLanguage}
