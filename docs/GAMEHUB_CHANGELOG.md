@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Startperson ausgelost (Claude)
+
+- Wer eine Partie beginnt, wird ausgelost; die Sitzreihenfolge bleibt.
+
 ### Wb-01-09: Spielansicht (Claude)
 
 - Die Person am Zug steht in einer Box; „Zurück“ und „Weiter“ nennen, wer die Bombe bekommt.
