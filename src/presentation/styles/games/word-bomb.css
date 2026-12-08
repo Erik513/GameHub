@@ -1,0 +1,99 @@
+/* Word bomb: the views of a round and the choice of the task types; the frame comes from the game kit. */
+.wb-hint {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.wb-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wb-kinds legend {
+  margin-bottom: var(--space-2);
+  font-weight: var(--weight-bold);
+}
+
+.wb-kind {
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-ink-muted);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wb-kind[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface));
+  font-weight: var(--weight-bold);
+}
+
+.wb-round {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.wb-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.wb-stage p,
+.wb-stage h2 {
+  margin: 0;
+}
+
+.wb-card {
+  padding: var(--space-4);
+  border: 2px solid var(--color-warning);
+  border-radius: var(--radius-lg, var(--radius-md));
+  background: var(--color-surface);
+}
+
+.wb-player {
+  margin: 0;
+  font-size: var(--text-xl, 1.5rem);
+}
+
+.wb-big {
+  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.wb-muted {
+  color: var(--color-ink-muted);
+}
+
+.wb-note {
+  max-width: 22rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.wb-symbol {
+  font-size: 2.5rem;
+}
+
+.wb-symbol--boom {
+  font-size: 4.5rem;
+}

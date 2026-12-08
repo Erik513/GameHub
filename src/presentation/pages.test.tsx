@@ -52,10 +52,10 @@ describe("GameSelectionPage", () => {
     expect(titles).toEqual([
       "Taboo",
       "Werewolf",
+      "Word bomb",
       "Imposter",
       "Liar’s Bar",
       "Schwimmen",
-      "Word bomb",
     ]);
   });
 
@@ -86,13 +86,15 @@ describe("GameSelectionPage", () => {
       const buttons = screen.getAllByRole("button", { name: "Play" });
       expect(buttons[0]).toBeEnabled();
       expect(buttons[1]).toBeEnabled();
-      for (const closed of buttons.slice(2)) expect(closed).toBeDisabled();
+      expect(buttons[2]).toBeEnabled();
+      for (const closed of buttons.slice(3)) expect(closed).toBeDisabled();
       // Games that cannot be opened are darker; the others are not. The game in development keeps its label.
       const cards = screen.getAllByRole("heading", { level: 2 }).map((h) => h.closest("section")!);
       expect(cards[0]).not.toHaveAttribute("data-locked");
       expect(cards[1]).not.toHaveAttribute("data-locked");
       expect(cards[1]).toHaveTextContent("In development");
-      for (const card of cards.slice(2)) expect(card).toHaveAttribute("data-locked", "true");
+      expect(cards[2]).toHaveTextContent("In development");
+      for (const card of cards.slice(3)) expect(card).toHaveAttribute("data-locked", "true");
     } finally {
       vi.unstubAllEnvs();
     }
@@ -101,7 +103,7 @@ describe("GameSelectionPage", () => {
   it("only lets players open games that are not merely planned", async () => {
     const onSelect = vi.fn();
     await renderWithI18n("en", <GameSelectionPage games={gameCatalog} onSelect={onSelect} />);
-    for (const planned of screen.getAllByRole("button", { name: "Play" }).slice(2)) {
+    for (const planned of screen.getAllByRole("button", { name: "Play" }).slice(3)) {
       expect(planned).toBeDisabled();
       fireEvent.click(planned);
     }

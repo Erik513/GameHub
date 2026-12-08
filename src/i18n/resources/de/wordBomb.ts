@@ -1,0 +1,72 @@
+export const wordBombTexts = {
+  wordBombGame: {
+    lineup: {
+      label: "Aufstellung",
+      playersTab: "Spieler ({{minimum}}–{{maximum}})",
+      seatsTab: "Sitzplätze",
+      seatsHint:
+        "Bringe die Namen in die Reihenfolge, in der ihr im Kreis sitzt. Die oberste Person beginnt.",
+      seatsEmpty: "Füge zuerst Spieler hinzu.",
+      settings: "Einstellungen der Wortbombe",
+      start: "Spiel starten",
+      tooFew: "Ihr braucht mindestens {{minimum}} Spieler.",
+      tooMany: "Es können höchstens {{maximum}} Personen mitspielen.",
+      startFailed: "Das Spiel konnte nicht gestartet werden.",
+    },
+    settings: {
+      label: "Einstellungen",
+      done: "Fertig",
+      phone: "Handy",
+      passPhone: "Weiterreichen",
+      centerPhone: "In die Mitte",
+      language: "Kartensprache",
+      english: "Englisch",
+      german: "Deutsch",
+      kinds: "Aufgabentypen",
+      lastKind: "Mindestens ein Aufgabentyp muss gewählt bleiben.",
+    },
+    kinds: {
+      category: "Kategorie",
+      startsWith: "Beginnt mit",
+      endsWith: "Endet mit",
+      contains: "Enthält",
+      rhymesWith: "Reimt sich auf",
+      oppositeOf: "Gegenteil von",
+      startsWithEither: "Zwei Anfangsbuchstaben",
+      doubleLetters: "Doppelte Buchstaben",
+      commonTrait: "Gemeinsamkeit",
+    },
+    round: {
+      status: "Runde {{round}}",
+      starts: "{{player}} beginnt",
+      eliminated: "{{player}} ist ausgeschieden.",
+      passPhone:
+        "Gib das Handy an diese Person. Wer ein passendes Wort gesagt hat, tippt auf „Weiter“ und reicht es weiter.",
+      centerPhone:
+        "Legt das Handy in die Mitte. Wer ein passendes Wort gesagt hat, tippt auf „Weiter“.",
+      start: "Runde starten",
+      pass: "Weiter",
+      undo: "Zurück",
+      boom: "Bumm!",
+      wasActive: "{{player}} war dran.",
+      challenge: "War das Wort von {{player}} davor ungültig? Dann scheidet {{player}} aus.",
+      out: "{{player}} scheidet aus",
+    },
+    end: {
+      title: "Spielende",
+      winner: "Gewinner",
+      samePlayers: "Gleiche Spieler",
+      newGame: "Neues Spiel",
+    },
+    rules: {
+      title: "Spielregeln",
+      goalTitle: "Ziel",
+      goal: "Wer die Bombe in der Hand hat, wenn sie platzt, scheidet aus. Die letzte Person gewinnt.",
+      turnTitle: "Ablauf",
+      turn: "Zu jeder Runde gibt es eine Aufgabe, zum Beispiel „Beginnt mit BE“. Wer dran ist, nennt ein passendes Wort und tippt auf „Weiter“. Kein Wort darf in einer Runde zweimal vorkommen. Wie lange die Bombe brennt, weiß niemand.",
+      mistakeTitle: "Fehler",
+      mistake:
+        "Die Gruppe achtet selbst auf falsche und doppelte Wörter. Mit „Zurück“ nimmt sie die letzte Übergabe zurück. Platzt die Bombe, kann sie das Wort der Person davor noch beanstanden.",
+    },
+  },
+};

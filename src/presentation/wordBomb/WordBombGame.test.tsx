@@ -1,0 +1,123 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { I18nextProvider } from "react-i18next";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
+import { createGameHubI18n } from "../../i18n";
+import { GameSettingsMemoryProvider } from "../game-kit";
+import { WordBombGame } from "./WordBombGame";
+
+const names = {
+  en: {
+    start: "Start game",
+    startRound: "Start round",
+    next: "Next",
+    back: "Back",
+    boom: "Boom!",
+    over: "Game over",
+    same: "Same players",
+    fresh: "New game",
+  },
+  de: {
+    start: "Spiel starten",
+    startRound: "Runde starten",
+    next: "Weiter",
+    back: "Zurück",
+    boom: "Bumm!",
+    over: "Spielende",
+    same: "Gleiche Spieler",
+    fresh: "Neues Spiel",
+  },
+} as const;
+
+function memoryWith(entries: Record<string, unknown>) {
+  const data = new Map(Object.entries(entries));
+  const memory: GameSettingsMemory = {
+    read: (key) => data.get(key),
+    write: (key, value) => data.set(key, value),
+  };
+  return { data, memory };
+}
+
+async function renderGame(language: "en" | "de", players: string) {
+  const i18n = await createGameHubI18n(language);
+  const store = memoryWith({ "wordBomb.players": players });
+  render(
+    <I18nextProvider i18n={i18n}>
+      <GameSettingsMemoryProvider memory={store.memory}>
+        <WordBombGame cardLanguage={language} onCardLanguageChange={() => undefined} />
+      </GameSettingsMemoryProvider>
+    </I18nextProvider>,
+  );
+  return store;
+}
+
+const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+const explode = () =>
+  act(() => {
+    // The longest fuse is 45 seconds.
+    vi.advanceTimersByTime(46_000);
+  });
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
+  const text = names[language];
+
+  it("plays a game of two to the winner and starts again with the same players", async () => {
+    await renderGame(language, "Lea\nBen");
+    press(text.start);
+    expect(screen.getByRole("heading", { name: /Lea/ })).toBeInTheDocument();
+    press(text.startRound);
+    // Nothing to take back before the first hand-over, and no remaining time anywhere.
+    expect(screen.getByRole("button", { name: text.back })).toBeDisabled();
+    press(text.next);
+    expect(screen.getByRole("heading", { name: "Ben" })).toBeInTheDocument();
+    press(text.back);
+    expect(screen.getByRole("heading", { name: "Lea" })).toBeInTheDocument();
+    press(text.next);
+    explode();
+    expect(screen.getByRole("heading", { name: text.boom })).toBeInTheDocument();
+    // Ben held the bomb; the word of Lea before could still be challenged.
+    const out = screen.getAllByRole("button", { name: /Lea|Ben/ });
+    expect(out).toHaveLength(2);
+    fireEvent.click(out[1]!);
+    expect(screen.getByRole("region", { name: text.over })).toHaveTextContent("Lea");
+    press(text.same);
+    expect(screen.getByRole("button", { name: text.startRound })).toBeInTheDocument();
+  });
+});
+
+it("needs two players before it starts", async () => {
+  await renderGame("en", "Lea");
+  press("Start game");
+  expect(screen.getByRole("alert")).toHaveTextContent("You need at least 2 players.");
+  expect(screen.queryByRole("button", { name: "Start round" })).toBeNull();
+});
+
+it("keeps at least one task type and remembers the choice", async () => {
+  const store = await renderGame("en", "Lea\nBen");
+  press("Word bomb settings");
+  const chosen = () =>
+    screen
+      .getAllByRole("button", { pressed: true })
+      .filter((button) => button.classList.contains("wb-kind"));
+  expect(chosen()).toHaveLength(9);
+  for (const button of chosen()) fireEvent.click(button);
+  expect(chosen()).toHaveLength(1);
+  expect(screen.getByRole("alert")).toHaveTextContent("At least one task type stays selected.");
+  expect(store.data.get("wordBomb.kinds")).toHaveLength(1);
+});
+
+it("shows the same seat circle as Werewolf, without a narrator", async () => {
+  await renderGame("en", "Lea\nBen\nKim");
+  fireEvent.click(screen.getByRole("tab", { name: "Seats" }));
+  press("Show seat circle");
+  const dialog = screen.getByRole("dialog", { name: "Seat circle" });
+  expect(dialog.querySelectorAll(".kit-circle__ring .kit-seat")).toHaveLength(3);
+  expect(dialog.querySelector(".kit-seat--narrator")).toBeNull();
+});

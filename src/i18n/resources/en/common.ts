@@ -6,6 +6,7 @@ import { werewolfRoleInfoTexts } from "./werewolfRoleInfo";
 import { werewolfRulesTexts } from "./werewolfRules";
 import { werewolfNarratorTexts } from "./werewolfNarrator";
 import { werewolfSymbolsTexts } from "./werewolfSymbols";
+import { wordBombTexts } from "./wordBomb";
 
 export const common = {
   ...kitTexts,
@@ -16,6 +17,7 @@ export const common = {
   ...werewolfRulesTexts,
   ...werewolfNarratorTexts,
   ...werewolfSymbolsTexts,
+  ...wordBombTexts,
   app: {
     eyebrow: "Project foundation",
     title: "GameHub",
