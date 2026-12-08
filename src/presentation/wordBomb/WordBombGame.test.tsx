@@ -102,15 +102,24 @@ it("needs two players before it starts", async () => {
 it("keeps at least one task type and remembers the choice", async () => {
   const store = await renderGame("en", "Lea\nBen");
   press("Word bomb settings");
-  const chosen = () =>
-    screen
-      .getAllByRole("button", { pressed: true })
-      .filter((button) => button.classList.contains("wb-kind"));
+  const chosen = () => screen.getAllByRole("checkbox", { checked: true });
   expect(chosen()).toHaveLength(9);
   for (const button of chosen()) fireEvent.click(button);
   expect(chosen()).toHaveLength(1);
   expect(screen.getByRole("alert")).toHaveTextContent("At least one task type stays selected.");
   expect(store.data.get("wordBomb.kinds")).toHaveLength(1);
+});
+
+it.each([
+  ["en", "Word bomb settings", "Info about the task types", /Double: two identical/],
+  ["de", "Einstellungen der Wortbombe", "Info zu den Aufgabentypen", /Doppelt: Zwei gleiche/],
+] as const)("explains every task type (%s)", async (language, settings, info, line) => {
+  await renderGame(language, "Lea\nBen");
+  press(settings);
+  press(info);
+  const items = screen.getByRole("dialog").querySelectorAll("li");
+  expect(items).toHaveLength(9);
+  expect(screen.getByText(line)).toBeInTheDocument();
 });
 
 it("shows the same seat circle as Werewolf, without a narrator", async () => {

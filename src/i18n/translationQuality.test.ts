@@ -38,6 +38,8 @@ const allowedIdenticalValues = [
   "werewolfNarrator.guide.abilityDone.hammer",
   "werewolfNarrator.variant.hammer",
   "werewolfSymbols.items.hammer.name",
+  "wordBombGame.examples.contains",
+  "wordBombGame.examples.startsWith",
 ];
 
 /** Keys that are only read by tests or kept for the project foundation. */

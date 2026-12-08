@@ -1,4 +1,4 @@
-import type { FormEvent } from "react";
+import { useId, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import {
   toggleWordBombKind,
@@ -7,7 +7,7 @@ import {
 } from "../../business/games/word-bomb/settings";
 import type { SupportedLanguage } from "../../i18n";
 import { Toast, useNotice } from "../components";
-import { ChoiceGroup, SetupScreen, SetupSection } from "../game-kit";
+import { ChoiceGroup, HeadingLegend, SetupScreen, SetupSection } from "../game-kit";
 
 interface WordBombConfigurationProps {
   readonly settings: WordBombSettings;
@@ -25,6 +25,7 @@ export function WordBombConfiguration({
 }: WordBombConfigurationProps) {
   const { t } = useTranslation();
   const [notice, notify] = useNotice<string>();
+  const kindsId = useId();
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,24 +58,37 @@ export function WordBombConfiguration({
           ]}
           value={settings.language}
         />
-        {/* Several types can be chosen at once: separate buttons, not one joined bar. */}
-        <fieldset className="wb-kinds">
-          <legend>{t("wordBombGame.settings.kinds")}</legend>
-          {wordBombPromptKinds.map((kind) => (
-            <button
-              aria-pressed={settings.kinds.includes(kind)}
-              className="wb-kind"
-              key={kind}
-              onClick={() => {
-                const next = toggleWordBombKind(settings, kind);
-                if (next === settings) notify(t("wordBombGame.settings.lastKind"));
-                else onChange(next);
-              }}
-              type="button"
-            >
-              {t(`wordBombGame.kinds.${kind}`)}
-            </button>
-          ))}
+        {/* Several types can be chosen at once: equally sized tiles, each with an example. */}
+        <fieldset aria-labelledby={kindsId} className="kit-choice-group">
+          <HeadingLegend
+            id={kindsId}
+            info={{
+              closeLabel: t("wordBombGame.settings.close"),
+              label: t("wordBombGame.settings.kindsInfoLabel"),
+              text: t("wordBombGame.settings.kindsInfo"),
+              title: t("wordBombGame.settings.kinds"),
+            }}
+            legend={t("wordBombGame.settings.kinds")}
+          />
+          <div className="kit-choice-grid kit-choice-grid--categories">
+            {wordBombPromptKinds.map((kind) => (
+              <label className="kit-choice" key={kind}>
+                <input
+                  checked={settings.kinds.includes(kind)}
+                  onChange={() => {
+                    const next = toggleWordBombKind(settings, kind);
+                    if (next === settings) notify(t("wordBombGame.settings.lastKind"));
+                    else onChange(next);
+                  }}
+                  type="checkbox"
+                />
+                <span>
+                  {t(`wordBombGame.kinds.${kind}`)}
+                  <small>{t(`wordBombGame.examples.${kind}`)}</small>
+                </span>
+              </label>
+            ))}
+          </div>
         </fieldset>
       </SetupSection>
     </SetupScreen>
