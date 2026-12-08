@@ -1,5 +1,12 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Abstimmungsart)
+
+### Im-01: Wahl der Abstimmung im Spiel (Auftraggeber)
+
+- Ob am Tisch oder geheim abgestimmt wird, entscheidet ihr bei jeder Abstimmung; die Einstellung entfällt.
+- Geheim abgestimmt wird in derselben Reihenfolge wie bei den Hinweisen.
+
 ## 2026-12-08 (Imposter, Zurück zu den Hinweisen)
 
 ### Im-01: Versehentliche Abstimmung (Auftraggeber)
