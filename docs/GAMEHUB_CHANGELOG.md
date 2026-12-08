@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Regeln)
+
+### Im-01: Einfachere Spielregeln (Claude)
+
+- Die Regeln stehen als kurze Stichpunkte in beiden Sprachen, mit eigenem Abschnitt zum Gleichstand.
+
 ## 2026-12-08 (Imposter)
 
 ### Im-01: Oberfläche (Claude, Branch game/imposter-ui)
