@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Spielerzahl)
+
+### Im-01: 3 bis 12 Spieler (Auftraggeber)
+
+- Die Obergrenze sinkt von 20 auf 12, weil die Hinweisrunden sonst zu lang werden.
+
 ## 2026-12-08 (Imposter, Regeln)
 
 ### Im-01: Einfachere Spielregeln (Claude)
