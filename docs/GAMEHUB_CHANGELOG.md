@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Abstimmung)
+
+### Im-01: Zurück bei der geheimen Abstimmung (Auftraggeber)
+
+- Die vorherige Person kann noch einmal abstimmen; ihre alte Wahl bleibt geheim.
+
 ## 2026-12-08 (Imposter, Karten)
 
 ### Im-01: Karten wie bei Werwolf (Auftraggeber)
