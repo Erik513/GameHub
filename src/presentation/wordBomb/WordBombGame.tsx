@@ -3,17 +3,15 @@ import { useTranslation } from "react-i18next";
 import {
   createWordBombGame,
   rememberWordBombPrompt,
-  type WordBombGame as Controller,
-} from "../../app/wordBombGame";
-import {
   wordBombPromptKinds,
+  type WordBombGame as Controller,
   type WordBombSettings,
-} from "../../business/games/word-bomb/settings";
-import { Button } from "../components";
+} from "../../app/wordBombGame";
 import { useGameRulesButton, useGameScreen, type GameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
-import { ScoreScreen, usePersistentState } from "../game-kit";
+import { usePersistentState } from "../game-kit";
 import { WordBombConfiguration } from "./WordBombConfiguration";
+import { WordBombEnd } from "./WordBombEnd";
 import { WordBombLineup } from "./WordBombLineup";
 import { WordBombRound } from "./WordBombRound";
 import { WordBombRules } from "./WordBombRules";
@@ -113,29 +111,7 @@ function RunningWordBomb({
   });
 
   if (view.status === "finished") {
-    return (
-      <ScoreScreen
-        actions={
-          <Button onClick={onLeave} variant="success">
-            {t("wordBombGame.end.again")}
-          </Button>
-        }
-        ariaLabel={t("wordBombGame.end.title")}
-        celebrate
-        eyebrow={t("wordBombGame.end.title")}
-        winner={{ label: t("wordBombGame.end.winner"), names: view.winner }}
-      >
-        {/* Whoever left last is second. */}
-        <ol aria-label={t("wordBombGame.end.ranking")} className="wb-ranking">
-          {[...view.eliminated].reverse().map((player, index) => (
-            <li key={player}>
-              <span className="wb-ranking__place">{index + 2}</span>
-              <strong>{player}</strong>
-            </li>
-          ))}
-        </ol>
-      </ScoreScreen>
-    );
+    return <WordBombEnd eliminated={view.eliminated} onLeave={onLeave} winner={view.winner} />;
   }
   return <WordBombRound dispatch={(action) => void game.dispatch(action)} view={view} />;
 }

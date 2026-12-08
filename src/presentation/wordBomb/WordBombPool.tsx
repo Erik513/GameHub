@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { wordBombPromptsFor } from "../../app/wordBombGame";
-import { wordBombPromptKinds } from "../../business/games/word-bomb/settings";
+import { wordBombPromptKinds, wordBombPromptsFor } from "../../app/wordBombGame";
 import type { SupportedLanguage } from "../../i18n";
 import { Button, ConfirmButton, Dialog } from "../components";
 import { ActionRow } from "../game-kit";
@@ -40,7 +39,7 @@ export function WordBombPool({ language, used, onForget }: WordBombPoolProps) {
         </ConfirmButton>
       </ActionRow>
       <Dialog
-        closeLabel={t("wordBombGame.settings.close")}
+        closeLabel={t("settings.close")}
         onClose={() => setOpen(false)}
         open={open}
         size="large"

@@ -21,7 +21,6 @@ export const wordBombTexts = {
       german: "Deutsch",
       kinds: "Aufgabentypen",
       lastKind: "Mindestens ein Aufgabentyp muss gewählt bleiben.",
-      close: "Schließen",
       kindsInfoLabel: "Info zu den Aufgabentypen",
     },
     kinds: {

@@ -13,7 +13,7 @@ import {
   raceTargetChoices,
 } from "../../business/games/taboo/race";
 import type { SupportedLanguage } from "../../i18n";
-import { ChoiceGroup, SetupScreen, SetupTabs, TabPane } from "../game-kit";
+import { ChoiceGroup, ChoiceTile, SetupScreen, SetupTabs, TabPane } from "../game-kit";
 import { useCategoryLabel, useCategorySorter } from "./categoryLabel";
 import { useGameRulesButton } from "../GameChrome";
 import { Button, ConfirmButton, Dialog } from "../components";
@@ -405,18 +405,15 @@ export function TabooSetupForm({
                         )}
                         <div className="kit-choice-grid kit-choice-grid--categories">
                           {ids.map((category) => (
-                            <label className="kit-choice" key={category}>
-                              <input
-                                type="checkbox"
-                                name="category"
-                                value={category}
-                                defaultChecked={categoryChosen(category)}
-                              />
-                              <span>
-                                {categoryLabel(category)}
-                                {!isStandard(category) && ` (${cardLanguage.toUpperCase()})`}
-                              </span>
-                            </label>
+                            <ChoiceTile
+                              key={category}
+                              name="category"
+                              value={category}
+                              defaultChecked={categoryChosen(category)}
+                            >
+                              {categoryLabel(category)}
+                              {!isStandard(category) && ` (${cardLanguage.toUpperCase()})`}
+                            </ChoiceTile>
                           ))}
                         </div>
                       </div>

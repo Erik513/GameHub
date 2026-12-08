@@ -79,3 +79,7 @@ Hinweis f체r Codex: Die Ansicht `running` aus `app/wordBombGame.ts` liefert zus�
 ## Startperson wird ausgelost (Claude, 08.12.2026, Wb-01-09, Branch game/wortbombe-ui)
 
 Hinweis f체r Codex: `createWordBombGame` lost die erste Person jeder Partie 체ber `runtime.random` aus (`app/wordBombGame.ts`). Reducer und Sitzreihenfolge sind unver채ndert; ab Runde 2 beginnt weiterhin die Person nach der ausgeschiedenen. Der Hinweis bei den Sitzpl채tzen ist angepasst.
+
+## Aufr채umen vor der Abnahme (Claude, 08.12.2026, Wb-01-09, Branch game/wortbombe-ui)
+
+Reiner Umbau, das Spielverhalten bleibt gleich. Die Oberfl채che der Wortbombe liest Einstellungen nur noch 체ber `app/wordBombGame.ts`. Aufgabenkarte, Ergebnisseite und Aufgabenliste haben eigene Dateien. Neuer Baustein `game-kit/ChoiceTile` f체r die Kacheln (Tabu-Kategorien und Aufgabentypen). Die Platzliste nutzt den vorhandenen Baustein `ResultList` und sieht dadurch aus wie die Ergebnislisten von Tabu.

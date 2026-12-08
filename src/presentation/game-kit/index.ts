@@ -1,3 +1,4 @@
+export { ChoiceTile } from "./ChoiceTile";
 export { ActionRow } from "./ActionRow";
 export { Confetti } from "./Confetti";
 export { ChoiceGroup, type ChoiceOption } from "./ChoiceGroup";

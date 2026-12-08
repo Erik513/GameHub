@@ -1,7 +1,4 @@
-import {
-  wordBombPromptKinds,
-  type WordBombPromptKind,
-} from "../../business/games/word-bomb/settings";
+import { wordBombPromptKinds, type WordBombPromptKind } from "../../app/wordBombGame";
 
 /** The limits of the line-up: the logic needs two players, the app allows up to twenty people. */
 export const wordBombPlayerLimits = { minimum: 2, maximum: 20 } as const;

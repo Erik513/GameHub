@@ -20,7 +20,6 @@ export const wordBombTexts = {
       german: "German",
       kinds: "Task types",
       lastKind: "At least one task type stays selected.",
-      close: "Close",
       kindsInfoLabel: "Info about the task types",
     },
     kinds: {

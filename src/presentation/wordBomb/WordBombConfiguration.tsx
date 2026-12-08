@@ -4,12 +4,12 @@ import {
   toggleWordBombKind,
   wordBombPromptKinds,
   type WordBombSettings,
-} from "../../business/games/word-bomb/settings";
+} from "../../app/wordBombGame";
 import type { SupportedLanguage } from "../../i18n";
 import { Toast, useNotice } from "../components";
-import { ChoiceGroup, HeadingLegend, SetupScreen, SetupSection } from "../game-kit";
+import { ChoiceGroup, ChoiceTile, HeadingLegend, SetupScreen, SetupSection } from "../game-kit";
 import { WordBombPool } from "./WordBombPool";
-import { WordBombKindList } from "./WordBombRules";
+import { WordBombKindList } from "./WordBombKindList";
 
 interface WordBombConfigurationProps {
   readonly settings: WordBombSettings;
@@ -71,7 +71,7 @@ export function WordBombConfiguration({
           <HeadingLegend
             id={kindsId}
             info={{
-              closeLabel: t("wordBombGame.settings.close"),
+              closeLabel: t("settings.close"),
               label: t("wordBombGame.settings.kindsInfoLabel"),
               text: <WordBombKindList />,
               title: t("wordBombGame.settings.kinds"),
@@ -80,21 +80,18 @@ export function WordBombConfiguration({
           />
           <div className="kit-choice-grid kit-choice-grid--categories">
             {wordBombPromptKinds.map((kind) => (
-              <label className="kit-choice" key={kind}>
-                <input
-                  checked={settings.kinds.includes(kind)}
-                  onChange={() => {
-                    const next = toggleWordBombKind(settings, kind);
-                    if (next === settings) notify(t("wordBombGame.settings.lastKind"));
-                    else onChange(next);
-                  }}
-                  type="checkbox"
-                />
-                <span>
-                  {t(`wordBombGame.kinds.${kind}`)}
-                  <small>{t(`wordBombGame.examples.${kind}`)}</small>
-                </span>
-              </label>
+              <ChoiceTile
+                key={kind}
+                checked={settings.kinds.includes(kind)}
+                onChange={() => {
+                  const next = toggleWordBombKind(settings, kind);
+                  if (next === settings) notify(t("wordBombGame.settings.lastKind"));
+                  else onChange(next);
+                }}
+              >
+                {t(`wordBombGame.kinds.${kind}`)}
+                <small>{t(`wordBombGame.examples.${kind}`)}</small>
+              </ChoiceTile>
             ))}
           </div>
         </fieldset>
