@@ -62,9 +62,12 @@ const explode = () =>
 
 beforeEach(() => {
   vi.useFakeTimers();
+  // The first person of the list is drawn to begin.
+  vi.spyOn(Math, "random").mockReturnValue(0);
 });
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {

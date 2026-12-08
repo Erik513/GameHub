@@ -75,3 +75,7 @@ Hinweis für Codex: `app/wordBombGame.ts` führt jetzt die Ausgeschiedenen in de
 ## Nächste Person in der Spielansicht (Claude, 08.12.2026, Wb-01-09, Branch game/wortbombe-ui)
 
 Hinweis für Codex: Die Ansicht `running` aus `app/wordBombGame.ts` liefert zusätzlich `nextPlayer` und `previousPlayer` (null, solange nichts zurückzunehmen ist). Der Reducer ist unverändert. Die Oberfläche zeigt die Person am Zug in einer Box und die Ziele auf „Zurück“ und „Weiter“.
+
+## Startperson wird ausgelost (Claude, 08.12.2026, Wb-01-09, Branch game/wortbombe-ui)
+
+Hinweis für Codex: `createWordBombGame` lost die erste Person jeder Partie über `runtime.random` aus (`app/wordBombGame.ts`). Reducer und Sitzreihenfolge sind unverändert; ab Runde 2 beginnt weiterhin die Person nach der ausgeschiedenen. Der Hinweis bei den Sitzplätzen ist angepasst.

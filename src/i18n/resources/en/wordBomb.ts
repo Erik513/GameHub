@@ -4,7 +4,7 @@ export const wordBombTexts = {
       label: "Line-up",
       playersTab: "Players ({{minimum}}–{{maximum}})",
       seatsTab: "Seats",
-      seatsHint: "Put the names in the order you sit in the circle. The person at the top begins.",
+      seatsHint: "Put the names in the order you sit in the circle. Who begins is drawn at random.",
       seatsEmpty: "Add players first.",
       settings: "Word bomb settings",
       start: "Start game",

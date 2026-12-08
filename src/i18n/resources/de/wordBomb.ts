@@ -5,7 +5,7 @@ export const wordBombTexts = {
       playersTab: "Spieler ({{minimum}}–{{maximum}})",
       seatsTab: "Sitzplätze",
       seatsHint:
-        "Bringe die Namen in die Reihenfolge, in der ihr im Kreis sitzt. Die oberste Person beginnt.",
+        "Bringe die Namen in die Reihenfolge, in der ihr im Kreis sitzt. Wer beginnt, wird ausgelost.",
       seatsEmpty: "Füge zuerst Spieler hinzu.",
       settings: "Einstellungen der Wortbombe",
       start: "Spiel starten",

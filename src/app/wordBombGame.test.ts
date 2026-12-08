@@ -73,7 +73,15 @@ describe("Word Bomb game interface", () => {
     expect(running(game).prompt).toMatchObject({ language: "en", kind: "rhymesWith" });
     expect(running(game)).not.toHaveProperty("deadline");
     expect(game.dispatch({ type: "start", round: 1 })).toBe(false);
-    expect(runtime.random).toHaveBeenCalledTimes(3);
+    expect(runtime.random).toHaveBeenCalledTimes(4);
+    game.dispose();
+  });
+
+  it("draws who begins a match and keeps the seats", () => {
+    const { runtime } = fakeRuntime();
+    const last = { ...runtime, random: () => 0.99 };
+    const game = createWordBombGame("A,B,C", defaultWordBombSettings("en"), last)!;
+    expect(game.getSnapshot()).toMatchObject({ activePlayer: "C", players: ["A", "B", "C"] });
     game.dispose();
   });
 

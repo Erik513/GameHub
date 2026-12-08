@@ -1,3 +1,4 @@
+import { randomIndex } from "../business/shared/randomIndex";
 import { wordBombPromptsFor } from "../data/wordBombPrompts";
 import { browserWordBombRuntime, type WordBombRuntime } from "../infrastructure/wordBombRuntime";
 import { wordBombPromptKinds, type WordBombSettings } from "../business/games/word-bomb/settings";
@@ -123,7 +124,12 @@ export function createWordBombGame(
   const configuration = { ...settings, kinds };
   const prompts = wordBombPromptsFor(configuration.language);
   const listeners = new Set<() => void>();
-  let state: WordBombState = { ...initial, used: history?.used ?? [] };
+  // Who begins a match is drawn; the seats keep their order.
+  let state: WordBombState = {
+    ...initial,
+    active: randomIndex(initial.players.length, runtime.random),
+    used: history?.used ?? [],
+  };
   let lastElimination: WordBombElimination | null = null;
   let eliminated: readonly string[] = [];
   let view = viewOf(state, configuration, lastElimination, eliminated);
