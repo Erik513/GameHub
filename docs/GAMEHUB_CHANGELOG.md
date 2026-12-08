@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter)
+
+### Im-01: Oberfläche (Claude, Branch game/imposter-ui)
+
+- Imposter ist als „In Entwicklung“ spielbar: Aufstellung, Einstellungen, Rollenkarten, Hinweisrunden, Abstimmung, Rateversuch, Ergebnis und Regeln.
+- Hauptmenü, Aufdeck-Karte und „Du bist dran“-Box sind gemeinsame Bausteine.
+- Offen: Abnahme am Gerät, eigene Karten.
+
 ## 2026-12-08 (Freigabe)
 
 ### Wb-01-09, We-01: Wortbombe und Werwolf spielbar (Auftraggeber)

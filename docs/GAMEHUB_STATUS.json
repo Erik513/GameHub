@@ -4,7 +4,7 @@
     "id": "gamehub",
     "name": "GameHub",
     "stage": "first_release_accepted",
-    "updatedAt": "2026-12-08T01:29:47.323Z",
+    "updatedAt": "2026-12-08",
     "statusValues": [
       "planned",
       "in_progress",
@@ -1199,7 +1199,7 @@
         {
           "id": "Im-01-02",
           "title": "Verdeckte Rollenanzeige",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-04",
@@ -1211,17 +1211,17 @@
         {
           "id": "Im-01-05",
           "title": "Einrichtung für Imposter",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-06",
           "title": "Ablauf der Hinweisrunden",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-07",
           "title": "Offene Abstimmungsansicht",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-08",
@@ -1231,32 +1231,32 @@
         {
           "id": "Im-01-10",
           "title": "Ansicht für Hinweisrunden",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-11",
           "title": "Spielmenü und mobile Abnahme",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-28",
           "title": "Geheime Abstimmungsansicht",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-29",
           "title": "Stichwahlansicht",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-30",
           "title": "Ansicht für den letzten Rateversuch",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-31",
           "title": "Ergebnisansicht für Imposter",
-          "status": "planned"
+          "status": "in_progress"
         },
         {
           "id": "Im-01-32",
