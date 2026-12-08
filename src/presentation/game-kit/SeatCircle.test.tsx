@@ -13,9 +13,9 @@ async function renderCircle(language: "en" | "de" = "en") {
       <SeatCircle narrator="Max" seats={seats} />
     </I18nextProvider>,
   );
-  const ring = view.container.querySelector<HTMLElement>(".ww-circle__ring")!;
+  const ring = view.container.querySelector<HTMLElement>(".kit-circle__ring")!;
   const tile = (name: string) => ring.querySelector<HTMLElement>(`[data-seat-name="${name}"]`)!;
-  const box = () => view.container.querySelector(".ww-circle__name")!;
+  const box = () => view.container.querySelector(".kit-circle__name")!;
   return { box, ring, tile };
 }
 

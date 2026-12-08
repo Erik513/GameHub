@@ -22,15 +22,6 @@ export const werewolfTexts = {
     seatsHint:
       "Ziehe die Namen in die Reihenfolge, in der die Spieler wirklich sitzen: Sitz 1 ist direkt links neben dem Erzähler, dann im Uhrzeigersinn.",
     seatsEmpty: "Füge zuerst Spieler hinzu und lege einen Erzähler fest.",
-    narratorSeat: "Erzähler",
-    tapHint:
-      "Tippe eine Kachel an, um den ganzen Namen zu sehen. Erneutes Tippen hebt die Auswahl auf.",
-    exampleCaption: "Beispiel mit sechs Spielern; E ist der Erzähler.",
-    seatsInfoLabel: "Info zu den Sitzplätzen",
-    seatsInfoTitle: "Sitzreihenfolge",
-    circleOpen: "Sitzkreis anzeigen",
-    circleTitle: "Sitzkreis",
-    move: "{{player}} verschieben",
     start: "Spiel starten",
     startFailed:
       "Diese Rollen lassen sich mit dieser Spielerzahl nicht spielen. Ändere die Konfiguration.",

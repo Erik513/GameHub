@@ -7,9 +7,8 @@ import {
   type WerewolfLineup as Lineup,
 } from "../../business/games/werewolf/lineup";
 import { Button, Icon, Toast } from "../components";
-import { LineupScreen, SetupTabs } from "../game-kit";
+import { LineupScreen, SeatsTab, SetupTabs } from "../game-kit";
 import { PlayersTab } from "./PlayersTab";
-import { SeatsTab } from "./SeatsTab";
 
 interface WerewolfLineupProps {
   readonly lineup: Lineup;
@@ -90,8 +89,12 @@ export function WerewolfLineup({
           },
           {
             content: (
+              // The seats only make sense with the narrator (who has the fixed place) and the players.
               <SeatsTab
-                lineup={lineup}
+                emptyText={t("werewolfLineup.seatsEmpty")}
+                hint={t("werewolfLineup.seatsHint")}
+                names={lineup.narrator === null ? [] : lineup.seats}
+                narrator={lineup.narrator}
                 onMove={(name, toIndex) => onChange(moveSeat(lineup, name, toIndex))}
               />
             ),

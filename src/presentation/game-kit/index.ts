@@ -26,6 +26,7 @@ export { SetupTabs, type SetupTab } from "./SetupTabs";
 export { StartBar, TurnStrip } from "./StartBar";
 export { TabPane } from "./TabPane";
 export { OrderList, type OrderItem } from "./OrderList";
+export { SeatsTab } from "./SeatsTab";
 export { TeamOrder } from "./TeamOrder";
 export { TeamsSetup } from "./TeamsSetup";
 export { GameSettingsMemoryProvider } from "./GameSettingsMemoryProvider";

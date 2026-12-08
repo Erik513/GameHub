@@ -21,7 +21,7 @@ interface TileProps {
 function Tile({ className = "", empty, selected, letter, name, style }: TileProps) {
   return (
     <span
-      className={`ww-tile ${className}`.trim()}
+      className={`kit-seat ${className}`.trim()}
       data-empty={empty === true ? true : undefined}
       data-selected={selected || undefined}
       data-seat-name={name}
@@ -40,7 +40,8 @@ function nameOf(element: EventTarget | null): string | undefined {
 }
 
 interface SeatCircleProps {
-  readonly narrator: string | null;
+  /** The narrator with a fixed place below; null while none is chosen, left out in a game without a narrator. */
+  readonly narrator?: string | null | undefined;
   /** The players in the order they sit; the first sits at the left, then clockwise. */
   readonly seats: readonly string[];
 }
@@ -56,6 +57,8 @@ export function SeatCircle({ narrator, seats }: SeatCircleProps) {
   const { t } = useTranslation();
   const [selected, setSelected] = useState<string>();
 
+  const withNarrator = narrator !== undefined;
+
   function tap(event: MouseEvent) {
     const name = nameOf(event.target);
     // A tap beside the tiles changes nothing.
@@ -64,15 +67,15 @@ export function SeatCircle({ narrator, seats }: SeatCircleProps) {
   }
 
   return (
-    <div className="ww-circle">
-      <p className="ww-circle__name" data-selected={selected === undefined ? undefined : true}>
-        {selected ?? t("werewolfLineup.tapHint")}
+    <div className="kit-circle">
+      <p className="kit-circle__name" data-selected={selected === undefined ? undefined : true}>
+        {selected ?? t("kitSeats.tapHint")}
       </p>
       <div
         aria-hidden="true"
-        className="ww-circle__ring"
+        className="kit-circle__ring"
         onClick={tap}
-        style={{ "--seat-count": seats.length + 1 } as CSSProperties}
+        style={{ "--seat-count": seats.length + (withNarrator ? 1 : 0) } as CSSProperties}
       >
         {seats.map((name, index) => (
           <Tile
@@ -80,21 +83,25 @@ export function SeatCircle({ narrator, seats }: SeatCircleProps) {
             letter={initial(name)}
             name={name}
             selected={selected === name}
-            style={seatPosition(index, seats.length)}
+            style={seatPosition(index, seats.length, withNarrator)}
           />
         ))}
-        <Tile
-          className="ww-tile--narrator"
-          empty={narrator === null}
-          letter={narrator === null ? "?" : initial(narrator)}
-          selected={narrator !== null && selected === narrator}
-          style={narratorPosition}
-          {...(narrator === null ? {} : { name: narrator })}
-        />
+        {withNarrator && (
+          <Tile
+            className="kit-seat--narrator"
+            empty={narrator === null}
+            letter={narrator === null ? "?" : initial(narrator)}
+            selected={narrator !== null && selected === narrator}
+            style={narratorPosition}
+            {...(narrator === null ? {} : { name: narrator })}
+          />
+        )}
       </div>
-      <p aria-hidden="true" className="ww-circle__narrator-label">
-        {t("werewolfLineup.narratorSeat")}
-      </p>
+      {withNarrator && (
+        <p aria-hidden="true" className="kit-circle__narrator-label">
+          {t("kitSeats.narrator")}
+        </p>
+      )}
     </div>
   );
 }

@@ -1,5 +1,17 @@
 /** Texts of the shared game building blocks (setup screen, teams, players). */
 export const kitTexts = {
+  kitSeats: {
+    move: "{{player}} verschieben",
+    circleOpen: "Sitzkreis anzeigen",
+    circleTitle: "Sitzkreis",
+    infoLabel: "Info zu den Sitzplätzen",
+    infoTitle: "Sitzreihenfolge",
+    tapHint:
+      "Tippe eine Kachel an, um den ganzen Namen zu sehen. Erneutes Tippen hebt die Auswahl auf.",
+    narrator: "Erzähler",
+    exampleNarrator: "Beispiel mit sechs Spielern; E ist der Erzähler.",
+    examplePlain: "Beispiel mit sechs Spielern; Platz 1 beginnt.",
+  },
   kitSetup: {
     playersTab: "Spieler",
     playersTabRange: "Spieler ({{minimum}}-{{maximum}})",

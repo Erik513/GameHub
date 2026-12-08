@@ -40,18 +40,6 @@
   white-space: pre-line;
 }
 
-/* The button for the seat circle takes the width, the info button stands right next to it. */
-/* The button for the seat circle takes the whole width; its "i" button stands inside it at the right end. */
-.ww-seats-open {
-  position: relative;
-}
-
-.ww-seats-open > .button:first-child {
-  width: 100%;
-  margin: 0;
-  padding-inline: 2.75rem;
-}
-
 .ww-choices {
   display: grid;
   gap: var(--space-2);
@@ -78,95 +66,6 @@
   margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
-}
-
-/*
- * The seat circle: a tile with the first letter for every player on a circle (the first at the left,
- * then clockwise), the narrator below. A tile that is held shows the full name in the line above.
- */
-.ww-circle {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-2);
-}
-
-/* The name of the tapped tile in a box that is easy to see. */
-.ww-circle__name {
-  box-sizing: border-box;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  /* Always the same size, with the hint (two small lines) or a name (up to two large lines): nothing jumps. */
-  height: 4rem;
-  overflow: hidden;
-  line-height: 1.2;
-  margin: 0;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  color: var(--color-ink-muted);
-  background: var(--color-surface-muted);
-  font-size: var(--text-sm);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.ww-circle__name[data-selected] {
-  border-color: var(--color-accent);
-  color: var(--color-ink);
-  background: color-mix(in srgb, var(--color-accent) 18%, var(--color-surface-muted));
-  font-size: var(--text-lg, 1.25rem);
-  font-weight: var(--weight-bold);
-}
-
-.ww-circle__ring {
-  position: relative;
-  /* A tap answers at once (no wait for a second tap that would zoom). */
-  touch-action: manipulation;
-  width: min(100%, 20rem);
-  aspect-ratio: 1;
-  container-type: inline-size;
-}
-
-.ww-tile {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-muted);
-  font-weight: var(--weight-bold);
-  -webkit-touch-callout: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* The tiles of the players get smaller with their number, so twenty of them fit on the circle. */
-.ww-circle__ring .ww-tile {
-  position: absolute;
-  width: min(2.75rem, calc(100cqw * 2 / var(--seat-count)));
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  font-size: min(1.25rem, calc(100cqw * 0.9 / var(--seat-count)));
-}
-
-.ww-tile[data-selected] {
-  border-color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-accent) 30%, var(--color-surface-muted));
-}
-
-.ww-circle__ring .ww-tile--narrator {
-  border-color: var(--color-accent);
-}
-
-.ww-circle__ring .ww-tile--narrator[data-empty] {
-  border-style: dashed;
-  border-color: var(--color-line);
-  color: var(--color-ink-muted);
-}
-
-.ww-circle__narrator-label {
-  color: var(--color-ink-muted);
-  font-size: var(--text-xs);
 }
 
 /* The configuration of the fixed roles: two tabs, compact boxes. */

@@ -124,9 +124,9 @@ it("shows the full name of a tapped tile in a box and the hint again after a sec
   await user.click(screen.getByRole("tab", { name: "Seats" }));
   await user.click(screen.getByRole("button", { name: "Show seat circle" }));
   const dialog = await screen.findByRole("dialog");
-  const box = () => dialog.querySelector(".ww-circle__name");
+  const box = () => dialog.querySelector(".kit-circle__name");
   expect(box()).toHaveTextContent("Tap a tile to see the full name.");
-  const tile = dialog.querySelector<HTMLElement>(".ww-circle__ring .ww-tile");
+  const tile = dialog.querySelector<HTMLElement>(".kit-circle__ring .kit-seat");
   expect(tile).not.toBeNull();
   if (!tile) return;
   await user.click(tile);
@@ -143,7 +143,7 @@ it("seats the first player right next to the narrator, on the left", async () =>
   await user.click(screen.getByRole("button", { name: "Show seat circle" }));
   const tiles = [
     ...(await screen.findByRole("dialog")).querySelectorAll<HTMLElement>(
-      ".ww-circle__ring .ww-tile",
+      ".kit-circle__ring .kit-seat",
     ),
   ];
   // The narrator is the last tile, at the bottom; seat 1 is the first tile, left of the narrator.
@@ -170,8 +170,8 @@ it.each([
     await user.click(screen.getByRole("button", { name: label }));
     expect(await screen.findByText(text, { exact: false })).toBeInTheDocument();
     // The example circle shows the numbers of six seats and the narrator.
-    const example = document.querySelector(".ww-example");
-    expect(example?.querySelectorAll(".ww-tile")).toHaveLength(7);
+    const example = document.querySelector(".kit-seat-example");
+    expect(example?.querySelectorAll(".kit-seat")).toHaveLength(7);
     expect(example?.textContent).toContain("123456");
   },
 );

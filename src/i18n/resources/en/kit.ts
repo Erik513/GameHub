@@ -1,5 +1,16 @@
 /** Texts of the shared game building blocks (setup screen, teams, players). */
 export const kitTexts = {
+  kitSeats: {
+    move: "Move {{player}}",
+    circleOpen: "Show seat circle",
+    circleTitle: "Seat circle",
+    infoLabel: "Info about the seats",
+    infoTitle: "Seat order",
+    tapHint: "Tap a tile to see the full name. Tap it again to clear the choice.",
+    narrator: "Narrator",
+    exampleNarrator: "Example with six players; N is the narrator.",
+    examplePlain: "Example with six players; seat 1 begins.",
+  },
   kitSetup: {
     playersTab: "Players",
     playersTabRange: "Players ({{minimum}}-{{maximum}})",
