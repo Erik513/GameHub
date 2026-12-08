@@ -4,7 +4,7 @@
 
 ### Wb-01-09: Aufgabenkarte (Claude)
 
-- Karte im Stil von Tabu: Art der Aufgabe oben, der Begriff groß in der Mitte. Die Art der Aufgabe ist größer geschrieben.
+- Karte im Stil von Tabu: Art der Aufgabe oben, der Begriff groß in der Mitte. Die Art der Aufgabe ist größer geschrieben. „Beginnt mit“ und „Endet mit“ zeigen mit Punkten, wo die Buchstaben stehen.
 
 ### Wb-01-09: Startperson ausgelost (Claude)
 
