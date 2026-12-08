@@ -6,17 +6,27 @@ export interface WordPair {
   readonly clue: string;
 }
 export type ImposterVoteMode = "table" | "secret";
-type VoteKind = "early" | "final" | "runoff";
 type Round = 1 | 2 | 3;
 
-export interface ImposterVoteResult {
-  readonly kind: VoteKind;
-  readonly leaders: readonly string[];
-  readonly totals: readonly { readonly candidate: string; readonly votes: number }[] | null;
+export interface ImposterBallot {
+  readonly voter: string;
+  readonly candidate: string;
+}
+
+/** The one vote of a game: the person the table agreed on, or every secret ballot. */
+export type ImposterVote =
+  | { readonly mode: "table"; readonly accused: string }
+  | { readonly mode: "secret"; readonly ballots: readonly ImposterBallot[] };
+
+export interface ImposterResult {
+  readonly vote: ImposterVote;
+  readonly guessed: boolean;
+  readonly imposterWon: boolean;
+  /** The players other than the imposter who won. */
+  readonly groupWinners: readonly string[];
 }
 
 interface Match {
-  readonly lastVote: ImposterVoteResult | null;
   readonly players: readonly string[];
   readonly imposter: string;
   readonly words: WordPair;
@@ -30,30 +40,28 @@ export type ImposterState = Match &
     | { readonly status: "hints"; readonly round: Round }
     | {
         readonly status: "vote";
-        readonly kind: VoteKind;
         /** How the group votes this time; decided when the vote is called. */
         readonly mode: ImposterVoteMode | null;
-        readonly candidates: readonly string[];
         readonly votes: readonly string[];
         /** The hint round the vote was called in. */
         readonly round: Round;
       }
-    | { readonly status: "guess" }
-    | { readonly status: "finished"; readonly winner: "imposter" | "group" }
+    | { readonly status: "guess"; readonly vote: ImposterVote }
+    | ({ readonly status: "finished" } & ImposterResult)
   );
 
 export type ImposterEvent =
   | { readonly type: "roleSeen" | "roleBack"; readonly player: string }
   | { readonly type: "continue" | "vote"; readonly round: Round }
-  | { readonly type: "tableResult"; readonly kind: VoteKind; readonly leaders: readonly string[] }
+  | { readonly type: "tableResult"; readonly round: Round; readonly accused: string }
   | {
       readonly type: "ballot";
-      readonly kind: VoteKind;
+      readonly round: Round;
       readonly voter: string;
       readonly candidate: string;
     }
-  | { readonly type: "voteMode"; readonly kind: VoteKind; readonly mode: ImposterVoteMode }
-  | { readonly type: "voteBack"; readonly kind: VoteKind; readonly voter: string | null }
+  | { readonly type: "voteMode"; readonly round: Round; readonly mode: ImposterVoteMode }
+  | { readonly type: "voteBack"; readonly round: Round; readonly voter: string | null }
   | { readonly type: "guess"; readonly correct: boolean };
 
 export function createImposter(
@@ -88,7 +96,6 @@ export function createImposter(
   if (!imposter || invalidRandom) return null;
   return {
     status: "roles",
-    lastVote: null,
     index: 0,
     players,
     imposter,
@@ -106,29 +113,25 @@ export function roleForCurrentPlayer(state: ImposterState) {
   return { role: "group" as const, word: state.words.word };
 }
 
-function voting(
-  state: Match,
-  kind: VoteKind,
-  round: Round,
-  candidates = state.players,
-): ImposterState {
-  const common = { ...state, status: "vote" as const, kind, round };
-  return { ...common, mode: null, candidates: [...candidates], votes: [] };
-}
-
-function resolveVote(
-  state: Extract<ImposterState, { status: "vote" }>,
-  leaders: readonly string[],
-  totals: ImposterVoteResult["totals"] = null,
-): ImposterState {
-  const resolved = { ...state, lastVote: { kind: state.kind, leaders: [...leaders], totals } };
-  if (leaders.length === 1)
-    return leaders[0] === state.imposter
-      ? { ...resolved, status: "guess" }
-      : { ...resolved, status: "finished", winner: "imposter" };
-  if (state.kind === "early") return { ...resolved, status: "hints", round: 2 };
-  if (state.kind === "final") return voting(resolved, "runoff", state.round, leaders);
-  return { ...resolved, status: "finished", winner: "imposter" };
+/**
+ * Who won: a right guess wins for the imposter alone. Otherwise everyone who chose the imposter wins,
+ * and the imposter wins as soon as one of the others did not choose them.
+ */
+function resolve(state: Match, vote: ImposterVote, guessed: boolean): ImposterResult {
+  const others = state.players.filter((player) => player !== state.imposter);
+  const right = others.filter((player) =>
+    vote.mode === "table"
+      ? vote.accused === state.imposter
+      : vote.ballots.some(
+          (ballot) => ballot.voter === player && ballot.candidate === state.imposter,
+        ),
+  );
+  return {
+    vote,
+    guessed,
+    imposterWon: guessed || right.length < others.length,
+    groupWinners: guessed ? [] : right,
+  };
 }
 
 export function transitionImposter(state: ImposterState, event: ImposterEvent): ImposterState {
@@ -155,70 +158,59 @@ export function transitionImposter(state: ImposterState, event: ImposterEvent): 
     event.round === state.round
   ) {
     if (event.type === "vote")
-      return voting(state, state.round === 1 ? "early" : "final", state.round);
+      return { ...state, status: "vote", mode: null, votes: [], round: state.round };
     if (state.round !== 3) return { ...state, round: state.round === 1 ? 2 : 3 };
   }
   if (
     state.status === "vote" &&
     event.type === "tableResult" &&
     state.mode === "table" &&
-    event.kind === state.kind
+    event.round === state.round &&
+    state.players.includes(event.accused)
   ) {
-    const { leaders } = event;
-    if (
-      leaders.length &&
-      new Set(leaders).size === leaders.length &&
-      leaders.every((player) => state.candidates.includes(player))
-    ) {
-      return resolveVote(state, leaders);
-    }
+    return { ...state, status: "guess", vote: { mode: "table", accused: event.accused } };
   }
   if (
     state.status === "vote" &&
     event.type === "ballot" &&
     state.mode === "secret" &&
-    event.kind === state.kind
+    event.round === state.round
   ) {
     if (
       state.speakingOrder[state.votes.length] !== event.voter ||
       event.candidate === event.voter ||
-      !state.candidates.includes(event.candidate)
+      !state.players.includes(event.candidate)
     )
       return state;
     const votes = [...state.votes, event.candidate];
     if (votes.length < state.players.length) return { ...state, votes };
-    const totals = state.candidates.map((candidate) => ({
+    const ballots = votes.map((candidate, index) => ({
+      voter: state.speakingOrder[index]!,
       candidate,
-      votes: votes.filter((vote) => vote === candidate).length,
     }));
-    const highest = Math.max(...totals.map((entry) => entry.votes));
-    return resolveVote(
-      state,
-      totals.filter((entry) => entry.votes === highest).map((entry) => entry.candidate),
-      totals,
-    );
+    return { ...state, status: "guess", vote: { mode: "secret", ballots } };
   }
   if (
     state.status === "vote" &&
     event.type === "voteMode" &&
     state.mode === null &&
-    event.kind === state.kind &&
+    event.round === state.round &&
     (event.mode === "table" || event.mode === "secret")
   ) {
     return { ...state, mode: event.mode };
   }
-  if (state.status === "vote" && event.type === "voteBack" && event.kind === state.kind) {
+  if (state.status === "vote" && event.type === "voteBack" && event.round === state.round) {
     const voter = state.mode === "secret" ? state.speakingOrder[state.votes.length] : null;
     if (event.voter !== voter) return state;
     // The person before votes again; their vote is taken back and stays secret.
     if (state.votes.length > 0) return { ...state, votes: state.votes.slice(0, -1) };
     // Nobody has voted yet: choose again how to vote.
     if (state.mode !== null) return { ...state, mode: null };
-    // The vote was called by mistake. A runoff follows a result and stays.
-    if (state.kind !== "runoff") return { ...state, status: "hints", round: state.round };
+    // The vote was called by mistake.
+    return { ...state, status: "hints", round: state.round };
   }
   if (state.status === "guess" && event.type === "guess") {
-    return { ...state, status: "finished", winner: event.correct ? "imposter" : "group" };
+    return { ...state, status: "finished", ...resolve(state, state.vote, event.correct) };
   }
   return state;
 }

@@ -20,7 +20,7 @@ const texts = {
     confirm: "Confirm result",
     cast: "Cast vote",
     wrong: "Wrong",
-    group: "The group",
+    others: "The others",
     again: "Play again",
   },
   de: {
@@ -35,7 +35,7 @@ const texts = {
     confirm: "Ergebnis bestätigen",
     cast: "Stimme abgeben",
     wrong: "Falsch",
-    group: "Die Gruppe",
+    others: "Die anderen",
     again: "Erneut spielen",
   },
 } as const;
@@ -95,12 +95,12 @@ it.each(["en", "de"] as const)("plays a game with a vote at the table (%s)", asy
   pick(imposter);
   press(text.confirm);
   press(text.wrong);
-  expect(screen.getByRole("status")).toHaveTextContent(text.group);
+  expect(screen.getByRole("status")).toHaveTextContent(text.others);
   press(text.again);
   expect(screen.getByRole("button", { name: text.start })).toBeInTheDocument();
 });
 
-it("collects secret votes and shows them at the end", async () => {
+it("collects secret votes and shows who chose whom", async () => {
   await renderGame("en");
   press("Start game");
   const imposter = deal("en");
@@ -119,9 +119,11 @@ it("collects secret votes and shows them at the end", async () => {
     // Nobody can vote for themselves, and nobody sees the choice of the one before.
     expect(screen.queryByRole("checkbox", { name: voter })).toBeNull();
     expect(screen.queryByRole("checkbox", { checked: true })).toBeNull();
-    pick(voter === other ? imposter : other);
+    pick(voter === imposter ? other : imposter);
     press("Cast vote");
   });
-  expect(screen.getByRole("status")).toHaveTextContent("The imposter");
-  expect(screen.getByRole("list", { name: "Votes" })).toHaveTextContent("2");
+  press("Wrong");
+  expect(screen.getByRole("status")).toHaveTextContent("The others");
+  expect(screen.getByRole("list", { name: "Who chose whom" })).toHaveTextContent(`→ ${imposter}`);
+  expect(screen.getAllByRole("img", { name: "right" })).toHaveLength(2);
 });

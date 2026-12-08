@@ -13,7 +13,6 @@ const allowedIdenticalValues = [
   "games.liarsBar.title",
   "games.schwimmen.title",
   "imposterGame.roles.imposter",
-  "imposterGame.vote.table",
   "install.tabAndroid",
   "install.tabDesktop",
   "install.tabIos",

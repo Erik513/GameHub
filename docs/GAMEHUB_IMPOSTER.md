@@ -118,3 +118,23 @@ Die geheimen Stimmen werden in speakingOrder abgegeben (Beginner ausgelost), nic
 ## Abstimmungsart im Spiel wählen (Claude, 08.12.2026, Branch game/imposter-ui)
 
 Die Einstellung mode entfällt (ImposterSettings, createImposter). Jede Abstimmung, auch die Stichwahl, beginnt mit mode = null; das neue Ereignis voteMode wählt table oder secret. voteBack nimmt erst Stimmen zurück, führt dann zur Auswahl und von dort zu den Hinweisen.
+
+## Neue Gewinnregeln (2026-12-08, Branch game/imposter-ui) – Notiz für Codex
+
+Entscheidung des Auftraggebers. Diese Regeln ersetzen alle älteren Angaben in dieser Datei zu Abstimmung, Gleichstand, Gewinner, Schiebe-Panel und Abstimmungsart als Einstellung.
+
+**Regeln**
+- Nach Hinweisrunde 1 oder 2 freiwillig, nach Runde 3 verpflichtend abstimmen. Jede Abstimmung beendet das Spiel; Gleichstand und Stichwahl gibt es nicht mehr.
+- Die Art wird bei der Abstimmung gewählt: am Tisch (die Gruppe einigt sich auf genau eine Person) oder geheim (Stimmen in Sprechreihenfolge, keine Selbstwahl).
+- Danach rät der Imposter immer einmal das Wort.
+- Richtig geraten: Nur der Imposter gewinnt.
+- Falsch geraten: Wer den Imposter gewählt hat, gewinnt (am Tisch alle anderen oder niemand). Der Imposter gewinnt, wenn mindestens eine andere Person ihn nicht gewählt hat. Beide Seiten können also gleichzeitig Gewinner haben. Die Stimme des Imposters zählt nicht.
+
+**Geänderte Schnittstellen**
+- Ereignisse `voteMode`, `tableResult`, `ballot`, `voteBack` tragen `round` statt `kind`; `tableResult` hat `accused` (eine Person) statt `leaders`.
+- Zustand `guess` hält `vote`; `finished` liefert `vote`, `guessed`, `imposterWon`, `groupWinners` statt `winner`.
+- Entfallen: `kind`, `candidates` im Zustand, `lastVote`, `ImposterVoteResult`, `canGoBack` in der Abstimmungsansicht.
+
+**Dateien:** `src/business/games/imposter/stateMachine.ts`, `src/app/imposterGame.ts`, `src/presentation/imposter/` (Round, End, Rules), `imposter.css`, Texte de/en und Tests.
+
+**Oberfläche:** Die Auflösung nennt die Gewinner, den Imposter, das Wort und bei geheimer Wahl, wer wen gewählt hat (✓ für richtig).

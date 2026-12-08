@@ -33,9 +33,7 @@ export function ImposterRound({
       return <Hints dispatch={dispatch} key={view.round} view={view} />;
     case "vote":
       // A new voter starts without the choice of the one before.
-      return (
-        <Vote dispatch={dispatch} key={`${view.kind}-${view.mode}-${view.voter}`} view={view} />
-      );
+      return <Vote dispatch={dispatch} key={`${view.mode}-${view.voter}`} view={view} />;
     case "guess":
       return <Guess dispatch={dispatch} view={view} />;
     case "finished":
@@ -146,14 +144,12 @@ function Hints({
 }) {
   const { t } = useTranslation();
   const { round, speakingOrder } = view;
-  const tied = view.lastVote?.kind === "early" && round === 2;
   return (
     <Screen label={t("imposterGame.phase.hints")}>
       <TurnBox
         label={t("imposterGame.hints.round", { round })}
         name={t("imposterGame.hints.task")}
       />
-      {tied && <p className="im-note">{t("imposterGame.hints.tied")}</p>}
       <ol className="im-list im-box">
         {speakingOrder.map((player, index) => (
           <li key={player}>
@@ -183,44 +179,29 @@ function Hints({
 
 function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly dispatch: Dispatch }) {
   const { t } = useTranslation();
-  const [chosen, setChosen] = useState<readonly string[]>([]);
-  const { kind, mode, voter, candidates } = view;
+  const [chosen, setChosen] = useState<string | null>(null);
+  const { round, mode, voter, candidates } = view;
   const secret = mode === "secret";
 
-  function toggle(candidate: string) {
-    setChosen((current) =>
-      current.includes(candidate)
-        ? current.filter((name) => name !== candidate)
-        : // A secret vote is for one person; at the table a tie has several leaders.
-          secret
-          ? [candidate]
-          : [...current, candidate],
-    );
-  }
-
   function confirm() {
-    const [first] = chosen;
-    if (first === undefined) return;
+    if (chosen === null) return;
     dispatch(
       voter !== null
-        ? { type: "ballot", kind, voter, candidate: first }
-        : { type: "tableResult", kind, leaders: chosen },
+        ? { type: "ballot", round, voter, candidate: chosen }
+        : { type: "tableResult", round, accused: chosen },
     );
   }
 
   if (mode === null) {
     return (
       <Screen label={t("imposterGame.phase.vote")}>
-        <TurnBox
-          label={t(kind === "runoff" ? "imposterGame.vote.runoff" : "imposterGame.phase.vote")}
-          name={t("imposterGame.vote.how")}
-        />
+        <TurnBox label={t("imposterGame.phase.vote")} name={t("imposterGame.vote.how")} />
         <div className="im-modes">
           {(["table", "secret"] as const).map((option) => (
             <button
               className="im-mode"
               key={option}
-              onClick={() => dispatch({ type: "voteMode", kind, mode: option })}
+              onClick={() => dispatch({ type: "voteMode", round, mode: option })}
               type="button"
             >
               <span aria-hidden="true" className="im-mode__symbol">
@@ -232,11 +213,7 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
           ))}
         </div>
         <StartBar>
-          <Button
-            disabled={!view.canGoBack}
-            onClick={() => dispatch({ type: "voteBack", kind, voter })}
-            variant="secondary"
-          >
+          <Button onClick={() => dispatch({ type: "voteBack", round, voter })} variant="secondary">
             {t("imposterGame.roles.back")}
           </Button>
         </StartBar>
@@ -247,25 +224,19 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
   return (
     <Screen label={t("imposterGame.phase.vote")}>
       <TurnBox
-        label={t(
-          kind === "runoff"
-            ? "imposterGame.vote.runoff"
-            : secret
-              ? "imposterGame.vote.secret"
-              : "imposterGame.vote.table",
-        )}
-        name={voter ?? t("imposterGame.vote.point")}
+        label={t(secret ? "imposterGame.vote.secret" : "imposterGame.vote.table")}
+        name={voter ?? t("imposterGame.vote.agree")}
       />
       <div className="im-box">
         <p className="im-label">
-          {t(secret ? "imposterGame.vote.who" : "imposterGame.vote.leaders")}
+          {t(secret ? "imposterGame.vote.who" : "imposterGame.vote.accused")}
         </p>
         <div className="kit-choice-grid kit-choice-grid--categories">
           {candidates.map((candidate) => (
             <ChoiceTile
-              checked={chosen.includes(candidate)}
+              checked={chosen === candidate}
               key={candidate}
-              onChange={() => toggle(candidate)}
+              onChange={() => setChosen(chosen === candidate ? null : candidate)}
             >
               {candidate}
             </ChoiceTile>
@@ -275,15 +246,14 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
       <StartBar>
         <StepNav
           back={{
-            disabled: !view.canGoBack,
             label: t("imposterGame.roles.back"),
-            onClick: () => dispatch({ type: "voteBack", kind, voter }),
+            onClick: () => dispatch({ type: "voteBack", round, voter }),
           }}
           next={{
-            disabled: chosen.length === 0,
+            disabled: chosen === null,
             label: t(secret ? "imposterGame.vote.cast" : "imposterGame.vote.confirm"),
             onClick: confirm,
-            ready: chosen.length > 0,
+            ready: chosen !== null,
           }}
         />
       </StartBar>
@@ -301,7 +271,7 @@ function Guess({
   const { t } = useTranslation();
   return (
     <Screen label={t("imposterGame.phase.guess")}>
-      <TurnBox label={t("imposterGame.guess.found")} name={view.imposter} />
+      <TurnBox label={t("imposterGame.guess.who")} name={view.imposter} />
       <div className="im-box im-box--center">
         <p>{t("imposterGame.guess.task")}</p>
       </div>

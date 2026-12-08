@@ -76,7 +76,7 @@ describe("Imposter game interface", () => {
     expect(updated).toHaveBeenCalledTimes(5);
   });
 
-  it("keeps secret votes private before resolution and follows a final tie into a runoff", () => {
+  it("keeps secret votes private until the end", () => {
     const game = createImposterGame("A,B,C", defaultImposterSettings("en"), () => 0.9)!;
     deal(game);
     expect(game.getSnapshot()).toMatchObject({
@@ -86,54 +86,28 @@ describe("Imposter game interface", () => {
     });
     const act = game.dispatch;
     act({ type: "vote", round: 1 });
-    act({ type: "voteMode", kind: "early", mode: "secret" });
+    act({ type: "voteMode", round: 1, mode: "secret" });
     expect(game.getSnapshot()).toMatchObject({
       status: "vote",
       voter: "C",
       candidates: ["A", "B"],
-      lastVote: null,
     });
-    expect(act({ type: "ballot", kind: "early", voter: "C", candidate: "C" })).toBe(false);
-    act({ type: "ballot", kind: "early", voter: "C", candidate: "A" });
-    expect(game.getSnapshot()).toMatchObject({ voter: "A", lastVote: null });
+    expect(act({ type: "ballot", round: 1, voter: "C", candidate: "C" })).toBe(false);
+    act({ type: "ballot", round: 1, voter: "C", candidate: "A" });
+    expect(game.getSnapshot()).toMatchObject({ voter: "A" });
     expect(game.getSnapshot()).not.toHaveProperty("votes");
-    expect(act({ type: "ballot", kind: "early", voter: "C", candidate: "B" })).toBe(false);
-    act({ type: "ballot", kind: "early", voter: "A", candidate: "B" });
-    act({ type: "ballot", kind: "early", voter: "B", candidate: "C" });
-    expect(game.getSnapshot()).toMatchObject({
-      status: "hints",
-      round: 2,
-      lastVote: { kind: "early", leaders: ["A", "B", "C"] },
-    });
-    act({ type: "continue", round: 2 });
-    expect(act({ type: "continue", round: 3 })).toBe(false);
-    act({ type: "vote", round: 3 });
-    act({ type: "voteMode", kind: "final", mode: "secret" });
-    act({ type: "ballot", kind: "final", voter: "C", candidate: "A" });
-    act({ type: "ballot", kind: "final", voter: "A", candidate: "B" });
-    act({ type: "ballot", kind: "final", voter: "B", candidate: "C" });
-    expect(game.getSnapshot()).toMatchObject({
-      status: "vote",
-      kind: "runoff",
-      lastVote: {
-        kind: "final",
-        totals: [
-          { candidate: "A", votes: 1 },
-          { candidate: "B", votes: 1 },
-          { candidate: "C", votes: 1 },
-        ],
-      },
-    });
-    act({ type: "voteMode", kind: "runoff", mode: "secret" });
-    act({ type: "ballot", kind: "runoff", voter: "C", candidate: "A" });
-    act({ type: "ballot", kind: "runoff", voter: "A", candidate: "B" });
-    act({ type: "ballot", kind: "runoff", voter: "B", candidate: "A" });
+    expect(act({ type: "ballot", round: 1, voter: "C", candidate: "B" })).toBe(false);
+    act({ type: "ballot", round: 1, voter: "A", candidate: "B" });
+    act({ type: "ballot", round: 1, voter: "B", candidate: "A" });
     expect(game.getSnapshot()).toMatchObject({ status: "guess", imposter: "A" });
     expect(game.getSnapshot()).not.toHaveProperty("word");
+    expect(game.getSnapshot()).not.toHaveProperty("vote");
     act({ type: "guess", correct: false });
     expect(game.getSnapshot()).toMatchObject({
       status: "finished",
-      winner: "group",
+      imposterWon: false,
+      groupWinners: ["B", "C"],
+      vote: { mode: "secret" },
     });
     expect(game.getSnapshot()).toHaveProperty("word", expect.any(String));
     expect(act({ type: "guess", correct: true })).toBe(false);
@@ -149,12 +123,13 @@ describe("Imposter game interface", () => {
       voter: null,
       candidates: ["A", "B", "C"],
     });
-    game.dispatch({ type: "voteMode", kind: "early", mode: "table" });
-    game.dispatch({ type: "tableResult", kind: "early", leaders: ["B"] });
+    game.dispatch({ type: "voteMode", round: 1, mode: "table" });
+    game.dispatch({ type: "tableResult", round: 1, accused: "B" });
+    game.dispatch({ type: "guess", correct: false });
     expect(game.getSnapshot()).toMatchObject({
       status: "finished",
-      winner: "imposter",
-      lastVote: { leaders: ["B"], totals: null },
+      imposterWon: true,
+      vote: { mode: "table", accused: "B" },
     });
     game.dispose();
   });
@@ -206,17 +181,17 @@ it("takes the vote of the person before back, so they can vote again", () => {
     game.dispatch({ type: "roleSeen", player });
   }
   game.dispatch({ type: "vote", round: 1 });
-  game.dispatch({ type: "voteMode", kind: "early", mode: "secret" });
+  game.dispatch({ type: "voteMode", round: 1, mode: "secret" });
   // Called by mistake: back to the same hint round.
-  expect(game.dispatch({ type: "voteBack", kind: "early", voter: "C" })).toBe(true);
+  expect(game.dispatch({ type: "voteBack", round: 1, voter: "C" })).toBe(true);
   expect(game.getSnapshot()).toMatchObject({ status: "vote", mode: null });
-  expect(game.dispatch({ type: "voteBack", kind: "early", voter: null })).toBe(true);
+  expect(game.dispatch({ type: "voteBack", round: 1, voter: null })).toBe(true);
   expect(game.getSnapshot()).toMatchObject({ status: "hints", round: 1 });
   game.dispatch({ type: "vote", round: 1 });
-  game.dispatch({ type: "voteMode", kind: "early", mode: "secret" });
-  game.dispatch({ type: "ballot", kind: "early", voter: "C", candidate: "B" });
-  expect(game.getSnapshot()).toMatchObject({ voter: "A", canGoBack: true });
-  expect(game.dispatch({ type: "voteBack", kind: "early", voter: "A" })).toBe(true);
-  expect(game.getSnapshot()).toMatchObject({ voter: "C", canGoBack: true });
+  game.dispatch({ type: "voteMode", round: 1, mode: "secret" });
+  game.dispatch({ type: "ballot", round: 1, voter: "C", candidate: "B" });
+  expect(game.getSnapshot()).toMatchObject({ voter: "A" });
+  expect(game.dispatch({ type: "voteBack", round: 1, voter: "A" })).toBe(true);
+  expect(game.getSnapshot()).toMatchObject({ voter: "C" });
   game.dispose();
 });

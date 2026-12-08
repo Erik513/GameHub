@@ -3,9 +3,9 @@ import {
   roleForCurrentPlayer,
   transitionImposter,
   type ImposterEvent,
+  type ImposterResult,
   type ImposterState,
   type ImposterVoteMode,
-  type ImposterVoteResult,
 } from "../business/games/imposter/stateMachine";
 import {
   imposterWordKey,
@@ -42,7 +42,6 @@ type Reveal =
 export type ImposterView = {
   readonly settings: ImposterSettings;
   readonly players: readonly string[];
-  readonly lastVote: ImposterVoteResult | null;
 } & (
   | {
       readonly status: "roles";
@@ -60,19 +59,17 @@ export type ImposterView = {
     }
   | {
       readonly status: "vote";
-      readonly kind: Extract<ImposterState, { status: "vote" }>["kind"];
+      readonly round: 1 | 2 | 3;
       readonly candidates: readonly string[];
       readonly mode: ImposterVoteMode | null;
       readonly voter: string | null;
-      readonly canGoBack: boolean;
     }
   | { readonly status: "guess"; readonly imposter: string }
-  | {
+  | ({
       readonly status: "finished";
       readonly imposter: string;
-      readonly winner: "imposter" | "group";
       readonly word: string;
-    }
+    } & ImposterResult)
 );
 
 export interface ImposterGame {
@@ -88,8 +85,8 @@ function viewOf(
   visible: boolean,
   seen: ReadonlySet<string>,
 ): ImposterView {
-  const { status, players, lastVote } = state;
-  const common = { settings, players, lastVote };
+  const { status, players } = state;
+  const common = { settings, players };
   switch (status) {
     case "roles":
       return {
@@ -114,11 +111,10 @@ function viewOf(
       return {
         ...common,
         status,
-        kind: state.kind,
+        round: state.round,
         mode: state.mode,
-        candidates: state.candidates.filter((candidate) => candidate !== voter),
+        candidates: players.filter((candidate) => candidate !== voter),
         voter,
-        canGoBack: state.mode !== null || state.kind !== "runoff",
       };
     }
     case "guess":
@@ -128,7 +124,10 @@ function viewOf(
         ...common,
         status,
         imposter: state.imposter,
-        winner: state.winner,
+        vote: state.vote,
+        guessed: state.guessed,
+        imposterWon: state.imposterWon,
+        groupWinners: state.groupWinners,
         word: state.words.word,
       };
   }

@@ -135,11 +135,6 @@
   text-align: center;
 }
 
-.im-note {
-  margin: 0;
-  color: var(--color-ink-muted);
-}
-
 .im-label {
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
@@ -159,6 +154,21 @@
 
 .im-word--imposter {
   color: var(--color-danger);
+}
+
+.im-ballots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-ballots li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  overflow-wrap: anywhere;
 }
 
 .im-solution {
