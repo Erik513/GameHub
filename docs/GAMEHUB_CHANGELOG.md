@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Freigabe)
+
+### Wb-01-09, We-01: Wortbombe und Werwolf spielbar (Auftraggeber)
+
+- Beide Spiele stehen in der Spielauswahl als fertig (ohne „In Entwicklung“) und sind mit main zusammengeführt.
+
 ## 2026-12-08 (Wortbombe)
 
 ### Wb-01-09: Aufräumen (Claude)

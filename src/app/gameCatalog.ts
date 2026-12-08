@@ -23,7 +23,7 @@ export const gameCatalog = [
     id: "word-bomb",
     route: "/games/word-bomb",
     translationKey: "wordBomb",
-    availability: "preview",
+    availability: "available",
     accent: "coral",
   },
   {
@@ -37,7 +37,7 @@ export const gameCatalog = [
     id: "werewolf",
     route: "/games/werewolf",
     translationKey: "werewolf",
-    availability: "preview",
+    availability: "available",
     accent: "coral",
   },
   {
