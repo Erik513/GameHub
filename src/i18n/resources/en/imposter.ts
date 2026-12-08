@@ -33,13 +33,15 @@ export const imposterTexts = {
       finished: "Game over",
     },
     roles: {
-      position: "Phone to · {{current}} of {{total}}",
-      show: "Tap to reveal",
-      hide: "Tap to cover",
+      position: "Player: {{current}}/{{total}}",
+      show: "Tap: show the card",
+      hide: "Tap: cover the card",
       word: "The word",
       imposter: "Imposter",
       clue: "Clue word",
       next: "Next",
+      hint: "Hand the device to this person.",
+      back: "Back",
     },
     hints: {
       round: "Clue round {{round}}",

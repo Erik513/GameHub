@@ -40,7 +40,7 @@ export type ImposterState = Match &
   );
 
 export type ImposterEvent =
-  | { readonly type: "roleSeen"; readonly player: string }
+  | { readonly type: "roleSeen" | "roleBack"; readonly player: string }
   | { readonly type: "continue" | "vote"; readonly round: Round }
   | { readonly type: "tableResult"; readonly kind: VoteKind; readonly leaders: readonly string[] }
   | {
@@ -130,6 +130,14 @@ export function transitionImposter(state: ImposterState, event: ImposterEvent): 
     return state.index + 1 === state.players.length
       ? { ...state, status: "hints", round: 1 }
       : { ...state, index: state.index + 1 };
+  }
+  if (
+    state.status === "roles" &&
+    event.type === "roleBack" &&
+    state.index > 0 &&
+    state.players[state.index] === event.player
+  ) {
+    return { ...state, index: state.index - 1 };
   }
   if (
     state.status === "hints" &&

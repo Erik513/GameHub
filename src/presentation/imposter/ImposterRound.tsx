@@ -2,7 +2,15 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { ImposterAction, ImposterView } from "../../app/imposterGame";
 import { Button } from "../components";
-import { ActionRow, ChoiceTile, RevealCard, StartBar, TurnBox, useFocusOnShow } from "../game-kit";
+import {
+  ActionRow,
+  ChoiceTile,
+  RevealCard,
+  StartBar,
+  StepNav,
+  TurnBox,
+  useFocusOnShow,
+} from "../game-kit";
 import { ImposterEnd } from "./ImposterEnd";
 
 type Dispatch = (action: ImposterAction) => void;
@@ -59,23 +67,32 @@ function Roles({
   const lang = view.settings.language;
   return (
     <Screen label={t("imposterGame.phase.roles")}>
-      <TurnBox
-        label={t("imposterGame.roles.position", {
-          current: view.position,
-          total: view.players.length,
-        })}
-        name={player}
-      />
       <RevealCard
+        after={
+          reveal === null && (
+            <small className="im-deal__count">
+              {t("imposterGame.roles.position", {
+                current: view.position,
+                total: view.players.length,
+              })}
+            </small>
+          )
+        }
+        base="im-deal"
         label={player}
         onToggle={() => dispatch({ type: reveal ? "hideRole" : "revealRole", player })}
+        seen={view.canContinue}
         shown={reveal !== null}
         tapLabel={t(reveal ? "imposterGame.roles.hide" : "imposterGame.roles.show")}
       >
         {reveal === null ? (
-          <span aria-hidden="true" className="im-symbol">
-            🕵️
-          </span>
+          <>
+            <span aria-hidden="true" className="im-symbol">
+              🕵️
+            </span>
+            <strong className="im-word">{player}</strong>
+            <span>{t("imposterGame.roles.hint")}</span>
+          </>
         ) : reveal.role === "group" ? (
           <>
             <span className="im-label">{t("imposterGame.roles.word")}</span>
@@ -100,13 +117,19 @@ function Roles({
         )}
       </RevealCard>
       <StartBar>
-        <Button
-          disabled={!view.canContinue}
-          onClick={() => dispatch({ type: "roleSeen", player })}
-          variant="success"
-        >
-          {t("imposterGame.roles.next")}
-        </Button>
+        <StepNav
+          back={{
+            disabled: !view.canGoBack,
+            label: t("imposterGame.roles.back"),
+            onClick: () => dispatch({ type: "roleBack", player }),
+          }}
+          next={{
+            disabled: !view.canContinue,
+            label: t("imposterGame.roles.next"),
+            onClick: () => dispatch({ type: "roleSeen", player }),
+            ready: view.canContinue,
+          }}
+        />
       </StartBar>
     </Screen>
   );

@@ -51,6 +51,7 @@ export type ImposterView = {
       readonly position: number;
       readonly reveal: Reveal | null;
       readonly canContinue: boolean;
+      readonly canGoBack: boolean;
     }
   | {
       readonly status: "hints";
@@ -84,7 +85,7 @@ function viewOf(
   state: ImposterState,
   settings: ImposterSettings,
   visible: boolean,
-  hasSeen: boolean,
+  seen: ReadonlySet<string>,
 ): ImposterView {
   const { status, players, lastVote } = state;
   const common = { settings, players, lastVote };
@@ -96,7 +97,8 @@ function viewOf(
         player: players[state.index]!,
         position: state.index + 1,
         reveal: visible ? roleForCurrentPlayer(state) : null,
-        canContinue: hasSeen,
+        canContinue: seen.has(players[state.index]!),
+        canGoBack: state.index > 0,
       };
     case "hints":
       return {
@@ -185,12 +187,13 @@ export function createImposterGame(
   const listeners = new Set<() => void>();
   let state = initial;
   let visible = false;
-  let hasSeen = false;
+  // Who has looked at their card: going back and forth does not ask them to look again.
+  const seen = new Set<string>();
   let disposed = false;
-  let view = viewOf(state, configuration, visible, hasSeen);
+  let view = viewOf(state, configuration, visible, seen);
 
   function publish() {
-    view = viewOf(state, configuration, visible, hasSeen);
+    view = viewOf(state, configuration, visible, seen);
     for (const listener of listeners) listener();
   }
 
@@ -207,17 +210,16 @@ export function createImposterGame(
       const reveal = action.type === "revealRole";
       if (visible === reveal) return false;
       visible = reveal;
-      hasSeen = true;
+      seen.add(action.player);
       publish();
       return true;
     }
-    if (action.type === "roleSeen" && !hasSeen) return false;
+    if (action.type === "roleSeen" && !seen.has(action.player)) return false;
     const next = transitionImposter(state, action);
     if (next === state) return false;
     state = next;
-    // The next player always starts with a covered card.
+    // Every card is covered when the phone is handed on.
     visible = false;
-    hasSeen = false;
     publish();
     return true;
   }

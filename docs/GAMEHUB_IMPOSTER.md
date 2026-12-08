@@ -97,3 +97,8 @@ Die Logik aus game/imposter ist unverändert übernommen. Neu ist die Oberfläch
 ## Weiter ohne Verdecken (Claude, 08.12.2026, Branch game/imposter-ui)
 
 Wunsch des Auftraggebers: In src/app/imposterGame.ts ist „Weiter“ möglich, sobald die Rolle einmal aufgedeckt wurde (canContinue = gesehen). roleSeen wird auch bei offener Karte angenommen und verdeckt sie für die nächste Person. Verdecken bleibt möglich.
+
+## Karten wie bei Werwolf, mit Zurück (Claude, 08.12.2026, Branch game/imposter-ui)
+
+- Logik: neues Ereignis roleBack (stateMachine) geht während des Kartenansehens zur vorherigen Person. app/imposterGame.ts merkt sich, wer seine Karte gesehen hat (diese Personen können direkt weiter), und liefert canGoBack.
+- Oberfläche: große Karte ohne TurnBox, darunter der neue Baustein game-kit/StepNav (auch Werwolf, Verhalten dort gleich).

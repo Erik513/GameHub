@@ -4,6 +4,55 @@
   text-align: center;
 }
 
+/* The card of a player fills the screen, like the cards of Werewolf. */
+.im-deal {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.im-deal__face {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.im-deal__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.im-deal__tap {
+  color: var(--color-ink-muted);
+}
+
+.im-deal__count {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  color: var(--color-ink-muted);
+  font-weight: var(--weight-medium);
+  pointer-events: none;
+}
+
 .im-box {
   display: flex;
   flex: 1;

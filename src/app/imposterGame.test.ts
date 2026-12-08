@@ -180,3 +180,21 @@ it("covers the card when the player goes on while it is still open", () => {
   expect(game.getSnapshot()).toMatchObject({ player: "B", reveal: null, canContinue: false });
   game.dispose();
 });
+
+it("goes back to the card before, covered, and lets a player who has looked go on", () => {
+  const game = createImposterGame("A,B,C", defaultImposterSettings("en"), () => 0.9)!;
+  expect(game.dispatch({ type: "roleBack", player: "A" })).toBe(false);
+  game.dispatch({ type: "revealRole", player: "A" });
+  game.dispatch({ type: "roleSeen", player: "A" });
+  game.dispatch({ type: "revealRole", player: "B" });
+  expect(game.dispatch({ type: "roleBack", player: "B" })).toBe(true);
+  expect(game.getSnapshot()).toMatchObject({
+    player: "A",
+    reveal: null,
+    canContinue: true,
+    canGoBack: false,
+  });
+  expect(game.dispatch({ type: "roleSeen", player: "A" })).toBe(true);
+  expect(game.getSnapshot()).toMatchObject({ player: "B", reveal: null, canGoBack: true });
+  game.dispose();
+});

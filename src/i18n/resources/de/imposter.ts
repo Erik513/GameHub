@@ -34,13 +34,15 @@ export const imposterTexts = {
       finished: "Spielende",
     },
     roles: {
-      position: "Handy an · {{current}} von {{total}}",
-      show: "Zum Aufdecken antippen",
-      hide: "Zum Verdecken antippen",
+      position: "Spieler: {{current}}/{{total}}",
+      show: "Tippen: Karte anzeigen",
+      hide: "Tippen: Karte verdecken",
       word: "Das Wort",
       imposter: "Imposter",
       clue: "Hilfswort",
       next: "Weiter",
+      hint: "Gib das Gerät an diese Person weiter.",
+      back: "Zurück",
     },
     hints: {
       round: "Hinweisrunde {{round}}",

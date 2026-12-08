@@ -10,7 +10,7 @@ const names = ["Lea", "Ben", "Kim"];
 const texts = {
   en: {
     start: "Start game",
-    show: /Tap to reveal/,
+    show: /Tap: show/,
     imposter: "Imposter",
     next: "Next",
     vote: "Vote",
@@ -23,7 +23,7 @@ const texts = {
   },
   de: {
     start: "Spiel starten",
-    show: /Zum Aufdecken/,
+    show: /Tippen: Karte anzeigen/,
     imposter: "Imposter",
     next: "Weiter",
     vote: "Abstimmen",
@@ -64,7 +64,7 @@ function deal(language: "en" | "de") {
   const text = texts[language];
   let imposter = "";
   for (const name of names) {
-    expect(screen.getByRole("heading", { name })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: text.next })).toBeDisabled();
     press(text.show);
     if (screen.queryByText(text.imposter, { selector: "strong" })) imposter = name;

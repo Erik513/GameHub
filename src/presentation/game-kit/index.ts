@@ -1,3 +1,4 @@
+export { StepNav } from "./StepNav";
 export { CircleLineup } from "./CircleLineup";
 export { RevealCard } from "./RevealCard";
 export { TurnBox } from "./TurnBox";

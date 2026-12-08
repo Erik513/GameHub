@@ -102,13 +102,6 @@
 
 /* The narrator view: the card on top, the guide below it, back and next at the bottom edge. */
 
-/* Back and next: two equally wide buttons at the bottom edge. */
-.ww-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-}
-
 /* The overview button of the bar counts the living and, in red, the werewolves among them: wider than the squares. */
 .kit-game-bar .button.ww-bar__overview {
   width: auto;
@@ -125,13 +118,6 @@
 
 .ww-bar__wolves {
   color: var(--color-danger);
-}
-
-.ww-nav .button {
-  width: 100%;
-  min-height: 4rem;
-  margin: 0;
-  font-size: var(--text-lg);
 }
 
 .ww-guide__text {
@@ -1134,11 +1120,6 @@
 }
 
 /* Changing to the next role is the job of the button "next" at the bottom, which then has the blue frame. */
-.ww-nav .button[data-next] {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
 /* The role reveal: the next step is to uncover the card; the button "next" gets its frame only once the card was seen. */
 .ww-night:has(.ww-deal:not([data-seen])) .ww-nav .button[data-next] {
   outline: none;
