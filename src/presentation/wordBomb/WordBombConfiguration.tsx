@@ -16,7 +16,7 @@ interface WordBombConfigurationProps {
   readonly onDone: () => void;
 }
 
-/** The settings of the word bomb: how the phone is used, the language of the cards and the types of the tasks. */
+/** The settings of the word bomb: the language of the cards and the types of the tasks. */
 export function WordBombConfiguration({
   settings,
   onChange,
@@ -46,22 +46,6 @@ export function WordBombConfiguration({
       startLabel={t("wordBombGame.settings.done")}
     >
       <SetupSection title={t("wordBombGame.settings.label")}>
-        <ChoiceGroup
-          initial={settings.phoneMode}
-          legend={t("wordBombGame.settings.phone")}
-          name="phoneMode"
-          onChange={(value) =>
-            onChange({
-              ...settings,
-              phoneMode: value === "centerPhone" ? "centerPhone" : "passPhone",
-            })
-          }
-          options={[
-            { label: t("wordBombGame.settings.passPhone"), value: "passPhone" },
-            { label: t("wordBombGame.settings.centerPhone"), value: "centerPhone" },
-          ]}
-          value={settings.phoneMode}
-        />
         <ChoiceGroup
           initial={settings.language}
           legend={t("wordBombGame.settings.language")}

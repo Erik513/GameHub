@@ -15,9 +15,6 @@ export const wordBombTexts = {
     settings: {
       label: "Settings",
       done: "Done",
-      phone: "Phone",
-      passPhone: "Pass around",
-      centerPhone: "In the middle",
       language: "Card language",
       english: "English",
       german: "German",
@@ -39,9 +36,7 @@ export const wordBombTexts = {
       status: "Round {{round}}",
       starts: "{{player}} begins",
       eliminated: "{{player}} is out.",
-      passPhone:
-        "Give the phone to this person. Whoever said a fitting word taps “Next” and passes it on.",
-      centerPhone: "Put the phone in the middle. Whoever said a fitting word taps “Next”.",
+      hint: "Whoever said a fitting word taps “Next”. Then it is the turn of the next person in the circle.",
       start: "Start round",
       pass: "Next",
       undo: "Back",

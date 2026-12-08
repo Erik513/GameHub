@@ -37,7 +37,7 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
             <h2 className="wb-big">
               {t("wordBombGame.round.starts", { player: view.activePlayer })}
             </h2>
-            <p className="wb-muted">{t(`wordBombGame.round.${view.settings.phoneMode}`)}</p>
+            <p className="wb-muted">{t("wordBombGame.round.hint")}</p>
           </div>
           <StartBar>
             <Button onClick={() => dispatch({ type: "start", round })} variant="success">

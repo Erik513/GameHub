@@ -16,9 +16,6 @@ export const wordBombTexts = {
     settings: {
       label: "Einstellungen",
       done: "Fertig",
-      phone: "Handy",
-      passPhone: "Weiterreichen",
-      centerPhone: "In die Mitte",
       language: "Kartensprache",
       english: "Englisch",
       german: "Deutsch",
@@ -40,10 +37,7 @@ export const wordBombTexts = {
       status: "Runde {{round}}",
       starts: "{{player}} beginnt",
       eliminated: "{{player}} ist ausgeschieden.",
-      passPhone:
-        "Gib das Handy an diese Person. Wer ein passendes Wort gesagt hat, tippt auf „Weiter“ und reicht es weiter.",
-      centerPhone:
-        "Legt das Handy in die Mitte. Wer ein passendes Wort gesagt hat, tippt auf „Weiter“.",
+      hint: "Wer ein passendes Wort gesagt hat, tippt auf „Weiter“. Dann ist die nächste Person im Kreis dran.",
       start: "Runde starten",
       pass: "Weiter",
       undo: "Zurück",

@@ -12,7 +12,7 @@ import { ActionRow, RulesDialog, RulesSection, ScoreScreen, usePersistentState }
 import { WordBombConfiguration } from "./WordBombConfiguration";
 import { WordBombLineup } from "./WordBombLineup";
 import { WordBombRound } from "./WordBombRound";
-import { parseKinds, parsePhoneMode } from "./wordBombSettings";
+import { parseKinds } from "./wordBombSettings";
 
 /**
  * The word bomb: main menu (line-up), settings, the running game and its end, on the shared frame of every game. The
@@ -24,17 +24,13 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
     () => "",
     (raw) => (typeof raw === "string" ? raw : undefined),
   );
-  const [phoneMode, setPhoneMode] = usePersistentState(
-    "wordBomb.phoneMode",
-    () => "passPhone" as const,
-    parsePhoneMode,
-  );
   const [kinds, setKinds] = usePersistentState(
     "wordBomb.kinds",
     () => wordBombPromptKinds,
     parseKinds,
   );
-  const settings: WordBombSettings = { phoneMode, kinds, language: cardLanguage };
+  // The logic knows two ways to use the phone; they differ in nothing on screen, so the app always passes it on.
+  const settings: WordBombSettings = { phoneMode: "passPhone", kinds, language: cardLanguage };
   const [configuring, setConfiguring] = useState(false);
   const [game, setGame] = useState<Controller | null>(null);
   // The bomb and the listeners of the browser end with the game, also when the game is left through the app.
@@ -61,7 +57,6 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
           onDone={() => setConfiguring(false)}
           onLanguageChange={onCardLanguageChange}
           onChange={(next) => {
-            setPhoneMode(next.phoneMode);
             setKinds(next.kinds);
           }}
           settings={settings}
