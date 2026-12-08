@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Knöpfe des Aufgabenpools (Claude)
+
+- „Aufgaben ansehen“ und „Pool zurücksetzen“ stehen nebeneinander; Zurücksetzen ist gesperrt, solange nichts gespielt wurde.
+
 ### Al-09-22: Einstellungsbox fest (Claude)
 
 - Die gemeinsame Einstellungsbox ist nicht mehr einklappbar, reicht bis zum „Fertig“-Knopf und scrollt innen.
