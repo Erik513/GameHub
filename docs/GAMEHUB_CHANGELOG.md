@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Al-09-22: Einstellungsbox fest (Claude)
+
+- Die gemeinsame Einstellungsbox ist nicht mehr einklappbar, reicht bis zum „Fertig“-Knopf und scrollt innen.
+
 ### Wb-01-09: Aufgabenpool (Claude)
 
 - Gespielte Aufgaben bleiben über Partien hinweg gemerkt. In den Einstellungen kann man den Pool je Typ ansehen und die gespielten Aufgaben vergessen.
