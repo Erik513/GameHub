@@ -56,3 +56,14 @@ Die folgenden Festlegungen sind Startwerte für die Umsetzung und können im Spi
 - Der Einstieg funktioniert über das Spielmenü. Beide Handy-Optionen und beide Kartensprachen sind nutzbar. Alle neun Aufgabentypen haben spielbare Karten in beiden Sprachen.
 - Mindestens ein Aufgabentyp bleibt ausgewählt. Kartenziehung verwendet ausschließlich die Auswahl und die gewählte Sprache. Im selben Typ kommt eine Karte erst nach Erschöpfung des Stapels erneut vor.
 - Prüfe per Tests Übergabe, einmaliges Zurück, Ablauf exakt zum Zeitlimit, verspätete Timer-Ereignisse, Explosion vor der ersten Übergabe und nach dem Zurückspringen, Einspruch im Finale und Rundenstart nach dem Ausscheiden. Prüfe das Zurückkehren aus dem Hintergrund und den Spielfluss im mobilen Layout.
+
+## Aufgabenpool über Partien hinweg (Claude, 08.12.2026, Wb-01-09, Branch game/wortbombe-ui)
+
+Hinweis für Codex, weil Claude hier die Logik angefasst hat:
+
+- Neu in `stateMachine.ts`: `playedPrompts(prompts, used)` liefert je Sprache und Typ die Aufgaben des laufenden Durchgangs. `drawPrompt` nutzt diese Funktion; die Ziehung verhält sich wie vorher.
+- `createWordBombGame(playersText, settings, runtime, history?)`: optional `history = { used, onDraw }`. Die Partie startet mit den schon gespielten Aufgaben und meldet jede neu gezogene.
+- `rememberWordBombPrompt(used, id)` liefert die zu speichernde Liste. Die Oberfläche speichert sie unter `wordBomb.used`.
+- Oberfläche: Einstellungen zeigen die offenen Aufgaben, ein Fenster mit dem Pool je Typ und „Gespielte Aufgaben vergessen“ (nur Kartensprache).
+- Prüfungen: `playedPrompts.test.ts`, `WordBombGame.test.tsx`, Wortbombe- und Übersetzungstests (38 grün), tsc, eslint, Schichtprüfung.
+- Offen: Abnahme des Auftraggebers.

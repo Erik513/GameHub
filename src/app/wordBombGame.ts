@@ -5,6 +5,7 @@ import {
   createWordBomb,
   drawFuseSeconds,
   drawPrompt,
+  playedPrompts,
   transitionWordBomb,
   type Prompt,
   type WordBombEvent,
@@ -71,11 +72,24 @@ function viewOf(
   return { ...common, status, activePlayer };
 }
 
+/** The tasks of earlier matches, and where a newly drawn one is reported. */
+export interface WordBombHistory {
+  readonly used: readonly string[];
+  readonly onDraw: (id: string) => void;
+}
+
+/** The list of played tasks (both card languages) after `id` was drawn. */
+export function rememberWordBombPrompt(used: readonly string[], id: string): string[] {
+  const all = [...wordBombPromptsFor("de"), ...wordBombPromptsFor("en")];
+  return playedPrompts(all, [...used, id]);
+}
+
 /** A local match. Create one controller per match and dispose it when leaving the game. */
 export function createWordBombGame(
   playersText: string,
   settings: WordBombSettings,
   runtime: WordBombRuntime = browserWordBombRuntime,
+  history?: WordBombHistory,
 ): WordBombGame | null {
   const initial = createWordBomb(playersText);
   if (
@@ -90,7 +104,7 @@ export function createWordBombGame(
   const configuration = { ...settings, kinds };
   const prompts = wordBombPromptsFor(configuration.language);
   const listeners = new Set<() => void>();
-  let state = initial;
+  let state: WordBombState = { ...initial, used: history?.used ?? [] };
   let lastElimination: WordBombElimination | null = null;
   let view = viewOf(state, configuration, lastElimination);
   let stopTimer: (() => void) | undefined;
@@ -148,7 +162,9 @@ export function createWordBombGame(
       const prompt = drawPrompt(prompts, kinds, configuration.language, state.used, runtime.random);
       if (!prompt) return false;
       const seconds = drawFuseSeconds(runtime.random);
-      return apply({ ...action, now, prompt, seconds });
+      if (!apply({ ...action, now, prompt, seconds })) return false;
+      history?.onDraw(prompt.id);
+      return true;
     }
     if (action.type === "confirm") return apply(action);
     return apply({ ...action, now: runtime.now() });
@@ -175,6 +191,7 @@ export function createWordBombGame(
   };
 }
 
+export { wordBombPromptsFor } from "../data/wordBombPrompts";
 export {
   defaultWordBombSettings,
   toggleWordBombKind,

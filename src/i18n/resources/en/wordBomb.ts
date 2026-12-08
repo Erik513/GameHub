@@ -64,6 +64,15 @@ export const wordBombTexts = {
       samePlayers: "Same players",
       newGame: "New game",
     },
+    pool: {
+      title: "Task pool",
+      open: "Task pool: {{open}} of {{total}} still open",
+      kindOpen: "{{open}} of {{total}} open",
+      show: "View tasks",
+      legend: "Crossed out tasks have been played. When a type is through, it starts again.",
+      forget: "Forget played tasks ({{count}})",
+      forgetConfirm: "Tap again to forget",
+    },
     kindRules: {
       category: {
         text: "Name something from the group.",

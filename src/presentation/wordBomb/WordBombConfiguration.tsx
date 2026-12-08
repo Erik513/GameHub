@@ -8,6 +8,7 @@ import {
 import type { SupportedLanguage } from "../../i18n";
 import { Toast, useNotice } from "../components";
 import { ChoiceGroup, HeadingLegend, SetupScreen, SetupSection } from "../game-kit";
+import { WordBombPool } from "./WordBombPool";
 import { WordBombKindList } from "./WordBombRules";
 
 interface WordBombConfigurationProps {
@@ -15,6 +16,10 @@ interface WordBombConfigurationProps {
   readonly onChange: (settings: WordBombSettings) => void;
   readonly onLanguageChange: (language: SupportedLanguage) => void;
   readonly onDone: () => void;
+  /** The ids of the played tasks. */
+  readonly used: readonly string[];
+  /** Forgets the played tasks of the card language. */
+  readonly onForget: () => void;
 }
 
 /** The settings of the word bomb: the language of the cards and the types of the tasks. */
@@ -23,6 +28,8 @@ export function WordBombConfiguration({
   onChange,
   onLanguageChange,
   onDone,
+  used,
+  onForget,
 }: WordBombConfigurationProps) {
   const { t } = useTranslation();
   const [notice, notify] = useNotice<string>();
@@ -91,6 +98,7 @@ export function WordBombConfiguration({
             ))}
           </div>
         </fieldset>
+        <WordBombPool language={settings.language} onForget={onForget} used={used} />
       </SetupSection>
     </SetupScreen>
   );

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
@@ -130,6 +130,35 @@ it.each([
   const items = screen.getByRole("dialog").querySelectorAll(".wb-types li");
   expect(items).toHaveLength(9);
   expect(screen.getByText(line)).toBeInTheDocument();
+});
+
+it("remembers played tasks across matches, shows them in the pool and forgets them", async () => {
+  const store = await renderGame("en", "Lea\nBen");
+  press("Start game");
+  press("Start round");
+  expect(store.data.get("wordBomb.used")).toHaveLength(1);
+  cleanup();
+
+  const i18n = await createGameHubI18n("en");
+  render(
+    <I18nextProvider i18n={i18n}>
+      <GameSettingsMemoryProvider memory={store.memory}>
+        <WordBombGame cardLanguage="en" onCardLanguageChange={() => undefined} />
+      </GameSettingsMemoryProvider>
+    </I18nextProvider>,
+  );
+  press("Word bomb settings");
+  expect(screen.getByText("Task pool: 174 of 175 still open")).toBeInTheDocument();
+  press("View tasks");
+  expect(screen.getByRole("dialog").querySelectorAll("s")).toHaveLength(1);
+  press("Close");
+  press("Forget played tasks (1)");
+  act(() => {
+    vi.advanceTimersByTime(500);
+  });
+  press("Tap again to forget");
+  expect(store.data.get("wordBomb.used")).toHaveLength(0);
+  expect(screen.getByText("Task pool: 175 of 175 still open")).toBeInTheDocument();
 });
 
 it("shows the same seat circle as Werewolf, without a narrator", async () => {

@@ -56,6 +56,26 @@ export function drawFuseSeconds(random: () => number): number {
   return 15 + randomIndex(31, random);
 }
 
+/**
+ * The tasks that count as played: per language and type those of the running cycle. A type whose tasks were all drawn
+ * starts again, so nothing of it counts as played any more. The result keeps the order of `used` and draws the same
+ * way as the full history, which makes it the list to remember between matches.
+ */
+export function playedPrompts(prompts: readonly Prompt[], used: readonly string[]): string[] {
+  const pools = new Map<string, Set<string>>();
+  for (const prompt of prompts) {
+    const key = `${prompt.language}/${prompt.kind}`;
+    pools.set(key, (pools.get(key) ?? new Set()).add(prompt.id));
+  }
+  const played = new Set<string>();
+  for (const pool of pools.values()) {
+    const history = used.filter((id) => pool.has(id));
+    const count = history.length % pool.size;
+    if (count > 0) for (const id of history.slice(-count)) played.add(id);
+  }
+  return used.filter((id, index) => played.has(id) && used.lastIndexOf(id) === index);
+}
+
 export function drawPrompt(
   prompts: readonly Prompt[],
   kinds: readonly string[],
@@ -83,9 +103,7 @@ export function drawPrompt(
   const kind = availableKinds[randomIndex(availableKinds.length, random)];
   const pool = eligible.filter((prompt) => prompt.kind === kind);
   if (pool.length === 0) return undefined;
-  const history = used.filter((id) => pool.some((prompt) => prompt.id === id));
-  const count = history.length % pool.length;
-  const recent = count === 0 ? [] : history.slice(-count);
+  const recent = playedPrompts(pool, used);
   const candidates = pool.filter((prompt) => !recent.includes(prompt.id));
   return candidates[randomIndex(candidates.length, random)];
 }

@@ -1,6 +1,10 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
-import { createWordBombGame, type WordBombGame as Controller } from "../../app/wordBombGame";
+import {
+  createWordBombGame,
+  rememberWordBombPrompt,
+  type WordBombGame as Controller,
+} from "../../app/wordBombGame";
 import {
   wordBombPromptKinds,
   type WordBombSettings,
@@ -13,7 +17,7 @@ import { WordBombConfiguration } from "./WordBombConfiguration";
 import { WordBombLineup } from "./WordBombLineup";
 import { WordBombRound } from "./WordBombRound";
 import { WordBombRules } from "./WordBombRules";
-import { parseKinds } from "./wordBombSettings";
+import { parseKinds, parseUsed } from "./wordBombSettings";
 
 /**
  * The word bomb: main menu (line-up), settings, the running game and its end, on the shared frame of every game. The
@@ -30,6 +34,12 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
     () => wordBombPromptKinds,
     parseKinds,
   );
+  // Played tasks stay played across matches, until their type is through or the group forgets them.
+  const [used, setUsed] = usePersistentState<readonly string[]>(
+    "wordBomb.used",
+    () => [],
+    parseUsed,
+  );
   // The logic knows two ways to use the phone; they differ in nothing on screen, so the app always passes it on.
   const settings: WordBombSettings = { phoneMode: "passPhone", kinds, language: cardLanguage };
   const [configuring, setConfiguring] = useState(false);
@@ -40,7 +50,10 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
   useGameRulesButton(true, () => setRulesOpen(true));
 
   function start(): boolean {
-    const next = createWordBombGame(playersText, settings);
+    const next = createWordBombGame(playersText, settings, undefined, {
+      used,
+      onDraw: (id) => setUsed((current) => rememberWordBombPrompt(current, id)),
+    });
     setGame(next);
     return next !== null;
   }
@@ -61,6 +74,10 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
             setKinds(next.kinds);
           }}
           settings={settings}
+          used={used}
+          onForget={() =>
+            setUsed((current) => current.filter((id) => !id.startsWith(`${cardLanguage}-`)))
+          }
         />
       ) : (
         <Menu

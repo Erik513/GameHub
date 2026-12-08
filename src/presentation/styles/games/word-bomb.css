@@ -121,3 +121,61 @@
   color: var(--color-warning);
   font-weight: var(--weight-bold);
 }
+
+/* The pool of tasks: the buttons in the settings and the window with all tasks, one type below the other. */
+.wb-pool {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.wb-pool__kind {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.wb-pool__kind summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.wb-pool__kind small {
+  color: var(--color-ink-muted);
+  font-weight: var(--weight-medium);
+}
+
+.wb-pool__kind ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  list-style: none;
+}
+
+.wb-pool__kind li {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.wb-pool__kind s {
+  color: var(--color-ink-muted);
+}
+
+/*
+ * A large window does not scroll by itself: the list of types does, the hint above it stays. The list reaches over the
+ * padding of the window, so its scrollbar sits close to the frame while the types keep their place.
+ */
+.wb-pool__list {
+  margin-right: calc(var(--scroll-edge-gap) - var(--space-4) - var(--safe-right));
+  padding-right: calc(var(--space-4) + var(--safe-right) - var(--scroll-edge-gap));
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

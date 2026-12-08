@@ -65,6 +65,16 @@ export const wordBombTexts = {
       samePlayers: "Gleiche Spieler",
       newGame: "Neues Spiel",
     },
+    pool: {
+      title: "Aufgabenpool",
+      open: "Aufgabenpool: {{open}} von {{total}} noch offen",
+      kindOpen: "{{open}} von {{total}} offen",
+      show: "Aufgaben ansehen",
+      legend:
+        "Durchgestrichene Aufgaben waren schon dran. Ist ein Typ ganz durch, beginnt er von vorn.",
+      forget: "Gespielte Aufgaben vergessen ({{count}})",
+      forgetConfirm: "Nochmal tippen zum Vergessen",
+    },
     kindRules: {
       category: {
         text: "Nenne etwas aus der Gruppe.",
