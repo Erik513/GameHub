@@ -11,7 +11,6 @@ const texts = {
   en: {
     start: "Start game",
     show: /Tap to reveal/,
-    hide: /Tap to cover/,
     imposter: "Imposter",
     next: "Next",
     vote: "Vote",
@@ -25,7 +24,6 @@ const texts = {
   de: {
     start: "Spiel starten",
     show: /Zum Aufdecken/,
-    hide: /Zum Verdecken/,
     imposter: "Imposter",
     next: "Weiter",
     vote: "Abstimmen",
@@ -70,7 +68,7 @@ function deal(language: "en" | "de") {
     expect(screen.getByRole("button", { name: text.next })).toBeDisabled();
     press(text.show);
     if (screen.queryByText(text.imposter, { selector: "strong" })) imposter = name;
-    press(text.hide);
+    // The card may stay open: going on covers it.
     press(text.next);
   }
   expect(imposter).not.toBe("");

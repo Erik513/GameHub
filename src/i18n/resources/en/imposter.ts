@@ -77,7 +77,7 @@ export const imposterTexts = {
       goalTitle: "What is it about?",
       goal: "Everyone gets the same secret word.\nOnly one person does not: the imposter.\nFind out who it is.",
       cardsTitle: "1. Look at your card",
-      cards: "One after another: tap, remember, tap again, pass the phone on.",
+      cards: "One after another: tap, remember, press “Next”, pass the phone on.",
       hintsTitle: "2. Give clues",
       hints:
         "In turn everyone says one word about the secret word.\nNot too obvious, or the imposter will guess it.\nThe imposter just bluffs along.",

@@ -78,7 +78,7 @@ export const imposterTexts = {
       goalTitle: "Worum geht's?",
       goal: "Alle bekommen dasselbe geheime Wort.\nNur eine Person nicht: der Imposter.\nFindet heraus, wer es ist.",
       cardsTitle: "1. Karte ansehen",
-      cards: "Nacheinander: antippen, merken, wieder antippen, Handy weitergeben.",
+      cards: "Nacheinander: antippen, merken, „Weiter“ drücken, Handy weitergeben.",
       hintsTitle: "2. Hinweise geben",
       hints:
         "Reihum sagt jede Person ein Wort zum geheimen Wort.\nNicht zu deutlich, sonst errät es der Imposter.\nDer Imposter blufft einfach mit.",

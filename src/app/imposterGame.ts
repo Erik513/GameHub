@@ -96,7 +96,7 @@ function viewOf(
         player: players[state.index]!,
         position: state.index + 1,
         reveal: visible ? roleForCurrentPlayer(state) : null,
-        canContinue: hasSeen && !visible,
+        canContinue: hasSeen,
       };
     case "hints":
       return {
@@ -211,10 +211,12 @@ export function createImposterGame(
       publish();
       return true;
     }
-    if (action.type === "roleSeen" && (!hasSeen || visible)) return false;
+    if (action.type === "roleSeen" && !hasSeen) return false;
     const next = transitionImposter(state, action);
     if (next === state) return false;
     state = next;
+    // The next player always starts with a covered card.
+    visible = false;
     hasSeen = false;
     publish();
     return true;

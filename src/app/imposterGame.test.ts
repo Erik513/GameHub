@@ -37,7 +37,7 @@ describe("Imposter game interface", () => {
     game.dispose();
   });
 
-  it("only lets the current player continue after revealing and covering their role", () => {
+  it("only lets the current player continue after revealing their role", () => {
     const game = createImposterGame(
       "A,B,C",
       { ...defaultImposterSettings("de"), hint: true },
@@ -52,10 +52,9 @@ describe("Imposter game interface", () => {
     expect(game.dispatch({ type: "revealRole", player: "A" })).toBe(true);
     expect(game.getSnapshot()).toMatchObject({
       reveal: { role: "imposter" },
-      canContinue: false,
+      canContinue: true,
     });
     expect(game.getSnapshot()).toHaveProperty("reveal.clue", expect.any(String));
-    expect(game.dispatch({ type: "roleSeen", player: "A" })).toBe(false);
     document.dispatchEvent(new Event("visibilitychange"));
     expect(game.getSnapshot()).toMatchObject({ reveal: { role: "imposter" } });
 
@@ -172,4 +171,12 @@ describe("Imposter game interface", () => {
     let calls = 0;
     expect(createImposterGame("A,B,C", defaults, () => (calls++ === 0 ? 0 : NaN))).toBeNull();
   });
+});
+
+it("covers the card when the player goes on while it is still open", () => {
+  const game = createImposterGame("A,B,C", defaultImposterSettings("en"), () => 0.9)!;
+  game.dispatch({ type: "revealRole", player: "A" });
+  expect(game.dispatch({ type: "roleSeen", player: "A" })).toBe(true);
+  expect(game.getSnapshot()).toMatchObject({ player: "B", reveal: null, canContinue: false });
+  game.dispose();
 });

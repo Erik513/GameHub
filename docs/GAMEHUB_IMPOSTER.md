@@ -93,3 +93,7 @@ Die Logik aus game/imposter ist unverändert übernommen. Neu ist die Oberfläch
 - Die Kartenquelle steht fest auf standard, bis Auswahl und Editor für eigene Karten gebaut sind.
 - Prüfungen: 1928 Tests, Typ-, ESLint-, Format- und Schichtprüfung sowie Produktionsbuild bestanden.
 - Offen: Ansicht und Abnahme am Gerät, eigene Karten (Im-01-33 Oberfläche).
+
+## Weiter ohne Verdecken (Claude, 08.12.2026, Branch game/imposter-ui)
+
+Wunsch des Auftraggebers: In src/app/imposterGame.ts ist „Weiter“ möglich, sobald die Rolle einmal aufgedeckt wurde (canContinue = gesehen). roleSeen wird auch bei offener Karte angenommen und verdeckt sie für die nächste Person. Verdecken bleibt möglich.
