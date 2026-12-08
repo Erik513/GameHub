@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Aufgabentypen verständlicher (Claude)
+
+- Die neun Aufgabentypen sind gleich große Kacheln mit Beispiel; ein „i“ erklärt jeden Typ auf Deutsch und Englisch.
+
 ### Al-09-22: Sitzplätze als gemeinsamer Baustein (Claude)
 
 - Sitzkreis, Info und Beispiel stehen jetzt allen Spielen zur Verfügung; Werwolf und Wortbombe nutzen denselben Reiter.
