@@ -110,3 +110,11 @@ Neues Ereignis ballotBack: nimmt die letzte Stimme zurück, die vorherige Person
 ## Zurück zu den Hinweisen (Claude, 08.12.2026, Branch game/imposter-ui)
 
 ballotBack heißt jetzt voteBack (voter ist beim Abstimmen am Tisch null). Vor der ersten Stimme führt es zurück in dieselbe Hinweisrunde, danach nimmt es die letzte Stimme zurück. In der Stichwahl gibt es vor der ersten Stimme kein Zurück. Der Abstimmungszustand merkt sich dafür die Runde.
+
+## Abstimmung in Sprechreihenfolge (Claude, 08.12.2026, Branch game/imposter-ui)
+
+Die geheimen Stimmen werden in speakingOrder abgegeben (Beginner ausgelost), nicht mehr in Listenreihenfolge. Das gilt auch für voteBack und die Stichwahl. Das Kartenansehen bleibt in Listenreihenfolge.
+
+## Abstimmungsart im Spiel wählen (Claude, 08.12.2026, Branch game/imposter-ui)
+
+Die Einstellung mode entfällt (ImposterSettings, createImposter). Jede Abstimmung, auch die Stichwahl, beginnt mit mode = null; das neue Ereignis voteMode wählt table oder secret. voteBack nimmt erst Stimmen zurück, führt dann zur Auswahl und von dort zu den Hinweisen.

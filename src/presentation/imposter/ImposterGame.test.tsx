@@ -13,6 +13,7 @@ const texts = {
     show: /Tap: show/,
     imposter: "Imposter",
     next: "Next",
+    atTable: /At the table/,
     back: "Back",
     vote: "Vote",
     round2: "Round 2",
@@ -27,6 +28,7 @@ const texts = {
     show: /Tippen: Karte anzeigen/,
     imposter: "Imposter",
     next: "Weiter",
+    atTable: /Am Tisch/,
     back: "Zurück",
     vote: "Abstimmen",
     round2: "Runde 2",
@@ -86,6 +88,9 @@ it.each(["en", "de"] as const)("plays a game with a vote at the table (%s)", asy
   press(text.vote);
   press(text.back);
   press(text.vote);
+  press(text.atTable);
+  press(text.back);
+  press(text.atTable);
   expect(screen.getByRole("button", { name: text.confirm })).toBeDisabled();
   pick(imposter);
   press(text.confirm);
@@ -96,25 +101,27 @@ it.each(["en", "de"] as const)("plays a game with a vote at the table (%s)", asy
 });
 
 it("collects secret votes and shows them at the end", async () => {
-  await renderGame("en", { "imposter.mode": "secret" });
+  await renderGame("en");
   press("Start game");
   const imposter = deal("en");
   const other = names.find((name) => name !== imposter)!;
   press("Vote");
-  // Back asks the person before again, without showing what they chose.
   // Before the first vote it leads back to the hints.
   press("Back");
   press("Vote");
-  pick(names[1]!);
+  press(/Secretly/);
+  // Back asks the person before again, without showing what they chose.
+  fireEvent.click(screen.getAllByRole("checkbox")[0]!);
   press("Cast vote");
   press("Back");
-  for (const voter of names) {
+  names.forEach(() => {
+    const voter = screen.getByRole("heading", { level: 2 }).textContent;
     // Nobody can vote for themselves, and nobody sees the choice of the one before.
     expect(screen.queryByRole("checkbox", { name: voter })).toBeNull();
     expect(screen.queryByRole("checkbox", { checked: true })).toBeNull();
     pick(voter === other ? imposter : other);
     press("Cast vote");
-  }
+  });
   expect(screen.getByRole("status")).toHaveTextContent("The imposter");
   expect(screen.getByRole("list", { name: "Votes" })).toHaveTextContent("2");
 });

@@ -23,12 +23,11 @@ export type ImposterCardSource = "standard" | "combined" | "custom";
 export interface ImposterSettings {
   readonly cardSource?: ImposterCardSource;
   readonly language: GameHubLanguage;
-  readonly mode: ImposterVoteMode;
   readonly hint: boolean;
 }
 
 export function defaultImposterSettings(language: GameHubLanguage): ImposterSettings {
-  return { language, mode: "table", hint: false, cardSource: "combined" };
+  return { language, hint: false, cardSource: "combined" };
 }
 
 type RoleAction =
@@ -63,6 +62,7 @@ export type ImposterView = {
       readonly status: "vote";
       readonly kind: Extract<ImposterState, { status: "vote" }>["kind"];
       readonly candidates: readonly string[];
+      readonly mode: ImposterVoteMode | null;
       readonly voter: string | null;
       readonly canGoBack: boolean;
     }
@@ -110,14 +110,15 @@ function viewOf(
         canContinue: state.round < 3,
       };
     case "vote": {
-      const voter = state.mode === "secret" ? players[state.votes.length]! : null;
+      const voter = state.mode === "secret" ? state.speakingOrder[state.votes.length]! : null;
       return {
         ...common,
         status,
         kind: state.kind,
+        mode: state.mode,
         candidates: state.candidates.filter((candidate) => candidate !== voter),
         voter,
-        canGoBack: state.votes.length > 0 || state.kind !== "runoff",
+        canGoBack: state.mode !== null || state.kind !== "runoff",
       };
     }
     case "guess":
@@ -143,7 +144,6 @@ export function createImposterGame(
   if (
     parsePlayers(playersText).length < 3 ||
     (settings.language !== "de" && settings.language !== "en") ||
-    (settings.mode !== "table" && settings.mode !== "secret") ||
     typeof settings.hint !== "boolean"
   )
     return null;
@@ -179,7 +179,6 @@ export function createImposterGame(
     playersText,
     pair,
     {
-      mode: configuration.mode,
       hint: configuration.hint && pair.clue !== "",
     },
     random,

@@ -11,7 +11,7 @@ interface ImposterConfigurationProps {
   readonly onDone: () => void;
 }
 
-/** The settings of Imposter: the language of the cards, how to vote and the clue for the imposter. */
+/** The settings of Imposter: the language of the cards and the clue for the imposter. */
 export function ImposterConfiguration({
   settings,
   onChange,
@@ -43,19 +43,6 @@ export function ImposterConfiguration({
             { label: t("imposterGame.settings.german"), value: "de" },
           ]}
           value={settings.language}
-        />
-        <ChoiceGroup
-          initial={settings.mode}
-          legend={t("imposterGame.settings.vote")}
-          name="voteMode"
-          onChange={(value) =>
-            onChange({ ...settings, mode: value === "secret" ? "secret" : "table" })
-          }
-          options={[
-            { label: t("imposterGame.settings.table"), value: "table" },
-            { label: t("imposterGame.settings.secret"), value: "secret" },
-          ]}
-          value={settings.mode}
         />
         <ChoiceGroup
           initial={settings.hint ? "on" : "off"}

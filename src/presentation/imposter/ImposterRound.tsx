@@ -33,7 +33,9 @@ export function ImposterRound({
       return <Hints dispatch={dispatch} key={view.round} view={view} />;
     case "vote":
       // A new voter starts without the choice of the one before.
-      return <Vote dispatch={dispatch} key={`${view.kind}-${view.voter}`} view={view} />;
+      return (
+        <Vote dispatch={dispatch} key={`${view.kind}-${view.mode}-${view.voter}`} view={view} />
+      );
     case "guess":
       return <Guess dispatch={dispatch} view={view} />;
     case "finished":
@@ -182,8 +184,8 @@ function Hints({
 function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly dispatch: Dispatch }) {
   const { t } = useTranslation();
   const [chosen, setChosen] = useState<readonly string[]>([]);
-  const { kind, voter, candidates } = view;
-  const secret = voter !== null;
+  const { kind, mode, voter, candidates } = view;
+  const secret = mode === "secret";
 
   function toggle(candidate: string) {
     setChosen((current) =>
@@ -200,9 +202,45 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
     const [first] = chosen;
     if (first === undefined) return;
     dispatch(
-      secret
+      voter !== null
         ? { type: "ballot", kind, voter, candidate: first }
         : { type: "tableResult", kind, leaders: chosen },
+    );
+  }
+
+  if (mode === null) {
+    return (
+      <Screen label={t("imposterGame.phase.vote")}>
+        <TurnBox
+          label={t(kind === "runoff" ? "imposterGame.vote.runoff" : "imposterGame.phase.vote")}
+          name={t("imposterGame.vote.how")}
+        />
+        <div className="im-modes">
+          {(["table", "secret"] as const).map((option) => (
+            <button
+              className="im-mode"
+              key={option}
+              onClick={() => dispatch({ type: "voteMode", kind, mode: option })}
+              type="button"
+            >
+              <span aria-hidden="true" className="im-mode__symbol">
+                {option === "table" ? "👉" : "🤫"}
+              </span>
+              <strong>{t(`imposterGame.vote.modes.${option}`)}</strong>
+              <span>{t(`imposterGame.vote.modes.${option}Hint`)}</span>
+            </button>
+          ))}
+        </div>
+        <StartBar>
+          <Button
+            disabled={!view.canGoBack}
+            onClick={() => dispatch({ type: "voteBack", kind, voter })}
+            variant="secondary"
+          >
+            {t("imposterGame.roles.back")}
+          </Button>
+        </StartBar>
+      </Screen>
     );
   }
 
@@ -216,7 +254,7 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
               ? "imposterGame.vote.secret"
               : "imposterGame.vote.table",
         )}
-        name={secret ? voter : t("imposterGame.vote.point")}
+        name={voter ?? t("imposterGame.vote.point")}
       />
       <div className="im-box">
         <p className="im-label">

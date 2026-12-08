@@ -53,6 +53,41 @@
   pointer-events: none;
 }
 
+/* The two ways to vote, chosen when a vote is called. */
+.im-modes {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.im-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.im-mode__symbol {
+  font-size: 2.5rem;
+}
+
+.im-mode strong {
+  font-size: var(--text-lg);
+}
+
+.im-mode > span:last-child {
+  color: var(--color-ink-muted);
+}
+
 .im-box {
   display: flex;
   flex: 1;

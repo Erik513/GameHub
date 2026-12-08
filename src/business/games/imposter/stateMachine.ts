@@ -21,7 +21,6 @@ interface Match {
   readonly imposter: string;
   readonly words: WordPair;
   readonly hint: boolean;
-  readonly mode: ImposterVoteMode;
   readonly speakingOrder: readonly string[];
 }
 
@@ -32,6 +31,8 @@ export type ImposterState = Match &
     | {
         readonly status: "vote";
         readonly kind: VoteKind;
+        /** How the group votes this time; decided when the vote is called. */
+        readonly mode: ImposterVoteMode | null;
         readonly candidates: readonly string[];
         readonly votes: readonly string[];
         /** The hint round the vote was called in. */
@@ -51,20 +52,20 @@ export type ImposterEvent =
       readonly voter: string;
       readonly candidate: string;
     }
+  | { readonly type: "voteMode"; readonly kind: VoteKind; readonly mode: ImposterVoteMode }
   | { readonly type: "voteBack"; readonly kind: VoteKind; readonly voter: string | null }
   | { readonly type: "guess"; readonly correct: boolean };
 
 export function createImposter(
   text: string,
   words: WordPair,
-  settings: { mode: ImposterVoteMode; hint: boolean },
+  settings: { hint: boolean },
   random: () => number,
 ): ImposterState | null {
   const players = parsePlayers(text);
   if (
     players.length < 3 ||
     !settings ||
-    (settings.mode !== "table" && settings.mode !== "secret") ||
     typeof settings.hint !== "boolean" ||
     !words ||
     typeof words.word !== "string" ||
@@ -92,7 +93,7 @@ export function createImposter(
     players,
     imposter,
     words: { ...words },
-    ...settings,
+    hint: settings.hint,
     speakingOrder: [...players.slice(first), ...players.slice(0, first)],
   };
 }
@@ -111,7 +112,8 @@ function voting(
   round: Round,
   candidates = state.players,
 ): ImposterState {
-  return { ...state, status: "vote", kind, round, candidates: [...candidates], votes: [] };
+  const common = { ...state, status: "vote" as const, kind, round };
+  return { ...common, mode: null, candidates: [...candidates], votes: [] };
 }
 
 function resolveVote(
@@ -178,7 +180,7 @@ export function transitionImposter(state: ImposterState, event: ImposterEvent): 
     event.kind === state.kind
   ) {
     if (
-      state.players[state.votes.length] !== event.voter ||
+      state.speakingOrder[state.votes.length] !== event.voter ||
       event.candidate === event.voter ||
       !state.candidates.includes(event.candidate)
     )
@@ -196,12 +198,23 @@ export function transitionImposter(state: ImposterState, event: ImposterEvent): 
       totals,
     );
   }
+  if (
+    state.status === "vote" &&
+    event.type === "voteMode" &&
+    state.mode === null &&
+    event.kind === state.kind &&
+    (event.mode === "table" || event.mode === "secret")
+  ) {
+    return { ...state, mode: event.mode };
+  }
   if (state.status === "vote" && event.type === "voteBack" && event.kind === state.kind) {
-    const voter = state.mode === "secret" ? state.players[state.votes.length] : null;
+    const voter = state.mode === "secret" ? state.speakingOrder[state.votes.length] : null;
     if (event.voter !== voter) return state;
     // The person before votes again; their vote is taken back and stays secret.
     if (state.votes.length > 0) return { ...state, votes: state.votes.slice(0, -1) };
-    // Nobody has voted yet: the vote was called by mistake. A runoff follows a result and stays.
+    // Nobody has voted yet: choose again how to vote.
+    if (state.mode !== null) return { ...state, mode: null };
+    // The vote was called by mistake. A runoff follows a result and stays.
     if (state.kind !== "runoff") return { ...state, status: "hints", round: state.round };
   }
   if (state.status === "guess" && event.type === "guess") {

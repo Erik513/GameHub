@@ -19,9 +19,6 @@ export const imposterTexts = {
       language: "Kartensprache",
       english: "Englisch",
       german: "Deutsch",
-      vote: "Abstimmung",
-      table: "Am Tisch",
-      secret: "Geheim",
       clue: "Hilfswort für den Imposter",
       off: "Aus",
       on: "An",
@@ -52,6 +49,13 @@ export const imposterTexts = {
       next: "Runde {{round}}",
     },
     vote: {
+      how: "Wie wollt ihr wählen?",
+      modes: {
+        table: "Am Tisch",
+        tableHint: "Alle zeigen zugleich",
+        secret: "Geheim",
+        secretHint: "Das Handy geht reihum",
+      },
       table: "3 · 2 · 1",
       secret: "Geheime Stimme",
       runoff: "Stichwahl",

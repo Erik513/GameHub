@@ -18,9 +18,6 @@ export const imposterTexts = {
       language: "Card language",
       english: "English",
       german: "German",
-      vote: "Vote",
-      table: "At the table",
-      secret: "Secret",
       clue: "Clue word for the imposter",
       off: "Off",
       on: "On",
@@ -51,6 +48,13 @@ export const imposterTexts = {
       next: "Round {{round}}",
     },
     vote: {
+      how: "How to vote?",
+      modes: {
+        table: "At the table",
+        tableHint: "Everyone points at once",
+        secret: "Secretly",
+        secretHint: "The phone goes round",
+      },
       table: "3 · 2 · 1",
       secret: "Secret vote",
       runoff: "Runoff",

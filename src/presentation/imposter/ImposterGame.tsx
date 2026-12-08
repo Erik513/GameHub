@@ -23,18 +23,13 @@ export function ImposterGame({ cardLanguage, onCardLanguageChange }: GameScreenP
     () => "",
     (raw) => (typeof raw === "string" ? raw : undefined),
   );
-  const [mode, setMode] = usePersistentState<ImposterSettings["mode"]>(
-    "imposter.mode",
-    () => "table",
-    (raw) => (raw === "table" || raw === "secret" ? raw : undefined),
-  );
   const [hint, setHint] = usePersistentState(
     "imposter.hint",
     () => false,
     (raw) => (typeof raw === "boolean" ? raw : undefined),
   );
   // Own cards come with their editor; until then the game plays the cards it brings.
-  const settings: ImposterSettings = { cardSource: "standard", language: cardLanguage, mode, hint };
+  const settings: ImposterSettings = { cardSource: "standard", language: cardLanguage, hint };
   const [configuring, setConfiguring] = useState(false);
   const [game, setGame] = useState<Controller | null>(null);
   useEffect(() => () => game?.dispose(), [game]);
@@ -54,7 +49,6 @@ export function ImposterGame({ cardLanguage, onCardLanguageChange }: GameScreenP
       ) : configuring ? (
         <SettingsScreen
           onChange={(next) => {
-            setMode(next.mode);
             setHint(next.hint);
           }}
           onDone={() => setConfiguring(false)}
