@@ -1,5 +1,15 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Gewinnregeln)
+
+### Im-01: Neue Gewinnregeln (Auftraggeber)
+
+- Jede Abstimmung beendet das Spiel; Gleichstand und Stichwahl entfallen.
+- Danach rät der Imposter das Wort. Richtig geraten: nur der Imposter gewinnt.
+- Sonst gewinnt, wer den Imposter gewählt hat; der Imposter gewinnt, wenn ihn nicht alle anderen gewählt haben.
+- Nach geheimer Wahl zeigt die Auflösung, wer wen gewählt hat.
+- Geprüft: 1931 Tests und ESLint grün; in der App noch nicht abgenommen.
+
 ## 2026-12-08 (Imposter, Abstimmungsart)
 
 ### Im-01: Wahl der Abstimmung im Spiel (Auftraggeber)
