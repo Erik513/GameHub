@@ -4,6 +4,7 @@ import { wordBombPromptsFor } from "../../app/wordBombGame";
 import { wordBombPromptKinds } from "../../business/games/word-bomb/settings";
 import type { SupportedLanguage } from "../../i18n";
 import { Button, ConfirmButton, Dialog } from "../components";
+import { ActionRow } from "../game-kit";
 
 interface WordBombPoolProps {
   readonly language: SupportedLanguage;
@@ -24,18 +25,20 @@ export function WordBombPool({ language, used, onForget }: WordBombPoolProps) {
       <p className="wb-hint">
         {t("wordBombGame.pool.open", { open: prompts.length - count, total: prompts.length })}
       </p>
-      <Button onClick={() => setOpen(true)} variant="secondary">
-        {t("wordBombGame.pool.show")}
-      </Button>
-      {count > 0 && (
+      <ActionRow>
+        <Button onClick={() => setOpen(true)} variant="secondary">
+          {t("wordBombGame.pool.show")}
+        </Button>
+        {/* Always there, so nothing moves; locked while nothing was played. */}
         <ConfirmButton
-          armedLabel={t("wordBombGame.pool.forgetConfirm")}
-          idleLabel={t("wordBombGame.pool.forget", { count })}
+          armedLabel={t("wordBombGame.pool.resetConfirm")}
+          disabled={count === 0}
+          idleLabel={t("wordBombGame.pool.reset")}
           onConfirm={onForget}
         >
-          {t("wordBombGame.pool.forget", { count })}
+          {t("wordBombGame.pool.reset")}
         </ConfirmButton>
-      )}
+      </ActionRow>
       <Dialog
         closeLabel={t("wordBombGame.settings.close")}
         onClose={() => setOpen(false)}

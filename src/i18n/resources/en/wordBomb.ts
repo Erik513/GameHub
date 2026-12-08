@@ -70,8 +70,8 @@ export const wordBombTexts = {
       kindOpen: "{{open}} of {{total}} open",
       show: "View tasks",
       legend: "Crossed out tasks have been played. When a type is through, it starts again.",
-      forget: "Forget played tasks ({{count}})",
-      forgetConfirm: "Tap again to forget",
+      reset: "Reset pool",
+      resetConfirm: "Tap again",
     },
     kindRules: {
       category: {

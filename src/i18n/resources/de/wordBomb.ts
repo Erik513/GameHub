@@ -72,8 +72,8 @@ export const wordBombTexts = {
       show: "Aufgaben ansehen",
       legend:
         "Durchgestrichene Aufgaben waren schon dran. Ist ein Typ ganz durch, beginnt er von vorn.",
-      forget: "Gespielte Aufgaben vergessen ({{count}})",
-      forgetConfirm: "Nochmal tippen zum Vergessen",
+      reset: "Pool zurücksetzen",
+      resetConfirm: "Nochmal tippen",
     },
     kindRules: {
       category: {
