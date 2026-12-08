@@ -1156,7 +1156,7 @@
           "id": "Wb-01-08",
           "title": "Einrichtung für Wortbombe",
           "status": "done",
-          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Hauptmenü mit gemeinsamer Spielerliste (2–20) und Reiter „Sitzplätze“ zum Sortieren; Einstellungen (Handy, Kartensprache, neun Aufgabentypen) werden gemerkt. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen."
+          "validation": "Oberfläche der Wortbombe (Claude, 2026-12-08, Branch game/wortbombe-ui): Logik und Karten von game/wortbombe auf aktuellen main übernommen; Hauptmenü mit gemeinsamer Spielerliste (2–20) und Reiter „Sitzplätze“ zum Sortieren; Einstellungen (Kartensprache, neun Aufgabentypen) werden gemerkt. WordBombGame.test.tsx; alle 1896 Tests, tsc, eslint, Schichtprüfung und Build grün; nicht im Browser angesehen. Auf Wunsch des Auftraggebers entfällt die Wahl „Handy weiterreichen/in die Mitte“ (sie änderte nur einen Hinweis); die Logik bekommt immer passPhone."
         },
         {
           "id": "Wb-01-09",
@@ -4359,5 +4359,5 @@
     "open": "UI-Anbindung und Spielstart laut We-01-49 bleiben bei Claude. Fünf bestehende UI-Typfehler aus VariableRoles und WerewolfGame-Tests beheben; Fundstellen in der Nacht-Aufgabe und technischen Übergabe. Keine UI in We-03-68 geändert.",
     "document": "GAMEHUB_WERWOLF_VARIABLE_API.md"
   },
-  "updatedAt": "2026-12-08T13:50:10.163Z"
+  "updatedAt": "2026-12-08T13:52:21.998Z"
 }

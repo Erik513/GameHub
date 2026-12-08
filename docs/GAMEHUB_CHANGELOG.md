@@ -8,7 +8,7 @@
 
 ### Wb-01: Oberfläche der Wortbombe (Claude)
 
-- Wortbombe ist spielbar: Aufstellung mit Sitzplätzen, Einstellungen (Handy weiterreichen oder in die Mitte, Kartensprache, Aufgabentypen), Runde mit geheimer Zündschnur, Explosion mit Einspruch und gemeinsame Ergebnisseite. Logik und Karten von Codex, auf den aktuellen Stand übernommen.
+- Wortbombe ist spielbar: Aufstellung mit Sitzplätzen, Einstellungen (Kartensprache, Aufgabentypen), Runde mit geheimer Zündschnur, Explosion mit Einspruch und gemeinsame Ergebnisseite. Logik und Karten von Codex, auf den aktuellen Stand übernommen.
 
 ## 2026-12-08 (Werwolf-Abnahme)
 
