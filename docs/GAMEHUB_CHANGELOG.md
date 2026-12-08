@@ -2,6 +2,10 @@
 
 ## 2026-12-08 (Wortbombe)
 
+### Wb-01-09: Aufgabenpool (Claude)
+
+- Gespielte Aufgaben bleiben über Partien hinweg gemerkt. In den Einstellungen kann man den Pool je Typ ansehen und die gespielten Aufgaben vergessen.
+
 ### Wb-01-09: Spielregeln mit allen Aufgabentypen (Claude)
 
 - Spielregeln in zwei Reitern („Spiel“, „Aufgaben“); die Aufgabentypen stehen mit Trennlinien, Beispielaufgabe und passenden Wörtern dort und im „i“ der Einstellungen.
