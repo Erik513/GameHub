@@ -71,3 +71,7 @@ Hinweis für Codex, weil Claude hier die Logik angefasst hat:
 ## Platzierungen am Spielende (Claude, 08.12.2026, Wb-01-32, Branch game/wortbombe-ui)
 
 Hinweis für Codex: `app/wordBombGame.ts` führt jetzt die Ausgeschiedenen in der Reihenfolge ihres Ausscheidens; die Ansicht `finished` liefert sie als `eliminated`. Der Reducer ist unverändert. Die Ergebnisseite zeigt darunter die Plätze ab 2 und nur noch den Knopf „Erneut spielen“, der ins Hauptmenü führt.
+
+## Nächste Person in der Spielansicht (Claude, 08.12.2026, Wb-01-09, Branch game/wortbombe-ui)
+
+Hinweis für Codex: Die Ansicht `running` aus `app/wordBombGame.ts` liefert zusätzlich `nextPlayer` und `previousPlayer` (null, solange nichts zurückzunehmen ist). Der Reducer ist unverändert. Die Oberfläche zeigt die Person am Zug in einer Box und die Ziele auf „Zurück“ und „Weiter“.

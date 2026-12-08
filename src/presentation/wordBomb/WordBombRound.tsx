@@ -48,7 +48,10 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
       )}
       {view.status === "running" && (
         <>
-          <h2 className="wb-player">{view.activePlayer}</h2>
+          <div className="wb-turn">
+            <span>{t("wordBombGame.round.turnOf")}</span>
+            <h2>{view.activePlayer}</h2>
+          </div>
           <div className="wb-stage wb-card">
             <span aria-hidden="true" className="wb-symbol">
               💣
@@ -58,17 +61,21 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
           <StartBar>
             <ActionRow>
               <Button
+                className="wb-hand"
                 disabled={!view.canUndo}
                 onClick={() => dispatch({ type: "undo", round, turn: view.turn })}
                 variant="secondary"
               >
                 {t("wordBombGame.round.undo")}
+                <small>{view.previousPlayer ?? "–"}</small>
               </Button>
               <Button
+                className="wb-hand"
                 onClick={() => dispatch({ type: "pass", round, turn: view.turn })}
                 variant="success"
               >
                 {t("wordBombGame.round.pass")}
+                <small>{view.nextPlayer}</small>
               </Button>
             </ActionRow>
           </StartBar>

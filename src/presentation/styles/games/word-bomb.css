@@ -35,9 +35,46 @@
   background: var(--color-surface);
 }
 
-.wb-player {
+/* Whose turn it is, in its own box above the task. */
+.wb-turn {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.wb-turn span {
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wb-turn h2 {
   margin: 0;
-  font-size: var(--text-xl, 1.5rem);
+  font-size: 2rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* "Back" and "Next" name the person who gets the bomb, in a second line. */
+.wb-round .button.wb-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.wb-hand small {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .wb-big {

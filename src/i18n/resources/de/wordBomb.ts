@@ -53,6 +53,7 @@ export const wordBombTexts = {
       hint: "Wer ein passendes Wort gesagt hat, tippt auf „Weiter“. Dann ist die nächste Person im Kreis dran.",
       start: "Runde starten",
       pass: "Weiter",
+      turnOf: "Am Zug",
       undo: "Zurück",
       boom: "Bumm!",
       wasActive: "{{player}} war dran.",

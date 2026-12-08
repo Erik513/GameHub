@@ -52,6 +52,8 @@ async function renderGame(language: "en" | "de", players: string) {
 }
 
 const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+/** "Back" and "Next" also name the person who gets the bomb. */
+const hand = (label: string) => screen.getByRole("button", { name: new RegExp(`^${label}`) });
 const explode = () =>
   act(() => {
     // The longest fuse is 45 seconds.
@@ -74,12 +76,14 @@ describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
     expect(screen.getByRole("heading", { name: /Lea/ })).toBeInTheDocument();
     press(text.startRound);
     // Nothing to take back before the first hand-over, and no remaining time anywhere.
-    expect(screen.getByRole("button", { name: text.back })).toBeDisabled();
-    press(text.next);
+    expect(hand(text.back)).toBeDisabled();
+    expect(hand(text.next)).toHaveTextContent("Ben");
+    fireEvent.click(hand(text.next));
+    expect(hand(text.back)).toHaveTextContent("Lea");
     expect(screen.getByRole("heading", { name: "Ben" })).toBeInTheDocument();
-    press(text.back);
+    fireEvent.click(hand(text.back));
     expect(screen.getByRole("heading", { name: "Lea" })).toBeInTheDocument();
-    press(text.next);
+    fireEvent.click(hand(text.next));
     explode();
     expect(screen.getByRole("heading", { name: text.boom })).toBeInTheDocument();
     // Ben held the bomb; the word of Lea before could still be challenged.

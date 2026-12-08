@@ -36,6 +36,10 @@ export type WordBombView = {
       readonly prompt: Prompt;
       readonly turn: number;
       readonly canUndo: boolean;
+      /** Who gets the bomb with "Next". */
+      readonly nextPlayer: string;
+      /** Who gets it back with "Back"; null while nothing can be taken back. */
+      readonly previousPlayer: string | null;
     }
   | {
       readonly status: "exploded";
@@ -69,7 +73,16 @@ function viewOf(
   const activePlayer = players[state.active]!;
   if (status === "running") {
     const { turn, prompt, previous } = state;
-    return { ...common, status, activePlayer, turn, prompt, canUndo: previous !== null };
+    return {
+      ...common,
+      status,
+      activePlayer,
+      turn,
+      prompt,
+      canUndo: previous !== null,
+      nextPlayer: players[(state.active + 1) % players.length]!,
+      previousPlayer: previous === null ? null : players[previous]!,
+    };
   }
   if (status === "exploded") {
     const challengePlayer = state.previous === null ? null : players[state.previous]!;

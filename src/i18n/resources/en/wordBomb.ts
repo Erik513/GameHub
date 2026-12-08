@@ -52,6 +52,7 @@ export const wordBombTexts = {
       hint: "Whoever said a fitting word taps “Next”. Then it is the turn of the next person in the circle.",
       start: "Start round",
       pass: "Next",
+      turnOf: "Your turn",
       undo: "Back",
       boom: "Boom!",
       wasActive: "It was {{player}}'s turn.",
