@@ -111,13 +111,23 @@ it("keeps at least one task type and remembers the choice", async () => {
 });
 
 it.each([
-  ["en", "Word bomb settings", "Info about the task types", /Double: two identical/],
-  ["de", "Einstellungen der Wortbombe", "Info zu den Aufgabentypen", /Doppelt: Zwei gleiche/],
+  [
+    "en",
+    "Word bomb settings",
+    "Info about the task types",
+    "The word has two identical letters side by side.",
+  ],
+  [
+    "de",
+    "Einstellungen der Wortbombe",
+    "Info zu den Aufgabentypen",
+    "Im Wort stehen zwei gleiche Buchstaben direkt hintereinander.",
+  ],
 ] as const)("explains every task type (%s)", async (language, settings, info, line) => {
   await renderGame(language, "Lea\nBen");
   press(settings);
   press(info);
-  const items = screen.getByRole("dialog").querySelectorAll("li");
+  const items = screen.getByRole("dialog").querySelectorAll(".wb-types li");
   expect(items).toHaveLength(9);
   expect(screen.getByText(line)).toBeInTheDocument();
 });

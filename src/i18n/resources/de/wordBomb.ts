@@ -23,8 +23,6 @@ export const wordBombTexts = {
       lastKind: "Mindestens ein Aufgabentyp muss gewählt bleiben.",
       close: "Schließen",
       kindsInfoLabel: "Info zu den Aufgabentypen",
-      kindsInfo:
-        "Kategorie: Nenne etwas aus der Gruppe. „Tiere“ → Elefant, Katze, Igel\nBeginnt mit: Das Wort fängt so an. „BE“ → Besen, Berg, Becher\nEndet mit: Das Wort hört so auf. „EN“ → Garten, Regen, Kuchen\nEnthält: Die Buchstaben stehen irgendwo im Wort. „CH“ → Dach, Milch, Buch\nReim: Das Wort reimt sich. Auf „Haus“ → Maus, Laus, raus\nGegenteil: Nenne das Gegenteil. Von „laut“ → leise, still\nZwei Anfänge: Das Wort beginnt mit einem der beiden Buchstaben. „M oder S“ → Mond, Sonne, Mantel\nDoppelt: Zwei gleiche Buchstaben stehen direkt hintereinander. → Sonne, Mutter, Kaffee\nGemeinsam: Das Wort passt zur Beschreibung. „Etwas, das man öffnen kann“ → Tür, Flasche, Fenster",
     },
     kinds: {
       category: "Kategorie",
@@ -67,15 +65,61 @@ export const wordBombTexts = {
       samePlayers: "Gleiche Spieler",
       newGame: "Neues Spiel",
     },
+    kindRules: {
+      category: {
+        text: "Nenne etwas aus der Gruppe.",
+        words: "Elefant, Katze, Igel",
+      },
+      startsWith: {
+        text: "Das Wort fängt so an.",
+        words: "Besen, Berg, Becher",
+      },
+      endsWith: {
+        text: "Das Wort hört so auf.",
+        words: "Garten, Regen, Kuchen",
+      },
+      contains: {
+        text: "Die Buchstaben stehen irgendwo im Wort.",
+        words: "Dach, Milch, Buch",
+      },
+      rhymesWith: {
+        text: "Das Wort reimt sich.",
+        words: "Maus, Laus, raus",
+      },
+      oppositeOf: {
+        text: "Nenne das Gegenteil.",
+        words: "leise, still",
+      },
+      startsWithEither: {
+        text: "Das Wort beginnt mit einem der beiden Buchstaben.",
+        words: "Mond, Sonne, Mantel",
+      },
+      doubleLetters: {
+        text: "Im Wort stehen zwei gleiche Buchstaben direkt hintereinander.",
+        words: "Sonne, Mutter, Kaffee",
+      },
+      commonTrait: {
+        text: "Das Wort passt zur Beschreibung, zum Beispiel etwas, das man öffnen kann.",
+        words: "Tür, Flasche, Fenster",
+      },
+    },
     rules: {
       title: "Spielregeln",
+      tabGame: "Spiel",
+      tabKinds: "Aufgaben",
       goalTitle: "Ziel",
       goal: "Wer die Bombe in der Hand hat, wenn sie platzt, scheidet aus. Die letzte Person gewinnt.",
-      turnTitle: "Ablauf",
-      turn: "Zu jeder Runde gibt es eine Aufgabe, zum Beispiel „Beginnt mit BE“. Wer dran ist, nennt ein passendes Wort und tippt auf „Weiter“. Kein Wort darf in einer Runde zweimal vorkommen. Wie lange die Bombe brennt, weiß niemand.",
+      setupTitle: "Vorbereitung",
+      setup:
+        "2 bis 20 Personen sitzen im Kreis. Tragt die Namen in der Sitzreihenfolge ein und wählt in den Einstellungen die Kartensprache und die Aufgabentypen.",
+      turnTitle: "Eine Runde",
+      turn: "Zu jeder Runde gibt es eine Aufgabe. Wer dran ist, nennt ein passendes Wort, tippt auf „Weiter“ und gibt das Handy an die nächste Person. Kein Wort darf in einer Runde zweimal vorkommen. Wie lange die Bombe brennt, weiß niemand.",
       mistakeTitle: "Fehler",
       mistake:
-        "Die Gruppe achtet selbst auf falsche und doppelte Wörter. Mit „Zurück“ nimmt sie die letzte Übergabe zurück. Platzt die Bombe, kann sie das Wort der Person davor noch beanstanden.",
+        "Die Gruppe achtet selbst auf falsche und doppelte Wörter. Mit „Zurück“ nimmt sie die letzte Übergabe zurück.",
+      explosionTitle: "Explosion",
+      explosion:
+        "Wer dran ist, scheidet aus. War das Wort der Person davor ungültig, kann die Gruppe es noch beanstanden, dann scheidet diese Person aus. Danach beginnt eine neue Runde.",
     },
   },
 };

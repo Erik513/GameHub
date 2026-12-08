@@ -22,8 +22,6 @@ export const wordBombTexts = {
       lastKind: "At least one task type stays selected.",
       close: "Close",
       kindsInfoLabel: "Info about the task types",
-      kindsInfo:
-        "Category: name something from the group. “Animals” → elephant, cat, hedgehog\nStarts with: the word begins like this. “BE” → bear, bell, bench\nEnds with: the word ends like this. “ER” → water, tiger, summer\nContains: the letters appear anywhere in the word. “CH” → peach, chair, teacher\nRhyme: the word rhymes. With “house” → mouse, blouse\nOpposite: name the opposite. Of “loud” → quiet, silent\nTwo starts: the word begins with one of the two letters. “M or S” → moon, sun, map\nDouble: two identical letters stand side by side. → apple, butter, coffee\nIn common: the word fits the description. “Something you can open” → door, bottle, window",
     },
     kinds: {
       category: "Category",
@@ -66,15 +64,61 @@ export const wordBombTexts = {
       samePlayers: "Same players",
       newGame: "New game",
     },
+    kindRules: {
+      category: {
+        text: "Name something from the group.",
+        words: "elephant, cat, hedgehog",
+      },
+      startsWith: {
+        text: "The word begins like this.",
+        words: "bear, bell, bench",
+      },
+      endsWith: {
+        text: "The word ends like this.",
+        words: "water, tiger, summer",
+      },
+      contains: {
+        text: "The letters appear anywhere in the word.",
+        words: "peach, chair, teacher",
+      },
+      rhymesWith: {
+        text: "The word rhymes.",
+        words: "mouse, blouse",
+      },
+      oppositeOf: {
+        text: "Name the opposite.",
+        words: "quiet, silent",
+      },
+      startsWithEither: {
+        text: "The word begins with one of the two letters.",
+        words: "moon, sun, map",
+      },
+      doubleLetters: {
+        text: "The word has two identical letters side by side.",
+        words: "apple, butter, coffee",
+      },
+      commonTrait: {
+        text: "The word fits the description, for example something you can open.",
+        words: "door, bottle, window",
+      },
+    },
     rules: {
       title: "Rules",
+      tabGame: "Game",
+      tabKinds: "Tasks",
       goalTitle: "Goal",
       goal: "Whoever holds the bomb when it explodes is out. The last person wins.",
-      turnTitle: "Turns",
-      turn: "Every round has a task, for example “Starts with BE”. On your turn you name a fitting word and tap “Next”. No word may be used twice in a round. Nobody knows how long the bomb burns.",
+      setupTitle: "Preparation",
+      setup:
+        "2 to 20 people sit in a circle. Enter the names in seating order and choose the card language and the task types in the settings.",
+      turnTitle: "A round",
+      turn: "Every round has a task. On your turn you name a fitting word, tap “Next” and hand the phone to the next person. No word may be used twice in a round. Nobody knows how long the bomb burns.",
       mistakeTitle: "Mistakes",
       mistake:
-        "The group watches out for wrong and repeated words. “Back” takes the last hand-over back. When the bomb explodes, the word of the person before can still be challenged.",
+        "The group watches out for wrong and repeated words. “Back” takes the last hand-over back.",
+      explosionTitle: "Explosion",
+      explosion:
+        "The person whose turn it is is out. If the word of the person before was invalid, the group can still challenge it, then that person is out. After that a new round begins.",
     },
   },
 };

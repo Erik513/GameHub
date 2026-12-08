@@ -65,3 +65,59 @@
 .wb-symbol--boom {
   font-size: 4.5rem;
 }
+
+/* The task types in the rules and in their info window: one below the other with a line in between. */
+.wb-types {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wb-types li {
+  padding: var(--space-3) 0;
+  line-height: 1.45;
+}
+
+.wb-types li:first-child {
+  padding-top: 0;
+}
+
+.wb-types li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.wb-types h3,
+.wb-types p {
+  margin: 0;
+}
+
+.wb-types h3 {
+  font-size: 1rem;
+}
+
+.wb-types p {
+  color: var(--color-ink-muted);
+}
+
+.wb-types .wb-types__example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  color: var(--color-ink);
+}
+
+.wb-types__task,
+.wb-types__word {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.wb-types__task {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+  font-weight: var(--weight-bold);
+}

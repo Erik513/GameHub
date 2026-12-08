@@ -8,6 +8,7 @@ import {
 import type { SupportedLanguage } from "../../i18n";
 import { Toast, useNotice } from "../components";
 import { ChoiceGroup, HeadingLegend, SetupScreen, SetupSection } from "../game-kit";
+import { WordBombKindList } from "./WordBombRules";
 
 interface WordBombConfigurationProps {
   readonly settings: WordBombSettings;
@@ -65,7 +66,7 @@ export function WordBombConfiguration({
             info={{
               closeLabel: t("wordBombGame.settings.close"),
               label: t("wordBombGame.settings.kindsInfoLabel"),
-              text: t("wordBombGame.settings.kindsInfo"),
+              text: <WordBombKindList />,
               title: t("wordBombGame.settings.kinds"),
             }}
             legend={t("wordBombGame.settings.kinds")}

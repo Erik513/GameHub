@@ -8,10 +8,11 @@ import {
 import { Button } from "../components";
 import { useGameRulesButton, useGameScreen, type GameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
-import { ActionRow, RulesDialog, RulesSection, ScoreScreen, usePersistentState } from "../game-kit";
+import { ActionRow, ScoreScreen, usePersistentState } from "../game-kit";
 import { WordBombConfiguration } from "./WordBombConfiguration";
 import { WordBombLineup } from "./WordBombLineup";
 import { WordBombRound } from "./WordBombRound";
+import { WordBombRules } from "./WordBombRules";
 import { parseKinds } from "./wordBombSettings";
 
 /**
@@ -121,27 +122,4 @@ function RunningWordBomb({
     );
   }
   return <WordBombRound dispatch={(action) => void game.dispatch(action)} view={view} />;
-}
-
-function WordBombRules({
-  open,
-  onClose,
-}: {
-  readonly open: boolean;
-  readonly onClose: () => void;
-}) {
-  const { t } = useTranslation();
-  return (
-    <RulesDialog onClose={onClose} open={open} title={t("wordBombGame.rules.title")}>
-      <RulesSection title={t("wordBombGame.rules.goalTitle")}>
-        <p>{t("wordBombGame.rules.goal")}</p>
-      </RulesSection>
-      <RulesSection title={t("wordBombGame.rules.turnTitle")}>
-        <p>{t("wordBombGame.rules.turn")}</p>
-      </RulesSection>
-      <RulesSection title={t("wordBombGame.rules.mistakeTitle")}>
-        <p>{t("wordBombGame.rules.mistake")}</p>
-      </RulesSection>
-    </RulesDialog>
-  );
 }
