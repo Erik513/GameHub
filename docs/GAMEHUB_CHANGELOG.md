@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Werwolf-Abnahme)
+
+### We-01-05: Werwolf abgenommen (Auftraggeber)
+
+- Am Handy getestet und in Ordnung befunden. Offen bleiben der Liveticker (Kreisübersicht, We-01-44) und später der Spielverlauf (We-01-45); „Zeigen ohne Hände“ und der verdeckte Dorftrottel bleiben vorerst, wie sie sind.
+
 ## 2026-12-01 (Werwolf)
 
 ### We-01-254: Legende bleibt offen (Claude)

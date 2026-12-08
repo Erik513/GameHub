@@ -237,7 +237,7 @@
     "id": "gamehub",
     "name": "GameHub",
     "stage": "first_release_accepted",
-    "updatedAt": "2026-11-28T18:12:17.116Z",
+    "updatedAt": "2026-12-08T01:29:47.323Z",
     "statusValues": [
       "planned",
       "in_progress",
@@ -246,9 +246,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 473,
-      "totalTasks": 530,
-      "percent": 89.2
+      "completedTasks": 479,
+      "totalTasks": 533,
+      "percent": 89.9
     }
   },
   "environment": {
@@ -1346,7 +1346,7 @@
       "id": "Wb-01",
       "name": "Wortbombe",
       "area": "word-bomb",
-      "status": "planned",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "Wb-01-01",
@@ -1356,7 +1356,9 @@
         {
           "id": "Wb-01-02",
           "title": "Zweisprachige Aufgaben und Kartenziehung",
-          "status": "planned"
+          "status": "done",
+          "document": "GAMEHUB_WORTBOMBE.md",
+          "validation": "175 Karten je Sprache, alle neun Aufgabentypen. Eindeutige IDs und Texte, getrennte Sprachen und Ziehung ohne Wiederholung im Stapel geprüft. 16 Tests bestanden. Typ-, Lint-, Format- und Schichtprüfung bestanden."
         },
         {
           "id": "Wb-01-03",
@@ -1392,6 +1394,13 @@
           "id": "Wb-01-32",
           "title": "Ergebnisansicht für Wortbombe",
           "status": "planned"
+        },
+        {
+          "id": "Wb-01-33",
+          "title": "Wortbombe-Spiellogik für die Oberfläche anbinden",
+          "status": "done",
+          "document": "GAMEHUB_WORTBOMBE.md",
+          "validation": "20 gezielte und 680 Tests im Gesamtlauf bestanden. Vollständige Partie über die Schnittstelle, Timer, Browser-Rückkehr, Einspruch und Ergebnis geprüft. Abdeckungsschwellen, Typ-, Lint-, Format-, Schichtprüfung und Produktionsbuild bestanden. Gemeinsame Zufallsauswahl mit Tabu ergänzt. 28 gezielte Tests für beide Spiele bestanden."
         }
       ]
     },
@@ -1399,7 +1408,7 @@
       "id": "Im-01",
       "name": "Imposter",
       "area": "imposter",
-      "status": "planned",
+      "status": "in_progress",
       "tasks": [
         {
           "id": "Im-01-01",
@@ -1414,7 +1423,9 @@
         {
           "id": "Im-01-04",
           "title": "Zweisprachige Begriffe und optionales Hilfswort",
-          "status": "planned"
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "120 deutsche und 120 englische Begriffspaare. Eindeutige Geheimwörter pro Sprache, separate Hilfswörter und Ausgabe je Rolle geprüft."
         },
         {
           "id": "Im-01-05",
@@ -1465,6 +1476,20 @@
           "id": "Im-01-31",
           "title": "Ergebnisansicht für Imposter",
           "status": "planned"
+        },
+        {
+          "id": "Im-01-32",
+          "title": "Imposter-Spiellogik für die Oberfläche anbinden",
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "17 gezielte und 677 Tests im Gesamtlauf bestanden. Rollenverdeck und Hintergrund, Geheimstimmen, Stichwahl, Rateversuch und Auflösung geprüft. Abdeckungsschwellen, Typ-, Lint-, Format-, Schichtprüfung und Produktionsbuild bestanden."
+        },
+        {
+          "id": "Im-01-33",
+          "title": "Eigene Imposter-Karten speichern und im Spiel ziehen",
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "Anlegen, Bearbeiten, Entfernen, Duplikatschutz und Deckwahl geprüft. 30 gezielte Tests und 680 Tests mit Abdeckung im Gesamtlauf bestanden. Karteneditor und UI-Anbindung stehen aus."
         }
       ]
     },
@@ -1493,7 +1518,8 @@
         {
           "id": "We-01-05",
           "title": "Spielmenü, Übersetzungen und mobile Abnahme",
-          "status": "planned"
+          "status": "done",
+          "validation": "Abnahme durch den Auftraggeber am 2026-12-08: viel am Handy getestet, bis dahin alles in Ordnung (Spielmenü, Übersetzungen, mobile Ansicht). Letzter Stand auf main: d4f2194."
         },
         {
           "id": "We-01-06",
@@ -1614,7 +1640,7 @@
         },
         {
           "id": "We-01-44",
-          "title": "Erweiterte private Live-Kreisübersicht mit Detailfeld und Legende umsetzen",
+          "title": "Erweiterte private Live-Kreisübersicht mit Detailfeld und Legende umsetzen (das ist der Liveticker)",
           "status": "planned"
         },
         {
@@ -3591,6 +3617,26 @@
   ],
   "recentChanges": [
     {
+      "date": "2026-12-08",
+      "summary": "Imposter: Eigene Karten lassen sich lokal verwalten und sprachbezogen mit oder ohne Standardkarten spielen. Karteneditor und UI-Anbindung bleiben offen."
+    },
+    {
+      "date": "2026-12-08",
+      "summary": "Imposter: 240 zweisprachige Begriffspaare und vollständige Spielschnittstelle für Rollenverdeck, Abstimmungen, Stichwahl, Rateversuch und Ergebnis umgesetzt. Oberflächenanbindung und mobile Abnahme sind offen."
+    },
+    {
+      "date": "2026-12-08",
+      "summary": "Wortbombe und Tabu nutzen dieselbe geprüfte Zufallsauswahl. Wortbombe verwendet auch die gemeinsamen Namens- und Sprachtypen. Hinweise zu Spielerliste, Karten und Timer stehen in der Übergabe."
+    },
+    {
+      "date": "2026-12-07",
+      "summary": "Wortbombe: Spiellogik mit Einrichtung, Kartenziehung, Timer, Rückkehr aus dem Hintergrund, Einspruch und Ergebnis über eine UI-Schnittstelle nutzbar. Oberflächenanbindung und mobile Abnahme sind offen."
+    },
+    {
+      "date": "2026-12-07",
+      "summary": "Wortbombe: 350 eigene Karten in Deutsch und Englisch für alle neun Aufgabentypen erstellt. Stapelauswahl und Wiederholung nach vollständigem Durchlauf sind getestet."
+    },
+    {
       "date": "2026-11-28",
       "summary": "LAN-Verbindungsprototyp umgesetzt. Direkte Kopplung, Nachrichtenaustausch und erneute Kopplung in zwei Browserkontexten auf einem Rechner geprüft. Abnahme auf zwei Handys im WLAN und per Hotspot offen."
     },
@@ -4532,7 +4578,7 @@
     "open": "UI-Anbindung und Spielstart laut We-01-49 bleiben bei Claude. Fünf bestehende UI-Typfehler aus VariableRoles und WerewolfGame-Tests beheben; Fundstellen in der Nacht-Aufgabe und technischen Übergabe. Keine UI in We-03-68 geändert.",
     "document": "GAMEHUB_WERWOLF_VARIABLE_API.md"
   },
-  "updatedAt": "2026-12-01T11:35:36.143Z"
+  "updatedAt": "2026-12-08T12:57:27.350Z"
 };
       const REFRESH_INTERVAL_MS = 20_000;
       const labels = { done: "Erledigt", planned: "Geplant", in_progress: "In Arbeit", blocked: "Blockiert" };
