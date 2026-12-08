@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Zurück zu den Hinweisen)
+
+### Im-01: Versehentliche Abstimmung (Auftraggeber)
+
+- Vor der ersten Stimme führt „Zurück“ wieder in die Hinweisrunde.
+
 ## 2026-12-08 (Imposter, Abstimmung)
 
 ### Im-01: Zurück bei der geheimen Abstimmung (Auftraggeber)
