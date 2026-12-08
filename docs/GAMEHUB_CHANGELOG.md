@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-08 (Imposter, Karten)
+
+### Im-01: Karten wie bei Werwolf (Auftraggeber)
+
+- Große Rollenkarte mit Name und Zähler, darunter „Zurück“ und „Weiter“ als gemeinsamer Baustein (auch Werwolf).
+
 ## 2026-12-08 (Imposter, Hilfswort)
 
 ### Im-01: Hilfswort kleiner (Auftraggeber)
