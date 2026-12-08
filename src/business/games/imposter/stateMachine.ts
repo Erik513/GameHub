@@ -49,6 +49,7 @@ export type ImposterEvent =
       readonly voter: string;
       readonly candidate: string;
     }
+  | { readonly type: "ballotBack"; readonly kind: VoteKind; readonly voter: string }
   | { readonly type: "guess"; readonly correct: boolean };
 
 export function createImposter(
@@ -186,6 +187,16 @@ export function transitionImposter(state: ImposterState, event: ImposterEvent): 
       totals.filter((entry) => entry.votes === highest).map((entry) => entry.candidate),
       totals,
     );
+  }
+  // The person before votes again; their vote is taken back and stays secret.
+  if (
+    state.status === "vote" &&
+    event.type === "ballotBack" &&
+    event.kind === state.kind &&
+    state.votes.length > 0 &&
+    state.players[state.votes.length] === event.voter
+  ) {
+    return { ...state, votes: state.votes.slice(0, -1) };
   }
   if (state.status === "guess" && event.type === "guess") {
     return { ...state, status: "finished", winner: event.correct ? "imposter" : "group" };

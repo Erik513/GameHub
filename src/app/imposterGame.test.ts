@@ -198,3 +198,22 @@ it("goes back to the card before, covered, and lets a player who has looked go o
   expect(game.getSnapshot()).toMatchObject({ player: "B", reveal: null, canGoBack: true });
   game.dispose();
 });
+
+it("takes the vote of the person before back, so they can vote again", () => {
+  const game = createImposterGame(
+    "A,B,C",
+    { ...defaultImposterSettings("en"), mode: "secret" },
+    () => 0.9,
+  )!;
+  for (const player of ["A", "B", "C"]) {
+    game.dispatch({ type: "revealRole", player });
+    game.dispatch({ type: "roleSeen", player });
+  }
+  game.dispatch({ type: "vote", round: 1 });
+  expect(game.dispatch({ type: "ballotBack", kind: "early", voter: "A" })).toBe(false);
+  game.dispatch({ type: "ballot", kind: "early", voter: "A", candidate: "B" });
+  expect(game.getSnapshot()).toMatchObject({ voter: "B", canGoBack: true });
+  expect(game.dispatch({ type: "ballotBack", kind: "early", voter: "B" })).toBe(true);
+  expect(game.getSnapshot()).toMatchObject({ voter: "A", canGoBack: false });
+  game.dispose();
+});

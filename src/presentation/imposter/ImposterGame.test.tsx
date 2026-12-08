@@ -97,6 +97,11 @@ it("collects secret votes and shows them at the end", async () => {
   const imposter = deal("en");
   const other = names.find((name) => name !== imposter)!;
   press("Vote");
+  // Back asks the person before again, without showing what they chose.
+  expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
+  pick(names[1]!);
+  press("Cast vote");
+  press("Back");
   for (const voter of names) {
     // Nobody can vote for themselves, and nobody sees the choice of the one before.
     expect(screen.queryByRole("checkbox", { name: voter })).toBeNull();

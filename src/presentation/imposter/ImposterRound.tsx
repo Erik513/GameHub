@@ -235,9 +235,25 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
         </div>
       </div>
       <StartBar>
-        <Button disabled={chosen.length === 0} onClick={confirm} variant="success">
-          {t(secret ? "imposterGame.vote.cast" : "imposterGame.vote.confirm")}
-        </Button>
+        {secret ? (
+          <StepNav
+            back={{
+              disabled: !view.canGoBack,
+              label: t("imposterGame.roles.back"),
+              onClick: () => dispatch({ type: "ballotBack", kind, voter }),
+            }}
+            next={{
+              disabled: chosen.length === 0,
+              label: t("imposterGame.vote.cast"),
+              onClick: confirm,
+              ready: chosen.length > 0,
+            }}
+          />
+        ) : (
+          <Button disabled={chosen.length === 0} onClick={confirm} variant="success">
+            {t("imposterGame.vote.confirm")}
+          </Button>
+        )}
       </StartBar>
     </Screen>
   );

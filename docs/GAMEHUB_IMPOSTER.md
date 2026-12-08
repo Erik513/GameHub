@@ -102,3 +102,7 @@ Wunsch des Auftraggebers: In src/app/imposterGame.ts ist „Weiter“ möglich, 
 
 - Logik: neues Ereignis roleBack (stateMachine) geht während des Kartenansehens zur vorherigen Person. app/imposterGame.ts merkt sich, wer seine Karte gesehen hat (diese Personen können direkt weiter), und liefert canGoBack.
 - Oberfläche: große Karte ohne TurnBox, darunter der neue Baustein game-kit/StepNav (auch Werwolf, Verhalten dort gleich).
+
+## Zurück bei der geheimen Abstimmung (Claude, 08.12.2026, Branch game/imposter-ui)
+
+Neues Ereignis ballotBack: nimmt die letzte Stimme zurück, die vorherige Person stimmt neu ab (ihre Wahl wird nicht angezeigt). Die Ansicht liefert canGoBack. Nach der letzten Stimme gibt es kein Zurück.

@@ -64,6 +64,7 @@ export type ImposterView = {
       readonly kind: Extract<ImposterState, { status: "vote" }>["kind"];
       readonly candidates: readonly string[];
       readonly voter: string | null;
+      readonly canGoBack: boolean;
     }
   | { readonly status: "guess"; readonly imposter: string }
   | {
@@ -116,6 +117,7 @@ function viewOf(
         kind: state.kind,
         candidates: state.candidates.filter((candidate) => candidate !== voter),
         voter,
+        canGoBack: state.votes.length > 0,
       };
     }
     case "guess":
