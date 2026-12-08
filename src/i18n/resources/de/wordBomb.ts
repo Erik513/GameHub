@@ -39,7 +39,7 @@ export const wordBombTexts = {
       category: "Tiere",
       startsWith: "BE…",
       endsWith: "…EN",
-      contains: "…CH…",
+      contains: "CH",
       rhymesWith: "auf Haus",
       oppositeOf: "von laut",
       startsWithEither: "M oder S",

@@ -38,7 +38,7 @@ export const wordBombTexts = {
       category: "animals",
       startsWith: "BE…",
       endsWith: "…ER",
-      contains: "…CH…",
+      contains: "CH",
       rhymesWith: "with house",
       oppositeOf: "of loud",
       startsWithEither: "M or S",
