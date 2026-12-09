@@ -158,7 +158,7 @@ export function ImposterCards({
               }
             >
               {shown === "standard" ? (
-                <ul className="im-cards">
+                <ul className="im-cards im-cards--two">
                   {standardCards.map((card) => (
                     <li key={card.word}>
                       <div className="im-card-row">

@@ -209,6 +209,16 @@
   border-top: 0;
 }
 
+/* The built-in cards are short: two columns fit on every screen. */
+.im-cards--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+}
+
+.im-cards--two > li:nth-child(2) {
+  border-top: 0;
+}
+
 .im-card-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
