@@ -15,8 +15,8 @@ import type { GameScreenProps } from "../gameModule";
 import { usePersistentState } from "../game-kit";
 import { ImposterCards } from "./ImposterCards";
 import { ImposterConfiguration } from "./ImposterConfiguration";
-import { ImposterGiver } from "./ImposterGiver";
-import { imposterGiverMinimum } from "./imposterSettings";
+import { ImposterGiver, type GiverDraft } from "./ImposterGiver";
+import { emptyGiverDraft, imposterGiverMinimum } from "./imposterSettings";
 import { ImposterLineup } from "./ImposterLineup";
 import { ImposterRound } from "./ImposterRound";
 import { ImposterRules } from "./ImposterRules";
@@ -56,6 +56,11 @@ export function ImposterGame({
   const giverMode = mode === "giver" && players.length >= imposterGiverMinimum;
   const settings: ImposterSettings = { cardSource, language: cardLanguage, hint, mode };
   const [giving, setGiving] = useState(false);
+  const [giverDraft, setGiverDraft] = useState<GiverDraft>(emptyGiverDraft);
+  // The game was started from the word giver step, so "Back" from the first card leads back to it.
+  const [fromGiver, setFromGiver] = useState(false);
+  // After "Back" from the cards the word is covered: the first player holds the device and must not read it.
+  const [giverCensored, setGiverCensored] = useState(false);
   const own = useImposterCards(repository);
   const [managing, setManaging] = useState(false);
   useGameBack(managing, () => setManaging(false));
@@ -88,16 +93,42 @@ export function ImposterGame({
           onUpdate={own.update}
         />
       ) : game ? (
-        <RunningImposter game={game} onLeave={() => setGame(null)} />
+        <RunningImposter
+          game={game}
+          onBackToStart={
+            fromGiver
+              ? () => {
+                  setGame(null);
+                  setGiverCensored(true);
+                  setGiving(true);
+                }
+              : undefined
+          }
+          onLeave={() => {
+            setGame(null);
+            setFromGiver(false);
+            setGiverCensored(false);
+            setGiverDraft(emptyGiverDraft);
+          }}
+        />
       ) : giving ? (
         <GiverScreen
+          censored={giverCensored}
+          draft={giverDraft}
           hint={hint}
-          onBack={() => setGiving(false)}
+          onBack={() => {
+            setGiving(false);
+            setGiverCensored(false);
+            setGiverDraft(emptyGiverDraft);
+          }}
+          onDraftChange={setGiverDraft}
           onStart={(giver, word, clue) => {
             const others = players.filter((player) => player !== giver).join("\n");
             const next = createImposterGame(others, settings, Math.random, [], { word, clue });
             if (!next) return false;
             setGame(next);
+            setFromGiver(true);
+            setGiverCensored(false);
             setGiving(false);
             return true;
           }}
@@ -150,9 +181,11 @@ function SettingsScreen(props: Parameters<typeof ImposterConfiguration>[0]) {
 
 function RunningImposter({
   game,
+  onBackToStart,
   onLeave,
 }: {
   readonly game: Controller;
+  readonly onBackToStart: (() => void) | undefined;
   readonly onLeave: () => void;
 }) {
   const { t } = useTranslation();
@@ -163,6 +196,7 @@ function RunningImposter({
   return (
     <ImposterRound
       dispatch={(action) => void game.dispatch(action)}
+      onBackToStart={onBackToStart}
       onLeave={onLeave}
       view={view}
     />

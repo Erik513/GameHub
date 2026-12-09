@@ -20,15 +20,20 @@ type ViewOf<S> = Extract<ImposterView, { status: S }>;
 export function ImposterRound({
   view,
   dispatch,
+  onBackToStart,
   onLeave,
 }: {
   readonly view: ImposterView;
   readonly dispatch: Dispatch;
+  /** Where "Back" leads from the first card, when there is a step before the cards (the word giver). */
+  readonly onBackToStart?: (() => void) | undefined;
   readonly onLeave: () => void;
 }) {
   switch (view.status) {
     case "roles":
-      return <Roles dispatch={dispatch} key={view.player} view={view} />;
+      return (
+        <Roles dispatch={dispatch} key={view.player} onBackToStart={onBackToStart} view={view} />
+      );
     case "hints":
       return <Hints dispatch={dispatch} key={view.round} view={view} />;
     case "vote":
@@ -58,9 +63,11 @@ function Screen({ label, children }: { readonly label: string; readonly children
 function Roles({
   view,
   dispatch,
+  onBackToStart,
 }: {
   readonly view: ViewOf<"roles">;
   readonly dispatch: Dispatch;
+  readonly onBackToStart: (() => void) | undefined;
 }) {
   const { t } = useTranslation();
   const { player, reveal } = view;
@@ -119,9 +126,10 @@ function Roles({
       <StartBar>
         <StepNav
           back={{
-            disabled: !view.canGoBack,
+            disabled: !view.canGoBack && !onBackToStart,
             label: t("imposterGame.roles.back"),
-            onClick: () => dispatch({ type: "roleBack", player }),
+            onClick: () =>
+              view.canGoBack ? dispatch({ type: "roleBack", player }) : onBackToStart?.(),
           }}
           next={{
             disabled: !view.canContinue,

@@ -1,9 +1,20 @@
-import { useState, type FormEvent } from "react";
+import { type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { TextField, Toast, useNotice } from "../components";
 import { ChoiceTile, SetupScreen, SetupSection } from "../game-kit";
 
+/** What was typed or chosen in the step; the game keeps it while the cards are looked at, so "Back" finds it again. */
+export interface GiverDraft {
+  readonly giver: string;
+  readonly word: string;
+  readonly clue: string;
+}
+
 interface ImposterGiverProps {
+  /** The word and the clue show as dots, so the first player cannot read them after going back. */
+  readonly censored?: boolean;
+  readonly draft: GiverDraft;
+  readonly onDraftChange: (draft: GiverDraft) => void;
   /** Everyone who is in the line-up; the word giver is one of them. */
   readonly players: readonly string[];
   /** Whether the imposter gets a clue word, so the word giver has to think of one. */
@@ -16,11 +27,19 @@ interface ImposterGiverProps {
  * The extra mode "word giver": the group picks one person who sits out this round and thinks up the word (and the clue
  * word) for the others. Nothing is stored.
  */
-export function ImposterGiver({ players, hint, onStart }: ImposterGiverProps) {
+export function ImposterGiver({
+  censored = false,
+  draft,
+  onDraftChange,
+  players,
+  hint,
+  onStart,
+}: ImposterGiverProps) {
   const { t, i18n } = useTranslation();
-  const [giver, setGiver] = useState("");
-  const [word, setWord] = useState("");
-  const [clue, setClue] = useState("");
+  const { giver, word, clue } = draft;
+  const setGiver = (value: string) => onDraftChange({ ...draft, giver: value });
+  const setWord = (value: string) => onDraftChange({ ...draft, word: value });
+  const setClue = (value: string) => onDraftChange({ ...draft, clue: value });
   const [notice, notify] = useNotice<string>();
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -44,6 +63,7 @@ export function ImposterGiver({ players, hint, onStart }: ImposterGiverProps) {
       }
       onSubmit={submit}
       startLabel={t("imposterGame.roles.next")}
+      startReady={giver !== "" && word.trim() !== "" && (!hint || clue.trim() !== "")}
     >
       <SetupSection title={t("imposterGame.giver.title")}>
         <fieldset className="kit-choice-group">
@@ -68,6 +88,7 @@ export function ImposterGiver({ players, hint, onStart }: ImposterGiverProps) {
           autoComplete="off"
           label={t("imposterGame.cards.word")}
           onChange={(event) => setWord(event.target.value)}
+          type={censored ? "password" : "text"}
           value={word}
         />
         {hint && (
@@ -75,6 +96,7 @@ export function ImposterGiver({ players, hint, onStart }: ImposterGiverProps) {
             autoComplete="off"
             label={t("imposterGame.cards.clue")}
             onChange={(event) => setClue(event.target.value)}
+            type={censored ? "password" : "text"}
             value={clue}
           />
         )}

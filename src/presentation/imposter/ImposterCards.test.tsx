@@ -436,3 +436,44 @@ it("lists the possible word givers alphabetically", async () => {
   const names = screen.getAllByRole("checkbox").map((box) => box.parentElement?.textContent);
   expect(names).toEqual(["Ada", "Ben", "Mia", "Zoe"]);
 });
+
+it("frames the next button of the word giver step once everything is filled in", async () => {
+  await renderGame("en", undefined, {
+    "imposter.players": "Lea\nBen\nKim\nMia",
+    "imposter.hint": true,
+    "imposter.mode": "giver",
+  });
+  press("Start game");
+  const next = () => screen.getByRole("button", { name: "Next" });
+  expect(next()).not.toHaveAttribute("data-next");
+  fireEvent.click(screen.getByRole("checkbox", { name: "Ben" }));
+  type("Word", "Lighthouse");
+  expect(next()).not.toHaveAttribute("data-next");
+  type("Clue word", "Sea");
+  expect(next()).toHaveAttribute("data-next");
+});
+
+it("goes back from the first card to the word giver step and keeps what was entered", async () => {
+  await renderGame("en", undefined, {
+    "imposter.players": "Lea\nBen\nKim\nMia",
+    "imposter.mode": "giver",
+  });
+  press("Start game");
+  fireEvent.click(screen.getByRole("checkbox", { name: "Ben" }));
+  type("Word", "Lighthouse");
+  press("Next");
+  expect(await screen.findByRole("region", { name: "Lea" })).toBeInTheDocument();
+  press("Back");
+  // The word is covered, so the player who goes back cannot read it.
+  expect(screen.getByLabelText("Word")).toHaveAttribute("type", "password");
+  expect(screen.getByLabelText("Word")).toHaveValue("Lighthouse");
+  expect(screen.getByRole("checkbox", { name: "Ben" })).toBeChecked();
+  press("Next");
+  expect(await screen.findByRole("region", { name: /Kim|Lea|Mia/ })).toBeInTheDocument();
+});
+
+it("has no way back from the first card in the normal game", async () => {
+  await renderGame("en", undefined);
+  press("Start game");
+  expect(await screen.findByRole("button", { name: "Back" })).toBeDisabled();
+});
