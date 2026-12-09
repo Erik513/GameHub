@@ -5,6 +5,7 @@
 ### Im-01: Kartenverwaltung wie bei Tabu (Auftraggeber)
 
 - „Karten verwalten“ steht jetzt oben in den Einstellungen, nicht mehr im Menü. Die Karten-Einstellung steht standardmäßig auf Standard.
+- Die mitgelieferten Karten stehen in zwei Spalten pro Reihe.
 - Kartenliste wie bei Tabu: Umschalter „Standard | Eigene“, kompakte Zeilen, Bearbeiten allein auf dem Bildschirm (Haken, Löschen, Abbrechen). Die mitgelieferten Karten sind nur lesbar.
 - Geprüft: 1969 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
 
