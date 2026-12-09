@@ -2,6 +2,7 @@ import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { gameHubI18n, type SupportedLanguage } from "../i18n";
 import type { PlayerGroupStore } from "../business/shared/playerGroups";
+import type { AppRefreshResult } from "../infrastructure/appUpdate";
 import type { InstallPrompt } from "../infrastructure/installPrompt";
 import type { PlayerRosterStore } from "../business/shared/playerRoster";
 import type { GameSettingsMemory } from "../business/shared/gameSettingsMemory";
@@ -24,6 +25,8 @@ interface AppRootProps {
   /** Offers to install the web page as an app (caught from the start of the page). */
   installPrompt?: InstallPrompt;
   languagePreferenceStore?: LanguagePreferenceStore;
+  /** Pulling down looks for a new version of the app and reloads it. */
+  refreshApp?: () => Promise<AppRefreshResult>;
   /** Keeps the saved players of all games. */
   playerRosterStore?: PlayerRosterStore;
   /** Keeps the groups of the saved players. */
@@ -48,6 +51,7 @@ export function AppRoot({
   languagePreferenceStore,
   playerGroupStore,
   playerRosterStore,
+  refreshApp,
   teamSetupMemory,
 }: AppRootProps) {
   const [cardLanguage, setCardLanguage] = useState(initialCardLanguage);
@@ -73,6 +77,7 @@ export function AppRoot({
                 cardLanguage={cardLanguage}
                 onCardLanguageChange={handleCardLanguageChange}
                 onLanguageChange={(language) => languagePreferenceStore?.write(language)}
+                {...(refreshApp ? { onRefresh: refreshApp } : {})}
               />
             </GameSettingsMemoryProvider>
           </TeamSetupMemoryProvider>

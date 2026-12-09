@@ -50,3 +50,8 @@ self.addEventListener("fetch", (event) => {
     })(),
   );
 });
+
+// The app asks a waiting version to take over right away (pull down to refresh).
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "skipWaiting") void self.skipWaiting();
+});

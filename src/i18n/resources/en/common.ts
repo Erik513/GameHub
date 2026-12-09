@@ -117,6 +117,12 @@ export const common = {
       description: "Swap cards and reach 31 points without sinking.",
     },
   },
+  pullRefresh: {
+    pull: "Pull to refresh",
+    release: "Let go to refresh",
+    loading: "Refreshing…",
+    offline: "No connection",
+  },
   gamePreview: {
     description:
       "This game is already part of GameHub and will become playable in a later development step.",

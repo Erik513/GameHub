@@ -10,6 +10,7 @@ import {
   createLocalStorageCardLanguagePreferenceStore,
   createLocalStorageLanguagePreferenceStore,
 } from "./infrastructure/localStorageLanguagePreferenceStore";
+import { createAppRefresh } from "./infrastructure/appUpdate";
 import { createInstallPrompt } from "./infrastructure/installPrompt";
 import { createLocalStoragePlayerGroupStore } from "./infrastructure/localStoragePlayerGroupStore";
 import { createLocalStoragePlayerRosterStore } from "./infrastructure/localStoragePlayerRosterStore";
@@ -47,6 +48,10 @@ const initialCardLanguage =
 const playerRosterStore = createLocalStoragePlayerRosterStore(window.localStorage);
 // The browser offers the installation once and early: it is caught here, before the first screen.
 const installPrompt = createInstallPrompt(window);
+const refreshApp = createAppRefresh({
+  serviceWorker: "serviceWorker" in navigator ? navigator.serviceWorker : undefined,
+  reload: () => window.location.reload(),
+});
 await gameHubI18n.changeLanguage(initialLanguage);
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
@@ -74,6 +79,7 @@ createRoot(rootElement).render(
       cardLanguagePreferenceStore={cardLanguagePreferenceStore}
       initialCardLanguage={initialCardLanguage}
       installPrompt={installPrompt}
+      refreshApp={refreshApp}
       languagePreferenceStore={languagePreferenceStore}
       playerGroupStore={createLocalStoragePlayerGroupStore(window.localStorage, playerRosterStore)}
       playerRosterStore={playerRosterStore}
