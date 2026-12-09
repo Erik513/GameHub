@@ -1596,7 +1596,9 @@ body:has(.kit-onepage) {
   font-size: var(--text-lg);
 }
 
-.kit-step-nav .button[data-next] {
+.kit-step-nav .button[data-next],
+.kit-action-row .button[data-next],
+.kit-start-bar > .button[data-next] {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }

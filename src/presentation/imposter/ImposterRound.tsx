@@ -164,13 +164,18 @@ function Hints({
       <StartBar>
         <ActionRow>
           <Button
+            data-next={view.canContinue ? undefined : true}
             onClick={() => dispatch({ type: "vote", round })}
             variant={view.canContinue ? "secondary" : "success"}
           >
             {t("imposterGame.hints.vote")}
           </Button>
           {view.canContinue && (
-            <Button onClick={() => dispatch({ type: "continue", round })} variant="success">
+            <Button
+              data-next
+              onClick={() => dispatch({ type: "continue", round })}
+              variant="success"
+            >
               {t("imposterGame.hints.next", { round: round + 1 })}
             </Button>
           )}
@@ -203,6 +208,7 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
           {(["table", "secret"] as const).map((option) => (
             <button
               className="im-mode"
+              data-next
               key={option}
               onClick={() => dispatch({ type: "voteMode", round, mode: option })}
               type="button"
@@ -280,10 +286,18 @@ function Guess({
       </div>
       <StartBar>
         <ActionRow>
-          <Button onClick={() => dispatch({ type: "guess", correct: false })} variant="secondary">
+          <Button
+            data-next
+            onClick={() => dispatch({ type: "guess", correct: false })}
+            variant="danger"
+          >
             {t("imposterGame.guess.wrong")}
           </Button>
-          <Button onClick={() => dispatch({ type: "guess", correct: true })} variant="success">
+          <Button
+            data-next
+            onClick={() => dispatch({ type: "guess", correct: true })}
+            variant="success"
+          >
             {t("imposterGame.guess.right")}
           </Button>
         </ActionRow>

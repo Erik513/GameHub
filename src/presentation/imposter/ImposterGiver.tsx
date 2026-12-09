@@ -43,7 +43,7 @@ export function ImposterGiver({ players, hint, onStart }: ImposterGiverProps) {
         )
       }
       onSubmit={submit}
-      startLabel={t("imposterGame.lineup.start")}
+      startLabel={t("imposterGame.roles.next")}
     >
       <SetupSection title={t("imposterGame.giver.title")}>
         <fieldset className="kit-choice-group">

@@ -374,6 +374,7 @@ it.each([
 ] as const)(
   "plays a round with a word giver who sits out (%s)",
   async (language, settings, mode, done, start, giver, word, clue) => {
+    const next = language === "de" ? "Weiter" : "Next";
     const data = await renderGame(language, undefined, {
       "imposter.players": "Lea\nBen\nKim\nMia",
       "imposter.hint": true,
@@ -383,18 +384,18 @@ it.each([
     expect(data.get("imposter.mode")).toBe("giver");
     press(done);
     press(start);
-    press(start);
+    press(next);
     await message(
       language === "en" ? "Choose who thinks up the word." : "Wähle, wer sich das Wort ausdenkt.",
     );
     fireEvent.click(screen.getByRole("checkbox", { name: giver }));
-    press(start);
+    press(next);
     await message(
       language === "en" ? /Enter a word and a clue word/ : /Gib ein Wort und ein Hilfswort ein/,
     );
     type(word, "Leuchtturm");
     type(clue, "Meer");
-    press(start);
+    press(next);
     expect(await screen.findByRole("region", { name: "Lea" })).toBeInTheDocument();
     expect(screen.queryByText("Ben")).toBeNull();
     press(/Tap: show|Tippen: Karte/);

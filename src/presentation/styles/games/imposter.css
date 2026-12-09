@@ -265,3 +265,12 @@
 .im-available[data-state="locked"] {
   border-color: var(--color-danger-fill);
 }
+
+/* The blue frame leads the player, like in Werewolf: it stands around everything that can be tapped next. With
+   several options every option has it; the card has it until it was looked at. */
+.im-mode[data-next],
+.im-box .kit-choice-grid--categories .kit-choice input:not(:checked) + span,
+.im-deal:not([data-seen]) .im-deal__face {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}

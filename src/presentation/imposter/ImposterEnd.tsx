@@ -19,7 +19,7 @@ export function ImposterEnd({
   return (
     <ScoreScreen
       actions={
-        <Button onClick={onLeave} variant="success">
+        <Button data-next onClick={onLeave} variant="success">
           {t("imposterGame.end.again")}
         </Button>
       }
