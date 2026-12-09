@@ -2,6 +2,12 @@
 
 ## 2026-12-09 (Imposter, Eigene Karten)
 
+### Im-01: Zusatzmodus Wortgeber (Auftraggeber)
+
+- Neue Einstellung „Modus“: Im Wortgeber-Modus (ab 4 Spielern) wählt die Gruppe eine Person, die aussetzt und sich Wort und Hilfswort selbst ausdenkt. Der Imposter wird unter den übrigen ausgelost; nichts wird gespeichert.
+- Der gemeinsame Auswahlbaustein kann einzelne Optionen sperren.
+- Geprüft: 1975 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
 ### Im-01: Kartenverwaltung wie bei Tabu (Auftraggeber)
 
 - „Karten verwalten“ steht jetzt oben in den Einstellungen, nicht mehr im Menü. Die Karten-Einstellung steht standardmäßig auf Standard.
