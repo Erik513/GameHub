@@ -2,6 +2,12 @@
 
 ## 2026-12-09 (Imposter, Eigene Karten)
 
+### Im-01: Imposter ist spielbar (Auftraggeber)
+
+- Imposter steht im Spielkatalog auf „spielbar“ und verliert das Etikett „In Entwicklung“. Die Spielauswahl sortiert alphabetisch: Imposter, Tabu, Werwolf, Wortbombe.
+- Tests und e2e-Tests, die das erste Spiel der Liste öffneten, wählen jetzt Tabu an zweiter Stelle. Das Etikett „In Entwicklung“ wird weiter mit einem Beispiel-Katalog getestet.
+- Geprüft: 1985 Tests, ESLint, TypeScript, Schichtprüfung grün; die e2e-Tests laufen nur in der CI und wurden lokal nicht ausgeführt.
+
 ### Im-01: Erste Version – Refactoring und Bausteine (Auftraggeber)
 
 - Neue Bausteine für alle Spiele: Dateidownload, Dateiimport (Knopf mit versteckter Dateiauswahl) und Spielerkacheln. Tabu und Imposter nutzen sie gemeinsam; das Verhalten bleibt gleich.
