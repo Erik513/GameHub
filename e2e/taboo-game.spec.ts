@@ -54,7 +54,7 @@ for (const labels of cases) {
         .check({ force: true });
       await page.getByRole("dialog").getByRole("button", { name: "Schließen" }).click();
     }
-    await page.getByRole("button", { name: labels.open, exact: true }).first().click();
+    await page.getByRole("button", { name: labels.open, exact: true }).nth(1).click();
     if (labels.language === "de") {
       // The German game ends in a tie; switch the tiebreak off to check the shared win.
       await openSettings(page, labels.settings);

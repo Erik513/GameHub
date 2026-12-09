@@ -188,7 +188,10 @@ for (const language of ["en", "de"] as const) {
       const problems: string[] = [];
       const check = async (screen: string) => problems.push(...(await audit(page, screen)));
       const press = (name: string, exact = true) =>
-        page.getByRole("button", { name, exact }).first().click();
+        page
+          .getByRole("button", { name, exact })
+          .nth(name === "Play" || name === "Spielen" ? 1 : 0)
+          .click();
 
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.clock.install();
@@ -292,7 +295,10 @@ for (const size of smallPhones)
       const check = async (screen: string) =>
         problems.push(...(await audit(page, `${language} ${screen}`)));
       const press = (name: string) =>
-        page.getByRole("button", { name, exact: true }).first().click();
+        page
+          .getByRole("button", { name, exact: true })
+          .nth(name === "Play" || name === "Spielen" ? 1 : 0)
+          .click();
 
       await press(t.open);
       await press(t.startGame);
@@ -350,7 +356,10 @@ for (const size of smallPhones)
       const check = async (screen: string) =>
         problems.push(...(await audit(page, `${language} ${screen}`)));
       const press = (name: string) =>
-        page.getByRole("button", { name, exact: true }).first().click();
+        page
+          .getByRole("button", { name, exact: true })
+          .nth(name === "Play" || name === "Spielen" ? 1 : 0)
+          .click();
 
       await press(t.open);
       await press(t.settingsTab);
@@ -402,7 +411,7 @@ for (const size of smallPhones)
           .check({ force: true });
         await page.getByRole("dialog").getByRole("button", { name: labels.de.close }).click();
       }
-      await page.getByRole("button", { name: t.open, exact: true }).first().click();
+      await page.getByRole("button", { name: t.open, exact: true }).nth(1).click();
       await page.getByRole("button", { name: t.settingsTab, exact: true }).click();
       await page.getByRole("tab", { name: t.categories, exact: true }).click();
       await page
@@ -448,7 +457,10 @@ for (const size of smallPhones)
       const check = async (screen: string) =>
         problems.push(...(await audit(page, `${language} ${screen}`)));
       const press = (name: string) =>
-        page.getByRole("button", { name, exact: true }).first().click();
+        page
+          .getByRole("button", { name, exact: true })
+          .nth(name === "Play" || name === "Spielen" ? 1 : 0)
+          .click();
 
       await press(t.open);
       await press(t.settingsTab);
@@ -510,7 +522,10 @@ for (const size of smallPhones)
       const check = async (screen: string) =>
         problems.push(...(await audit(page, `${language} ${screen}`)));
       const press = (name: string) =>
-        page.getByRole("button", { name, exact: true }).first().click();
+        page
+          .getByRole("button", { name, exact: true })
+          .nth(name === "Play" || name === "Spielen" ? 1 : 0)
+          .click();
 
       await press(t.open);
       await press(t.settingsTab);

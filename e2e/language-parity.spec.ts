@@ -98,7 +98,7 @@ async function visit(page: Page, language: "en" | "de"): Promise<Map<string, Siz
   await page.getByRole("button", { name: n.back }).click();
   await page.getByRole("button", { name: n.close, exact: true }).click();
 
-  await page.getByRole("button", { name: t.open, exact: true }).first().click();
+  await page.getByRole("button", { name: t.open, exact: true }).nth(1).click();
   await take("line-up");
   await openSettings(page, t.settingsTab);
   await take("settings");

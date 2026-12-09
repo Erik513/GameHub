@@ -30,7 +30,7 @@ export const gameCatalog = [
     id: "imposter",
     route: "/games/imposter",
     translationKey: "imposter",
-    availability: "preview",
+    availability: "available",
     accent: "coral",
   },
   {

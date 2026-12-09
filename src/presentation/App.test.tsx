@@ -74,7 +74,7 @@ describe("App", () => {
     expect(screen.getAllByRole("button", { name: "Play" })[3]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[4]).toBeDisabled();
 
-    await user.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    await user.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
 
     expect(screen.getByRole("heading", { name: "Taboo" })).toBeVisible();
     expect(window.location.hash).toBe("#/games/taboo");
@@ -96,7 +96,7 @@ describe("App", () => {
       </I18nextProvider>,
     );
 
-    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     // Main window of the game: settings and the way back to the hub are available.
     expect(screen.getByRole("button", { name: "Settings" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "End game" })).not.toBeInTheDocument();
@@ -142,7 +142,7 @@ describe("App", () => {
         />
       </I18nextProvider>,
     );
-    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
     // Between turns only the end-game action exists; there is nothing to pause.
     expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument();
@@ -219,7 +219,7 @@ describe("App", () => {
         />
       </I18nextProvider>,
     );
-    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     openGameSettings();
     // Only Easy is chosen at first; these cards need all difficulties.
     fireEvent.click(screen.getByRole("checkbox", { name: "Medium" }));
@@ -253,7 +253,7 @@ describe("App", () => {
         />
       </I18nextProvider>,
     );
-    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
     // Three short rounds for two teams: six turns that nobody scores in.
     for (let turn = 0; turn < 6; turn += 1) {
@@ -298,7 +298,7 @@ describe("App", () => {
         />
       </I18nextProvider>,
     );
-    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     openGameSettings();
     fireEvent.click(
       within(screen.getByRole("group", { name: "Game mode" })).getByRole("radio", { name: "Race" }),
@@ -338,7 +338,7 @@ describe("App", () => {
         />
       </I18nextProvider>,
     );
-    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     openGameSettings();
     for (const category of ["Everyday life", "Culture", "Nature"]) {
       fireEvent.click(screen.getByRole("checkbox", { name: category }));
@@ -377,7 +377,7 @@ describe("App", () => {
           />
         </I18nextProvider>,
       );
-      fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+      fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
       // The navigation that opened the game finishes first.
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 40));
@@ -580,7 +580,7 @@ describe("App", () => {
         <App cardLanguage="en" modules={[example]} onCardLanguageChange={vi.fn()} />
       </I18nextProvider>,
     );
-    await user.click(screen.getAllByRole("button", { name: "Spielen" }).at(0)!);
+    await user.click(screen.getAllByRole("button", { name: "Spielen" }).at(1)!);
     expect(screen.getByText("Beispielspiel")).toBeVisible();
     expect(seen).toContain("en");
   });
@@ -593,7 +593,7 @@ describe("App", () => {
         <App cardLanguage="en" onCardLanguageChange={vi.fn()} />
       </I18nextProvider>,
     );
-    await user.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    await user.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     expect(screen.getByText(/already part of GameHub/)).toBeVisible();
   });
 

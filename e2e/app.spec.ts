@@ -43,8 +43,7 @@ test("renders the GameHub game selection", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Choose a game" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Choose a game" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play", exact: true }).first()).toBeEnabled();
-  // Taboo, Werewolf and the word bomb are finished and Imposter is in development: all four can be played in the
-  // published app. The other games are planned and cannot be opened.
+  // Imposter, Taboo, Werewolf and the word bomb are finished: all four can be played in the published app. The other games are planned and cannot be opened.
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(1)).toBeEnabled();
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(2)).toBeEnabled();
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(3)).toBeEnabled();
@@ -79,7 +78,7 @@ test("persists the selected UI language", async ({ page }) => {
 test("navigates between the game library and preview", async ({ page }) => {
   await page.goto("/");
 
-  await page.getByRole("button", { name: "Play", exact: true }).first().click();
+  await page.getByRole("button", { name: "Play", exact: true }).nth(1).click();
   await expect(page).toHaveURL(/#\/games\/taboo$/);
   await expect(page.getByRole("heading", { name: "Taboo" })).toBeVisible();
 
@@ -101,7 +100,7 @@ test("persists the UI language and the card language of Taboo independently", as
   await page.getByRole("button", { name: "Schließen" }).click();
 
   // The card language is a setting of Taboo.
-  await page.getByRole("button", { name: "Spielen", exact: true }).first().click();
+  await page.getByRole("button", { name: "Spielen", exact: true }).nth(1).click();
   await openSettings(page, "Spieleinstellungen");
   await page.getByRole("tab", { name: "Kategorien", exact: true }).click();
   const cardLanguage = page.getByRole("group", { name: "Kartensprache" });
@@ -181,7 +180,7 @@ for (const language of ["en", "de"] as const) {
         .check({ force: true });
       await page.getByRole("button", { name: "Schließen" }).click();
     }
-    await page.getByRole("button", { name: t.open, exact: true }).first().click();
+    await page.getByRole("button", { name: t.open, exact: true }).nth(1).click();
     await page.getByRole("button", { name: t.start, exact: true }).click();
     await page.getByRole("button", { name: t.round, exact: true }).click();
 
@@ -214,7 +213,7 @@ for (const language of ["en", "de"] as const) {
 
     // On the line-up one Back leaves the game for the game selection.
     await back();
-    await expect(page.getByRole("button", { name: t.open, exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: t.open, exact: true }).nth(1)).toBeVisible();
     // The game selection is the first page of the app (no address part).
     expect(["", "#/"]).toContain(new URL(page.url()).hash);
   });
@@ -289,7 +288,7 @@ test("the player list and the player choice are large windows that show whole pl
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
   // The player choice of a game is as large and shows whole players only, too.
-  await page.getByRole("button", { name: "Play", exact: true }).first().click();
+  await page.getByRole("button", { name: "Play", exact: true }).nth(1).click();
   await page.getByRole("tab", { name: /^Players/ }).click();
   await page.getByRole("button", { name: "Choose from player list" }).click();
   const pickList = await measure();
