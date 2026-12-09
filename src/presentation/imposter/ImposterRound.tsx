@@ -146,9 +146,12 @@ function Hints({
   const { round, speakingOrder } = view;
   return (
     <Screen label={t("imposterGame.phase.hints")}>
+      {/* Round and starter in one box, like the box above the turns of Taboo. */}
       <TurnBox
-        label={t("imposterGame.hints.round", { round })}
-        name={t("imposterGame.hints.task")}
+        label={t("imposterGame.hints.round", { round, total: 3 })}
+        name={t("imposterGame.hints.starts", { name: speakingOrder[0] ?? "" })}
+        note={t(round === 3 ? "imposterGame.hints.last" : "imposterGame.hints.task")}
+        progress={{ max: 3, value: round }}
       />
       <ol className="im-list im-box">
         {speakingOrder.map((player, index) => (

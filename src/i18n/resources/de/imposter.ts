@@ -91,7 +91,9 @@ export const imposterTexts = {
       back: "Zurück",
     },
     hints: {
-      round: "Hinweisrunde {{round}}",
+      round: "Hinweisrunde {{round}} von {{total}}",
+      starts: "{{name}} beginnt",
+      last: "Letzte Runde: danach wird abgestimmt",
       task: "Jede Person: ein Wort",
       vote: "Abstimmen",
       next: "Runde {{round}}",
