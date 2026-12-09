@@ -2,6 +2,13 @@
 
 ## 2026-12-09 (Imposter, Eigene Karten)
 
+### Im-01: Wortgeber – Rahmen und Zurück (Auftraggeber)
+
+- Im Wortgeber-Schritt bekommt „Weiter“ den blauen Rahmen, sobald eine Person gewählt und Wort (und Hilfswort) gefüllt sind.
+- Von der ersten Karte führt „Zurück“ zum Wortgeber-Schritt. Die Eingaben bleiben im Arbeitsspeicher, Wort und Hilfswort stehen aber nur als Punkte, damit der erste Spieler sie nicht lesen kann.
+- Der gemeinsame Einstellungsbildschirm kann seinen Hauptbutton einrahmen (startReady).
+- Geprüft: 1980 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
 ### Im-01: Blauer Rahmen als Leitfaden (Auftraggeber)
 
 - Wie bei Werwolf steht der blaue Rahmen um alles, was als Nächstes angetippt werden kann; bei mehreren Optionen haben alle den Rahmen: Abstimmungsart, Namenskacheln, die Karte bis sie angesehen wurde und die Buttons unten.
