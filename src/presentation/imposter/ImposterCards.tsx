@@ -30,6 +30,8 @@ type Feedback =
 interface ImposterCardsProps {
   readonly cards: readonly CustomImposterCard[];
   readonly cardLanguage: SupportedLanguage;
+  /** The cards that come with the app in the card language; they can only be looked at. */
+  readonly standardCards: readonly { readonly word: string; readonly clue: string }[];
   readonly onAdd: (draft: Draft) => Promise<ImposterCardResult>;
   readonly onAddAll: (drafts: readonly ImposterCardDraft[]) => Promise<number | "storage">;
   readonly onUpdate: (id: number, draft: Draft) => Promise<ImposterCardResult>;
@@ -40,6 +42,7 @@ interface ImposterCardsProps {
 export function ImposterCards({
   cards,
   cardLanguage,
+  standardCards,
   onAdd,
   onAddAll,
   onUpdate,
@@ -48,6 +51,8 @@ export function ImposterCards({
   const { t } = useTranslation();
   const [notice, notify] = useNotice<Feedback>();
   const [editing, setEditing] = useState<number>();
+  const [shown, setShown] = useState<"own" | "standard">("standard");
+  const ownInLanguage = cards.filter((card) => card.language === cardLanguage);
   const fileInput = useRef<HTMLInputElement>(null);
 
   async function importFile(file: File) {
@@ -123,29 +128,65 @@ export function ImposterCards({
         {
           content: (
             <TabPane
+              header={
+                <ChoiceGroup
+                  hideLegend
+                  initial={shown}
+                  legend={t("imposterGame.cards.show")}
+                  name="shownCards"
+                  onChange={(value) => setShown(value === "standard" ? "standard" : "own")}
+                  options={[
+                    { label: t("imposterGame.cards.standard"), value: "standard" },
+                    { label: t("imposterGame.cards.own"), value: "own" },
+                  ]}
+                  value={shown}
+                />
+              }
               footer={
-                <ActionRow>
-                  <Button onClick={() => fileInput.current?.click()} variant="secondary">
-                    <Icon name="upload" />
-                    {t("imposterGame.cards.import")}
-                  </Button>
-                  <Button onClick={exportCards} variant="secondary">
-                    <Icon name="download" />
-                    {t("imposterGame.cards.export")}
-                  </Button>
-                </ActionRow>
+                shown === "own" && (
+                  <ActionRow>
+                    <Button onClick={() => fileInput.current?.click()} variant="secondary">
+                      <Icon name="upload" />
+                      {t("imposterGame.cards.import")}
+                    </Button>
+                    <Button onClick={exportCards} variant="secondary">
+                      <Icon name="download" />
+                      {t("imposterGame.cards.export")}
+                    </Button>
+                  </ActionRow>
+                )
               }
             >
-              <CardList
-                cards={cards.filter((card) => card.language === cardLanguage)}
-                editing={editing}
-                onEdit={setEditing}
-                onRemove={(id) => void run(onRemove(id), "deleted")}
-                onSave={async (id, draft) => {
-                  const saved = await run(onUpdate(id, draft), "saved");
-                  if (saved) setEditing(undefined);
-                }}
-              />
+              {shown === "standard" ? (
+                <ul className="im-cards">
+                  {standardCards.map((card) => (
+                    <li key={card.word}>
+                      <div className="im-card-row">
+                        <strong className="im-card-row__word" lang={cardLanguage}>
+                          {card.word}
+                        </strong>
+                        <span className="im-card-row__clue" lang={cardLanguage}>
+                          {card.clue}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <CardList
+                  cards={ownInLanguage}
+                  editing={editing}
+                  onEdit={setEditing}
+                  onRemove={(id) => {
+                    setEditing(undefined);
+                    void run(onRemove(id), "deleted");
+                  }}
+                  onSave={async (id, draft) => {
+                    const saved = await run(onUpdate(id, draft), "saved");
+                    if (saved) setEditing(undefined);
+                  }}
+                />
+              )}
             </TabPane>
           ),
           id: "cards",
@@ -179,38 +220,44 @@ function CardList({
   readonly onSave: (id: number, draft: Draft) => Promise<void>;
 }) {
   const { t } = useTranslation();
-  if (cards.length === 0) return <p className="im-cards__empty">{t("imposterGame.cards.empty")}</p>;
+  if (cards.length === 0) return <p className="kit-pane__empty">{t("imposterGame.cards.empty")}</p>;
+  // While a card is edited it is the only thing on the screen, like in Taboo.
+  const editedCard = cards.find((card) => card.id === editing);
+  if (editedCard) {
+    return (
+      <div className="im-cards__single">
+        <EditRow
+          card={editedCard}
+          onCancel={() => onEdit(undefined)}
+          onRemove={onRemove}
+          onSave={onSave}
+        />
+      </div>
+    );
+  }
   return (
     <ul className="im-cards">
-      {cards.map((card) =>
-        editing === card.id ? (
-          <li key={card.id}>
-            <EditRow card={card} onCancel={() => onEdit(undefined)} onSave={onSave} />
-          </li>
-        ) : (
-          <li key={card.id}>
-            <span className="im-cards__text">
-              <strong lang={card.language}>{card.word}</strong>
-              <span lang={card.language}>{card.clue}</span>
+      {cards.map((card) => (
+        <li key={card.id}>
+          <div className="im-card-row">
+            <strong className="im-card-row__word" lang={card.language}>
+              {card.word}
+            </strong>
+            <span className="im-card-row__clue" lang={card.language}>
+              {card.clue}
             </span>
             <Button
               aria-label={`${t("imposterGame.cards.edit")}: ${card.word}`}
+              className="icon-button--small im-card-row__edit"
               onClick={() => onEdit(card.id)}
               title={t("imposterGame.cards.edit")}
               variant="secondary"
             >
               <Icon name="pencil" />
             </Button>
-            <ConfirmButton
-              armedLabel={`${t("imposterGame.cards.removeAsk")}: ${card.word}`}
-              idleLabel={`${t("imposterGame.cards.remove")}: ${card.word}`}
-              onConfirm={() => onRemove(card.id)}
-            >
-              <Icon name="trash" />
-            </ConfirmButton>
-          </li>
-        ),
-      )}
+          </div>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -218,10 +265,12 @@ function CardList({
 function EditRow({
   card,
   onCancel,
+  onRemove,
   onSave,
 }: {
   readonly card: CustomImposterCard;
   readonly onCancel: () => void;
+  readonly onRemove: (id: number) => void;
   readonly onSave: (id: number, draft: Draft) => Promise<void>;
 }) {
   const { t } = useTranslation();
@@ -246,14 +295,30 @@ function EditRow({
         onChange={(e) => setClue(e.target.value)}
         value={clue}
       />
-      <div className="im-cards__buttons">
-        <Button onClick={onCancel} variant="secondary">
+      <ActionRow>
+        <Button
+          aria-label={t("imposterGame.cards.save")}
+          className="icon-button--small"
+          title={t("imposterGame.cards.save")}
+          type="submit"
+          variant="success"
+        >
+          <Icon name="check" />
+        </Button>
+        <ConfirmButton
+          armedContent={<Icon name="trash" />}
+          armedLabel={`${t("imposterGame.cards.removeAsk")}: ${card.word}`}
+          className="icon-button--small"
+          idleLabel={`${t("imposterGame.cards.remove")}: ${card.word}`}
+          idleVariant="danger"
+          onConfirm={() => onRemove(card.id)}
+        >
+          <Icon name="trash" />
+        </ConfirmButton>
+        <Button onClick={onCancel} variant="danger">
           {t("imposterGame.cards.cancel")}
         </Button>
-        <Button type="submit" variant="success">
-          {t("imposterGame.cards.save")}
-        </Button>
-      </div>
+      </ActionRow>
     </form>
   );
 }

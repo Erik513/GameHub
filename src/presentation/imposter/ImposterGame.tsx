@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import {
   createImposterGame,
+  standardImposterCards,
   type ImposterGame as Controller,
   type ImposterCardSource,
   type ImposterSettings,
@@ -38,7 +39,7 @@ export function ImposterGame({
   );
   const [cardSource, setCardSource] = usePersistentState<ImposterCardSource>(
     "imposter.cardSource",
-    () => "combined",
+    () => "standard",
     (raw) => (raw === "standard" || raw === "custom" || raw === "combined" ? raw : undefined),
   );
   const settings: ImposterSettings = { cardSource, language: cardLanguage, hint };
@@ -65,6 +66,7 @@ export function ImposterGame({
           cards={own.cards}
           onAdd={own.add}
           onAddAll={own.addAll}
+          standardCards={standardImposterCards(cardLanguage)}
           onRemove={own.remove}
           onUpdate={own.update}
         />
@@ -74,17 +76,17 @@ export function ImposterGame({
         <SettingsScreen
           onChange={(next) => {
             setHint(next.hint);
-            setCardSource(next.cardSource ?? "combined");
+            setCardSource(next.cardSource ?? "standard");
           }}
           onDone={() => setConfiguring(false)}
           onLanguageChange={onCardLanguageChange}
+          onOpenCards={() => setManaging(true)}
           ownCardCount={own.cards.filter((card) => card.language === cardLanguage).length}
           settings={settings}
         />
       ) : (
         <Menu
           onChange={setPlayersText}
-          onOpenCards={() => setManaging(true)}
           onOpenSettings={() => setConfiguring(true)}
           onStart={start}
           playersText={playersText}

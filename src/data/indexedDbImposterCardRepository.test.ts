@@ -59,7 +59,7 @@ it("rejects normalized duplicate words atomically and invalid drafts", async () 
 });
 
 it("uses the custom clue for the same word only in the combined deck", () => {
-  const options = { ...defaultImposterSettings("de"), hint: true };
+  const options = { ...defaultImposterSettings("de"), hint: true, cardSource: "combined" as const };
   const words = [{ language: "de", word: " apfel ", clue: "Kuchen" }] as const;
   const drawFirst = () => {
     let calls = 0;

@@ -18,6 +18,11 @@ import { randomIndex } from "../business/shared/randomIndex";
 import { imposterWordsFor } from "../data/imposterWords";
 import { onImposterPageHide } from "../infrastructure/imposterPrivacy";
 
+/** The cards that come with the app in a language, to look at them. */
+export function standardImposterCards(language: GameHubLanguage) {
+  return imposterWordsFor(language);
+}
+
 export type ImposterCardSource = "standard" | "combined" | "custom";
 
 export interface ImposterSettings {
@@ -27,7 +32,7 @@ export interface ImposterSettings {
 }
 
 export function defaultImposterSettings(language: GameHubLanguage): ImposterSettings {
-  return { language, hint: false, cardSource: "combined" };
+  return { language, hint: false, cardSource: "standard" };
 }
 
 type RoleAction =
@@ -146,7 +151,7 @@ export function createImposterGame(
     typeof settings.hint !== "boolean"
   )
     return null;
-  const source = settings.cardSource ?? "combined";
+  const source = settings.cardSource ?? "standard";
   if (source !== "standard" && source !== "combined" && source !== "custom") return null;
   const configuration = { ...settings, cardSource: source };
   const { language } = configuration;

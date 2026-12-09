@@ -12,6 +12,7 @@ const allowedIdenticalValues = [
   "games.imposter.title",
   "games.liarsBar.title",
   "games.schwimmen.title",
+  "imposterGame.cards.standard",
   "imposterGame.roles.imposter",
   "install.tabAndroid",
   "install.tabDesktop",

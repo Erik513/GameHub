@@ -2,6 +2,7 @@ import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import type { ImposterCardSource, ImposterSettings } from "../../app/imposterGame";
 import type { SupportedLanguage } from "../../i18n";
+import { Button, Icon } from "../components";
 import { ChoiceGroup, SetupScreen, SetupSection } from "../game-kit";
 
 const sources: readonly ImposterCardSource[] = ["standard", "custom", "combined"];
@@ -12,6 +13,8 @@ interface ImposterConfigurationProps {
   /** How many own cards there are in the card language. */
   readonly ownCardCount: number;
   readonly onLanguageChange: (language: SupportedLanguage) => void;
+  /** Opens the own cards, like the button in the settings of Taboo. */
+  readonly onOpenCards: () => void;
   readonly onDone: () => void;
 }
 
@@ -21,10 +24,11 @@ export function ImposterConfiguration({
   onChange,
   ownCardCount,
   onLanguageChange,
+  onOpenCards,
   onDone,
 }: ImposterConfigurationProps) {
   const { t } = useTranslation();
-  const source = settings.cardSource ?? "combined";
+  const source = settings.cardSource ?? "standard";
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,6 +43,10 @@ export function ImposterConfiguration({
       startLabel={t("imposterGame.settings.done")}
     >
       <SetupSection title={t("imposterGame.settings.label")}>
+        <Button onClick={onOpenCards} variant="secondary">
+          <Icon name="cards" />
+          {t("imposterGame.settings.manageCards")}
+        </Button>
         <ChoiceGroup
           initial={settings.language}
           legend={t("imposterGame.settings.language")}
@@ -57,7 +65,7 @@ export function ImposterConfiguration({
           onChange={(value) =>
             onChange({
               ...settings,
-              cardSource: sources.find((item) => item === value) ?? "combined",
+              cardSource: sources.find((item) => item === value) ?? "standard",
             })
           }
           options={sources.map((value) => ({

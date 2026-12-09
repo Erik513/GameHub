@@ -76,6 +76,12 @@ const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("butto
 const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 /** A notification is replaced by the next one, so wait until the text stands there. */
+/** The own cards are opened from the settings, like in Taboo. */
+const openCards = (settings: string, manage: string, own = "Own") => {
+  press(settings);
+  press(manage);
+  fireEvent.click(screen.getByRole("radio", { name: own }));
+};
 const message = (text: string | RegExp) =>
   waitFor(() => {
     const found = screen.getByText(text);
@@ -84,9 +90,19 @@ const message = (text: string | RegExp) =>
   });
 
 it.each([
-  ["en", "Manage cards", "Add card", "Word", "Clue word", "Add", "Card added."],
+  [
+    "en",
+    "Imposter settings",
+    "Manage cards",
+    "Add card",
+    "Word",
+    "Clue word",
+    "Add",
+    "Card added.",
+  ],
   [
     "de",
+    "Einstellungen für Imposter",
     "Karten verwalten",
     "Karte hinzufügen",
     "Wort",
@@ -96,10 +112,10 @@ it.each([
   ],
 ] as const)(
   "adds an own card and shows it in the list (%s)",
-  async (language, manage, tab, word, clue, add, added) => {
+  async (language, settings, manage, tab, word, clue, add, added) => {
     const { repository, current } = memoryRepository();
     await renderGame(language, repository);
-    press(manage);
+    openCards(settings, manage, language === "de" ? "Eigene" : "Own");
     fireEvent.click(screen.getByRole("tab", { name: tab }));
     type(word, "  Kino ");
     type(clue, "Freizeit");
@@ -116,7 +132,7 @@ it("rejects empty cards, a clue like the word, and a word that exists", async ()
     { id: 1, word: "Kino", clue: "Film", language: "en" },
   ]);
   await renderGame("en", repository);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   fireEvent.click(screen.getByRole("tab", { name: "Add card" }));
   press("Add");
   await message(/Fill in both fields/);
@@ -134,7 +150,7 @@ it("rejects empty cards, a clue like the word, and a word that exists", async ()
 it("says when the card could not be saved", async () => {
   const { repository } = memoryRepository([], true);
   await renderGame("en", repository);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   fireEvent.click(screen.getByRole("tab", { name: "Add card" }));
   type("Word", "Kino");
   type("Clue word", "Film");
@@ -149,7 +165,7 @@ it("changes and deletes an own card of the card language only", async () => {
     { id: 3, word: "Pizza", clue: "Italy", language: "en" },
   ]);
   await renderGame("en", repository);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   expect(await screen.findByText("Pizza")).toBeInTheDocument();
   expect(screen.getAllByText("Kino")).toHaveLength(1);
 
@@ -174,6 +190,7 @@ it("changes and deletes an own card of the card language only", async () => {
   press("Cancel");
 
   vi.useFakeTimers();
+  press("Edit: Pizza");
   press("Delete: Pizza");
   await act(async () => {
     await vi.advanceTimersByTimeAsync(500);
@@ -190,12 +207,12 @@ it("changes and deletes an own card of the card language only", async () => {
 it("shows a note when there are no own cards, and goes back to the menu", async () => {
   const { repository } = memoryRepository();
   await renderGame("en", repository);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   expect(screen.getByText("No own cards in this language yet.")).toBeInTheDocument();
   const exit = [...exits].reverse().find((entry) => entry.back);
   expect(exit).toBeDefined();
   act(() => exit!.run());
-  expect(screen.getByRole("button", { name: "Start game" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
 });
 
 it("plays only own cards when chosen, and says when there are none", async () => {
@@ -203,11 +220,12 @@ it("plays only own cards when chosen, and says when there are none", async () =>
     { id: 1, word: "Raumschiff", clue: "Weltall", language: "en" },
   ]);
   const data = await renderGame("en", repository, { "imposter.cardSource": "custom" });
-  await screen.findByRole("button", { name: "Manage cards" });
   press("Imposter settings");
-  expect(screen.getByRole("radio", { name: "Own" })).toBeChecked();
-  fireEvent.click(screen.getByRole("radio", { name: "Built-in" }));
-  fireEvent.click(screen.getByRole("radio", { name: "Own" }));
+  await screen.findByRole("button", { name: "Manage cards" });
+  const source = within(screen.getByRole("group", { name: "Cards" }));
+  expect(source.getByRole("radio", { name: "Own" })).toBeChecked();
+  fireEvent.click(source.getByRole("radio", { name: "Built-in" }));
+  fireEvent.click(source.getByRole("radio", { name: "Own" }));
   expect(data.get("imposter.cardSource")).toBe("custom");
   expect(screen.queryByText(/no own cards/)).toBeNull();
   press("Done");
@@ -229,7 +247,7 @@ it("does not start with only own cards when there are none in the language", asy
 
 it("works without a storage", async () => {
   await renderGame("en", undefined);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   fireEvent.click(screen.getByRole("tab", { name: "Add card" }));
   type("Word", "Kino");
   type("Clue word", "Film");
@@ -255,7 +273,7 @@ it("exports the own cards as a file and imports them again, keeping the existing
   );
   const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
   await renderGame("en", repository);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   await screen.findByText("Kino");
   press("Export");
   await message("Cards exported.");
@@ -289,12 +307,12 @@ it("exports the own cards as a file and imports them again, keeping the existing
 
 it("says there is nothing to export, and when the import cannot be saved", async () => {
   await renderGame("en", memoryRepository().repository);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   press("Export");
   await message("You do not have any own cards to export yet.");
   cleanup();
   await renderGame("en", undefined);
-  press("Manage cards");
+  openCards("Imposter settings", "Manage cards");
   fireEvent.change(screen.getByLabelText("Import"), {
     target: {
       files: [
@@ -313,3 +331,30 @@ it("says there is nothing to export, and when the import cannot be saved", async
   });
   await message("The cards could not be saved.");
 });
+
+it("starts with the built-in cards chosen", async () => {
+  await renderGame("en", memoryRepository().repository);
+  press("Imposter settings");
+  expect(
+    within(screen.getByRole("group", { name: "Cards" })).getByRole("radio", {
+      name: "Built-in",
+    }),
+  ).toBeChecked();
+});
+
+it.each([
+  ["en", "Imposter settings", "Manage cards", "Own"],
+  ["de", "Einstellungen für Imposter", "Karten verwalten", "Eigene"],
+] as const)(
+  "lets the built-in cards be looked at, but not changed (%s)",
+  async (language, settings, manage, own) => {
+    await renderGame(language, memoryRepository().repository);
+    press(settings);
+    press(manage);
+    expect(screen.getAllByRole("listitem")).toHaveLength(120);
+    expect(screen.queryByRole("button", { name: /Delete|Löschen|Edit|Ändern/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Export|Exportieren/ })).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: own }));
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
+  },
+);

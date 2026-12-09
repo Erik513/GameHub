@@ -1,4 +1,4 @@
-import type { FormEvent, ReactNode } from "react";
+import type { FormEvent } from "react";
 import { parsePlayers } from "../../business/shared/players";
 import { initialTeamSetup } from "../../business/shared/teamSetup";
 import { Button, Icon, Toast, useNotice } from "../components";
@@ -12,8 +12,6 @@ interface CircleLineupProps {
   readonly playersText: string;
   readonly onChange: (playersText: string) => void;
   readonly onOpenSettings: () => void;
-  /** A second icon button left of the settings button, for example the own cards of a game. */
-  readonly extraAction?: ReactNode;
   /** Starts the game; false when it cannot be played. */
   readonly onStart: () => boolean;
   readonly formId: string;
@@ -41,7 +39,6 @@ export function CircleLineup({
   playersText,
   onChange,
   onOpenSettings,
-  extraAction,
   onStart,
   formId,
   limits,
@@ -76,18 +73,15 @@ export function CircleLineup({
       }
       onSubmit={submit}
       sideAction={
-        <>
-          {extraAction}
-          <Button
-            aria-label={texts.settings}
-            className="kit-lineup__settings"
-            onClick={onOpenSettings}
-            title={texts.settings}
-            variant="primary"
-          >
-            <Icon name="sliders" />
-          </Button>
-        </>
+        <Button
+          aria-label={texts.settings}
+          className="kit-lineup__settings"
+          onClick={onOpenSettings}
+          title={texts.settings}
+          variant="primary"
+        >
+          <Icon name="sliders" />
+        </Button>
       }
       startLabel={texts.start}
     >
