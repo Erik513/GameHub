@@ -2,6 +2,12 @@
 
 ## 2026-12-09 (Imposter, Eigene Karten)
 
+### Im-01: Blauer Rahmen als Leitfaden (Auftraggeber)
+
+- Wie bei Werwolf steht der blaue Rahmen um alles, was als Nächstes angetippt werden kann; bei mehreren Optionen haben alle den Rahmen: Abstimmungsart, Namenskacheln, die Karte bis sie angesehen wurde und die Buttons unten.
+- „Falsch“ beim Raten ist rot. Der Wortgeber-Schritt heißt unten „Weiter“, weil das Spiel schon läuft.
+- Geprüft: Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
 ### Im-01: Hinweisrunden mit Rundenbox (Auftraggeber)
 
 - Oben steht eine Box wie bei Tabu: Fortschrittsbalken über drei Runden, „Hinweisrunde 2 von 3“, groß „Vicky beginnt“ und die Aufgabe (in Runde 3: danach wird abgestimmt).
