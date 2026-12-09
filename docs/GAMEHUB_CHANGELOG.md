@@ -6,6 +6,7 @@
 
 - Im Wortgeber-Schritt bekommt „Weiter“ den blauen Rahmen, sobald eine Person gewählt und Wort (und Hilfswort) gefüllt sind.
 - Von der ersten Karte führt „Zurück“ zum Wortgeber-Schritt. Die Eingaben bleiben im Arbeitsspeicher, Wort und Hilfswort stehen aber nur als Punkte, damit der erste Spieler sie nicht lesen kann.
+- Nach „Zurück“ zeigt ein Auge rechts im Feld (einmal antippen) das Wort wieder an. Dafür kann das gemeinsame Textfeld einen kleinen Knopf im Feld zeigen (`action`), und es gibt ein Augen-Symbol.
 - Der gemeinsame Einstellungsbildschirm kann seinen Hauptbutton einrahmen (startReady).
 - Geprüft: 1980 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
 
