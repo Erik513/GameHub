@@ -1,5 +1,14 @@
 # GameHub Changelog
 
+## 2026-12-09 (Imposter, Eigene Karten)
+
+### Im-01: Eigene Karten, Kartenwahl, Hinweisregeln (Auftraggeber)
+
+- Menüknopf „Karten verwalten“: Karten hinzufügen, ändern, löschen sowie als Datei importieren und exportieren.
+- Neue Einstellung „Karten“: Standard, Eigene oder Beide.
+- Spielregeln: Das geheime Wort ist verboten, jedes Wort nur einmal.
+- Geprüft: 1966 Tests und ESLint grün; in der App noch nicht abgenommen.
+
 ## 2026-12-08 (Imposter, Gewinnregeln)
 
 ### Im-01: Neue Gewinnregeln (Auftraggeber)
