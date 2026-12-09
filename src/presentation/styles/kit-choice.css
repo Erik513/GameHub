@@ -59,6 +59,11 @@
   -webkit-user-select: none;
 }
 
+.kit-choice input:disabled + span {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .kit-choice input:checked + span {
   border-color: var(--color-accent);
   color: var(--color-accent-contrast);

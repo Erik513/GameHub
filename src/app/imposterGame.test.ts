@@ -195,3 +195,42 @@ it("takes the vote of the person before back, so they can vote again", () => {
   expect(game.getSnapshot()).toMatchObject({ voter: "C" });
   game.dispose();
 });
+
+describe("Imposter with a word thought up for the round", () => {
+  it("uses the given word and clue and never a card", () => {
+    const game = createImposterGame(
+      "A\nB\nC",
+      { ...defaultImposterSettings("en"), hint: true },
+      () => 0,
+      [],
+      { word: "  Lighthouse ", clue: "Sea" },
+    )!;
+    const seen: unknown[] = [];
+    for (const player of ["A", "B", "C"]) {
+      game.dispatch({ type: "revealRole", player });
+      seen.push(game.getSnapshot().status === "roles" ? game.getSnapshot() : null);
+      game.dispatch({ type: "hideRole", player });
+      game.dispatch({ type: "roleSeen", player });
+    }
+    const reveals = seen.map(
+      (view) => (view as { reveal: { role: string; word?: string } }).reveal,
+    );
+    expect(reveals.filter((reveal) => reveal.role === "group")).toEqual([
+      { role: "group", word: "Lighthouse" },
+      { role: "group", word: "Lighthouse" },
+    ]);
+    game.dispose();
+  });
+
+  it("needs a word, and a clue that differs from it when the imposter gets one", () => {
+    const withClue = { ...defaultImposterSettings("en"), hint: true };
+    const given = (settings: typeof withClue, word: string, clue: string) =>
+      createImposterGame("A\nB\nC", settings, () => 0, [], { word, clue });
+    expect(given(withClue, "", "Sea")).toBeNull();
+    expect(given(withClue, "Lighthouse", "")).toBeNull();
+    expect(given(withClue, "Sea", "sea")).toBeNull();
+    expect(given(withClue, "Lighthouse", "Sea")).not.toBeNull();
+    expect(given(defaultImposterSettings("en"), "Lighthouse", "")).not.toBeNull();
+    expect(given(defaultImposterSettings("en"), " ", "")).toBeNull();
+  });
+});

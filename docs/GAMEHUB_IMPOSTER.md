@@ -152,3 +152,18 @@ Entscheidung des Auftraggebers. Diese Regeln ersetzen alle älteren Angaben in d
 **Prüfungen:** 1966 Tests, ESLint, TypeScript, Schichtprüfung grün.
 
 **Offen:** In der App noch nicht abgenommen.
+
+## Zusatzmodus Wortgeber (2026-12-09, Branch game/imposter-ui)
+
+**Aufgabe:** Im-01, Zusatzmodus „Wortgeber“ (Auftraggeber). Für Codex: Das ist eine Logikänderung am Spielstart von Claude.
+
+- Einstellung „Modus: Normal | Wortgeber“ (`imposter.mode`, wird gemerkt). Wortgeber ist erst ab 4 Spielern wählbar; bei weniger Spielern ist die Auswahl gesperrt, und gespeichert gilt dann „Normal“.
+- Ablauf: „Spiel starten“ öffnet einen Schritt: die Gruppe wählt den Wortgeber (nicht ausgelost), er gibt Wort und, wenn Hinweise an sind, ein Hilfswort ein. Der Wortgeber spielt in dieser Runde nicht mit; der Imposter wird unter den übrigen ausgelost. Nichts davon wird gespeichert, auch nicht die Wahl des Wortgebers. Die Auflösung nennt den Wortgeber nicht.
+- Logik: `createImposterGame(…, customCards, givenWords?)` bekommt ein optionales Wortpaar. Es ersetzt die Kartenwahl. Das Wort darf nicht leer sein; mit Hinweisen muss das Hilfswort gefüllt und vom Wort verschieden sein, sonst `null`. Mehrfache Leerzeichen werden zusammengezogen. `stateMachine.ts` blieb unverändert; der Wortgeber wird einfach aus der Spielerliste genommen.
+- Oberfläche: neue `ImposterGiver.tsx`; `ChoiceGroup` kennt jetzt `disabled` je Option (Kit).
+
+**Dateien:** `src/app/imposterGame.ts`, `src/presentation/imposter/` (`ImposterGiver.tsx`, Game, Configuration, `imposterSettings.ts`), `ChoiceGroup.tsx`, `kit-choice.css`, Texte de/en, Tests.
+
+**Prüfungen:** 1975 Tests, ESLint, TypeScript, Schichtprüfung grün.
+
+**Offen:** In der App noch nicht abgenommen. Die Spielregeln erwähnen den Modus noch nicht.

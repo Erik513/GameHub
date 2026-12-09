@@ -25,8 +25,12 @@ export function standardImposterCards(language: GameHubLanguage) {
 
 export type ImposterCardSource = "standard" | "combined" | "custom";
 
+/** "giver": one person sits out and thinks up the word (and the clue) for the others. */
+export type ImposterMode = "normal" | "giver";
+
 export interface ImposterSettings {
   readonly cardSource?: ImposterCardSource;
+  readonly mode?: ImposterMode;
   readonly language: GameHubLanguage;
   readonly hint: boolean;
 }
@@ -144,6 +148,8 @@ export function createImposterGame(
   settings: ImposterSettings,
   random: () => number = Math.random,
   customCards: readonly ImposterCardDraft[] = [],
+  /** A word that was thought up for this round only; it replaces the cards and is never stored. */
+  givenWords?: { readonly word: string; readonly clue: string },
 ): ImposterGame | null {
   if (
     parsePlayers(playersText).length < 3 ||
@@ -155,30 +161,40 @@ export function createImposterGame(
   if (source !== "standard" && source !== "combined" && source !== "custom") return null;
   const configuration = { ...settings, cardSource: source };
   const { language } = configuration;
-  const wordsByKey = new Map(
-    (source === "custom" ? [] : imposterWordsFor(language)).map((pair) => [
-      imposterWordKey(pair.word, language),
-      pair,
-    ]),
-  );
-  if (source !== "standard") {
-    for (const draft of customCards) {
-      if (draft.language !== language) continue;
-      const card = validateImposterCard(draft);
-      if (card) wordsByKey.set(imposterWordKey(card.word, language), card);
+  let pair: { readonly word: string; readonly clue: string };
+  if (givenWords) {
+    const word = givenWords.word.trim().replace(/\s+/g, " ");
+    const clue = givenWords.clue.trim().replace(/\s+/g, " ");
+    // The clue is needed only when the imposter gets one; then it must differ from the word.
+    const clueFine = clue !== "" && validateImposterCard({ word, clue, language }) !== null;
+    if (!word || (configuration.hint && !clueFine)) return null;
+    pair = { word, clue: configuration.hint ? clue : "" };
+  } else {
+    const wordsByKey = new Map(
+      (source === "custom" ? [] : imposterWordsFor(language)).map((pair) => [
+        imposterWordKey(pair.word, language),
+        pair,
+      ]),
+    );
+    if (source !== "standard") {
+      for (const draft of customCards) {
+        if (draft.language !== language) continue;
+        const card = validateImposterCard(draft);
+        if (card) wordsByKey.set(imposterWordKey(card.word, language), card);
+      }
     }
+    const words = [...wordsByKey.values()];
+    if (!words.length) return null;
+    const sample = random();
+    let selected: number;
+    try {
+      selected = randomIndex(words.length, () => sample);
+    } catch (error) {
+      if (error instanceof RangeError) return null;
+      throw error;
+    }
+    pair = words[selected]!;
   }
-  const words = [...wordsByKey.values()];
-  if (!words.length) return null;
-  const sample = random();
-  let selected: number;
-  try {
-    selected = randomIndex(words.length, () => sample);
-  } catch (error) {
-    if (error instanceof RangeError) return null;
-    throw error;
-  }
-  const pair = words[selected]!;
   const initial = createImposter(
     playersText,
     pair,

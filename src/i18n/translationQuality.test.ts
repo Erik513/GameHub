@@ -14,6 +14,7 @@ const allowedIdenticalValues = [
   "games.schwimmen.title",
   "imposterGame.cards.standard",
   "imposterGame.roles.imposter",
+  "imposterGame.settings.modes.normal",
   "install.tabAndroid",
   "install.tabDesktop",
   "install.tabIos",

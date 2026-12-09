@@ -5,14 +5,18 @@ import {
   standardImposterCards,
   type ImposterGame as Controller,
   type ImposterCardSource,
+  type ImposterMode,
   type ImposterSettings,
 } from "../../app/imposterGame";
 import type { ImposterCardRepository } from "../../business/games/imposter/customCards";
+import { parsePlayers } from "../../business/shared/players";
 import { useGameBack, useGameRulesButton, useGameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
 import { usePersistentState } from "../game-kit";
 import { ImposterCards } from "./ImposterCards";
 import { ImposterConfiguration } from "./ImposterConfiguration";
+import { ImposterGiver } from "./ImposterGiver";
+import { imposterGiverMinimum } from "./imposterSettings";
 import { ImposterLineup } from "./ImposterLineup";
 import { ImposterRound } from "./ImposterRound";
 import { ImposterRules } from "./ImposterRules";
@@ -42,7 +46,16 @@ export function ImposterGame({
     () => "standard",
     (raw) => (raw === "standard" || raw === "custom" || raw === "combined" ? raw : undefined),
   );
-  const settings: ImposterSettings = { cardSource, language: cardLanguage, hint };
+  const [mode, setMode] = usePersistentState<ImposterMode>(
+    "imposter.mode",
+    () => "normal",
+    (raw) => (raw === "normal" || raw === "giver" ? raw : undefined),
+  );
+  const players = parsePlayers(playersText);
+  // The word giver needs one more person than the game; with fewer the normal game is played.
+  const giverMode = mode === "giver" && players.length >= imposterGiverMinimum;
+  const settings: ImposterSettings = { cardSource, language: cardLanguage, hint, mode };
+  const [giving, setGiving] = useState(false);
   const own = useImposterCards(repository);
   const [managing, setManaging] = useState(false);
   useGameBack(managing, () => setManaging(false));
@@ -53,6 +66,10 @@ export function ImposterGame({
   useGameRulesButton(true, () => setRulesOpen(true));
 
   function start(): boolean {
+    if (giverMode) {
+      setGiving(true);
+      return true;
+    }
     const next = createImposterGame(playersText, settings, Math.random, own.cards);
     setGame(next);
     return next !== null;
@@ -72,9 +89,24 @@ export function ImposterGame({
         />
       ) : game ? (
         <RunningImposter game={game} onLeave={() => setGame(null)} />
+      ) : giving ? (
+        <GiverScreen
+          hint={hint}
+          onBack={() => setGiving(false)}
+          onStart={(giver, word, clue) => {
+            const others = players.filter((player) => player !== giver).join("\n");
+            const next = createImposterGame(others, settings, Math.random, [], { word, clue });
+            if (!next) return false;
+            setGame(next);
+            setGiving(false);
+            return true;
+          }}
+          players={players}
+        />
       ) : configuring ? (
         <SettingsScreen
           onChange={(next) => {
+            setMode(next.mode ?? "normal");
             setHint(next.hint);
             setCardSource(next.cardSource ?? "standard");
           }}
@@ -82,6 +114,7 @@ export function ImposterGame({
           onLanguageChange={onCardLanguageChange}
           onOpenCards={() => setManaging(true)}
           ownCardCount={own.cards.filter((card) => card.language === cardLanguage).length}
+          playerCount={players.length}
           settings={settings}
         />
       ) : (
@@ -100,6 +133,12 @@ export function ImposterGame({
 function Menu(props: Parameters<typeof ImposterLineup>[0]) {
   useGameScreen("menu", () => undefined);
   return <ImposterLineup {...props} />;
+}
+
+function GiverScreen(props: Parameters<typeof ImposterGiver>[0] & { readonly onBack: () => void }) {
+  const { onBack, ...rest } = props;
+  useGameScreen("setup", onBack);
+  return <ImposterGiver {...rest} />;
 }
 
 function SettingsScreen(props: Parameters<typeof ImposterConfiguration>[0]) {

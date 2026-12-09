@@ -358,3 +358,60 @@ it.each([
     expect(screen.queryAllByRole("listitem")).toHaveLength(0);
   },
 );
+
+it.each([
+  ["en", "Imposter settings", "Word giver", "Done", "Start game", "Ben", "Word", "Clue word"],
+  [
+    "de",
+    "Einstellungen für Imposter",
+    "Wortgeber",
+    "Fertig",
+    "Spiel starten",
+    "Ben",
+    "Wort",
+    "Hilfswort",
+  ],
+] as const)(
+  "plays a round with a word giver who sits out (%s)",
+  async (language, settings, mode, done, start, giver, word, clue) => {
+    const data = await renderGame(language, undefined, {
+      "imposter.players": "Lea\nBen\nKim\nMia",
+      "imposter.hint": true,
+    });
+    press(settings);
+    fireEvent.click(screen.getByRole("radio", { name: mode }));
+    expect(data.get("imposter.mode")).toBe("giver");
+    press(done);
+    press(start);
+    press(start);
+    await message(
+      language === "en" ? "Choose who thinks up the word." : "Wähle, wer sich das Wort ausdenkt.",
+    );
+    fireEvent.click(screen.getByRole("radio", { name: giver }));
+    press(start);
+    await message(
+      language === "en" ? /Enter a word and a clue word/ : /Gib ein Wort und ein Hilfswort ein/,
+    );
+    type(word, "Leuchtturm");
+    type(clue, "Meer");
+    press(start);
+    expect(await screen.findByRole("region", { name: "Lea" })).toBeInTheDocument();
+    expect(screen.queryByText("Ben")).toBeNull();
+    press(/Tap: show|Tippen: Karte/);
+    expect(screen.getByText(/Leuchtturm|Imposter/, { selector: "strong" })).toBeInTheDocument();
+    expect(data.get("imposter.players")).toBe("Lea\nBen\nKim\nMia");
+  },
+);
+
+it("does not offer the word giver mode with fewer than four players", async () => {
+  await renderGame("en", undefined);
+  press("Imposter settings");
+  expect(screen.getByRole("radio", { name: "Word giver" })).toBeDisabled();
+  expect(screen.getByText("The word giver mode needs at least 4 players.")).toBeInTheDocument();
+});
+
+it("plays the normal game when the word giver mode was chosen but players left", async () => {
+  await renderGame("en", undefined, { "imposter.mode": "giver" });
+  press("Start game");
+  expect(await screen.findByRole("region", { name: "Lea" })).toBeInTheDocument();
+});

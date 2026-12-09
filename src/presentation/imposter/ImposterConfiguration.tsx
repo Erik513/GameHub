@@ -1,9 +1,10 @@
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import type { ImposterCardSource, ImposterSettings } from "../../app/imposterGame";
+import type { ImposterCardSource, ImposterMode, ImposterSettings } from "../../app/imposterGame";
 import type { SupportedLanguage } from "../../i18n";
 import { Button, Icon } from "../components";
 import { ChoiceGroup, SetupScreen, SetupSection } from "../game-kit";
+import { imposterGiverMinimum } from "./imposterSettings";
 
 const sources: readonly ImposterCardSource[] = ["standard", "custom", "combined"];
 
@@ -12,6 +13,8 @@ interface ImposterConfigurationProps {
   readonly onChange: (settings: ImposterSettings) => void;
   /** How many own cards there are in the card language. */
   readonly ownCardCount: number;
+  /** How many players are in the line-up; the word giver mode needs one more than the game. */
+  readonly playerCount: number;
   readonly onLanguageChange: (language: SupportedLanguage) => void;
   /** Opens the own cards, like the button in the settings of Taboo. */
   readonly onOpenCards: () => void;
@@ -23,12 +26,15 @@ export function ImposterConfiguration({
   settings,
   onChange,
   ownCardCount,
+  playerCount,
   onLanguageChange,
   onOpenCards,
   onDone,
 }: ImposterConfigurationProps) {
   const { t } = useTranslation();
   const source = settings.cardSource ?? "standard";
+  const giverPossible = playerCount >= imposterGiverMinimum;
+  const mode: ImposterMode = giverPossible ? (settings.mode ?? "normal") : "normal";
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -76,6 +82,28 @@ export function ImposterConfiguration({
         />
         {source === "custom" && ownCardCount === 0 && (
           <p className="field__message">{t("imposterGame.settings.noOwnCards")}</p>
+        )}
+        <ChoiceGroup
+          initial={mode}
+          legend={t("imposterGame.settings.mode")}
+          name="mode"
+          onChange={(value) =>
+            onChange({ ...settings, mode: value === "giver" ? "giver" : "normal" })
+          }
+          options={[
+            { label: t("imposterGame.settings.modes.normal"), value: "normal" },
+            {
+              disabled: !giverPossible,
+              label: t("imposterGame.settings.modes.giver"),
+              value: "giver",
+            },
+          ]}
+          value={mode}
+        />
+        {!giverPossible && (
+          <p className="field__message">
+            {t("imposterGame.settings.giverNeeds", { minimum: imposterGiverMinimum })}
+          </p>
         )}
         <ChoiceGroup
           initial={settings.hint ? "on" : "off"}

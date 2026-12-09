@@ -23,9 +23,21 @@ export const imposterTexts = {
       cards: "Karten",
       source: { standard: "Standard", custom: "Eigene", combined: "Beide" },
       noOwnCards: "Du hast noch keine eigenen Karten in dieser Sprache.",
+      mode: "Modus",
+      modes: { normal: "Normal", giver: "Wortgeber" },
+      giverNeeds: "Der Wortgeber-Modus braucht mindestens {{minimum}} Spieler.",
       clue: "Hilfswort für den Imposter",
       off: "Aus",
       on: "An",
+    },
+    giver: {
+      title: "Wortgeber",
+      who: "Wer denkt sich das Wort aus?",
+      note: "Diese Person setzt in dieser Runde aus. Nichts wird gespeichert.",
+      noGiver: "Wähle, wer sich das Wort ausdenkt.",
+      invalid: "Gib ein Wort ein.",
+      invalidWithClue:
+        "Gib ein Wort und ein Hilfswort ein. Das Hilfswort darf nicht das Wort sein.",
     },
     cards: {
       title: "Imposter-Karten",

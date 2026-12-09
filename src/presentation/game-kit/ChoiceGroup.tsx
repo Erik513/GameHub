@@ -9,6 +9,8 @@ export interface ChoiceOption {
   readonly ariaLabel?: string;
   /** Small secondary text below the label. */
   readonly hint?: string;
+  /** The option cannot be chosen, for example a mode that needs more players. */
+  readonly disabled?: boolean;
   /** Colors the option, for example by difficulty. */
   readonly tone?: "easy" | "medium" | "hard";
   /** An info button inside the option, for example the rules of a game mode. */
@@ -91,7 +93,7 @@ export function ChoiceGroup({
         className={`kit-choice-grid kit-choice-grid--equal${multiple ? " kit-choice-grid--separate" : ""}`}
         style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
       >
-        {options.map(({ value, label, ariaLabel, hint, tone, info: optionInfo }) => {
+        {options.map(({ value, label, ariaLabel, disabled, hint, tone, info: optionInfo }) => {
           const choice = (
             <label className="kit-choice" data-tone={tone} key={value}>
               {multiple ? (
@@ -107,6 +109,7 @@ export function ChoiceGroup({
                   {...(controlled === undefined
                     ? { defaultChecked: value === initial }
                     : { checked: controlled === value })}
+                  disabled={disabled}
                   name={name}
                   onChange={() => onChange?.(value)}
                   type="radio"
