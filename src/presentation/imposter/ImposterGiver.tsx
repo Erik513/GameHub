@@ -1,6 +1,6 @@
-import { type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { TextField, Toast, useNotice } from "../components";
+import { Button, Icon, TextField, Toast, useNotice } from "../components";
 import { ChoiceTile, SetupScreen, SetupSection } from "../game-kit";
 
 /** What was typed or chosen in the step; the game keeps it while the cards are looked at, so "Back" finds it again. */
@@ -37,6 +37,19 @@ export function ImposterGiver({
 }: ImposterGiverProps) {
   const { t, i18n } = useTranslation();
   const { giver, word, clue } = draft;
+  // After "Back" the texts are covered; the eye in the box uncovers one of them once.
+  const [uncovered, setUncovered] = useState({ word: false, clue: false });
+  const eye = (field: "word" | "clue", label: string) =>
+    censored && !uncovered[field] ? (
+      <Button
+        aria-label={label}
+        onClick={() => setUncovered({ ...uncovered, [field]: true })}
+        title={label}
+        variant="secondary"
+      >
+        <Icon name="eye" />
+      </Button>
+    ) : undefined;
   const setGiver = (value: string) => onDraftChange({ ...draft, giver: value });
   const setWord = (value: string) => onDraftChange({ ...draft, word: value });
   const setClue = (value: string) => onDraftChange({ ...draft, clue: value });
@@ -85,18 +98,20 @@ export function ImposterGiver({
         </fieldset>
         <p className="field__message">{t("imposterGame.giver.note")}</p>
         <TextField
+          action={eye("word", t("imposterGame.giver.show"))}
           autoComplete="off"
           label={t("imposterGame.cards.word")}
           onChange={(event) => setWord(event.target.value)}
-          type={censored ? "password" : "text"}
+          type={censored && !uncovered.word ? "password" : "text"}
           value={word}
         />
         {hint && (
           <TextField
+            action={eye("clue", t("imposterGame.giver.showClue"))}
             autoComplete="off"
             label={t("imposterGame.cards.clue")}
             onChange={(event) => setClue(event.target.value)}
-            type={censored ? "password" : "text"}
+            type={censored && !uncovered.clue ? "password" : "text"}
             value={clue}
           />
         )}

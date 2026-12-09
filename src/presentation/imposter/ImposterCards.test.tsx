@@ -467,6 +467,10 @@ it("goes back from the first card to the word giver step and keeps what was ente
   // The word is covered, so the player who goes back cannot read it.
   expect(screen.getByLabelText("Word")).toHaveAttribute("type", "password");
   expect(screen.getByLabelText("Word")).toHaveValue("Lighthouse");
+  // The eye uncovers the word once.
+  press("Show word");
+  expect(screen.getByLabelText("Word")).toHaveAttribute("type", "text");
+  expect(screen.queryByRole("button", { name: "Show word" })).toBeNull();
   expect(screen.getByRole("checkbox", { name: "Ben" })).toBeChecked();
   press("Next");
   expect(await screen.findByRole("region", { name: /Kim|Lea|Mia/ })).toBeInTheDocument();
@@ -476,4 +480,14 @@ it("has no way back from the first card in the normal game", async () => {
   await renderGame("en", undefined);
   press("Start game");
   expect(await screen.findByRole("button", { name: "Back" })).toBeDisabled();
+});
+
+it("shows no eye in the word giver step before anyone went back", async () => {
+  await renderGame("en", undefined, {
+    "imposter.players": "Lea\nBen\nKim\nMia",
+    "imposter.mode": "giver",
+  });
+  press("Start game");
+  expect(screen.queryByRole("button", { name: "Show word" })).toBeNull();
+  expect(screen.getByLabelText("Word")).toHaveAttribute("type", "text");
 });

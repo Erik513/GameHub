@@ -1,12 +1,14 @@
-import { useId, type InputHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes, type ReactNode } from "react";
 
 interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "aria-describedby"> {
+  /** A small button inside the box at the right edge, for example the eye that uncovers a covered text. */
+  action?: ReactNode;
   error?: string;
   hint?: string;
   label: string;
 }
 
-export function TextField({ error, hint, id, label, ...props }: TextFieldProps) {
+export function TextField({ action, error, hint, id, label, ...props }: TextFieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const description = error ?? hint;
@@ -17,13 +19,26 @@ export function TextField({ error, hint, id, label, ...props }: TextFieldProps) 
       <label className="field__label" htmlFor={inputId}>
         {label}
       </label>
-      <input
-        aria-describedby={descriptionId}
-        aria-invalid={error ? true : undefined}
-        className="field__input"
-        id={inputId}
-        {...props}
-      />
+      {action ? (
+        <div className="field__control">
+          <input
+            aria-describedby={descriptionId}
+            aria-invalid={error ? true : undefined}
+            className="field__input field__input--action"
+            id={inputId}
+            {...props}
+          />
+          <span className="field__action">{action}</span>
+        </div>
+      ) : (
+        <input
+          aria-describedby={descriptionId}
+          aria-invalid={error ? true : undefined}
+          className="field__input"
+          id={inputId}
+          {...props}
+        />
+      )}
       {description ? (
         <span
           className={error ? "field__message field__message--error" : "field__message"}

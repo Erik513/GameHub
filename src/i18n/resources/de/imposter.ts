@@ -37,6 +37,8 @@ export const imposterTexts = {
       title: "Wortgeber",
       who: "Wer denkt sich das Wort aus?",
       note: "Diese Person setzt in dieser Runde aus.",
+      show: "Wort anzeigen",
+      showClue: "Hilfswort anzeigen",
       noGiver: "Wähle, wer sich das Wort ausdenkt.",
       invalid: "Gib ein Wort ein.",
       invalidWithClue:

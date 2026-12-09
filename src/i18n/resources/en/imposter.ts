@@ -36,6 +36,8 @@ export const imposterTexts = {
       title: "Word giver",
       who: "Who thinks up the word?",
       note: "This person sits out this round.",
+      show: "Show word",
+      showClue: "Show clue word",
       noGiver: "Choose who thinks up the word.",
       invalid: "Enter a word.",
       invalidWithClue: "Enter a word and a clue word. The clue word must not be the word.",
