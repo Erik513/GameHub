@@ -6,6 +6,7 @@
 
 - Neue Einstellung „Modus“: Im Wortgeber-Modus (ab 4 Spielern) wählt die Gruppe eine Person, die aussetzt und sich Wort und Hilfswort selbst ausdenkt. Der Imposter wird unter den übrigen ausgelost; nichts wird gespeichert.
 - Der gemeinsame Auswahlbaustein kann einzelne Optionen sperren.
+- Die Spielregeln erklären den Modus, und der Knopf „Wortgeber“ in den Einstellungen hat einen Info-Knopf.
 - Geprüft: 1975 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
 
 ### Im-01: Kartenverwaltung wie bei Tabu (Auftraggeber)
