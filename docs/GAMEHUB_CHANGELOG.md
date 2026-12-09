@@ -2,6 +2,12 @@
 
 ## 2026-12-09 (Imposter, Eigene Karten)
 
+### Im-01: Hinweisrunden mit Rundenbox (Auftraggeber)
+
+- Oben steht eine Box wie bei Tabu: Fortschrittsbalken über drei Runden, „Hinweisrunde 2 von 3“, groß „Vicky beginnt“ und die Aufgabe (in Runde 3: danach wird abgestimmt).
+- Der gemeinsame Baustein TurnBox kennt dafür optional Balken und Zeile; andere Ansichten bleiben gleich.
+- Geprüft: Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
 ### Im-01: Zusatzmodus Wortgeber (Auftraggeber)
 
 - Neue Einstellung „Modus“: Im Wortgeber-Modus (ab 4 Spielern) wählt die Gruppe eine Person, die aussetzt und sich Wort und Hilfswort selbst ausdenkt. Der Imposter wird unter den übrigen ausgelost; nichts wird gespeichert.
