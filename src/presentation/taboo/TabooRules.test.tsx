@@ -60,7 +60,7 @@ it.each(["de", "en"] as const)(
     expect(screen.queryByRole("button", { name: text.rules })).not.toBeInTheDocument();
 
     // The main menu of a game has the button "Rules" instead of "Player list".
-    await user.click(screen.getAllByRole("button", { name: text.open }).at(0)!);
+    await user.click(screen.getAllByRole("button", { name: text.open }).at(1)!);
     expect(screen.queryByRole("button", { name: text.players })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: text.rules }));
     const dialog = screen.getByRole("dialog", { name: text.title });

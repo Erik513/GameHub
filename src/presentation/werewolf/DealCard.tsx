@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { RevealCard } from "../game-kit";
 import { cardImage } from "./cardImages";
 import { RoleCardInfo } from "./RoleCardInfo";
 import { abilitiesOfRole, type DealtRole, type RoleVariant } from "./roleAbilities";
@@ -54,98 +55,94 @@ export function DealCard({
   const art = cardImage(shown ? role : "back");
   const abilities = abilitiesOfRole(role, mayor);
   return (
-    <section aria-label={name} className="ww-deal" data-seen={seen || undefined} data-shown={shown}>
-      <button
-        aria-pressed={shown}
-        className="ww-deal__face"
-        data-art={art ? (shown ? "front" : "back") : undefined}
-        {...(art ? { style: { backgroundImage: `url("${art}")` } } : {})}
-        onClick={() => {
-          if (open) return;
-          setShown((current) => !current);
-          setSeen(true);
-        }}
-        type="button"
-      >
-        <span className="ww-deal__body">
-          {shown ? (
-            <>
-              <span className="ww-deal__who">
-                {/* With a picture the picture shows the role; the big symbol is left out. */}
-                {!art && (
-                  <span className="ww-deal__role">
-                    <WerewolfSymbol id={role} size={88} />
-                  </span>
-                )}
-                <strong className="ww-deal__name">{roleName}</strong>
-                {/* The place under the name is kept free on every card, so the layout is the same for all roles. */}
-                <span className="ww-deal__variant-slot">
-                  {variant && (
-                    <span className="ww-deal__variant">
-                      {t(`werewolfConfig.variants.${variant}`)}
-                    </span>
-                  )}
-                </span>
-              </span>
-              <span className="ww-deal__zone">
-                <span className="ww-deal__abilities">
-                  {role === "drunk" ? (
-                    // The drunk does not know his abilities yet: they rest until the narrator shows his real role.
-                    <span className="ww-deal__ability" data-unknown>
-                      <span aria-hidden="true" className="ww-deal__unknown">
-                        ?
-                      </span>
-                      <small>{t("werewolfNarrator.deal.unknownAbility")}</small>
-                    </span>
-                  ) : abilities.length === 0 ? (
-                    <small>{t("werewolfNarrator.deal.noAbility")}</small>
-                  ) : (
-                    abilities.map((entry) => (
-                      <span className="ww-deal__ability" key={entry.symbol}>
-                        <WerewolfSymbol id={entry.symbol} size={44} />
-                        <small>
-                          {entry.ability
-                            ? t(`werewolfNarrator.ability.${entry.ability}`)
-                            : t(`werewolfSymbols.items.${entry.symbol}.name`)}
-                        </small>
-                      </span>
-                    ))
-                  )}
-                </span>
-                {amulet && (
-                  <span className="ww-deal__amulet">
-                    <WerewolfSymbol id="amulet" size={24} />
-                    <strong>{t("werewolfNarrator.deal.amulet")}</strong>
-                  </span>
-                )}
-              </span>
-            </>
-          ) : (
-            <>
-              <strong className="ww-deal__name">{name}</strong>
-              <span>{t("werewolfNarrator.deal.hint")}</span>
-            </>
+    <RevealCard
+      after={
+        <>
+          {!shown && (
+            <small className="ww-deal__count">
+              {t("werewolfNarrator.deal.count", { current: position, total })}
+            </small>
           )}
-        </span>
-        {!open && (
-          <small className="ww-deal__tap">
-            {t(shown ? "werewolfNarrator.deal.hide" : "werewolfNarrator.deal.show")}
-          </small>
-        )}
-      </button>
-      {!shown && (
-        <small className="ww-deal__count">
-          {t("werewolfNarrator.deal.count", { current: position, total })}
-        </small>
+          {shown && (
+            <RoleCardInfo
+              amulet={amulet}
+              className="ww-deal__info"
+              role={role}
+              variant={role === "mayor" ? mayor : variant}
+            />
+          )}
+        </>
+      }
+      art={art ? { image: art, side: shown ? "front" : "back" } : undefined}
+      base="ww-deal"
+      label={name}
+      onToggle={() => {
+        if (open) return;
+        setShown((current) => !current);
+        setSeen(true);
+      }}
+      seen={seen}
+      shown={shown}
+      tapLabel={
+        open ? undefined : t(shown ? "werewolfNarrator.deal.hide" : "werewolfNarrator.deal.show")
+      }
+    >
+      {shown ? (
+        <>
+          <span className="ww-deal__who">
+            {/* With a picture the picture shows the role; the big symbol is left out. */}
+            {!art && (
+              <span className="ww-deal__role">
+                <WerewolfSymbol id={role} size={88} />
+              </span>
+            )}
+            <strong className="ww-deal__name">{roleName}</strong>
+            {/* The place under the name is kept free on every card, so the layout is the same for all roles. */}
+            <span className="ww-deal__variant-slot">
+              {variant && (
+                <span className="ww-deal__variant">{t(`werewolfConfig.variants.${variant}`)}</span>
+              )}
+            </span>
+          </span>
+          <span className="ww-deal__zone">
+            <span className="ww-deal__abilities">
+              {role === "drunk" ? (
+                // The drunk does not know his abilities yet: they rest until the narrator shows his real role.
+                <span className="ww-deal__ability" data-unknown>
+                  <span aria-hidden="true" className="ww-deal__unknown">
+                    ?
+                  </span>
+                  <small>{t("werewolfNarrator.deal.unknownAbility")}</small>
+                </span>
+              ) : abilities.length === 0 ? (
+                <small>{t("werewolfNarrator.deal.noAbility")}</small>
+              ) : (
+                abilities.map((entry) => (
+                  <span className="ww-deal__ability" key={entry.symbol}>
+                    <WerewolfSymbol id={entry.symbol} size={44} />
+                    <small>
+                      {entry.ability
+                        ? t(`werewolfNarrator.ability.${entry.ability}`)
+                        : t(`werewolfSymbols.items.${entry.symbol}.name`)}
+                    </small>
+                  </span>
+                ))
+              )}
+            </span>
+            {amulet && (
+              <span className="ww-deal__amulet">
+                <WerewolfSymbol id="amulet" size={24} />
+                <strong>{t("werewolfNarrator.deal.amulet")}</strong>
+              </span>
+            )}
+          </span>
+        </>
+      ) : (
+        <>
+          <strong className="ww-deal__name">{name}</strong>
+          <span>{t("werewolfNarrator.deal.hint")}</span>
+        </>
       )}
-      {shown && (
-        <RoleCardInfo
-          amulet={amulet}
-          className="ww-deal__info"
-          role={role}
-          variant={role === "mayor" ? mayor : variant}
-        />
-      )}
-    </section>
+    </RevealCard>
   );
 }

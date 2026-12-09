@@ -3,8 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
 import type { WerewolfSession } from "../../business/games/werewolf/session";
-import { Button } from "../components";
-import { StartBar } from "../game-kit";
+import { StartBar, StepNav } from "../game-kit";
 import { isDayStep, type GuideView } from "../../business/games/werewolf/narratorGuide";
 import { describeRoleStep } from "../../business/games/werewolf/roleStep";
 import { werewolfDrunkReveal } from "../../business/games/werewolf/stateMachine";
@@ -409,22 +408,24 @@ export function NarratorView({
         />
       )}
       <StartBar>
-        <div className="ww-nav">
-          <Button disabled={!view.canGoBack} onClick={guide.goBack} variant="secondary">
-            {t("werewolfNarrator.guide.back")}
-          </Button>
-          <Button
+        <StepNav
+          back={{
+            disabled: !view.canGoBack,
+            label: t("werewolfNarrator.guide.back"),
+            onClick: guide.goBack,
+          }}
+          className="ww-nav"
+          next={{
+            disabled: !nextFree,
+            label:
+              view.nextKind === "next"
+                ? t("werewolfNarrator.guide.next")
+                : t(`werewolfNarrator.guide.nextKind.${view.nextKind}`),
+            onClick: view.nextKind === "finish" ? onEnd : guide.continueGuide,
             // The vote is confirmed with the check mark (like every list of people): the button "next" waits.
-            data-next={(nextFree && (view.phase !== "act" || view.sleeping)) || undefined}
-            disabled={!nextFree}
-            onClick={view.nextKind === "finish" ? onEnd : guide.continueGuide}
-            variant="success"
-          >
-            {view.nextKind === "next"
-              ? t("werewolfNarrator.guide.next")
-              : t(`werewolfNarrator.guide.nextKind.${view.nextKind}`)}
-          </Button>
-        </div>
+            ready: nextFree && (view.phase !== "act" || view.sleeping),
+          }}
+        />
       </StartBar>
     </section>
   );

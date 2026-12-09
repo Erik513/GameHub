@@ -1,0 +1,482 @@
+[
+  {
+    "word": "Apfel",
+    "clue": "Obst"
+  },
+  {
+    "word": "Banane",
+    "clue": "Tropen"
+  },
+  {
+    "word": "Zitrone",
+    "clue": "sauer"
+  },
+  {
+    "word": "Erdbeere",
+    "clue": "Sommer"
+  },
+  {
+    "word": "Karotte",
+    "clue": "Gemüse"
+  },
+  {
+    "word": "Kartoffel",
+    "clue": "Beilage"
+  },
+  {
+    "word": "Zwiebel",
+    "clue": "Tränen"
+  },
+  {
+    "word": "Gurke",
+    "clue": "Salat"
+  },
+  {
+    "word": "Brot",
+    "clue": "Frühstück"
+  },
+  {
+    "word": "Butter",
+    "clue": "Milch"
+  },
+  {
+    "word": "Marmelade",
+    "clue": "Aufstrich"
+  },
+  {
+    "word": "Honig",
+    "clue": "süß"
+  },
+  {
+    "word": "Popcorn",
+    "clue": "Knabbern"
+  },
+  {
+    "word": "Pfannkuchen",
+    "clue": "Wenden"
+  },
+  {
+    "word": "Pizza",
+    "clue": "Ofen"
+  },
+  {
+    "word": "Suppe",
+    "clue": "Löffel"
+  },
+  {
+    "word": "Schokolade",
+    "clue": "Genuss"
+  },
+  {
+    "word": "Eiscreme",
+    "clue": "Dessert"
+  },
+  {
+    "word": "Kaffee",
+    "clue": "Morgen"
+  },
+  {
+    "word": "Tee",
+    "clue": "Tasse"
+  },
+  {
+    "word": "Wasserkocher",
+    "clue": "Dampf"
+  },
+  {
+    "word": "Kühlschrank",
+    "clue": "Vorrat"
+  },
+  {
+    "word": "Toaster",
+    "clue": "Krümel"
+  },
+  {
+    "word": "Schneidebrett",
+    "clue": "Küche"
+  },
+  {
+    "word": "Nudelholz",
+    "clue": "Teig"
+  },
+  {
+    "word": "Sieb",
+    "clue": "Abtropfen"
+  },
+  {
+    "word": "Bratpfanne",
+    "clue": "Herd"
+  },
+  {
+    "word": "Flaschenöffner",
+    "clue": "Getränk"
+  },
+  {
+    "word": "Rucksack",
+    "clue": "Ausflug"
+  },
+  {
+    "word": "Regenschirm",
+    "clue": "Wetter"
+  },
+  {
+    "word": "Handschuh",
+    "clue": "Kälte"
+  },
+  {
+    "word": "Mütze",
+    "clue": "Kopf"
+  },
+  {
+    "word": "Schal",
+    "clue": "Winter"
+  },
+  {
+    "word": "Gürtel",
+    "clue": "Hose"
+  },
+  {
+    "word": "Schnürsenkel",
+    "clue": "Knoten"
+  },
+  {
+    "word": "Sonnenbrille",
+    "clue": "Blendung"
+  },
+  {
+    "word": "Wecker",
+    "clue": "Termin"
+  },
+  {
+    "word": "Uhr",
+    "clue": "Zeit"
+  },
+  {
+    "word": "Kalender",
+    "clue": "Planung"
+  },
+  {
+    "word": "Fernbedienung",
+    "clue": "Sofa"
+  },
+  {
+    "word": "Kopfhörer",
+    "clue": "Musik"
+  },
+  {
+    "word": "Tastatur",
+    "clue": "Tippen"
+  },
+  {
+    "word": "Mauspad",
+    "clue": "Schreibtisch"
+  },
+  {
+    "word": "Ladegerät",
+    "clue": "Strom"
+  },
+  {
+    "word": "Fahrrad",
+    "clue": "Pedale"
+  },
+  {
+    "word": "Zug",
+    "clue": "Bahnhof"
+  },
+  {
+    "word": "Straßenbahn",
+    "clue": "Stadt"
+  },
+  {
+    "word": "Bus",
+    "clue": "Haltestelle"
+  },
+  {
+    "word": "Flugzeug",
+    "clue": "Urlaub"
+  },
+  {
+    "word": "Fähre",
+    "clue": "Hafen"
+  },
+  {
+    "word": "Rolltreppe",
+    "clue": "Etage"
+  },
+  {
+    "word": "Ampel",
+    "clue": "Kreuzung"
+  },
+  {
+    "word": "Bibliothek",
+    "clue": "Lesen"
+  },
+  {
+    "word": "Kino",
+    "clue": "Freizeit"
+  },
+  {
+    "word": "Museum",
+    "clue": "Ausstellung"
+  },
+  {
+    "word": "Schwimmbad",
+    "clue": "Wasser"
+  },
+  {
+    "word": "Buchhandlung",
+    "clue": "Stöbern"
+  },
+  {
+    "word": "Bäckerei",
+    "clue": "Duft"
+  },
+  {
+    "word": "Flughafen",
+    "clue": "Reise"
+  },
+  {
+    "word": "Supermarkt",
+    "clue": "Einkauf"
+  },
+  {
+    "word": "Spielplatz",
+    "clue": "Kinder"
+  },
+  {
+    "word": "Campingplatz",
+    "clue": "Natur"
+  },
+  {
+    "word": "Wald",
+    "clue": "Bäume"
+  },
+  {
+    "word": "Wüste",
+    "clue": "Sand"
+  },
+  {
+    "word": "Gletscher",
+    "clue": "Höhe"
+  },
+  {
+    "word": "Vulkan",
+    "clue": "Hitze"
+  },
+  {
+    "word": "Wasserfall",
+    "clue": "Felsen"
+  },
+  {
+    "word": "Strand",
+    "clue": "Ferien"
+  },
+  {
+    "word": "Insel",
+    "clue": "Meer"
+  },
+  {
+    "word": "Fluss",
+    "clue": "Ufer"
+  },
+  {
+    "word": "Wolke",
+    "clue": "Himmel"
+  },
+  {
+    "word": "Regenbogen",
+    "clue": "Farben"
+  },
+  {
+    "word": "Schnee",
+    "clue": "Wetter"
+  },
+  {
+    "word": "Gewitter",
+    "clue": "Donner"
+  },
+  {
+    "word": "Wind",
+    "clue": "Bewegung"
+  },
+  {
+    "word": "Mond",
+    "clue": "Nacht"
+  },
+  {
+    "word": "Katze",
+    "clue": "Haustier"
+  },
+  {
+    "word": "Hund",
+    "clue": "Spaziergang"
+  },
+  {
+    "word": "Fuchs",
+    "clue": "Wald"
+  },
+  {
+    "word": "Igel",
+    "clue": "Garten"
+  },
+  {
+    "word": "Eichhörnchen",
+    "clue": "Nüsse"
+  },
+  {
+    "word": "Pinguin",
+    "clue": "Kälte"
+  },
+  {
+    "word": "Delfin",
+    "clue": "Wasser"
+  },
+  {
+    "word": "Känguru",
+    "clue": "Sprung"
+  },
+  {
+    "word": "Schildkröte",
+    "clue": "langsam"
+  },
+  {
+    "word": "Papagei",
+    "clue": "bunt"
+  },
+  {
+    "word": "Schmetterling",
+    "clue": "Blumen"
+  },
+  {
+    "word": "Biene",
+    "clue": "Blüte"
+  },
+  {
+    "word": "Kaktus",
+    "clue": "trocken"
+  },
+  {
+    "word": "Sonnenblume",
+    "clue": "gelb"
+  },
+  {
+    "word": "Rose",
+    "clue": "Strauß"
+  },
+  {
+    "word": "Bambus",
+    "clue": "Pflanze"
+  },
+  {
+    "word": "Gitarre",
+    "clue": "Saiten"
+  },
+  {
+    "word": "Klavier",
+    "clue": "Tasten"
+  },
+  {
+    "word": "Schlagzeug",
+    "clue": "Rhythmus"
+  },
+  {
+    "word": "Trompete",
+    "clue": "Orchester"
+  },
+  {
+    "word": "Geige",
+    "clue": "Konzert"
+  },
+  {
+    "word": "Flöte",
+    "clue": "Melodie"
+  },
+  {
+    "word": "Fußball",
+    "clue": "Mannschaft"
+  },
+  {
+    "word": "Tennis",
+    "clue": "Netz"
+  },
+  {
+    "word": "Basketball",
+    "clue": "Halle"
+  },
+  {
+    "word": "Schach",
+    "clue": "Strategie"
+  },
+  {
+    "word": "Puzzle",
+    "clue": "Geduld"
+  },
+  {
+    "word": "Würfel",
+    "clue": "Zufall"
+  },
+  {
+    "word": "Jo-Jo",
+    "clue": "Faden"
+  },
+  {
+    "word": "Drachen",
+    "clue": "Wind"
+  },
+  {
+    "word": "Kreide",
+    "clue": "Tafel"
+  },
+  {
+    "word": "Radiergummi",
+    "clue": "Bleistift"
+  },
+  {
+    "word": "Lineal",
+    "clue": "Messen"
+  },
+  {
+    "word": "Lupe",
+    "clue": "Details"
+  },
+  {
+    "word": "Kompass",
+    "clue": "Orientierung"
+  },
+  {
+    "word": "Kamera",
+    "clue": "Erinnerung"
+  },
+  {
+    "word": "Kerze",
+    "clue": "Licht"
+  },
+  {
+    "word": "Besen",
+    "clue": "Haushalt"
+  },
+  {
+    "word": "Hammer",
+    "clue": "Werkstatt"
+  },
+  {
+    "word": "Schere",
+    "clue": "Papier"
+  },
+  {
+    "word": "Schlüssel",
+    "clue": "Tür"
+  },
+  {
+    "word": "Postkarte",
+    "clue": "Grüße"
+  },
+  {
+    "word": "Koffer",
+    "clue": "Hotel"
+  },
+  {
+    "word": "Seifenblase",
+    "clue": "Luft"
+  }
+]

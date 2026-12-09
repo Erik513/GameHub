@@ -14,6 +14,8 @@ interface SetupScreenProps {
   readonly onChange?: FormEventHandler<HTMLFormElement>;
   readonly onSubmit: FormEventHandler<HTMLFormElement>;
   readonly startDisabled?: boolean;
+  /** Everything is filled in: the main button gets the blue frame, it is the next thing to do. */
+  readonly startReady?: boolean;
   readonly startLabel: string;
   /** The blue button left of the main button (the same place in every game, for example the wake-up order). */
   readonly sideAction?: ReactNode;
@@ -38,6 +40,7 @@ export function SetupScreen({
   onChange,
   onSubmit,
   startDisabled = false,
+  startReady = false,
   startLabel,
   sideAction,
   label,
@@ -56,7 +59,13 @@ export function SetupScreen({
         {children}
       </form>
       <StartBar sideAction={sideAction}>
-        <Button disabled={startDisabled} form={formId} type="submit" variant="success">
+        <Button
+          data-next={startReady || undefined}
+          disabled={startDisabled}
+          form={formId}
+          type="submit"
+          variant="success"
+        >
           {startLabel}
         </Button>
       </StartBar>

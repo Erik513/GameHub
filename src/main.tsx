@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AppRoot } from "./app/AppRoot";
+import { IndexedDbImposterCardRepository } from "./data/indexedDbImposterCardRepository";
 import { IndexedDbTabooCardRepository } from "./data/indexedDbTabooCardRepository";
 import { tabooStandardCards } from "./data/tabooStandardCards";
 import { loadTabooCardPack } from "./data/tabooCardPool";
@@ -20,6 +21,7 @@ import { createLocalStorageTeamSetupMemory } from "./infrastructure/localStorage
 import { createTabooModule } from "./presentation/taboo/tabooModule";
 import { createWerewolfModule } from "./presentation/werewolf/werewolfModule";
 import { createWordBombModule } from "./presentation/wordBomb/wordBombModule";
+import { createImposterModule } from "./presentation/imposter/imposterModule";
 import "./presentation/styles/global.css";
 import "./presentation/styles/kit-screen.css";
 import "./presentation/styles/kit-hud.css";
@@ -31,6 +33,7 @@ import "./presentation/styles/kit-desktop.css";
 import "./presentation/styles/games/taboo.css";
 import "./presentation/styles/games/werewolf.css";
 import "./presentation/styles/games/word-bomb.css";
+import "./presentation/styles/games/imposter.css";
 
 const rootElement = document.getElementById("root");
 
@@ -75,6 +78,7 @@ createRoot(rootElement).render(
         }),
         createWerewolfModule(),
         createWordBombModule(),
+        createImposterModule({ repository: new IndexedDbImposterCardRepository() }),
       ]}
       cardLanguagePreferenceStore={cardLanguagePreferenceStore}
       initialCardLanguage={initialCardLanguage}

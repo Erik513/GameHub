@@ -27,7 +27,7 @@ for (const [width, height] of [
     const press = (name: string) => page.getByRole("button", { name, exact: true }).first().click();
     await open(page, width, height);
     await snapshotStyles(page, `wide ${width} library`);
-    await press("Play");
+    await page.getByRole("button", { name: "Play", exact: true }).nth(1).click();
     await snapshotStyles(page, `wide ${width} lineup`);
     await openSettings(page, "Game settings");
     for (const mode of ["Classic", "Against the clock", "Race"]) {

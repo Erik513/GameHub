@@ -33,7 +33,7 @@ it.each(modes)(
         />
       </I18nextProvider>,
     );
-    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+    fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
     openGameSettings();
     const group = screen.getByRole("group", { name: "Game mode" });
     fireEvent.click(within(group).getByRole("radio", { name: mode }));

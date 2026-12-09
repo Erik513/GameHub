@@ -48,7 +48,7 @@ for (const labels of cases) {
         .check({ force: true });
       await page.getByRole("dialog").getByRole("button", { name: "Schließen" }).click();
     }
-    await page.getByRole("button", { name: labels.open, exact: true }).first().click();
+    await page.getByRole("button", { name: labels.open, exact: true }).nth(1).click();
 
     // The tab of the teams is open (Taboo does not need names); open the players and add some.
     await page.getByRole("tab", { name: new RegExp(`^${labels.players}`) }).click();

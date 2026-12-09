@@ -1,0 +1,276 @@
+/* Imposter: the secret card, the lists of a running game and the solution; the frame comes from the game kit. */
+.im-round {
+  gap: var(--space-3);
+  text-align: center;
+}
+
+/* The card of a player fills the screen, like the cards of Werewolf. */
+.im-deal {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.im-deal__face {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-4);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.im-deal__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.im-deal__tap {
+  color: var(--color-ink-muted);
+}
+
+.im-deal__count {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  color: var(--color-ink-muted);
+  font-weight: var(--weight-medium);
+  pointer-events: none;
+}
+
+/* The two ways to vote, chosen when a vote is called. */
+.im-modes {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.im-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.im-mode__symbol {
+  font-size: 2.5rem;
+}
+
+.im-mode strong {
+  font-size: var(--text-lg);
+}
+
+.im-mode > span:last-child {
+  color: var(--color-ink-muted);
+}
+
+.im-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-3);
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.im-box p {
+  margin: 0;
+}
+
+.im-box--center {
+  justify-content: center;
+  font-size: var(--text-lg);
+}
+
+.im-list {
+  gap: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.im-list li {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+}
+
+.im-list li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.im-list__number {
+  width: 1.5rem;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.im-label {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+}
+
+.im-symbol {
+  font-size: 4rem;
+}
+
+.im-word {
+  font-size: clamp(2rem, 10vw, 3rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.im-word--imposter {
+  color: var(--color-danger);
+}
+
+.im-ballots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-ballots li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.im-solution {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  text-align: center;
+}
+
+.im-solution dt {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+}
+
+.im-solution dd {
+  margin: 0 0 var(--space-3);
+  font-size: 2rem;
+  font-weight: var(--weight-bold);
+  overflow-wrap: anywhere;
+}
+
+/* The cards: compact rows like the card list of Taboo, the word above its clue word. */
+.im-cards {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-cards > li {
+  padding: 0.375rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.im-cards > li:first-child {
+  border-top: 0;
+}
+
+/* The built-in cards are short: two columns fit on every screen. */
+.im-cards--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+}
+
+.im-cards--two > li:nth-child(2) {
+  border-top: 0;
+}
+
+.im-card-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  align-items: center;
+}
+
+.im-card-row__word,
+.im-card-row__clue {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+}
+
+.im-card-row__clue {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.im-card-row__edit {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.im-cards__edit,
+.im-cards__form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* A box next to the name of the word giver mode: from how many players it can be chosen. */
+.im-available {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 var(--space-2);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.im-available[data-state="locked"] {
+  border-color: var(--color-danger-fill);
+}
+
+/* The blue frame leads the player, like in Werewolf: it stands around everything that can be tapped next. With
+   several options every option has it; the card has it until it was looked at. */
+.im-mode[data-next],
+.im-box .kit-choice-grid--categories .kit-choice input:not(:checked) + span,
+.im-deal:not([data-seen]) .im-deal__face {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}

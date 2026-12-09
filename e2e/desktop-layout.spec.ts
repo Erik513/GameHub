@@ -174,7 +174,10 @@ async function openApp(page: Page, language: "en" | "de", size: { width: number;
 }
 
 const pressIn = (page: Page) => (name: string) =>
-  page.getByRole("button", { name, exact: true }).first().click();
+  page
+    .getByRole("button", { name, exact: true })
+    .nth(name === "Play" || name === "Spielen" ? 1 : 0)
+    .click();
 
 for (const size of sizes) {
   for (const language of ["en", "de"] as const) {

@@ -1,14 +1,128 @@
 # GameHub Changelog
 
-## 2026-12-09 (App, Aktualisieren)
+## 2026-12-09 (Imposter, Eigene Karten)
 
-### Al-11: Runterziehen zum Aktualisieren (Auftraggeber)
+### Im-01: Imposter ist spielbar (Auftraggeber)
 
-- Ganz oben nach unten ziehen und loslassen: Die App sucht eine neue Version, aktiviert sie sofort und lädt neu. Ohne Netz erscheint „Keine Verbindung“.
-- Gilt auf der Spielauswahl, in Hauptmenüs und Einstellungen der Spiele; im laufenden Spiel und in Dialogen aus, damit kein Spielstand verloren geht.
-- Der Service Worker nimmt dafür die Nachricht „skipWaiting“ an. Die allererste Aktualisierung auf diesen Stand muss noch von Hand geschehen (App schließen und neu öffnen).
-- Dateien: `src/infrastructure/appUpdate.ts`, `src/presentation/PullToRefresh.tsx`, `scripts/gamehub-worker.js`, AppShell/AppRoot/main.
-- Geprüft: 1944 Tests und ESLint grün; auf dem Handy noch nicht abgenommen.
+- Imposter steht im Spielkatalog auf „spielbar“ und verliert das Etikett „In Entwicklung“. Die Spielauswahl sortiert alphabetisch: Imposter, Tabu, Werwolf, Wortbombe.
+- Tests und e2e-Tests, die das erste Spiel der Liste öffneten, wählen jetzt Tabu an zweiter Stelle. Das Etikett „In Entwicklung“ wird weiter mit einem Beispiel-Katalog getestet.
+- Geprüft: 1985 Tests, ESLint, TypeScript, Schichtprüfung grün; die e2e-Tests laufen nur in der CI und wurden lokal nicht ausgeführt.
+
+### Im-01: Erste Version – Refactoring und Bausteine (Auftraggeber)
+
+- Neue Bausteine für alle Spiele: Dateidownload, Dateiimport (Knopf mit versteckter Dateiauswahl) und Spielerkacheln. Tabu und Imposter nutzen sie gemeinsam; das Verhalten bleibt gleich.
+- Die Kartenseite des Imposters ist in Liste, Formular und Hauptteil aufgeteilt.
+- Status: Aufgaben Im-01-31 bis Im-01-38 eingetragen.
+- Geprüft: 1984 Tests mit Abdeckung, ESLint, TypeScript, Schichtprüfung grün.
+
+### Im-01: Wortgeber – Rahmen und Zurück (Auftraggeber)
+
+- Im Wortgeber-Schritt bekommt „Weiter“ den blauen Rahmen, sobald eine Person gewählt und Wort (und Hilfswort) gefüllt sind.
+- Von der ersten Karte führt „Zurück“ zum Wortgeber-Schritt. Die Eingaben bleiben im Arbeitsspeicher, Wort und Hilfswort stehen aber nur als Punkte, damit der erste Spieler sie nicht lesen kann.
+- Nach „Zurück“ zeigt ein Auge rechts im Feld (einmal antippen) das Wort wieder an. Dafür kann das gemeinsame Textfeld einen kleinen Knopf im Feld zeigen (`action`), und es gibt ein Augen-Symbol.
+- Der gemeinsame Einstellungsbildschirm kann seinen Hauptbutton einrahmen (startReady).
+- Geprüft: 1980 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
+### Im-01: Blauer Rahmen als Leitfaden (Auftraggeber)
+
+- Wie bei Werwolf steht der blaue Rahmen um alles, was als Nächstes angetippt werden kann; bei mehreren Optionen haben alle den Rahmen: Abstimmungsart, Namenskacheln, die Karte bis sie angesehen wurde und die Buttons unten.
+- „Falsch“ beim Raten ist rot. Der Wortgeber-Schritt heißt unten „Weiter“, weil das Spiel schon läuft.
+- Geprüft: Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
+### Im-01: Hinweisrunden mit Rundenbox (Auftraggeber)
+
+- Oben steht eine Box wie bei Tabu: Fortschrittsbalken über drei Runden, „Hinweisrunde 2 von 3“, groß „Vicky beginnt“ und die Aufgabe (in Runde 3: danach wird abgestimmt).
+- Der gemeinsame Baustein TurnBox kennt dafür optional Balken und Zeile; andere Ansichten bleiben gleich.
+- Geprüft: Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
+### Im-01: Zusatzmodus Wortgeber (Auftraggeber)
+
+- Neue Einstellung „Modus“: Im Wortgeber-Modus (ab 4 Spielern) wählt die Gruppe eine Person, die aussetzt und sich Wort und Hilfswort selbst ausdenkt. Der Imposter wird unter den übrigen ausgelost; nichts wird gespeichert.
+- Der gemeinsame Auswahlbaustein kann einzelne Optionen sperren.
+- Die Spielregeln erklären den Modus, und der Knopf „Wortgeber“ in den Einstellungen hat einen Info-Knopf.
+- Wie bei Werwolf zeigt ein Rahmen „Ab 4 Spielern“ (grün/rot) im Info-Fenster, ab wann der Modus geht. Der Auswahlschritt nutzt die Kacheln der Abstimmung (alphabetisch) und die Leiste des laufenden Spiels.
+- Geprüft: 1975 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
+### Im-01: Kartenverwaltung wie bei Tabu (Auftraggeber)
+
+- „Karten verwalten“ steht jetzt oben in den Einstellungen, nicht mehr im Menü. Die Karten-Einstellung steht standardmäßig auf Standard.
+- Die mitgelieferten Karten stehen in zwei Spalten pro Reihe.
+- Kartenliste wie bei Tabu: Umschalter „Standard | Eigene“, kompakte Zeilen, Bearbeiten allein auf dem Bildschirm (Haken, Löschen, Abbrechen). Die mitgelieferten Karten sind nur lesbar.
+- Geprüft: 1969 Tests, ESLint, TypeScript grün; in der App noch nicht abgenommen.
+
+### Im-01: Eigene Karten, Kartenwahl, Hinweisregeln (Auftraggeber)
+
+- Menüknopf „Karten verwalten“: Karten hinzufügen, ändern, löschen sowie als Datei importieren und exportieren.
+- Neue Einstellung „Karten“: Standard, Eigene oder Beide.
+- Spielregeln: Das geheime Wort ist verboten, jedes Wort nur einmal.
+- Geprüft: 1966 Tests und ESLint grün; in der App noch nicht abgenommen.
+
+## 2026-12-08 (Imposter, Gewinnregeln)
+
+### Im-01: Neue Gewinnregeln (Auftraggeber)
+
+- Jede Abstimmung beendet das Spiel; Gleichstand und Stichwahl entfallen.
+- Danach rät der Imposter das Wort. Richtig geraten: nur der Imposter gewinnt.
+- Sonst gewinnt, wer den Imposter gewählt hat; der Imposter gewinnt, wenn ihn nicht alle anderen gewählt haben.
+- Nach geheimer Wahl zeigt die Auflösung, wer wen gewählt hat.
+- Geprüft: 1931 Tests und ESLint grün; in der App noch nicht abgenommen.
+
+## 2026-12-08 (Imposter, Abstimmungsart)
+
+### Im-01: Wahl der Abstimmung im Spiel (Auftraggeber)
+
+- Ob am Tisch oder geheim abgestimmt wird, entscheidet ihr bei jeder Abstimmung; die Einstellung entfällt.
+- Geheim abgestimmt wird in derselben Reihenfolge wie bei den Hinweisen.
+
+## 2026-12-08 (Imposter, Zurück zu den Hinweisen)
+
+### Im-01: Versehentliche Abstimmung (Auftraggeber)
+
+- Vor der ersten Stimme führt „Zurück“ wieder in die Hinweisrunde.
+
+## 2026-12-08 (Imposter, Abstimmung)
+
+### Im-01: Zurück bei der geheimen Abstimmung (Auftraggeber)
+
+- Die vorherige Person kann noch einmal abstimmen; ihre alte Wahl bleibt geheim.
+
+## 2026-12-08 (Imposter, Karten)
+
+### Im-01: Karten wie bei Werwolf (Auftraggeber)
+
+- Große Rollenkarte mit Name und Zähler, darunter „Zurück“ und „Weiter“ als gemeinsamer Baustein (auch Werwolf).
+
+## 2026-12-08 (Imposter, Hilfswort)
+
+### Im-01: Hilfswort kleiner (Auftraggeber)
+
+- Das Hilfswort ist auf der Rollenkarte so groß wie das geheime Wort.
+
+## 2026-12-08 (Imposter, Rollenkarte)
+
+### Im-01: Weiter ohne Verdecken (Auftraggeber)
+
+- „Weiter“ geht direkt nach dem Aufdecken; die nächste Person startet mit verdeckter Karte.
+
+## 2026-12-08 (Imposter, Spielerzahl)
+
+### Im-01: 3 bis 12 Spieler (Auftraggeber)
+
+- Die Obergrenze sinkt von 20 auf 12, weil die Hinweisrunden sonst zu lang werden.
+
+## 2026-12-08 (Imposter, Regeln)
+
+### Im-01: Einfachere Spielregeln (Claude)
+
+- Die Regeln stehen als kurze Stichpunkte in beiden Sprachen, mit eigenem Abschnitt zum Gleichstand.
+
+## 2026-12-08 (Imposter)
+
+### Im-01: Oberfläche (Claude, Branch game/imposter-ui)
+
+- Imposter ist als „In Entwicklung“ spielbar: Aufstellung, Einstellungen, Rollenkarten, Hinweisrunden, Abstimmung, Rateversuch, Ergebnis und Regeln.
+- Hauptmenü, Aufdeck-Karte und „Du bist dran“-Box sind gemeinsame Bausteine.
+- Offen: Abnahme am Gerät, eigene Karten.
 
 ## 2026-12-08 (Freigabe)
 

@@ -26,7 +26,7 @@ it("leads the focus into every view on the way into a game, so the keyboard does
   expect(screen.getByRole("region", { name: "Choose a game" })).toHaveFocus();
 
   // The line-up of the game.
-  fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(0)!);
+  fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
   expect(document.activeElement).toHaveClass("kit-lineup");
 
   // The settings: the chosen tab, where the keys of the tab bar work.
