@@ -166,4 +166,6 @@ Entscheidung des Auftraggebers. Diese Regeln ersetzen alle älteren Angaben in d
 
 **Prüfungen:** 1975 Tests, ESLint, TypeScript, Schichtprüfung grün.
 
-**Offen:** In der App noch nicht abgenommen. Die Spielregeln erwähnen den Modus noch nicht.
+**Nachtrag:** Die Spielregeln haben einen Abschnitt „Zusatzmodus: Wortgeber“, und der Knopf „Wortgeber“ in den Einstellungen hat einen Info-Knopf mit Erklärung.
+
+**Offen:** In der App noch nicht abgenommen.

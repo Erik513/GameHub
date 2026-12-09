@@ -94,6 +94,12 @@ export function ImposterConfiguration({
             { label: t("imposterGame.settings.modes.normal"), value: "normal" },
             {
               disabled: !giverPossible,
+              info: {
+                closeLabel: t("settings.close"),
+                label: t("imposterGame.settings.giverInfoLabel"),
+                text: t("imposterGame.settings.giverInfo", { minimum: imposterGiverMinimum }),
+                title: t("imposterGame.settings.modes.giver"),
+              },
               label: t("imposterGame.settings.modes.giver"),
               value: "giver",
             },

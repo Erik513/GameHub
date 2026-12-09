@@ -25,6 +25,9 @@ export const imposterTexts = {
       noOwnCards: "Du hast noch keine eigenen Karten in dieser Sprache.",
       mode: "Modus",
       modes: { normal: "Normal", giver: "Wortgeber" },
+      giverInfoLabel: "Info: Wortgeber",
+      giverInfo:
+        "Eine Person setzt in dieser Runde aus und denkt sich Wort (und Hilfswort) für die anderen aus.\nIhr wählt sie beim Start des Spiels.\nDer Imposter wird unter allen anderen ausgelost.\nBraucht mindestens {{minimum}} Spieler. Nichts wird gespeichert.",
       giverNeeds: "Der Wortgeber-Modus braucht mindestens {{minimum}} Spieler.",
       clue: "Hilfswort für den Imposter",
       off: "Aus",
@@ -136,6 +139,9 @@ export const imposterTexts = {
       voteTitle: "3. Abstimmen",
       vote: "Nach der 1. oder 2. Runde, wenn ihr wollt. Nach der 3. müsst ihr.\nEinig? Wählt am Tisch gemeinsam eine Person.\nNicht einig? Stimmt geheim am Handy ab.\nEs gibt nur eine Abstimmung.",
       endTitle: "Wer gewinnt?",
+      giverTitle: "Zusatzmodus: Wortgeber",
+      giver:
+        "Ab 4 Spielern kann eine Person aussetzen und sich Wort (und Hilfswort) für die anderen ausdenken. Der Imposter wird unter den übrigen ausgelost.",
       end: "Danach darf der Imposter das Wort einmal raten.\nRichtig geraten: Nur der Imposter gewinnt.\nSonst gewinnt, wer den Imposter gewählt hat.\nDer Imposter gewinnt auch, wenn ihn nicht alle anderen gewählt haben.",
     },
   },

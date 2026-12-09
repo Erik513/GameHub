@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { RulesDialog, RulesSection } from "../game-kit";
 
-const parts = ["goal", "cards", "hints", "vote", "end"] as const;
+const parts = ["goal", "cards", "hints", "vote", "end", "giver"] as const;
 
 /** The rules of Imposter: short sentences, one line of the translation per list entry. */
 export function ImposterRules({

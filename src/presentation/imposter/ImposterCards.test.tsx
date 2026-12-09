@@ -415,3 +415,12 @@ it("plays the normal game when the word giver mode was chosen but players left",
   press("Start game");
   expect(await screen.findByRole("region", { name: "Lea" })).toBeInTheDocument();
 });
+
+it("explains the word giver mode with an info button in the settings", async () => {
+  await renderGame("en", undefined, { "imposter.players": "Lea\nBen\nKim\nMia" });
+  press("Imposter settings");
+  press("Info: Word giver");
+  expect(
+    screen.getByText(/thinks up the word \(and the clue word\) for the others/),
+  ).toBeInTheDocument();
+});

@@ -24,6 +24,9 @@ export const imposterTexts = {
       noOwnCards: "You have no own cards in this language yet.",
       mode: "Mode",
       modes: { normal: "Normal", giver: "Word giver" },
+      giverInfoLabel: "Info: Word giver",
+      giverInfo:
+        "One person sits out this round and thinks up the word (and the clue word) for the others.\nYou choose who it is when the game starts.\nThe imposter is drawn from everyone else.\nNeeds at least {{minimum}} players. Nothing is saved.",
       giverNeeds: "The word giver mode needs at least {{minimum}} players.",
       clue: "Clue word for the imposter",
       off: "Off",
@@ -134,6 +137,9 @@ export const imposterTexts = {
       voteTitle: "3. Vote",
       vote: "After round 1 or 2 if you like. After round 3 you must.\nAll agreed? Pick one person together at the table.\nNot agreed? Vote secretly on the phone.\nThere is only one vote.",
       endTitle: "Who wins?",
+      giverTitle: "Extra mode: word giver",
+      giver:
+        "With 4 or more players, one person can sit out and think up the word (and the clue word) for the others. The imposter is drawn from the rest.",
       end: "Then the imposter may guess the word once.\nRight guess: only the imposter wins.\nOtherwise everyone who chose the imposter wins.\nThe imposter also wins if not all the others chose them.",
     },
   },
