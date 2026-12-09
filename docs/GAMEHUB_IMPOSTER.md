@@ -169,3 +169,15 @@ Entscheidung des Auftraggebers. Diese Regeln ersetzen alle älteren Angaben in d
 **Nachtrag:** Die Spielregeln haben einen Abschnitt „Zusatzmodus: Wortgeber“, und der Knopf „Wortgeber“ in den Einstellungen hat einen Info-Knopf mit Erklärung.
 
 **Offen:** In der App noch nicht abgenommen.
+
+## Erste Version fertig: Refactoring und Bausteine (2026-12-09, Branch game/imposter-ui)
+
+**Aufgabe:** Im-01-38. Reiner Umbau, das Verhalten bleibt gleich.
+
+- Neue gemeinsame Bausteine: `src/infrastructure/downloadTextFile.ts` (Datei speichern), `FileImportInput` (versteckte Dateiauswahl hinter dem Import-Knopf) und `PlayerTiles` (ein Spieler aus der Gruppe, gleich große Kacheln). Tabu nutzt Dateidownload und Dateiimport jetzt auch; Imposter nutzt alle drei.
+- `ImposterCards.tsx` ist aufgeteilt in `ImposterCardList.tsx`, `ImposterCardForm.tsx` und `imposterCardDraft.ts`.
+- Für Codex: Die Logik (`stateMachine.ts`, `createImposterGame`) wurde dabei nicht angefasst.
+
+**Prüfungen:** 1984 Tests mit Abdeckung, ESLint, TypeScript, Schichtprüfung grün.
+
+**Offen:** Katalogstatus „spielbar“ und Zusammenführen mit `main` warten auf die Freigabe des Auftraggebers.

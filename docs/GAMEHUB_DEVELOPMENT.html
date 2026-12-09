@@ -246,9 +246,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 488,
-      "totalTasks": 534,
-      "percent": 91.4
+      "completedTasks": 494,
+      "totalTasks": 539,
+      "percent": 91.7
     }
   },
   "environment": {
@@ -1489,7 +1489,9 @@
         {
           "id": "Im-01-31",
           "title": "Ergebnisansicht für Imposter",
-          "status": "in_progress"
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "Auflösung mit Gewinnern und wer wen gewählt hat; in Tests geprüft (ImposterGame.test.tsx)."
         },
         {
           "id": "Im-01-32",
@@ -1503,7 +1505,42 @@
           "title": "Eigene Imposter-Karten speichern und im Spiel ziehen",
           "status": "done",
           "document": "GAMEHUB_IMPOSTER.md",
-          "validation": "Anlegen, Bearbeiten, Entfernen, Duplikatschutz und Deckwahl geprüft. 30 gezielte Tests und 680 Tests mit Abdeckung im Gesamtlauf bestanden. Karteneditor und UI-Anbindung stehen aus."
+          "validation": "Anlegen, Bearbeiten, Entfernen, Duplikatschutz und Deckwahl geprüft. 30 gezielte Tests und 680 Tests mit Abdeckung im Gesamtlauf bestanden. Karteneditor und UI-Anbindung folgen in Im-01-35."
+        },
+        {
+          "id": "Im-01-34",
+          "title": "Neue Gewinnregeln: eine Abstimmung, Raten, Auflösung",
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "Eine Abstimmung beendet das Spiel, der Imposter rät das Wort, danach die Auflösung mit Gewinnern; Tests der Zustandsmaschine und der Oberfläche bestanden."
+        },
+        {
+          "id": "Im-01-35",
+          "title": "Eigene Karten: Editor, Import und Export, Kartenquelle",
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "Karteneditor wie bei Tabu, Import und Export als Datei, Kartenquelle Standard, Eigene oder Beide, mitgelieferte Karten ansehbar; Tests bestanden."
+        },
+        {
+          "id": "Im-01-36",
+          "title": "Zusatzmodus Wortgeber",
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "Ab 4 Spielern setzt eine gewählte Person aus und denkt sich Wort und Hilfswort aus; Zurück von der ersten Karte mit verdecktem Wort; Tests bestanden."
+        },
+        {
+          "id": "Im-01-37",
+          "title": "Oberfläche an Tabu und Werwolf angeglichen",
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "Rundenbox mit Fortschritt und Beginner, blauer Rahmen als Leitfaden, Spielleiste im Wortgeber-Schritt; Tests, ESLint und TypeScript grün; in der App noch nicht vom Auftraggeber abgenommen."
+        },
+        {
+          "id": "Im-01-38",
+          "title": "Bausteine und Refactoring",
+          "status": "done",
+          "document": "GAMEHUB_IMPOSTER.md",
+          "validation": "Neue Bausteine Dateidownload, Dateiimport und Spielerkacheln; Kartenseite aufgeteilt; Tabu nutzt dieselben Bausteine. 1984 Tests mit Abdeckung, ESLint, TypeScript und Schichtprüfung grün."
         }
       ]
     },

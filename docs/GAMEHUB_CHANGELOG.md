@@ -2,6 +2,13 @@
 
 ## 2026-12-09 (Imposter, Eigene Karten)
 
+### Im-01: Erste Version – Refactoring und Bausteine (Auftraggeber)
+
+- Neue Bausteine für alle Spiele: Dateidownload, Dateiimport (Knopf mit versteckter Dateiauswahl) und Spielerkacheln. Tabu und Imposter nutzen sie gemeinsam; das Verhalten bleibt gleich.
+- Die Kartenseite des Imposters ist in Liste, Formular und Hauptteil aufgeteilt.
+- Status: Aufgaben Im-01-31 bis Im-01-38 eingetragen.
+- Geprüft: 1984 Tests mit Abdeckung, ESLint, TypeScript, Schichtprüfung grün.
+
 ### Im-01: Wortgeber – Rahmen und Zurück (Auftraggeber)
 
 - Im Wortgeber-Schritt bekommt „Weiter“ den blauen Rahmen, sobald eine Person gewählt und Wort (und Hilfswort) gefüllt sind.
