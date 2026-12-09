@@ -14,8 +14,9 @@ import {
 } from "../../business/games/taboo/categories";
 import type { TabooCard } from "../../business/games/taboo/model";
 import type { SupportedLanguage } from "../../i18n";
+import { downloadTextFile } from "../../infrastructure/downloadTextFile";
 import { Button, Icon, Toast, useNotice } from "../components";
-import { ActionRow, ManageScreen, useScreenScroll } from "../game-kit";
+import { ActionRow, FileImportInput, ManageScreen, useScreenScroll } from "../game-kit";
 import { useGameBack } from "../GameChrome";
 import { TabooCardEntry } from "./TabooCardEntry";
 import { TabooCardExport } from "./TabooCardExport";
@@ -149,19 +150,11 @@ export function TabooLibrary({
   }
 
   function exportCategory(categoryId: string, categoryCards: readonly TabooCard[]) {
-    const urlApi = URL;
-    const url = urlApi.createObjectURL(
-      new Blob([serializeTabooCards(categoryCards)], { type: "application/json" }),
-    );
     const slug = categoryId
       .toLowerCase()
       .replace(/[^\p{L}\p{N}]+/gu, "-")
       .replace(/^-|-$/gu, "");
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `gamehub-taboo-${slug || "cards"}.json`;
-    link.click();
-    setTimeout(() => urlApi.revokeObjectURL(url), 1000);
+    downloadTextFile(`gamehub-taboo-${slug || "cards"}.json`, serializeTabooCards(categoryCards));
     notify({ type: "exported" });
   }
 
@@ -207,19 +200,11 @@ export function TabooLibrary({
                     : t(`tabooLibrary.${notice.value.type}`)}
                 </Toast>
               )}
-              <input
-                accept=".json,application/json"
-                aria-label={t("tabooLibrary.import")}
-                className="visually-hidden"
+              <FileImportInput
                 disabled={busy}
-                onChange={(event) => {
-                  const file = event.currentTarget.files?.[0];
-                  event.currentTarget.value = "";
-                  if (file) void importCards(file);
-                }}
+                label={t("tabooLibrary.import")}
+                onFile={(file) => void importCards(file)}
                 ref={fileInput}
-                tabIndex={-1}
-                type="file"
               />
             </>
           }

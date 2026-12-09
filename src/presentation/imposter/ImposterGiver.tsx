@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Icon, TextField, Toast, useNotice } from "../components";
-import { ChoiceTile, SetupScreen, SetupSection } from "../game-kit";
+import { PlayerTiles, SetupScreen, SetupSection } from "../game-kit";
 
 /** What was typed or chosen in the step; the game keeps it while the cards are looked at, so "Back" finds it again. */
 export interface GiverDraft {
@@ -82,19 +82,11 @@ export function ImposterGiver({
         <fieldset className="kit-choice-group">
           <legend>{t("imposterGame.giver.who")}</legend>
           {/* The same tiles as the vote of the game: equally wide columns of equally high tiles. */}
-          <div className="kit-choice-grid kit-choice-grid--categories">
-            {[...players]
-              .sort((first, second) => first.localeCompare(second, i18n.language))
-              .map((player) => (
-                <ChoiceTile
-                  checked={giver === player}
-                  key={player}
-                  onChange={() => setGiver(giver === player ? "" : player)}
-                >
-                  {player}
-                </ChoiceTile>
-              ))}
-          </div>
+          <PlayerTiles
+            chosen={giver}
+            names={[...players].sort((first, second) => first.localeCompare(second, i18n.language))}
+            onChoose={setGiver}
+          />
         </fieldset>
         <p className="field__message">{t("imposterGame.giver.note")}</p>
         <TextField

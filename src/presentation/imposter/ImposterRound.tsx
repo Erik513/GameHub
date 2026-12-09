@@ -4,7 +4,7 @@ import type { ImposterAction, ImposterView } from "../../app/imposterGame";
 import { Button } from "../components";
 import {
   ActionRow,
-  ChoiceTile,
+  PlayerTiles,
   RevealCard,
   StartBar,
   StepNav,
@@ -248,17 +248,11 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
         <p className="im-label">
           {t(secret ? "imposterGame.vote.who" : "imposterGame.vote.accused")}
         </p>
-        <div className="kit-choice-grid kit-choice-grid--categories">
-          {candidates.map((candidate) => (
-            <ChoiceTile
-              checked={chosen === candidate}
-              key={candidate}
-              onChange={() => setChosen(chosen === candidate ? null : candidate)}
-            >
-              {candidate}
-            </ChoiceTile>
-          ))}
-        </div>
+        <PlayerTiles
+          chosen={chosen ?? ""}
+          names={candidates}
+          onChoose={(name) => setChosen(name === "" ? null : name)}
+        />
       </div>
       <StartBar>
         <StepNav
