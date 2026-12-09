@@ -8,6 +8,7 @@ import {
 } from "../app/gameCatalog";
 import { createRouteHash, homeRoute, parseHashRoute } from "../app/hashRoute";
 import type { SupportedLanguage } from "../i18n";
+import type { AppRefreshResult } from "../infrastructure/appUpdate";
 import { AppShell } from "./AppShell";
 import { GamePreviewPage } from "./GamePreviewPage";
 import { GameSelectionPage } from "./GameSelectionPage";
@@ -19,12 +20,14 @@ interface AppProps {
   cardLanguage: SupportedLanguage;
   onCardLanguageChange: (language: SupportedLanguage) => void;
   onLanguageChange?: (language: SupportedLanguage) => void;
+  onRefresh?: () => Promise<AppRefreshResult>;
 }
 
 export function App({
   cardLanguage,
   onCardLanguageChange,
   onLanguageChange,
+  onRefresh,
   modules = [],
 }: AppProps) {
   const { t } = useTranslation();
@@ -63,6 +66,7 @@ export function App({
         selectedGame && isGameOpenable(selectedGame) ? () => navigate(homeRoute) : undefined
       }
       onLanguageChange={(language) => onLanguageChange?.(language)}
+      onRefresh={onRefresh}
     >
       {selectedGame && isGameOpenable(selectedGame) ? (
         <GamePreviewPage game={selectedGame}>
