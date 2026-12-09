@@ -9,6 +9,8 @@ import {
   type GameRulesAction,
 } from "./GameChrome";
 import { ActionRow, GameBar, PlayerRosterButton } from "./game-kit";
+import type { AppRefreshResult } from "../infrastructure/appUpdate";
+import { PullToRefresh } from "./PullToRefresh";
 import { SettingsDialog } from "./SettingsDialog";
 import { useSystemBack } from "./useSystemBack";
 
@@ -17,9 +19,17 @@ interface AppShellProps {
   gameTitle?: string | undefined;
   onCloseGame?: (() => void) | undefined;
   onLanguageChange: (language: SupportedLanguage) => void;
+  /** Looks for a new version and reloads; without it pulling down does nothing. */
+  onRefresh?: (() => Promise<AppRefreshResult>) | undefined;
 }
 
-export function AppShell({ children, gameTitle, onCloseGame, onLanguageChange }: AppShellProps) {
+export function AppShell({
+  children,
+  gameTitle,
+  onCloseGame,
+  onLanguageChange,
+  onRefresh,
+}: AppShellProps) {
   const { t } = useTranslation();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [gameExit, setGameExit] = useState<GameExit>();
@@ -102,6 +112,7 @@ export function AppShell({ children, gameTitle, onCloseGame, onLanguageChange }:
 
   return (
     <div className="app-shell">
+      {onRefresh && <PullToRefresh enabled={!runningGame && !leaveAsked} onRefresh={onRefresh} />}
       {runningGame?.ownBar ? null : runningGame ? (
         <GameBar
           icon="cards"

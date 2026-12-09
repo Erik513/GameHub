@@ -120,6 +120,12 @@ export const common = {
       description: "Tausche Karten und bilde 31 Punkte, ohne unterzugehen.",
     },
   },
+  pullRefresh: {
+    pull: "Zum Aktualisieren ziehen",
+    release: "Loslassen zum Aktualisieren",
+    loading: "Wird aktualisiert…",
+    offline: "Keine Verbindung",
+  },
   gamePreview: {
     description:
       "Dieses Spiel ist bereits Teil von GameHub und wird in einem späteren Entwicklungsschritt spielbar.",
