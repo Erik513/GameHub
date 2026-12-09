@@ -26,8 +26,8 @@ export const imposterTexts = {
       modes: { normal: "Normal", giver: "Word giver" },
       giverInfoLabel: "Info: Word giver",
       giverInfo:
-        "One person sits out this round and thinks up the word (and the clue word) for the others.\nYou choose who it is when the game starts.\nThe imposter is drawn from everyone else.\nNeeds at least {{minimum}} players. Nothing is saved.",
-      giverNeeds: "The word giver mode needs at least {{minimum}} players.",
+        "One person sits out this round and thinks up the word (and the clue word) for the others.\nYou choose who it is when the game starts.\nThe imposter is drawn from everyone else.",
+      availableFrom: "From {{count}} players",
       clue: "Clue word for the imposter",
       off: "Off",
       on: "On",
@@ -35,7 +35,7 @@ export const imposterTexts = {
     giver: {
       title: "Word giver",
       who: "Who thinks up the word?",
-      note: "This person sits out this round. Nothing is saved.",
+      note: "This person sits out this round.",
       noGiver: "Choose who thinks up the word.",
       invalid: "Enter a word.",
       invalidWithClue: "Enter a word and a clue word. The clue word must not be the word.",

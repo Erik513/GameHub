@@ -97,8 +97,14 @@ export function ImposterConfiguration({
               info: {
                 closeLabel: t("settings.close"),
                 label: t("imposterGame.settings.giverInfoLabel"),
-                text: t("imposterGame.settings.giverInfo", { minimum: imposterGiverMinimum }),
+                text: t("imposterGame.settings.giverInfo"),
                 title: t("imposterGame.settings.modes.giver"),
+                // Like the roles of Werewolf: a box next to the name tells from how many players it can be chosen.
+                titleExtra: (
+                  <span className="im-available" data-state={giverPossible ? "ok" : "locked"}>
+                    {t("imposterGame.settings.availableFrom", { count: imposterGiverMinimum })}
+                  </span>
+                ),
               },
               label: t("imposterGame.settings.modes.giver"),
               value: "giver",
@@ -106,11 +112,6 @@ export function ImposterConfiguration({
           ]}
           value={mode}
         />
-        {!giverPossible && (
-          <p className="field__message">
-            {t("imposterGame.settings.giverNeeds", { minimum: imposterGiverMinimum })}
-          </p>
-        )}
         <ChoiceGroup
           initial={settings.hint ? "on" : "off"}
           legend={t("imposterGame.settings.clue")}

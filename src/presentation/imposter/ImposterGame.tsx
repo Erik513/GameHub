@@ -136,8 +136,10 @@ function Menu(props: Parameters<typeof ImposterLineup>[0]) {
 }
 
 function GiverScreen(props: Parameters<typeof ImposterGiver>[0] & { readonly onBack: () => void }) {
+  const { t } = useTranslation();
   const { onBack, ...rest } = props;
-  useGameScreen("setup", onBack);
+  // The step belongs to the game already: the bar of the game, not the header of the menu.
+  useGameScreen("game", onBack, { status: t("imposterGame.giver.title") });
   return <ImposterGiver {...rest} />;
 }
 

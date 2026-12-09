@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { TextField, Toast, useNotice } from "../components";
-import { SetupScreen, SetupSection } from "../game-kit";
+import { ChoiceTile, SetupScreen, SetupSection } from "../game-kit";
 
 interface ImposterGiverProps {
   /** Everyone who is in the line-up; the word giver is one of them. */
@@ -17,7 +17,7 @@ interface ImposterGiverProps {
  * word) for the others. Nothing is stored.
  */
 export function ImposterGiver({ players, hint, onStart }: ImposterGiverProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [giver, setGiver] = useState("");
   const [word, setWord] = useState("");
   const [clue, setClue] = useState("");
@@ -48,22 +48,19 @@ export function ImposterGiver({ players, hint, onStart }: ImposterGiverProps) {
       <SetupSection title={t("imposterGame.giver.title")}>
         <fieldset className="kit-choice-group">
           <legend>{t("imposterGame.giver.who")}</legend>
-          <div
-            className="kit-choice-grid kit-choice-grid--separate"
-            style={{ gridTemplateColumns: "repeat(auto-fill, minmax(7rem, 1fr))" }}
-          >
-            {players.map((player) => (
-              <label className="kit-choice" key={player}>
-                <input
+          {/* The same tiles as the vote of the game: equally wide columns of equally high tiles. */}
+          <div className="kit-choice-grid kit-choice-grid--categories">
+            {[...players]
+              .sort((first, second) => first.localeCompare(second, i18n.language))
+              .map((player) => (
+                <ChoiceTile
                   checked={giver === player}
-                  name="giver"
-                  onChange={() => setGiver(player)}
-                  type="radio"
-                  value={player}
-                />
-                <span>{player}</span>
-              </label>
-            ))}
+                  key={player}
+                  onChange={() => setGiver(giver === player ? "" : player)}
+                >
+                  {player}
+                </ChoiceTile>
+              ))}
           </div>
         </fieldset>
         <p className="field__message">{t("imposterGame.giver.note")}</p>

@@ -387,7 +387,7 @@ it.each([
     await message(
       language === "en" ? "Choose who thinks up the word." : "Wähle, wer sich das Wort ausdenkt.",
     );
-    fireEvent.click(screen.getByRole("radio", { name: giver }));
+    fireEvent.click(screen.getByRole("checkbox", { name: giver }));
     press(start);
     await message(
       language === "en" ? /Enter a word and a clue word/ : /Gib ein Wort und ein Hilfswort ein/,
@@ -407,7 +407,8 @@ it("does not offer the word giver mode with fewer than four players", async () =
   await renderGame("en", undefined);
   press("Imposter settings");
   expect(screen.getByRole("radio", { name: "Word giver" })).toBeDisabled();
-  expect(screen.getByText("The word giver mode needs at least 4 players.")).toBeInTheDocument();
+  press("Info: Word giver");
+  expect(screen.getByText("From 4 players")).toHaveAttribute("data-state", "locked");
 });
 
 it("plays the normal game when the word giver mode was chosen but players left", async () => {
@@ -423,4 +424,14 @@ it("explains the word giver mode with an info button in the settings", async () 
   expect(
     screen.getByText(/thinks up the word \(and the clue word\) for the others/),
   ).toBeInTheDocument();
+});
+
+it("lists the possible word givers alphabetically", async () => {
+  await renderGame("en", undefined, {
+    "imposter.players": "Mia\nBen\nZoe\nAda",
+    "imposter.mode": "giver",
+  });
+  press("Start game");
+  const names = screen.getAllByRole("checkbox").map((box) => box.parentElement?.textContent);
+  expect(names).toEqual(["Ada", "Ben", "Mia", "Zoe"]);
 });

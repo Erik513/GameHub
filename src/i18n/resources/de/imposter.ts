@@ -27,8 +27,8 @@ export const imposterTexts = {
       modes: { normal: "Normal", giver: "Wortgeber" },
       giverInfoLabel: "Info: Wortgeber",
       giverInfo:
-        "Eine Person setzt in dieser Runde aus und denkt sich Wort (und Hilfswort) für die anderen aus.\nIhr wählt sie beim Start des Spiels.\nDer Imposter wird unter allen anderen ausgelost.\nBraucht mindestens {{minimum}} Spieler. Nichts wird gespeichert.",
-      giverNeeds: "Der Wortgeber-Modus braucht mindestens {{minimum}} Spieler.",
+        "Eine Person setzt in dieser Runde aus und denkt sich Wort (und Hilfswort) für die anderen aus.\nIhr wählt sie beim Start des Spiels.\nDer Imposter wird unter allen anderen ausgelost.",
+      availableFrom: "Ab {{count}} Spielern",
       clue: "Hilfswort für den Imposter",
       off: "Aus",
       on: "An",
@@ -36,7 +36,7 @@ export const imposterTexts = {
     giver: {
       title: "Wortgeber",
       who: "Wer denkt sich das Wort aus?",
-      note: "Diese Person setzt in dieser Runde aus. Nichts wird gespeichert.",
+      note: "Diese Person setzt in dieser Runde aus.",
       noGiver: "Wähle, wer sich das Wort ausdenkt.",
       invalid: "Gib ein Wort ein.",
       invalidWithClue:
