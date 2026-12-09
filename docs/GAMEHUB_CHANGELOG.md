@@ -1,5 +1,15 @@
 # GameHub Changelog
 
+## 2026-12-09 (App, Aktualisieren)
+
+### Al-11: Runterziehen zum Aktualisieren (Auftraggeber)
+
+- Ganz oben nach unten ziehen und loslassen: Die App sucht eine neue Version, aktiviert sie sofort und lädt neu. Ohne Netz erscheint „Keine Verbindung“.
+- Gilt auf der Spielauswahl, in Hauptmenüs und Einstellungen der Spiele; im laufenden Spiel und in Dialogen aus, damit kein Spielstand verloren geht.
+- Der Service Worker nimmt dafür die Nachricht „skipWaiting“ an. Die allererste Aktualisierung auf diesen Stand muss noch von Hand geschehen (App schließen und neu öffnen).
+- Dateien: `src/infrastructure/appUpdate.ts`, `src/presentation/PullToRefresh.tsx`, `scripts/gamehub-worker.js`, AppShell/AppRoot/main.
+- Geprüft: 1944 Tests und ESLint grün; auf dem Handy noch nicht abgenommen.
+
 ## 2026-12-08 (Freigabe)
 
 ### Wb-01-09, We-01: Wortbombe und Werwolf spielbar (Auftraggeber)
