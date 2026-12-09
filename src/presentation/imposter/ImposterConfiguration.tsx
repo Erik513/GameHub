@@ -1,24 +1,30 @@
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import type { ImposterSettings } from "../../app/imposterGame";
+import type { ImposterCardSource, ImposterSettings } from "../../app/imposterGame";
 import type { SupportedLanguage } from "../../i18n";
 import { ChoiceGroup, SetupScreen, SetupSection } from "../game-kit";
+
+const sources: readonly ImposterCardSource[] = ["standard", "custom", "combined"];
 
 interface ImposterConfigurationProps {
   readonly settings: ImposterSettings;
   readonly onChange: (settings: ImposterSettings) => void;
+  /** How many own cards there are in the card language. */
+  readonly ownCardCount: number;
   readonly onLanguageChange: (language: SupportedLanguage) => void;
   readonly onDone: () => void;
 }
 
-/** The settings of Imposter: the language of the cards and the clue for the imposter. */
+/** The settings of Imposter: the language and the source of the cards, and the clue for the imposter. */
 export function ImposterConfiguration({
   settings,
   onChange,
+  ownCardCount,
   onLanguageChange,
   onDone,
 }: ImposterConfigurationProps) {
   const { t } = useTranslation();
+  const source = settings.cardSource ?? "combined";
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -44,6 +50,25 @@ export function ImposterConfiguration({
           ]}
           value={settings.language}
         />
+        <ChoiceGroup
+          initial={source}
+          legend={t("imposterGame.settings.cards")}
+          name="cardSource"
+          onChange={(value) =>
+            onChange({
+              ...settings,
+              cardSource: sources.find((item) => item === value) ?? "combined",
+            })
+          }
+          options={sources.map((value) => ({
+            label: t(`imposterGame.settings.source.${value}`),
+            value,
+          }))}
+          value={source}
+        />
+        {source === "custom" && ownCardCount === 0 && (
+          <p className="field__message">{t("imposterGame.settings.noOwnCards")}</p>
+        )}
         <ChoiceGroup
           initial={settings.hint ? "on" : "off"}
           legend={t("imposterGame.settings.clue")}

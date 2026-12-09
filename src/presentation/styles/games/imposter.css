@@ -190,3 +190,59 @@
   font-weight: var(--weight-bold);
   overflow-wrap: anywhere;
 }
+
+/* The own cards: one row per card, with the word above its clue word. */
+.im-cards {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.im-cards > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding-block: var(--space-2);
+}
+
+.im-cards > li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.im-cards__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.im-cards__text span {
+  color: var(--color-ink-muted);
+}
+
+.im-cards__empty {
+  margin: 0;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.im-cards__edit,
+.im-cards__form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.im-cards__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.im-cards__buttons > .button {
+  flex: 1;
+}

@@ -3,21 +3,29 @@ import { useTranslation } from "react-i18next";
 import {
   createImposterGame,
   type ImposterGame as Controller,
+  type ImposterCardSource,
   type ImposterSettings,
 } from "../../app/imposterGame";
-import { useGameRulesButton, useGameScreen } from "../GameChrome";
+import type { ImposterCardRepository } from "../../business/games/imposter/customCards";
+import { useGameBack, useGameRulesButton, useGameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
 import { usePersistentState } from "../game-kit";
+import { ImposterCards } from "./ImposterCards";
 import { ImposterConfiguration } from "./ImposterConfiguration";
 import { ImposterLineup } from "./ImposterLineup";
 import { ImposterRound } from "./ImposterRound";
 import { ImposterRules } from "./ImposterRules";
+import { useImposterCards } from "./useImposterCards";
 
 /**
  * Imposter: main menu (line-up), settings and the running game, on the shared frame of every game. The running game
  * lives in memory only, so no role is ever stored.
  */
-export function ImposterGame({ cardLanguage, onCardLanguageChange }: GameScreenProps) {
+export function ImposterGame({
+  cardLanguage,
+  onCardLanguageChange,
+  repository,
+}: GameScreenProps & { readonly repository?: ImposterCardRepository | undefined }) {
   const [playersText, setPlayersText] = usePersistentState(
     "imposter.players",
     () => "",
@@ -28,8 +36,15 @@ export function ImposterGame({ cardLanguage, onCardLanguageChange }: GameScreenP
     () => false,
     (raw) => (typeof raw === "boolean" ? raw : undefined),
   );
-  // Own cards come with their editor; until then the game plays the cards it brings.
-  const settings: ImposterSettings = { cardSource: "standard", language: cardLanguage, hint };
+  const [cardSource, setCardSource] = usePersistentState<ImposterCardSource>(
+    "imposter.cardSource",
+    () => "combined",
+    (raw) => (raw === "standard" || raw === "custom" || raw === "combined" ? raw : undefined),
+  );
+  const settings: ImposterSettings = { cardSource, language: cardLanguage, hint };
+  const own = useImposterCards(repository);
+  const [managing, setManaging] = useState(false);
+  useGameBack(managing, () => setManaging(false));
   const [configuring, setConfiguring] = useState(false);
   const [game, setGame] = useState<Controller | null>(null);
   useEffect(() => () => game?.dispose(), [game]);
@@ -37,27 +52,39 @@ export function ImposterGame({ cardLanguage, onCardLanguageChange }: GameScreenP
   useGameRulesButton(true, () => setRulesOpen(true));
 
   function start(): boolean {
-    const next = createImposterGame(playersText, settings);
+    const next = createImposterGame(playersText, settings, Math.random, own.cards);
     setGame(next);
     return next !== null;
   }
 
   return (
     <>
-      {game ? (
+      {managing ? (
+        <ImposterCards
+          cardLanguage={cardLanguage}
+          cards={own.cards}
+          onAdd={own.add}
+          onAddAll={own.addAll}
+          onRemove={own.remove}
+          onUpdate={own.update}
+        />
+      ) : game ? (
         <RunningImposter game={game} onLeave={() => setGame(null)} />
       ) : configuring ? (
         <SettingsScreen
           onChange={(next) => {
             setHint(next.hint);
+            setCardSource(next.cardSource ?? "combined");
           }}
           onDone={() => setConfiguring(false)}
           onLanguageChange={onCardLanguageChange}
+          ownCardCount={own.cards.filter((card) => card.language === cardLanguage).length}
           settings={settings}
         />
       ) : (
         <Menu
           onChange={setPlayersText}
+          onOpenCards={() => setManaging(true)}
           onOpenSettings={() => setConfiguring(true)}
           onStart={start}
           playersText={playersText}

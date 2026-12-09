@@ -138,3 +138,17 @@ Entscheidung des Auftraggebers. Diese Regeln ersetzen alle älteren Angaben in d
 **Dateien:** `src/business/games/imposter/stateMachine.ts`, `src/app/imposterGame.ts`, `src/presentation/imposter/` (Round, End, Rules), `imposter.css`, Texte de/en und Tests.
 
 **Oberfläche:** Die Auflösung nennt die Gewinner, den Imposter, das Wort und bei geheimer Wahl, wer wen gewählt hat (✓ für richtig).
+
+## Eigene Karten, Kartenwahl, Hinweisregeln (2026-12-09, Branch game/imposter-ui) – Notiz für Codex
+
+**Fachliche Änderung**
+- Eigene Karten lassen sich in der App verwalten (Menüknopf „Karten verwalten“): hinzufügen, ändern, löschen, als Datei exportieren und importieren. Der Speicher `IndexedDbImposterCardRepository` und `validateImposterCard` wurden unverändert genutzt.
+- Neue Einstellung „Karten“: Standard, Eigene oder Beide (Vorgabe Beide, gespeichert unter `imposter.cardSource`). `createImposterGame` bekommt die eigenen Karten als vierten Parameter; bei „Eigene“ ohne Karten der Sprache liefert es weiterhin `null`.
+- Neu in der Business-Schicht: `src/business/games/imposter/cardExchange.ts` mit `serializeImposterCards`, `parseImposterCardFile` (Format `gamehub-imposter-cards`, Version 1; ein ungültiger Eintrag lehnt die ganze Datei ab) und `selectNewImposterCards` (gleiches Wort in gleicher Sprache gilt als vorhanden).
+- Spielregeln ergänzt: Das geheime Wort selbst ist verboten, jedes Wort darf nur einmal vorkommen (reine Tischregeln, keine Prüfung in der Logik).
+
+**Dateien:** `cardExchange.ts`(+Test), `src/presentation/imposter/` (`ImposterCards.tsx`, `useImposterCards.ts`, Game, Lineup, Configuration, Module), `CircleLineup.tsx` (neuer optionaler `extraAction`), `main.tsx`, Texte de/en.
+
+**Prüfungen:** 1966 Tests, ESLint, TypeScript, Schichtprüfung grün.
+
+**Offen:** In der App noch nicht abgenommen.

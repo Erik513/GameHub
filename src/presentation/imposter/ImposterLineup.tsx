@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Button, Icon } from "../components";
 import { CircleLineup } from "../game-kit";
 import { imposterPlayerLimits } from "./imposterSettings";
 
@@ -6,15 +7,27 @@ interface ImposterLineupProps {
   readonly playersText: string;
   readonly onChange: (playersText: string) => void;
   readonly onOpenSettings: () => void;
+  readonly onOpenCards: () => void;
   readonly onStart: () => boolean;
 }
 
 /** The main menu of Imposter. */
-export function ImposterLineup(props: ImposterLineupProps) {
+export function ImposterLineup({ onOpenCards, ...props }: ImposterLineupProps) {
   const { t } = useTranslation();
   return (
     <CircleLineup
       {...props}
+      extraAction={
+        <Button
+          aria-label={t("imposterGame.lineup.cards")}
+          className="kit-lineup__settings"
+          onClick={onOpenCards}
+          title={t("imposterGame.lineup.cards")}
+          variant="secondary"
+        >
+          <Icon name="cards" />
+        </Button>
+      }
       formId="imposter-lineup-form"
       limits={imposterPlayerLimits}
       texts={{

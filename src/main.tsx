@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AppRoot } from "./app/AppRoot";
+import { IndexedDbImposterCardRepository } from "./data/indexedDbImposterCardRepository";
 import { IndexedDbTabooCardRepository } from "./data/indexedDbTabooCardRepository";
 import { tabooStandardCards } from "./data/tabooStandardCards";
 import { loadTabooCardPack } from "./data/tabooCardPool";
@@ -72,7 +73,7 @@ createRoot(rootElement).render(
         }),
         createWerewolfModule(),
         createWordBombModule(),
-        createImposterModule(),
+        createImposterModule({ repository: new IndexedDbImposterCardRepository() }),
       ]}
       cardLanguagePreferenceStore={cardLanguagePreferenceStore}
       initialCardLanguage={initialCardLanguage}
