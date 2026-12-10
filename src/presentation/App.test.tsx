@@ -384,6 +384,74 @@ describe("App", () => {
       });
     }
 
+    const settle = () =>
+      act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      });
+
+    it("goes back to the hub with the home button instead of adding to the history", async () => {
+      await renderTaboo();
+      fireEvent.click(screen.getByRole("button", { name: "Close game" }));
+      await settle();
+      expect(window.location.hash).toBe("#/");
+      expect(screen.getByRole("heading", { name: "Choose a game" })).toBeVisible();
+      // The game lies ahead of the hub now, not behind it.
+      await act(async () => {
+        window.history.forward();
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      });
+      expect(window.location.hash).toBe("#/games/taboo");
+    });
+
+    it("goes to the hub from the settings of a game with the home button", async () => {
+      await renderTaboo();
+      openGameSettings();
+      await settle();
+      fireEvent.click(screen.getByRole("button", { name: "Close game" }));
+      await settle();
+      expect(window.location.hash).toBe("#/");
+      expect(screen.getByRole("heading", { name: "Choose a game" })).toBeVisible();
+    });
+
+    it("has the hub below a game that was opened by a link", async () => {
+      window.history.replaceState(null, "", "#/games/taboo");
+      const i18n = await createGameHubI18n("en");
+      render(
+        <I18nextProvider i18n={i18n}>
+          <App
+            cardLanguage="en"
+            onCardLanguageChange={vi.fn()}
+            modules={[createTabooModule({ cards: tabooStandardCards })]}
+          />
+        </I18nextProvider>,
+      );
+      await settle();
+      await pressSystemBack();
+      expect(window.location.hash).toBe("#/");
+      expect(screen.getByRole("heading", { name: "Choose a game" })).toBeVisible();
+    });
+
+    it("closes an open window first and stays in the game", async () => {
+      await renderTaboo();
+      fireEvent.click(screen.getByRole("button", { name: "Rules" }));
+      await settle();
+      expect(screen.getByRole("dialog")).toBeVisible();
+      await pressSystemBack();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(window.location.hash).toBe("#/games/taboo");
+    });
+
+    it("closes the question about leaving with a second Back and keeps the game", async () => {
+      await renderTaboo();
+      fireEvent.click(screen.getByRole("button", { name: "Start game" }));
+      await settle();
+      await pressSystemBack();
+      expect(screen.getByRole("dialog")).toBeVisible();
+      await pressSystemBack();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(window.location.hash).toBe("#/games/taboo");
+    });
+
     it("asks before it leaves a running game, pauses the round meanwhile and can keep playing", async () => {
       await renderTaboo();
       fireEvent.click(screen.getByRole("button", { name: "Start game" }));

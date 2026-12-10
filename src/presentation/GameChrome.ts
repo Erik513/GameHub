@@ -10,6 +10,8 @@ export interface GameExit {
   readonly back?: boolean;
   /** Only the Back key of the system goes back; the header stays as it is (with the rules of the game, for example). */
   readonly headerUnchanged?: boolean;
+  /** An open window above everything: the Back key closes it first. */
+  readonly window?: boolean;
   readonly run: () => void;
   readonly pause?: GamePauseControl;
   /** Where the game stands, for the bar of the running game (the round …); without it the name of the game. */
@@ -95,6 +97,28 @@ export function useGameBack(
     register(entry);
     return () => register(undefined, entry);
   }, [active, headerUnchanged, register]);
+}
+
+/** Lets the Back key of the system close an open window before it does anything else. */
+export function useBackClosesWindow(open: boolean, onClose: () => void) {
+  const register = useContext(GameChromeContext);
+  const latestClose = useRef(onClose);
+
+  useEffect(() => {
+    latestClose.current = onClose;
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    const entry: GameExit = {
+      back: true,
+      headerUnchanged: true,
+      window: true,
+      run: () => latestClose.current(),
+    };
+    register(entry);
+    return () => register(undefined, entry);
+  }, [open, register]);
 }
 
 /** The four screens every game is made of. */

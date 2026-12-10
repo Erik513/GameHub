@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useBackClosesWindow } from "../GameChrome";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../components";
 import { DealCard } from "./DealCard";
@@ -27,6 +28,7 @@ export function TrueRoleWindow({
   onClose,
 }: TrueRoleWindowProps) {
   const { t } = useTranslation();
+  useBackClosesWindow(true, onClose);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();

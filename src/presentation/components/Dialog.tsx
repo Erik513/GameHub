@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useBackClosesWindow } from "../GameChrome";
 import { Button } from "./Button";
 
 interface DialogProps {
@@ -34,6 +35,7 @@ export function Dialog({
   const titleId = useId();
   const descriptionId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  useBackClosesWindow(open, onClose);
 
   // The latest close handler is kept in a ref so a new function on every render does not move the
   // focus back to the close button while someone types in the window.
