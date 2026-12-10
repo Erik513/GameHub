@@ -112,7 +112,8 @@ export function AppShell({
   return (
     <div className="app-shell">
       <GameChromeContext.Provider value={registerGameExit}>
-        {onRefresh && <PullToRefresh enabled={!runningGame && !leaveAsked} onRefresh={onRefresh} />}
+        {/* Only on the game selection: inside a game nothing is reloaded by a pull. */}
+        {onRefresh && <PullToRefresh enabled={!gameTitle} onRefresh={onRefresh} />}
         {runningGame?.ownBar ? null : runningGame ? (
           <GameBar
             icon="cards"

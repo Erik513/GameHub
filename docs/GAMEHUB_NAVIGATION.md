@@ -22,3 +22,7 @@ Vorgabe: GameHub zeigt Spielerliste und Einstellungen; Hauptmenü und Einstellun
 - Der Zurück-Pfeil in der Kopfleiste entfällt. Die Kartenverwaltung (Tabu, Imposter) hat dafür unten „Fertig“ (`ManageScreen` Pflichtfeld `onDone`).
 - Schnittstellen: `GameExit.headerUnchanged` entfällt (`back` ändert die Leiste nie), neu `GameExit.ended`; `useGameBack(active, onBack)` ohne Optionen.
 - Offen: e2e-Tests laufen erst in der CI; am Handy noch nicht abgenommen.
+
+## Al-12-03: Runterziehen nur in GameHub (Branch `gamehub/navigation`)
+
+- Das Runterziehen zum Aktualisieren gibt es nur auf der Spielauswahl, nicht mehr in Hauptmenüs, Einstellungen und Spielen (`AppShell`: `PullToRefresh enabled={!gameTitle}`). In Dialogen bleibt es aus.

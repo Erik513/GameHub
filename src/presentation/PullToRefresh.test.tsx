@@ -3,6 +3,7 @@ import { I18nextProvider } from "react-i18next";
 import { expect, it, vi } from "vitest";
 import { createGameHubI18n } from "../i18n";
 import type { AppRefreshResult } from "../infrastructure/appUpdate";
+import { AppShell } from "./AppShell";
 import { PullToRefresh } from "./PullToRefresh";
 
 async function setup(
@@ -75,7 +76,7 @@ it("does nothing for a short pull, a pull upwards or when switched off", async (
   expect(container.querySelector(".pull-refresh")).toBeNull();
 });
 
-it("stays off in a running game and inside a dialog", async () => {
+it("stays off when switched off and inside a dialog", async () => {
   const off = await setup(false);
   pullBy(screen.getAllByRole("button")[0]!, 300);
   fireEvent.touchEnd(screen.getAllByRole("button")[0]!);
@@ -86,6 +87,28 @@ it("stays off in a running game and inside a dialog", async () => {
   pullBy(inDialog, 300);
   fireEvent.touchEnd(inDialog);
   expect(on.onRefresh).not.toHaveBeenCalled();
+});
+
+it.each([
+  ["on the game selection", undefined, 1],
+  ["inside a game", "Taboo", 0],
+] as const)("works only on the game selection (%s)", async (_, gameTitle, calls) => {
+  const onRefresh = vi.fn(() => Promise.resolve<AppRefreshResult>("reloading"));
+  const i18n = await createGameHubI18n("en");
+  render(
+    <I18nextProvider i18n={i18n}>
+      <AppShell gameTitle={gameTitle} onLanguageChange={vi.fn()} onRefresh={onRefresh}>
+        <button type="button">Page</button>
+      </AppShell>
+    </I18nextProvider>,
+  );
+  const page = screen.getByRole("button", { name: "Page" });
+  pullBy(page, 300);
+  fireEvent.touchEnd(page);
+  expect(onRefresh).toHaveBeenCalledTimes(calls);
+  await act(async () => {
+    await Promise.resolve();
+  });
 });
 
 it("does not pull when the page is scrolled down", async () => {
