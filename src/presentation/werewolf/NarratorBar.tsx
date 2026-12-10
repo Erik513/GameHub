@@ -34,8 +34,8 @@ export function NarratorBar({
 }: NarratorBarProps) {
   const { t } = useTranslation();
   const [overview, setOverview] = useState(false);
-  // While the players look at their roles nobody may see all the roles or open the rules: the buttons only appear when
-  // the real game begins.
+  // While the players look at their roles nobody may see all the roles: the overview only appears when the real game
+  // begins. The rules are always there.
   const dealing = forceDealing || state.status === "roles";
   // The overview button also counts the living and the werewolves among them (deaths count once they are announced).
   const alive = state.alive.length;
@@ -48,7 +48,8 @@ export function NarratorBar({
     <GameBar
       icon={dealing ? "cards" : day ? "sun" : "moon"}
       onEnd={onClose}
-      {...(dealing ? {} : { onRules, statusLabel: label, tone: day ? "day" : "night" })}
+      onRules={onRules}
+      {...(dealing ? {} : { statusLabel: label, tone: day ? "day" : "night" })}
       status={dealing ? t("werewolfNarrator.bar.dealing") : label}
     >
       {/* While the players look at their roles nobody may see all the roles: the button only appears afterwards. */}

@@ -84,6 +84,7 @@ export function ImposterGame({
     <>
       {managing ? (
         <ImposterCards
+          onDone={() => setManaging(false)}
           cardLanguage={cardLanguage}
           cards={own.cards}
           onAdd={own.add}

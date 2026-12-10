@@ -223,8 +223,10 @@
   margin: 0;
 }
 
-/* The add button and the delete buttons are equally big and end at the same edge. */
-.kit-roster {
+/* The add button and the delete buttons are equally big and end at the same edge. The footer of the window is not
+   part of the list, so it needs the same sizes: the field of a new group stands there. */
+.kit-roster,
+.kit-roster__footer {
   --roster-button: 2.75rem;
   --roster-gap: 0.5rem;
   --roster-scrollbar: 0.5rem;
@@ -675,15 +677,18 @@
   height: var(--control-height);
   margin: 0;
   padding: 0;
-  border: 1px solid var(--color-line);
+  /* The same calm red as every other button that removes something. */
+  border: 1px solid color-mix(in srgb, var(--color-danger-fill) 45%, transparent);
   border-radius: var(--radius-md);
-  color: var(--color-ink-muted);
-  background: none;
+  color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger-fill) 16%, transparent);
   cursor: pointer;
 }
 
-.kit-member__remove:hover {
-  color: var(--color-danger);
+@media (hover: hover) {
+  .kit-member__remove:hover {
+    background: color-mix(in srgb, var(--color-danger-fill) 26%, transparent);
+  }
 }
 
 /* "Add player": the field and the plus button side by side, both as high as a field. */

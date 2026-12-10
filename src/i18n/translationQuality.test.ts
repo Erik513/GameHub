@@ -10,8 +10,6 @@ import { findIdenticalValues, findPlaceholderMismatches } from "./translationPar
 const allowedIdenticalValues = [
   "app.title",
   "games.imposter.title",
-  "games.liarsBar.title",
-  "games.schwimmen.title",
   "imposterGame.cards.standard",
   "imposterGame.roles.imposter",
   "imposterGame.settings.modes.normal",

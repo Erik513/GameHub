@@ -88,7 +88,7 @@ Ob `SplitScreen` ein eigener Baustein oder eine Erweiterung von `SetupScreen` wi
 2. Die **Seitenleiste mit den Ständen** gibt es nur am PC, nicht am Handy.
 3. Das Kürzel **Leertaste** für „Richtig“ könnte versehentlich auslösen, wenn ein Knopf den Fokus hat und gedrückt wird; deshalb wirkt es nur, wenn kein Knopf und kein Feld den Fokus hat (sonst gilt der Knopf normal). Der Fokus liegt in der Runde auf der Ansicht selbst (`Al-10-09`), also passt das.
 4. Die **Spielregeln** und die **Spielerliste** bleiben Fenster (nicht fest eingeblendet).
-5. Weitere Spiele (Wortbombe, Imposter, Werwolf, Liar’s Bar, Schwimmen) bekommen ihr PC-Layout mit demselben Baukasten; hier wird nur Tabu festgelegt.
+5. Weitere Spiele (Wortbombe, Imposter, Werwolf) bekommen ihr PC-Layout mit demselben Baukasten; hier wird nur Tabu festgelegt.
 
 ## 9. Aufgaben
 

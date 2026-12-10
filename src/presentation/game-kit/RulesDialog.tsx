@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog } from "../components";
-import { useGameBack } from "../GameChrome";
 import { SetupTabs, type SetupTab } from "./SetupTabs";
 
 interface RulesDialogProps {
@@ -18,12 +17,11 @@ interface RulesDialogProps {
 
 /**
  * The window of the rules, the same in every game: a large window with the title and "Close", the rules either as a
- * few sections or in tabs. The Back key of the system closes it and stays in the game. Every game only brings its own
+ * few sections or in tabs. The Back key of the system closes it and stays in the game (like every window). Every game only brings its own
  * sections or tabs.
  */
 export function RulesDialog({ open, onClose, title, tabs, tabsLabel, children }: RulesDialogProps) {
   const { t } = useTranslation();
-  useGameBack(open, onClose, { headerUnchanged: true });
   return (
     <Dialog
       closeLabel={t("settings.close")}

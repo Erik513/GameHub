@@ -1,0 +1,98 @@
+# GameHub: Navigation (Übergabe)
+
+## Al-12-01: Feste Zurück-Kette (Branch `gamehub/navigation`)
+
+Vorgabe des Auftraggebers: GameHub → Hauptmenü des Spiels → Einstellungen oder laufendes Spiel. „Zurück“ (Browser, Android) läuft diese Kette rückwärts; im laufenden Spiel kommt immer die Frage, ob das Spiel beendet werden soll.
+
+- GameHub ist die unterste Stufe: Ein Spiel wird als ein Eintrag darüber geöffnet (`pushGameEntry`); der Startseiten-Knopf geht zurück, statt einen neuen Eintrag anzuhängen (`returnToHub`).
+- Wird ein Spiel per Link geöffnet, legt die App GameHub darunter (`ensureHubBelow`); ein nach dem Neuladen übrig gebliebener Wächter-Eintrag wird entfernt.
+- „Zurück“ schließt zuerst ein offenes Fenster (`useBackClosesWindow`, in `Dialog` und `TrueRoleWindow` eingebaut). Neue Fenster über `Dialog` haben das automatisch.
+- Bei offener Abbruch-Frage bedeutet ein zweites „Zurück“ „weiterspielen“.
+- Für Spiele ändert sich nichts: weiterhin `useGameScreen("menu" | "setup" | "game" | "end", …)`.
+- Dateien: `src/presentation/useSystemBack.ts`, `App.tsx`, `AppShell.tsx`, `GameChrome.ts`, `components/Dialog.tsx`, `werewolf/TrueRoleWindow.tsx`, `App.test.tsx`.
+- Offen: auf einem echten Handy noch nicht abgenommen. „Vorwärts“ im Browser lässt sich nicht abschalten; es kann höchstens das Hauptmenü eines Spiels wieder öffnen.
+
+## Al-12-02: Einheitliche obere Leiste (Branch `gamehub/navigation`)
+
+Vorgabe: GameHub zeigt Spielerliste und Einstellungen; Hauptmenü und Einstellungen eines Spiels zeigen Spielregeln und Startseite; das laufende Spiel darf abweichen, braucht aber immer Spielregeln und „Spiel beenden“. Ein geöffnetes Fenster ändert die Leiste nicht.
+
+- Die Einstellungen der App (Oberflächensprache) gibt es nur noch in GameHub.
+- Das Spielende gehört zum Spiel: `useGameScreen("end", …)` behält die Leiste des Spiels; „Zurück“ führt ohne Frage ins Hauptmenü. Werwolf nutzt auf der Ergebnisseite dieselbe Leiste wie die anderen Spiele.
+- „Spiel beenden“ steht jetzt auch während eines Zuges mit Pause in der Leiste (die Pausenkarte behält ihren Knopf). Werwolf zeigt die Spielregeln auch beim Rollenverteilen.
+- Der Zurück-Pfeil in der Kopfleiste entfällt. Die Kartenverwaltung (Tabu, Imposter) hat dafür unten „Fertig“ (`ManageScreen` Pflichtfeld `onDone`).
+- Schnittstellen: `GameExit.headerUnchanged` entfällt (`back` ändert die Leiste nie), neu `GameExit.ended`; `useGameBack(active, onBack)` ohne Optionen.
+- Offen: e2e-Tests laufen erst in der CI; am Handy noch nicht abgenommen.
+
+## Al-12-03: Runterziehen nur in GameHub (Branch `gamehub/navigation`)
+
+- Das Runterziehen zum Aktualisieren gibt es nur auf der Spielauswahl, nicht mehr in Hauptmenüs, Einstellungen und Spielen (`AppShell`: `PullToRefresh enabled={!gameTitle}`). In Dialogen bleibt es aus.
+
+## Al-12-04: Feste Größe der Spielkarten (Branch `gamehub/navigation`)
+
+- Jede Karte der Spielauswahl ist 224 px hoch, auf Deutsch und Englisch und bei jeder Breite: Die Beschreibung hat immer genau zwei Zeilen.
+- Folge für neue Spiele: Die Beschreibung muss bei 320 px Breite in zwei Zeilen passen, sonst wird sie abgeschnitten.
+- Geprüft im Browser bei 320 bis 1920 px in beiden Sprachen, nichts abgeschnitten.
+
+## Al-12-05: Gleich große Bedienelemente in beiden Sprachen (Branch `gamehub/navigation`)
+
+Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
+
+- Behoben: Einzelne Knöpfe in Fenstern sind so breit wie das Fenster („Alle Regeln“, „Kein Erzähler“); die Varianten der Werwolf-Rollen haben immer Platz für zwei Zeilen; die Imposter-Frage zur Abstimmung ist kürzer („Wie wählt ihr?“), damit die beiden Wahlkacheln gleich hoch sind.
+- Gemessen mit rund 155 Ansichten je Breite (320, 375, 1280 px). Nicht erfasst: Spielenden, Tabu gegen die Zeit und Wettlauf im laufenden Spiel, die geplatzte Bombe.
+- Ausnahme (Entscheidung des Auftraggebers): Die Rollenmarken bei variablen Werwolf-Rollen bleiben so breit wie der Rollenname.
+
+## Al-12-06 und Al-12-07: Drückeffekt und gleiche Farben (Branch `gamehub/navigation`)
+
+- Drückeffekt: Alles Drückbare (Knöpfe und Auswahlleisten) wird beim Gedrückthalten etwas kleiner und blasser, beim Loslassen wieder normal. Regel in `styles/global.css`; sie nutzt `scale` und `opacity`. `main.tsx` registriert einen leeren `touchstart`-Listener, damit Safari am iPhone `:active` zeigt.
+- Hover-Farben gelten nur noch bei echtem Mauszeiger (`@media (hover: hover)`); am Touchscreen bleibt nach dem Loslassen keine Farbe stehen.
+- Farben: Grün = hinzufügen, speichern, fertig, starten, weiter; Rot = abbrechen, entfernen, löschen, Spiel beenden; Hellblau = Einstellungen und gewählte Option; Standard = zurück und Werkzeuge. Angeglichen: „+“ beim Spieler-Hinzufügen ist grün, „✕“ zum Entfernen in der Aufstellung ruhig rot. Spielspezifische Farben bleiben.
+- Verhalten und Schnittstellen bleiben sonst gleich.
+- Nicht geprüft: Gefühl der Animation auf einem echten Gerät.
+
+## Al-12-08: Kein blauer Rahmen um Spielerkacheln (Branch `gamehub/navigation`)
+
+- Der blaue Rahmen gilt nur für Navigations- und Entscheidungsknöpfe, nie für Kacheln zur Spielerwahl.
+- Entfernt: die Rahmen um alle Spielerkacheln bei der Imposter-Abstimmung. Mit Tastatur ist der Fokus auf Spielerkacheln weiß (`.kit-player-tiles`).
+- Verhalten sonst gleich.
+
+## Ta-Aufstellung (Al-12-09): „Letzte laden“ und „leeren“ entfernt (Branch `gamehub/navigation`)
+
+- Entfernt: „Letzte Spieler laden“, „Spieler leeren“, „Letzte Teams laden“, „Teams leeren“ samt Logik. Kein Spiel hat diese Knöpfe mehr.
+- Entfernt für Codex: `TeamSetupMemory` (Port, Provider, Hook, localStorage-Adapter, Schlüssel `gamehub.teamSetup`), `hasTeamSetupContent`, `sameTeamSetup`, `PlayersSetup.above`; `AppRoot` hat kein `teamSetupMemory` mehr. In `savedTeamSetup.ts` bleibt nur `parseSavedTeamSetup`.
+- Tabu merkt sich seine Aufstellung jetzt wie die anderen Spiele über `usePersistentState("taboo.lineup")`.
+- „Neues Setup“ nach einem Tabu-Spiel setzt nur die Einstellungen zurück; die Aufstellung bleibt.
+- Folge: Was bisher unter „Letzte laden“ gespeichert war, wird nicht übernommen.
+- Die gemeinsame Spielerliste und ihre Gruppen sind nicht betroffen.
+
+## Wortbombe (Wb-03-01): Bombenregen und Sperre nach der Explosion (Branch `gamehub/navigation`)
+
+- Bei der Explosion regnet es kleine Bomben: derselbe Effekt wie das Konfetti (`Confetti` hat jetzt die optionale Eigenschaft `symbol`). Bei „weniger Bewegung“ entfällt er.
+- Die Knöpfe „… ist raus“ sind nach der Explosion 2,5 Sekunden gesperrt, damit ein verspätetes „Weiter“ nichts auslöst.
+- Nur Oberfläche; die Spiellogik bleibt gleich.
+
+## Spielerliste: Höhe des Felds für eine neue Gruppe (Branch `gamehub/navigation`)
+
+- Die Fußzeile des Fensters hatte die Größenvariablen der Liste nicht; Feld und „+“ schrumpften. Sie gelten jetzt auch für `.kit-roster__footer`. Im Browser gemessen: 44 px.
+
+## Fenster: Eingaben schicken nicht mehr die Seite darunter ab (Branch `gamehub/navigation`)
+
+- Ursache: React reicht das Absenden eines Formulars auch aus einem Fenster (Portal) an das umgebende Formular weiter. Aus der Aufstellung geöffnet, startete „Gruppe anlegen“ das Spiel bzw. zeigte „mindestens 3 Spieler“.
+- `Dialog` hält `submit` jetzt im Fenster fest (gilt für alle Fenster); Test in `components.test.tsx`. Knöpfe mit `form="…"` sind nicht betroffen.
+
+## Werwolf-Spielanleitung (We-12-01): Kurze Einleitung bei den Symbolen (Branch `gamehub/navigation`)
+
+- Einleitung in `werewolfSymbols.intro` (de/en) gekürzt. Bei „Fähigkeiten“ zeigen vier Beispiele die Zustände ready, used, blocked und dim mit denselben Klassen wie in der Erzähleransicht (`.ww-ability`); neue Texte `werewolfSymbols.abilities.states`.
+- Die Erklärungen zum Erzählerbildschirm (blauer Rahmen, gelbe und blaue Kästen, Auge, Reihenfolge der Zustände) entfallen. Keine Logikänderung.
+
+## Schwimmen und Liar’s Bar entfernt (Al-12-10, Branch `gamehub/navigation`)
+
+- `gameCatalog` und `GameTranslationKey` kennen nur noch Tabu, Wortbombe, Imposter und Werwolf; die Texte `games.liarsBar` und `games.schwimmen` sind weg. `availability: "planned"` bleibt möglich.
+- Gelöscht: `GAMEHUB_SCHWIMMEN.md`, `GAMEHUB_LIARS_BAR.md`; im Status die Phasen `Sw-*`, `Lb-*` und die Aufgabe `Al-06-05`.
+- Für Codex: Die Branches `game/schwimmen` und `game/liars-bar` und der Online-Adapter auf `feature/multiplayer` sind unverändert.
+
+## Rückmeldungen beim Speichern und Entfernen (Al-12-11, Branch `gamehub/navigation`)
+
+- Meldungen über `Toast`/`useNotice` in `PlayerRosterDialog`, `TabooSetupForm` und `WordBombPool`. `useNotice` liefert zusätzlich `dismiss`.
+- Neuer Port `business/shared/storageProblems.ts`, Adapter `infrastructure/storageProblems.ts`, Anzeige `presentation/SaveFailedNotice.tsx`. Die Speicher für Spieler, Gruppen und Einstellungen nehmen optional `onWriteError`.
+- Spiellogik unverändert. Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1978 Tests.
+- Offen: Der Auftraggeber hat die Meldungen noch nicht angesehen.

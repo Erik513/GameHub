@@ -216,7 +216,7 @@ for (const language of ["en", "de"] as const) {
       await press(t.open);
       // The game opens on its line-up; the settings are their own screen above it.
       await check("line-up");
-      // The rules are one tap away on the line-up (the settings have the back arrow in the header).
+      // The rules are one tap away on the line-up (the settings have them in the header, too).
       await press(t.rules);
       await check("rules dialog");
       await page.getByRole("dialog").getByRole("button", { name: t.close }).click();
@@ -422,7 +422,7 @@ for (const size of smallPhones)
       const tabs = page.locator(".kit-manage").getByRole("tab");
       await expect(tabs).toHaveText([t.cards, addTab[language]]);
       problems.push(...(await audit(page, `${language} card editor: cards`)));
-      // An opened category shows its cards; the way back stays in the header.
+      // An opened category shows its cards; "Done" stays at the bottom.
       await page.locator(".kit-nav-row").first().click();
       problems.push(...(await audit(page, `${language} card editor: category`)));
       await tabs.nth(1).click();

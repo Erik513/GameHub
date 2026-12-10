@@ -53,14 +53,7 @@ describe("GameSelectionPage", () => {
     const titles = screen
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
-    expect(titles).toEqual([
-      "Taboo",
-      "Werewolf",
-      "Word bomb",
-      "Imposter",
-      "Liar’s Bar",
-      "Schwimmen",
-    ]);
+    expect(titles).toEqual(["Taboo", "Werewolf", "Word bomb", "Imposter"]);
   });
 
   it("tints the box of every game that can be played, and labels only the one in development", async () => {
@@ -78,8 +71,6 @@ describe("GameSelectionPage", () => {
     expect(parts).toEqual(["H2", "P", "SPAN"]);
     // The game in development can be played, too: its box is tinted like the finished one.
     expect(imposterCard).toHaveAttribute("data-playable", "true");
-    const plannedCard = screen.getByRole("heading", { name: "Schwimmen" }).closest("section")!;
-    expect(plannedCard).not.toHaveAttribute("data-playable");
   });
 
   it("opens a game in development in the published app, too, with its label", async () => {
@@ -107,6 +98,19 @@ describe("GameSelectionPage", () => {
     } finally {
       vi.unstubAllEnvs();
     }
+  });
+
+  it("keeps a planned game closed and darker", async () => {
+    const onSelect = vi.fn();
+    const planned = { ...gameCatalog[0], availability: "planned" } as const;
+    await renderWithI18n("en", <GameSelectionPage games={[planned]} onSelect={onSelect} />);
+    const card = screen.getByRole("heading", { level: 2 }).closest("section")!;
+    expect(card).toHaveAttribute("data-locked", "true");
+    expect(card).not.toHaveAttribute("data-playable");
+    const play = screen.getByRole("button", { name: "Play" });
+    expect(play).toBeDisabled();
+    fireEvent.click(play);
+    expect(onSelect).not.toHaveBeenCalled();
   });
 
   it("only lets players open games that are not merely planned", async () => {
@@ -182,9 +186,8 @@ describe("header of the app", () => {
         </AppShell>
       </PlayerRosterProvider>,
     );
-    // The name is at the left; the buttons at the right end with the settings and then home.
-    // The player list belongs to the GameHub; inside a game it is not offered.
-    expect(buttons()).toEqual(["Settings", "Close game"]);
+    // The name is at the left, home at the right. The player list and the settings belong to the GameHub.
+    expect(buttons()).toEqual(["Close game"]);
     const header = document.querySelector<HTMLElement>("header")!;
     expect(within(header).getByText("Taboo").closest(".brand")).not.toBeNull();
     expect(document.querySelector(".brand__mark")).toBeNull();

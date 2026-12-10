@@ -43,7 +43,6 @@ export const common = {
     leaveGameTitle: "End the game?",
     leaveGameText: "The game that is running will be lost.",
     keepPlaying: "Keep playing",
-    back: "Back",
     closeGame: "Close game",
   },
   settings: {
@@ -76,6 +75,8 @@ export const common = {
     tip: 'Tip: from WhatsApp first choose "Open in browser".',
   },
   feedback: {
+    saveFailed:
+      "Could not save. The changes are lost when the app is closed (storage full or blocked).",
     emptyGames: {
       title: "No games available",
       description: "New games will appear here as soon as they are registered.",
@@ -109,14 +110,6 @@ export const common = {
     werewolf: {
       title: "Werewolf",
       description: "The village sleeps while the werewolves hunt. Find them in time.",
-    },
-    liarsBar: {
-      title: "Liar’s Bar",
-      description: "Play cards face down, bluff, and call out the liars.",
-    },
-    schwimmen: {
-      title: "Schwimmen",
-      description: "Swap cards and reach 31 points without sinking.",
     },
   },
   pullRefresh: {

@@ -6,11 +6,12 @@ import {
   isGameOpenable,
   type GameModuleDescriptor,
 } from "../app/gameCatalog";
-import { createRouteHash, homeRoute, parseHashRoute } from "../app/hashRoute";
+import { homeRoute, parseHashRoute } from "../app/hashRoute";
 import type { SupportedLanguage } from "../i18n";
 import type { AppRefreshResult } from "../infrastructure/appUpdate";
 import { AppShell } from "./AppShell";
 import { GamePreviewPage } from "./GamePreviewPage";
+import { ensureHubBelow, pushGameEntry, returnToHub } from "./useSystemBack";
 import { GameSelectionPage } from "./GameSelectionPage";
 import type { GameModule } from "./gameModule";
 
@@ -44,14 +45,16 @@ export function App({
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
-  function navigate(route: string) {
-    window.location.hash = createRouteHash(route);
-    setCurrentRoute(route);
-  }
+  // Only when the app is loaded: a game opened by a link gets the hub below it in the history.
+  useEffect(() => {
+    const timer = setTimeout(() => ensureHubBelow(parseHashRoute(window.location.hash)), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   function handleGameSelection(game: GameModuleDescriptor) {
     if (isGameOpenable(game)) {
-      navigate(game.route);
+      pushGameEntry(game.route);
+      setCurrentRoute(game.route);
     }
   }
 
@@ -63,7 +66,12 @@ export function App({
           : undefined
       }
       onCloseGame={
-        selectedGame && isGameOpenable(selectedGame) ? () => navigate(homeRoute) : undefined
+        selectedGame && isGameOpenable(selectedGame)
+          ? () => {
+              returnToHub();
+              setCurrentRoute(homeRoute);
+            }
+          : undefined
       }
       onLanguageChange={(language) => onLanguageChange?.(language)}
       onRefresh={onRefresh}

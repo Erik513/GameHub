@@ -145,6 +145,12 @@ it.each(["de", "en"] as const)(
     expect(panel.querySelector('.ww-legend__slot [data-symbol="poisoned"]')).not.toBeNull();
     expect(panel.querySelectorAll(".ww-legend__item svg[data-ring]")).toHaveLength(14);
     expect(panel.querySelector(".ww-legend__credits")).toHaveTextContent("CC BY 3.0");
+    // The four looks of an ability are shown as in the narrator view.
+    expect(
+      [...panel.querySelectorAll(".ww-legend-states .ww-ability")].map((look) =>
+        look.getAttribute("data-state"),
+      ),
+    ).toEqual(["ready", "used", "blocked", "dim"]);
   },
 );
 

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   addPlayersToText,
@@ -13,8 +13,6 @@ import { RosterRow } from "./RosterRow";
 import { TabPane } from "./TabPane";
 
 interface PlayersSetupProps {
-  /** Controls above the field to add players, for example to load the last players. They stay in place, too. */
-  readonly above?: ReactNode;
   readonly onChange: (value: TeamSetupValue) => void;
   readonly value: TeamSetupValue;
 }
@@ -25,7 +23,7 @@ interface PlayersSetupProps {
  * "Teams". The value is controlled. The controls stay in place and only the list of the players scrolls,
  * in whole rows (so no player is cut off).
  */
-export function PlayersSetup({ above, onChange, value }: PlayersSetupProps) {
+export function PlayersSetup({ onChange, value }: PlayersSetupProps) {
   const { i18n, t } = useTranslation();
   const [duplicate, setDuplicate] = useState<{ id: number; names: string } | null>(null);
   // The list is always in alphabetical order of the interface language.
@@ -46,7 +44,6 @@ export function PlayersSetup({ above, onChange, value }: PlayersSetupProps) {
         <div className="kit-pane__stack">
           {/* At the top: the players from the saved list and how many there are. */}
           <RosterRow count={players.length} onChange={setText} value={value.playersText} />
-          {above}
           <PlayerAdder
             onAdd={(input) => {
               // A name that is in the game already is not added twice; the narrator is told.

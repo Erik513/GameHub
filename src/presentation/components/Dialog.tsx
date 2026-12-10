@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useBackClosesWindow } from "../GameChrome";
 import { Button } from "./Button";
 
 interface DialogProps {
@@ -34,6 +35,7 @@ export function Dialog({
   const titleId = useId();
   const descriptionId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  useBackClosesWindow(open, onClose);
 
   // The latest close handler is kept in a ref so a new function on every render does not move the
   // focus back to the close button while someone types in the window.
@@ -70,6 +72,9 @@ export function Dialog({
       className="dialog-backdrop"
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+      // React hands events on to the parents of the component, also out of the window. A form in the window must not
+      // submit the form around it: adding a group would otherwise try to start the game.
+      onSubmit={(event) => event.stopPropagation()}
     >
       <section
         aria-describedby={description ? descriptionId : undefined}

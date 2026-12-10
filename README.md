@@ -10,7 +10,7 @@ GameHub ist eine kostenlose, zweisprachige (Deutsch und Englisch) Spielesammlung
 | --- | --- |
 | **Tabu** | Spielbar. Drei Spielmodi (klassisch, „Auf Zeit“, „Gegen die Zeit“), Standardkarten auf Deutsch und Englisch, eigene Karten, Stechen bei Gleichstand, Merken gespielter Karten. Handy- und PC-Layout. |
 | **Werwolf** | In Entwicklung (Spiellogik vorhanden, Oberfläche im Aufbau). Der Knopf „Spielen“ ist in der veröffentlichten Version gesperrt. |
-| Imposter, Liar’s Bar, Schwimmen, Wortbombe | Geplant. |
+| Imposter, Wortbombe | Geplant. |
 
 Ein Spiel wird erst spielbar, wenn es fertig ist und veröffentlicht wurde. Jedes Spiel wird in einem eigenen Git-Branch (`game/<spiel>`) entwickelt und erst nach Freigabe in `main` übernommen.
 

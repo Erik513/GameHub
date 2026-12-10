@@ -1,5 +1,99 @@
 # GameHub Changelog
 
+## 2026-12-10 (Rückmeldungen)
+
+### Al-12-11: Meldungen beim Speichern und Entfernen (Auftraggeber)
+
+- Spielerliste: Meldung nach Gruppe angelegt oder gelöscht und Spieler hinzugefügt oder entfernt.
+- Meldung nach dem Zurücksetzen der gespielten Tabu-Karten und Wortbomben-Aufgaben.
+- Fehlermeldung, wenn Spielerliste oder Einstellungen nicht gespeichert werden können.
+
+## 2026-12-10 (Umfang)
+
+### Al-12-10: Schwimmen und Liar’s Bar entfernt (Auftraggeber)
+
+- Beide Spiele sind aus der Spielauswahl, den Texten, den Anleitungen, dem Projektplan und dem Fortschritt entfernt. Ältere Einträge zur Vorgeschichte bleiben stehen.
+
+## 2026-12-10 (Werwolf, Spielanleitung)
+
+### We-12-01: Kurze Einleitung bei den Symbolen (Auftraggeber)
+
+- Der lange Text am Anfang des Tabs „Symbole“ ist auf zwei Sätze gekürzt; die Darstellungen der Fähigkeiten stehen als Beispiele bei den Fähigkeiten.
+
+## 2026-12-10 (App, Spielerliste)
+
+### Fehlerbehebung: Gruppe anlegen startete das Spiel (Auftraggeber)
+
+- Wurde die Spielerliste aus der Aufstellung eines Spiels geöffnet, galt „Gruppe anlegen“ oder „Spieler hinzufügen“ zugleich als „Spiel starten“. Jetzt bleibt die Eingabe im Fenster.
+
+## 2026-12-10 (App, Spielerliste)
+
+### Fehlerbehebung: Eingabefeld für eine neue Gruppe (Auftraggeber)
+
+- Das Feld und der „+“-Knopf für eine neue Gruppe sind wieder so hoch wie die anderen Bedienelemente (44 px).
+
+## 2026-12-10 (Wortbombe)
+
+### Wb-03-01: Bombenregen und Sperre nach der Explosion (Auftraggeber)
+
+- Bei der Explosion regnet es kleine Bomben; die Knöpfe sind danach 2,5 Sekunden gesperrt.
+
+## 2026-12-10 (App, Aufstellung)
+
+### Al-12-09: Laden- und Leeren-Knöpfe entfernt (Auftraggeber)
+
+- In der Aufstellung gibt es kein „Letzte laden“ und „leeren“ mehr, für Spieler und Teams. Tabu merkt sich die Aufstellung jetzt selbst, wie die anderen Spiele.
+
+## 2026-12-10 (Imposter, Rahmen)
+
+### Al-12-08: Kein blauer Rahmen um Spielerkacheln (Auftraggeber)
+
+- Bei der Imposter-Abstimmung haben die Spielerkacheln keinen blauen Rahmen mehr.
+
+## 2026-12-10 (App, Knöpfe und Farben)
+
+### Al-12-06: Einheitlicher Drückeffekt (Auftraggeber)
+
+- Alle Knöpfe werden beim Gedrückthalten kleiner und blasser und springen beim Loslassen zurück; am Touchscreen bleibt keine Farbe mehr stehen.
+
+### Al-12-07: Gleiche Farben (Auftraggeber)
+
+- „+“ beim Spieler-Hinzufügen ist grün, „✕“ zum Entfernen ruhig rot, wie die entsprechenden Knöpfe überall.
+
+## 2026-12-10 (App, Größen)
+
+### Al-12-05: Gleich große Bedienelemente in beiden Sprachen (Auftraggeber)
+
+- Knöpfe in Fenstern, Werwolf-Rollenvarianten und die Imposter-Wahlkacheln sind in beiden Sprachen gleich groß.
+
+## 2026-12-10 (App, Spielauswahl)
+
+### Al-12-04: Feste Größe der Spielkarten (Auftraggeber)
+
+- Alle Spielkarten sind in beiden Sprachen und bei jeder Breite gleich hoch.
+
+## 2026-12-10 (App, Aktualisieren)
+
+### Al-12-03: Runterziehen nur in GameHub (Auftraggeber)
+
+- Das Runterziehen zum Aktualisieren gibt es nur noch auf der Spielauswahl.
+
+## 2026-12-10 (App, obere Leiste)
+
+### Al-12-02: Einheitliche obere Leiste (Auftraggeber)
+
+- GameHub: Spielerliste und Einstellungen. Spielmenü und Einstellungen: Spielregeln und Startseite. Laufendes Spiel und Spielende: Leiste des Spiels mit Spielregeln und „Spiel beenden“.
+- Die Kartenverwaltung wird unten mit „Fertig“ geschlossen.
+- Geprüft: 1990 Tests und ESLint grün; e2e erst in der CI, in der App noch nicht abgenommen.
+
+## 2026-12-10 (App, Navigation)
+
+### Al-12-01: Feste Zurück-Kette (Auftraggeber)
+
+- GameHub → Hauptmenü → Einstellungen oder Spiel; der Startseiten-Knopf geht im Verlauf zurück, ein direkter Link bekommt GameHub darunter.
+- „Zurück“ schließt zuerst ein offenes Fenster; bei offener Abbruch-Frage spielt ein zweites „Zurück“ weiter.
+- Auf dem Handy noch nicht abgenommen. Übergabe: GAMEHUB_NAVIGATION.md.
+
 ## 2026-12-09 (Imposter, Eigene Karten)
 
 ### Im-01: Imposter ist spielbar (Auftraggeber)

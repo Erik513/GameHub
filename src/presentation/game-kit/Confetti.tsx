@@ -50,9 +50,10 @@ function reducedMotion(): boolean {
 /**
  * A short shower of confetti over the whole screen, for example when the game is won. It is only
  * decoration: it takes no taps, is hidden from screen readers, disappears by itself and is not shown
- * at all when the device asks for less motion.
+ * at all when the device asks for less motion. With a `symbol` the same shower drops that symbol instead of paper
+ * (the word bomb drops small bombs when it explodes).
  */
-export function Confetti() {
+export function Confetti({ symbol }: { readonly symbol?: string }) {
   const [pieces, setPieces] = useState<readonly Piece[] | undefined>(() =>
     reducedMotion() ? undefined : makePieces(),
   );
@@ -72,14 +73,20 @@ export function Confetti() {
           style={{
             animationDelay: `${piece.delay}s`,
             animationDuration: `${piece.duration}s`,
-            background: piece.color,
-            height: `${piece.size * 1.6}px`,
             left: `${piece.left}%`,
-            width: `${piece.size}px`,
+            ...(symbol
+              ? { fontSize: `${piece.size * 2.2}px` }
+              : {
+                  background: piece.color,
+                  height: `${piece.size * 1.6}px`,
+                  width: `${piece.size}px`,
+                }),
             ["--confetti-drift" as string]: `${piece.drift}px`,
             ["--confetti-spin" as string]: `${piece.spin}deg`,
           }}
-        />
+        >
+          {symbol}
+        </span>
       ))}
     </div>
   );

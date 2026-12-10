@@ -16,7 +16,7 @@ import type { SupportedLanguage } from "../../i18n";
 import { ChoiceGroup, ChoiceTile, SetupScreen, SetupTabs, TabPane } from "../game-kit";
 import { useCategoryLabel, useCategorySorter } from "./categoryLabel";
 import { useGameRulesButton } from "../GameChrome";
-import { Button, ConfirmButton, Dialog } from "../components";
+import { Button, ConfirmButton, Dialog, Toast, useNotice } from "../components";
 import type { PlayedCards } from "./usePlayedCards";
 import { TabooRulesDialog } from "./TabooRules";
 import { TabooSetupMessages } from "./TabooSetupMessages";
@@ -92,6 +92,7 @@ export function TabooSetupForm({
   shortage,
 }: TabooSetupFormProps) {
   const { t } = useTranslation();
+  const [forgotten, notifyForgotten] = useNotice<true>();
   // What every choice starts with: the last settings where they are still possible, else the usual choice.
   const toggle = (on: boolean | undefined) => (on === false ? "off" : "on");
   const starts = {
@@ -377,11 +378,19 @@ export function TabooSetupForm({
                         label: t(`tabooSetup.tiebreakOptions.${value}`),
                       }))}
                     />
+                    {forgotten && (
+                      <Toast key={forgotten.id} tone="success">
+                        {t("tabooSetup.resetPlayedDone")}
+                      </Toast>
+                    )}
                     {playedCards.count > 0 && (
                       <ConfirmButton
                         armedLabel={t("tabooSetup.resetPlayedConfirm")}
                         idleLabel={t("tabooSetup.resetPlayed", { count: playedCards.count })}
-                        onConfirm={playedCards.reset}
+                        onConfirm={() => {
+                          playedCards.reset();
+                          notifyForgotten(true);
+                        }}
                       >
                         {t("tabooSetup.resetPlayed", { count: playedCards.count })}
                       </ConfirmButton>

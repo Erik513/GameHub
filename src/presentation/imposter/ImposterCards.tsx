@@ -34,6 +34,8 @@ interface ImposterCardsProps {
   readonly onAddAll: (drafts: readonly ImposterCardDraft[]) => Promise<number | "storage">;
   readonly onUpdate: (id: number, draft: CardDraft) => Promise<ImposterCardResult>;
   readonly onRemove: (id: number) => Promise<ImposterCardResult>;
+  /** Closes the card manager. */
+  readonly onDone: () => void;
 }
 
 /** The own cards of Imposter: the list of the cards in the card language, and a form for a new card. */
@@ -45,6 +47,7 @@ export function ImposterCards({
   onAddAll,
   onUpdate,
   onRemove,
+  onDone,
 }: ImposterCardsProps) {
   const { t } = useTranslation();
   const [notice, notify] = useNotice<Feedback>();
@@ -82,6 +85,7 @@ export function ImposterCards({
 
   return (
     <ManageScreen
+      onDone={onDone}
       messages={
         <>
           <FileImportInput

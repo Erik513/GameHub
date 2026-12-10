@@ -101,7 +101,7 @@ export const imposterTexts = {
       next: "Runde {{round}}",
     },
     vote: {
-      how: "Wie wollt ihr wählen?",
+      how: "Wie wählt ihr?",
       modes: {
         table: "Am Tisch",
         tableHint: "Ihr seid euch einig",

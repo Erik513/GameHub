@@ -74,6 +74,7 @@ export const wordBombTexts = {
         "Durchgestrichene Aufgaben waren schon dran. Ist ein Typ ganz durch, beginnt er von vorn.",
       reset: "Pool zurücksetzen",
       resetConfirm: "Nochmal tippen",
+      resetDone: "Aufgaben zurückgesetzt.",
     },
     kindRules: {
       category: {

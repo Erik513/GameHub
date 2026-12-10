@@ -60,6 +60,12 @@ const explode = () =>
     vi.advanceTimersByTime(46_000);
   });
 
+/** The buttons of the explosion open after a short lock. */
+const unlock = () =>
+  act(() => {
+    vi.advanceTimersByTime(2_500);
+  });
+
 beforeEach(() => {
   vi.useFakeTimers();
   // The first person of the list is drawn to begin.
@@ -92,6 +98,14 @@ describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
     // Ben held the bomb; the word of Lea before could still be challenged.
     const out = screen.getAllByRole("button", { name: /Lea|Ben/ });
     expect(out).toHaveLength(2);
+    // Small bombs rain down, and a tap that was meant for "Next" decides nothing: the buttons open a moment later.
+    expect(screen.getByTestId("confetti")).toHaveTextContent("💣");
+    for (const button of out) expect(button).toBeDisabled();
+    act(() => {
+      vi.advanceTimersByTime(2_400);
+    });
+    expect(out[1]).toBeDisabled();
+    unlock();
     fireEvent.click(out[1]!);
     expect(screen.getByRole("region", { name: text.over })).toHaveTextContent("Lea");
     // The loser is second; "play again" leads to the line-up, where the names are still there.
@@ -169,6 +183,7 @@ it("remembers played tasks across matches, shows them in the pool and forgets th
   expect(store.data.get("wordBomb.used")).toHaveLength(0);
   expect(screen.getByText("Task pool: 175 of 175 still open")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Reset pool" })).toBeDisabled();
+  expect(screen.getByText("Tasks reset.")).toBeInTheDocument();
 });
 
 it("shows the same seat circle as Werewolf, without a narrator", async () => {

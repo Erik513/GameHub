@@ -273,12 +273,20 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+/* The description always takes exactly two lines, so a card has the same size in every language and at every
+   width. A description must therefore fit into two lines on a 320 px wide screen. */
 .game-card__body p {
+  display: -webkit-box;
   grid-area: desc;
+  height: 3em;
   margin: 0;
+  overflow: hidden;
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
   line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .game-card .button {
@@ -361,11 +369,23 @@ h1 {
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform 80ms ease-out;
 }
 
-.button:active:not(:disabled) {
-  transform: scale(0.97);
+/*
+ * Pressing looks the same for everything that can be pressed: while it is held down it shrinks a little and its
+ * colors fade, and on release it is as before. `scale` is used, so an element placed with `transform` stays in place.
+ */
+button,
+.kit-choice input + span {
+  transition:
+    scale 80ms ease-out,
+    opacity 80ms ease-out;
+}
+
+button:active:not(:disabled),
+.kit-choice:active input:not(:disabled) + span {
+  scale: 0.96;
+  opacity: 0.7;
 }
 
 .button--primary {
@@ -373,8 +393,10 @@ h1 {
   background: var(--color-accent);
 }
 
-.button--primary:hover:not(:disabled) {
-  background: var(--color-accent-hover);
+@media (hover: hover) {
+  .button--primary:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+  }
 }
 
 .button--secondary {
@@ -728,8 +750,10 @@ h1 {
   background: var(--color-success);
 }
 
-.button--success:hover:not(:disabled) {
-  background: var(--color-success-hover);
+@media (hover: hover) {
+  .button--success:hover:not(:disabled) {
+    background: var(--color-success-hover);
+  }
 }
 
 .button--danger {
@@ -737,8 +761,10 @@ h1 {
   background: var(--color-danger-fill);
 }
 
-.button--danger:hover:not(:disabled) {
-  background: var(--color-danger-fill-hover);
+@media (hover: hover) {
+  .button--danger:hover:not(:disabled) {
+    background: var(--color-danger-fill-hover);
+  }
 }
 
 .site-header .button {
@@ -865,8 +891,10 @@ h1 {
   color: var(--color-danger);
 }
 
-.confirm-button.button--danger[data-armed="false"]:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-danger-fill) 26%, transparent);
+@media (hover: hover) {
+  .confirm-button.button--danger[data-armed="false"]:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-danger-fill) 26%, transparent);
+  }
 }
 
 /*
@@ -1025,4 +1053,9 @@ body {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* A button on its own in a window is as wide as the window: its size does not follow the length of its words. */
+.dialog__content > .button {
+  width: 100%;
 }

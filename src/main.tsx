@@ -17,7 +17,7 @@ import { createLocalStoragePlayerGroupStore } from "./infrastructure/localStorag
 import { createLocalStoragePlayerRosterStore } from "./infrastructure/localStoragePlayerRosterStore";
 import { createLocalStoragePlayedCardsStore } from "./infrastructure/localStoragePlayedCardsStore";
 import { createLocalStorageGameSettingsMemory } from "./infrastructure/localStorageGameSettingsMemory";
-import { createLocalStorageTeamSetupMemory } from "./infrastructure/localStorageTeamSetupMemory";
+import { createStorageProblems } from "./infrastructure/storageProblems";
 import { createTabooModule } from "./presentation/taboo/tabooModule";
 import { createWerewolfModule } from "./presentation/werewolf/werewolfModule";
 import { createWordBombModule } from "./presentation/wordBomb/wordBombModule";
@@ -48,7 +48,14 @@ const cardLanguagePreferenceStore = createLocalStorageCardLanguagePreferenceStor
 );
 const initialCardLanguage =
   parseSupportedLanguage(cardLanguagePreferenceStore.read()) ?? initialLanguage;
-const playerRosterStore = createLocalStoragePlayerRosterStore(window.localStorage);
+const storageProblems = createStorageProblems();
+const playerRosterStore = createLocalStoragePlayerRosterStore(
+  window.localStorage,
+  storageProblems.report,
+);
+// Safari on iPhone and iPad shows the pressed look (`:active`) only when the page listens for touches.
+document.addEventListener("touchstart", () => undefined, { passive: true });
+
 // The browser offers the installation once and early: it is caught here, before the first screen.
 const installPrompt = createInstallPrompt(window);
 const refreshApp = createAppRefresh({
@@ -85,10 +92,17 @@ createRoot(rootElement).render(
       installPrompt={installPrompt}
       refreshApp={refreshApp}
       languagePreferenceStore={languagePreferenceStore}
-      playerGroupStore={createLocalStoragePlayerGroupStore(window.localStorage, playerRosterStore)}
+      playerGroupStore={createLocalStoragePlayerGroupStore(
+        window.localStorage,
+        playerRosterStore,
+        storageProblems.report,
+      )}
       playerRosterStore={playerRosterStore}
-      gameSettingsMemory={createLocalStorageGameSettingsMemory(window.localStorage)}
-      teamSetupMemory={createLocalStorageTeamSetupMemory(window.localStorage)}
+      gameSettingsMemory={createLocalStorageGameSettingsMemory(
+        window.localStorage,
+        storageProblems.report,
+      )}
+      storageProblems={storageProblems}
     />
   </StrictMode>,
 );

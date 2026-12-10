@@ -269,6 +269,7 @@ export const tabooTexts = {
     rememberPlayed: "Gespielte Karten merken",
     resetPlayed: "Gespielte Karten vergessen ({{count}})",
     resetPlayedConfirm: "Nochmal tippen zum Vergessen",
+    resetPlayedDone: "Gespielte Karten zurückgesetzt.",
     countdownSwitch: "Teamwechsel",
     countdownSwitchOptions: {
       manual: "Manuell",

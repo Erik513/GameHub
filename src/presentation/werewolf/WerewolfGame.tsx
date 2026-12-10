@@ -94,7 +94,8 @@ export function WerewolfGame() {
         ? "setup"
         : "menu",
     game.session ? game.end : () => setConfiguring(false),
-    { ownBar: true },
+    // The result page has the bar of every game.
+    { ownBar: game.session?.present.status !== "finished" },
   );
 
   const view = game.session ? (

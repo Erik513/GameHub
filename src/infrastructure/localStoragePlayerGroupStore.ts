@@ -10,6 +10,7 @@ export const playerGroupStorageKey = "gamehub.playerGroups";
 export function createLocalStoragePlayerGroupStore(
   storage: Storage,
   rosterStore: PlayerRosterStore,
+  onWriteError?: () => void,
 ): PlayerGroupStore {
   return {
     read() {
@@ -25,6 +26,7 @@ export function createLocalStoragePlayerGroupStore(
         storage.setItem(playerGroupStorageKey, JSON.stringify(groups));
       } catch {
         // Without storage the groups work until the page is closed.
+        onWriteError?.();
       }
     },
   };

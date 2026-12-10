@@ -77,7 +77,7 @@ export function TabooLibrary({
     };
   }, [cardLanguage, loadCardPack]);
   const fileInput = useRef<HTMLInputElement>(null);
-  // The shell shows one back button at the top right while the card page is open.
+  // The Back key of the system closes the card page, like its button "Done".
   useGameBack(page === "cards", () => setPage("setup"));
 
   useEffect(() => {
@@ -184,6 +184,7 @@ export function TabooLibrary({
       </div>
       {repository && page === "cards" && (
         <ManageScreen
+          onDone={() => setPage("setup")}
           messages={
             <>
               {notice && (

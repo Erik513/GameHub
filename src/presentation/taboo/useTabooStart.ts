@@ -5,11 +5,9 @@ import { buildDeck, interleaveByDifficulty } from "../../business/games/taboo/de
 import type { TabooCard, ValidationIssue } from "../../business/games/taboo/model";
 import { tabooLineup } from "../../business/games/taboo/lineup";
 import { resolveLineup, validateLineup, type LineupIssue } from "../../business/shared/lineup";
-import { hasTeamSetupContent } from "../../business/shared/savedTeamSetup";
 import { shuffle } from "../../business/shared/shuffle";
 import { buildTeams, type TeamSetupValue } from "../../business/shared/teamSetup";
 import type { SupportedLanguage } from "../../i18n";
-import { useTeamSetupMemory } from "../game-kit";
 import type { PlayedCards } from "./usePlayedCards";
 import { generateHiddenCards, type TabooGenerators } from "./TabooGeneration";
 import {
@@ -65,7 +63,6 @@ export function useTabooStart({
   teamSetup,
 }: StartOptions) {
   const { t } = useTranslation();
-  const memory = useTeamSetupMemory();
   const [shortage, setShortage] = useState<CardShortage>();
   const [generating, setGenerating] = useState(false);
   const [generationEmpty, setGenerationEmpty] = useState(false);
@@ -108,8 +105,6 @@ export function useTabooStart({
     }
     setIssues([]);
     const { plan } = planned;
-    // The group is remembered for the next game, of any game.
-    if (hasTeamSetupContent(teamSetup)) memory?.write(teamSetup);
     game.refill.configure(
       plan.cardSource === "ai"
         ? {

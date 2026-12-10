@@ -1,7 +1,6 @@
 export type GameAvailability = "available" | "preview" | "planned";
 export type GameAccent = "blue" | "coral" | "amber" | "mint" | "violet";
-export type GameTranslationKey =
-  "taboo" | "wordBomb" | "imposter" | "werewolf" | "liarsBar" | "schwimmen";
+export type GameTranslationKey = "taboo" | "wordBomb" | "imposter" | "werewolf";
 
 export interface GameModuleDescriptor {
   readonly accent: GameAccent;
@@ -38,20 +37,6 @@ export const gameCatalog = [
     route: "/games/werewolf",
     translationKey: "werewolf",
     availability: "available",
-    accent: "coral",
-  },
-  {
-    id: "liars-bar",
-    route: "/games/liars-bar",
-    translationKey: "liarsBar",
-    availability: "planned",
-    accent: "coral",
-  },
-  {
-    id: "schwimmen",
-    route: "/games/schwimmen",
-    translationKey: "schwimmen",
-    availability: "planned",
     accent: "coral",
   },
 ] as const satisfies readonly GameModuleDescriptor[];

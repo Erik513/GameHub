@@ -772,62 +772,6 @@ Ziel: Im GameHub steht eine kurze Anleitung, wie man die Webseite als App instal
 | `We-01-09` – Siegbedingungen für Dorf und Werwölfe | Nach Ausscheiden des letzten Wolfs gewinnt das Dorf.<br>Zwei Wölfe gegen einen Dorfbewohner und eine Seherin gewinnen. |
 | `We-01-05` – Spielmenü, Übersetzungen und mobile Abnahme | Werwolf lässt sich über die Spielauswahl öffnen und verlassen.<br>Jeder Regiehinweis ist in beiden Sprachen vorhanden.<br>Am Morgen sind alle Spieler weiterhin aktiv.<br>Nach Tagesende beginnt ohne Ausscheiden die nächste Nacht.<br>Beim erreichten Gleichstand erscheint das Spielergebnis. |
 
-### Phase Lb-01 – Liar’s Bar
-
-[Spielregeln](GAMEHUB_LIARS_BAR.md)
-
-| Aufgabe | Prüffälle zur Abnahme |
-| --- | --- |
-| `Lb-01-01` – Kartenmodus und Grenzfälle am Tisch erproben | Der Ablauf mit leeren Händen ist erprobt und festgehalten.<br>Die Startregel nach einer verlorenen Herausforderung ist festgehalten.<br>Die Ausscheidensregel und die beobachtete Partielänge sind festgehalten. |
-| `Lb-01-02` – Kartenstapel, Austeilen und Tischwert | Der Stapel enthält sechs Karten je Rang und zwei Joker.<br>Vier aktive Personen erhalten zusammen zwanzig eindeutige Karten.<br>Joker kommen als Tischwert nicht vor. |
-| `Lb-01-06` – Verdecktes Ablegen und Zugfolge | Eine bis drei eigene Karten sind zulässig. Vier Karten werden abgelehnt.<br>Die bestätigte Regel bestimmt den nächsten gültigen Zug oder das erzwungene Anzweifeln. |
-| `Lb-01-03` – Anzweifeln und letzte Ablage auswerten | Frühere Ablagen bleiben verdeckt.<br>Ein Joker zählt auch an einem Ass-Tisch als korrekt.<br>Bei falscher Ablage verliert der Ablegende, bei korrekter Ablage die anzweifelnde Person. |
-| `Lb-01-07` – Risikoauflösung, Folgerunde und Sieg | Doppelte Verarbeitung erhöht den Zähler nur einmal.<br>Die betroffene Person scheidet genau beim Erreichen der Schwelle aus.<br>Die nächste Runde erhält neue Hände und einen Tischwert.<br>Mit nur einer aktiven Person startet keine Folgerunde. |
-| `Lb-01-05` – Spielmenü, Übersetzungen und mobile Abnahme | Das Spiel ist aus der Spielauswahl erreichbar.<br>Alle Ansichten sind in beiden Sprachen bedienbar.<br>In beiden Fällen wird die richtige Person belastet.<br>Eine Runde kann bei leeren Händen nicht hängen bleiben.<br>Die letzte aktive Person wird als Gewinner angezeigt. |
-
-### Schwimmen (Sw)
-
-[Spielregeln und Hausregeln](GAMEHUB_SCHWIMMEN.md)
-
-Grundmodus ist eine Online-Runde ohne Leben. Die reine Spiellogik kann vor dem Onlinedienst umgesetzt und getestet werden. Die Online-Einbindung baut auf der Multiplayer-Entscheidung Al-06-01 auf. Die Entwicklung ist für den Branch `game/schwimmen` vorgesehen. Der optionale Modus mit Leben folgt nach Abnahme des Grundmodus.
-
-#### Sw-01 – Regeln und offene Entscheidungen
-
-| Aufgabe | Abnahme |
-| --- | --- |
-| `Sw-01-01` – Rundenregeln und Grenzfälle festlegen | Spielerzahl, Austeilen, Gleichstand bei gleicher Farbsumme, Ende bei 31 auf der Hand, Vorrang von Blitz bei gleichzeitigem Sonderfall und Ersatz bei erschöpftem Stapel sind entschieden. |
-
-#### Sw-02 – Karten, Züge und Wertung
-
-| Aufgabe | Abnahme |
-| --- | --- |
-| `Sw-02-01` – Deck, Austeilen und Handwertung umsetzen | 36 eindeutige Karten, je drei Handkarten und drei offene Tischkarten. Tests decken Farbsummen und die Rangfolge aller Drillinge ab. |
-| `Sw-02-02` – Kartentausch und Schieben umsetzen | Einzel- und Dreiertausch sind möglich. Ein kompletter Umlauf ohne Tausch ersetzt die Tischkarten nach der vereinbarten Stapelregel. |
-| `Sw-02-03` – Blitz und die drei Fälle für 31 umsetzen | Tests prüfen Blitz, gültig angelegte 31, automatische Niederlage bei 31 nach einem Tausch und Neuausteilen bei 31 in der Starthand. |
-| `Sw-02-04` – Klopfen und beide Wertungsarten umsetzen | Klopfen ist ein eigener Zug ab dem zweiten Umlauf. Die letzte Zugfolge wird korrekt abgewickelt. Im strengen Modus reicht geteilte Führung, bei Fehlklopfen verliert nur die klopfende Person. |
-
-#### Sw-03 – Online-Raum und private Kartenhände
-
-| Aufgabe | Abnahme |
-| --- | --- |
-| `Sw-03-01` – Raum, Beitritt und Spielerzuordnung anbinden | Nach Al-06-01 können mehrere Geräte demselben Raum beitreten und eine Partie mit gemeinsamer Zugreihenfolge starten. |
-| `Sw-03-02` – Züge prüfen und Karten pro Spieler übertragen | Die Serverinstanz mischt und entscheidet über Züge und Ergebnisse. Jedes Gerät erhält nur eigene Handkarten und öffentliche Informationen. Fremde, verspätete und doppelte Züge verändern die Partie nicht. |
-| `Sw-03-03` – Wiederbeitritt und Verbindungsverlust behandeln | Nach einer kurzen Unterbrechung erhält dieselbe Person ihren zulässigen aktuellen Stand. Das Verhalten bei längerem Verbindungsverlust ist festgelegt und getestet. |
-
-#### Sw-04 – Lobby, Spieltisch und Rundenergebnis
-
-| Aufgabe | Abnahme |
-| --- | --- |
-| `Sw-04-01` – Lobby für Raumbeitritt und Wertungswahl bauen | Die Gruppe kann Räume erstellen oder betreten. Vor dem Start ist die gewählte Wertungsart für alle sichtbar. |
-| `Sw-04-02` – Spieltisch mit Hand, Tischkarten und Zugaktionen bauen | Die Ansicht zeigt eigene und offene Karten, die Person am Zug und nur die erlaubten Aktionen für Tauschen, Schieben, Klopfen und 31. |
-| `Sw-04-03` – Rundenergebnis und neue Runde anzeigen | Das Ergebnis zeigt die entscheidende Regel und wer verloren hat. Die Gruppe kann im selben Raum neu starten. |
-
-#### Sw-05 – Spielmenü und Mehrgeräte-Abnahme
-
-| Aufgabe | Abnahme |
-| --- | --- |
-| `Sw-05-01` – Schwimmen ins Spielmenü einbinden und online abnehmen | Navigation und Bedienung auf Deutsch und Englisch sowie vollständige Partien auf mehreren Geräten werden geprüft. Dazu gehören Sichtschutz, Wiederbeitritt und beide Wertungsarten. |
-
 ## 6. Abhängigkeiten und Reihenfolge
 
 ### Reihenfolge innerhalb eines Spiels
@@ -886,24 +830,11 @@ Die Spieltabs zeigen zuerst die Regeln und danach die Spiellogik mit ihren Prüf
 | `We-01-29` – Abstimmungsansicht für Werwolf | Der Erzähler erfasst die Zustimmung. Nur eine strikte Mehrheit lässt die nominierte Person ausscheiden. |
 | `We-01-30` – Ergebnisansicht für Werwolf | Die Ansicht nennt die siegreiche Seite, einschließlich eines Wolfssiegs bei Gleichstand mit dem Dorf. |
 
-#### Liar’s Bar
-
-| Aufgabe | Abnahme |
-| --- | --- |
-| `Lb-01-26` – Einrichtung für Liar’s Bar | Zwei bis vier Personen können eine lokale Kartenpartie starten. |
-| `Lb-01-27` – Geräteübergabe für Liar’s Bar | Die Übergabe nennt die nächste Person und verdeckt alle Kartenhände bis zur Bestätigung. |
-| `Lb-01-04` – Private Kartenhand für Liar’s Bar | Nur die aktive Person sieht ihre Hand und kann ein bis drei eigene Karten markieren. |
-| `Lb-01-08` – Öffentliche Tischansicht | Tischwert und Anzahl der zuletzt abgelegten Karten sind sichtbar. Anzweifeln ist gemäß Zugregeln verfügbar. |
-| `Lb-01-28` – Ansicht für die aufgedeckte Herausforderung | Nur die letzte Ablage und die Person, die die Herausforderung verloren hat, werden aufgedeckt. |
-| `Lb-01-29` – Ansicht für die Risikoauflösung | Das Ergebnis zeigt, ob die betroffene Person ausscheidet oder im Spiel bleibt. |
-| `Lb-01-30` – Ergebnisansicht für Liar’s Bar | Die letzte aktive Person wird als Gewinner angezeigt. |
-
 ### Empfohlene Reihenfolge für weitere Spiele
 
 1. **Wortbombe** – zuerst die reine Spiellogik mit Zeitgrenzen testen, danach die Kartenstapel und mobilen Ansichten integrieren. [Spielregeln](GAMEHUB_WORTBOMBE.md)
 2. **Imposter** – zuerst Hinweisrunden und Abstimmungen modellieren. Das verdeckte Aufdecken als wiederverwendbaren Oberflächenbaustein umsetzen und bei Geräteübergabe testen.
 3. **Werwolf** – die Spielregeln getrennt modellieren und den Aufdeckbaustein aus Imposter in der Erzähleransicht verwenden. Danach vollständige Partien mit Rollenwechseln zwischen Tag und Nacht testen.
-4. **Liar’s Bar** – Kartenmodus zuerst am Tisch ausprobieren. Anschließend Kartenlogik und private Handansicht getrennt umsetzen und Geräteübergaben testen.
 
 
 - Phase Al-02 ist Voraussetzung für alle Implementierungsphasen.

@@ -53,7 +53,7 @@ describe("App", () => {
       expect(screen.getByText(intro)).toBeVisible();
       expect(
         within(screen.getByRole("list", { name: heading })).getAllByRole("listitem"),
-      ).toHaveLength(6);
+      ).toHaveLength(4);
     },
   );
 
@@ -67,12 +67,11 @@ describe("App", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getAllByRole("button", { name: "Play" })).toHaveLength(6);
+    expect(screen.getAllByRole("button", { name: "Play" })).toHaveLength(4);
     expect(screen.getAllByRole("button", { name: "Play" })[0]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[1]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[2]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[3]).toBeEnabled();
-    expect(screen.getAllByRole("button", { name: "Play" })[4]).toBeDisabled();
 
     await user.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
 
@@ -97,8 +96,9 @@ describe("App", () => {
     );
 
     fireEvent.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
-    // Main window of the game: settings and the way back to the hub are available.
-    expect(screen.getByRole("button", { name: "Settings" })).toBeVisible();
+    // Main window of the game: the way back to the hub is available, the settings of the app are not.
+    expect(screen.getByRole("button", { name: "Close game" })).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "End game" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
 
@@ -126,7 +126,7 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "Tap again to end" }));
     expect(screen.queryByRole("region", { name: "Round overview" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start game" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Settings" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Close game" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Close game" })).toBeVisible();
   });
 
@@ -169,8 +169,8 @@ describe("App", () => {
     act(() => void vi.advanceTimersByTime(5000));
     expect(screen.getByRole("timer")).toHaveTextContent("50");
 
-    // The header offers no way to end the game during a round, only to pause it.
-    expect(screen.queryByRole("button", { name: "End game" })).not.toBeInTheDocument();
+    // The bar can end the game during a round, too.
+    expect(screen.getByRole("button", { name: "End game" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Correct" }));
     // Round and points are not shown during the turn.
     expect(screen.queryByText(/Score:/)).not.toBeInTheDocument();
@@ -384,6 +384,74 @@ describe("App", () => {
       });
     }
 
+    const settle = () =>
+      act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      });
+
+    it("goes back to the hub with the home button instead of adding to the history", async () => {
+      await renderTaboo();
+      fireEvent.click(screen.getByRole("button", { name: "Close game" }));
+      await settle();
+      expect(window.location.hash).toBe("#/");
+      expect(screen.getByRole("heading", { name: "Choose a game" })).toBeVisible();
+      // The game lies ahead of the hub now, not behind it.
+      await act(async () => {
+        window.history.forward();
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      });
+      expect(window.location.hash).toBe("#/games/taboo");
+    });
+
+    it("goes to the hub from the settings of a game with the home button", async () => {
+      await renderTaboo();
+      openGameSettings();
+      await settle();
+      fireEvent.click(screen.getByRole("button", { name: "Close game" }));
+      await settle();
+      expect(window.location.hash).toBe("#/");
+      expect(screen.getByRole("heading", { name: "Choose a game" })).toBeVisible();
+    });
+
+    it("has the hub below a game that was opened by a link", async () => {
+      window.history.replaceState(null, "", "#/games/taboo");
+      const i18n = await createGameHubI18n("en");
+      render(
+        <I18nextProvider i18n={i18n}>
+          <App
+            cardLanguage="en"
+            onCardLanguageChange={vi.fn()}
+            modules={[createTabooModule({ cards: tabooStandardCards })]}
+          />
+        </I18nextProvider>,
+      );
+      await settle();
+      await pressSystemBack();
+      expect(window.location.hash).toBe("#/");
+      expect(screen.getByRole("heading", { name: "Choose a game" })).toBeVisible();
+    });
+
+    it("closes an open window first and stays in the game", async () => {
+      await renderTaboo();
+      fireEvent.click(screen.getByRole("button", { name: "Rules" }));
+      await settle();
+      expect(screen.getByRole("dialog")).toBeVisible();
+      await pressSystemBack();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(window.location.hash).toBe("#/games/taboo");
+    });
+
+    it("closes the question about leaving with a second Back and keeps the game", async () => {
+      await renderTaboo();
+      fireEvent.click(screen.getByRole("button", { name: "Start game" }));
+      await settle();
+      await pressSystemBack();
+      expect(screen.getByRole("dialog")).toBeVisible();
+      await pressSystemBack();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(window.location.hash).toBe("#/games/taboo");
+    });
+
     it("asks before it leaves a running game, pauses the round meanwhile and can keep playing", async () => {
       await renderTaboo();
       fireEvent.click(screen.getByRole("button", { name: "Start game" }));
@@ -453,15 +521,16 @@ describe("App", () => {
       expect(window.location.hash).toBe("#/games/werewolf");
     });
 
-    it("closes the settings window of the app with the Back key and stays in the game", async () => {
+    it("closes the settings window of the app with the Back key and stays in the hub", async () => {
       await renderTaboo();
+      await pressSystemBack();
       fireEvent.click(screen.getByRole("button", { name: "Settings" }));
       expect(screen.getByRole("dialog")).toBeInTheDocument();
 
       await pressSystemBack();
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      expect(screen.getByRole("region", { name: "Line-up" })).toBeVisible();
-      expect(window.location.hash).toBe("#/games/taboo");
+      expect(screen.getByRole("heading", { name: "Choose a game" })).toBeVisible();
+      expect(window.location.hash).toBe("#/");
     });
 
     it("asks before the Back key ends a running game of Werewolf", async () => {
@@ -646,7 +715,9 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "Cards in de" }));
     expect(onCardLanguageChange).toHaveBeenCalledWith("en");
-    // The settings only hold the interface language.
+    // The settings of the app belong to the GameHub; they only hold the interface language.
+    expect(screen.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Close game" }));
     await user.click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.queryByRole("group", { name: "Card language" })).not.toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Interface language" })).toBeVisible();

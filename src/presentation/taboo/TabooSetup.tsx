@@ -8,11 +8,12 @@ import {
   type TabooCategoryInfo,
 } from "../../business/games/taboo/categories";
 import type { LineupIssue } from "../../business/shared/lineup";
-import { initialTeamSetup, type TeamSetupValue } from "../../business/shared/teamSetup";
+import { parseSavedTeamSetup } from "../../business/shared/savedTeamSetup";
+import { initialTeamSetup } from "../../business/shared/teamSetup";
 import type { SupportedLanguage } from "../../i18n";
 import { useNotice } from "../components";
 import { useGameScreen, type GameScreen } from "../GameChrome";
-import { focusIsLost, useIsDesktop } from "../game-kit";
+import { focusIsLost, useIsDesktop, usePersistentState } from "../game-kit";
 import { TabooClassicScreens } from "./TabooClassicScreens";
 import type { TabooGenerators } from "./TabooGeneration";
 import { TabooLineup } from "./TabooLineup";
@@ -69,7 +70,12 @@ export function TabooSetup({
   const [issues, setIssues] = useState<readonly ValidationIssue[]>([]);
   // Counts the start attempts, so a message that is still true is shown again as a notification.
   const [attempt, setAttempt] = useState(0);
-  const [teamSetup, setTeamSetup] = useState<TeamSetupValue>(initialTeamSetup);
+  // The line-up is remembered between games, like in every game.
+  const [teamSetup, setTeamSetup] = usePersistentState(
+    "taboo.lineup",
+    initialTeamSetup,
+    parseSavedTeamSetup,
+  );
   const [lineupNotice, notifyLineup] = useNotice<LineupIssue>();
   // The game of the mode "Auf Zeit"; the key starts it anew when the same setup is played again.
   const [raceSession, setRaceSession] = useState<TabooRaceSession>();
@@ -111,10 +117,9 @@ export function TabooSetup({
     );
   }, [classicState, played]);
 
-  /** A new setup: an empty line-up and the settings as they start. */
+  /** A new setup: the settings as they start; the line-up stays, like in every game. */
   function startOver() {
     settings.resetForm();
-    setTeamSetup(initialTeamSetup());
   }
 
   function restart(keepConfiguration: boolean) {

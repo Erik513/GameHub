@@ -428,3 +428,40 @@ it("puts the choice from the player list with the number at the top of the playe
   // The first row of the controls is the choice from the player list with the number of the players.
   expect(header.firstElementChild?.querySelector(".kit-count")).toHaveTextContent("2");
 });
+
+it.each(["en", "de"] as const)(
+  "says what was saved and removed in the player list (%s)",
+  async (language) => {
+    const user = userEvent.setup();
+    const text = texts[language];
+    const done =
+      language === "en"
+        ? ['Group "Friends" created.', "Anna added.", "Anna removed.", 'Group "Friends" deleted.']
+        : [
+            "Gruppe „Friends“ angelegt.",
+            "Anna hinzugefügt.",
+            "Anna entfernt.",
+            "Gruppe „Friends“ gelöscht.",
+          ];
+    await renderWith(language, stores(), <PlayerRosterButton />);
+    await user.click(screen.getByRole("button", { name: text.open }));
+
+    await user.click(screen.getByRole("button", { name: text.newGroup }));
+    await user.type(screen.getByRole("textbox", { name: text.groupName }), "friends{Enter}");
+    expect(screen.getByText(done[0]!)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /Friends/ }));
+    await user.type(screen.getByRole("textbox", { name: text.playerName }), "anna{Enter}");
+    expect(screen.getByText(done[1]!)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: text.remove("Anna") }));
+    await waitForGuard();
+    await user.click(screen.getByRole("button", { name: text.removeConfirm("Anna") }));
+    expect(screen.getByText(done[2]!)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: text.deleteGroup("Friends") }));
+    await waitForGuard();
+    await user.click(screen.getByRole("button", { name: text.deleteGroupConfirm("Friends") }));
+    expect(screen.getByText(done[3]!)).toBeInTheDocument();
+  },
+);

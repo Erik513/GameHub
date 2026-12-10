@@ -4,7 +4,7 @@
     "id": "gamehub",
     "name": "GameHub",
     "stage": "first_release_accepted",
-    "updatedAt": "2026-12-08",
+    "updatedAt": "2026-12-10",
     "statusValues": [
       "planned",
       "in_progress",
@@ -13,9 +13,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 494,
-      "totalTasks": 539,
-      "percent": 91.7
+      "completedTasks": 498,
+      "totalTasks": 519,
+      "percent": 96
     }
   },
   "environment": {
@@ -558,6 +558,80 @@
       ]
     },
     {
+      "id": "Al-12",
+      "name": "Vereinheitlichung der App",
+      "area": "general",
+      "status": "in_progress",
+      "tasks": [
+        {
+          "id": "Al-12-01",
+          "title": "Navigation: feste Zurück-Kette GameHub, Hauptmenü, Einstellungen oder Spiel",
+          "status": "in_progress",
+          "validation": "Oberflächentests für Startseiten-Knopf, direkten Link, offene Fenster und Abbruch-Frage; Abnahme auf dem Handy steht aus."
+        },
+        {
+          "id": "Al-12-02",
+          "title": "Einheitliche obere Leiste: GameHub, Spielmenü, Einstellungen und laufendes Spiel",
+          "status": "in_progress",
+          "validation": "Oberflächentests für alle Ansichten angepasst und grün; Abnahme durch den Auftraggeber steht aus."
+        },
+        {
+          "id": "Al-12-03",
+          "title": "Runterziehen zum Aktualisieren nur auf der Spielauswahl",
+          "status": "done",
+          "validation": "Oberflächentest: Ziehen aktualisiert in GameHub und nicht in einem Spiel."
+        },
+        {
+          "id": "Al-12-04",
+          "title": "Feste Größe der Spielkarten in GameHub in beiden Sprachen",
+          "status": "done",
+          "validation": "Im Browser bei 320 bis 1920 px in Deutsch und Englisch gemessen: alle Karten 224 px hoch, keine Beschreibung abgeschnitten."
+        },
+        {
+          "id": "Al-12-05",
+          "title": "Bedienelemente in beiden Sprachen gleich groß",
+          "status": "done",
+          "validation": "Im Browser bei 320, 375 und 1280 px gemessen; die Rollenmarken der variablen Werwolf-Rollen bleiben auf Wunsch so breit wie der Name."
+        },
+        {
+          "id": "Al-12-06",
+          "title": "Einheitlicher Drückeffekt für alle Knöpfe",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; auf einem echten Gerät noch nicht ausprobiert."
+        },
+        {
+          "id": "Al-12-07",
+          "title": "Gleiche Farben für gleiche Bedienelemente",
+          "status": "done",
+          "validation": "Farben aller Knöpfe im Browser erfasst und Varianten im Quellcode verglichen; zwei Abweichungen angeglichen."
+        },
+        {
+          "id": "Al-12-08",
+          "title": "Kein blauer Rahmen um Spielerkacheln",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
+        },
+        {
+          "id": "Al-12-09",
+          "title": "Aufstellung ohne Laden- und Leeren-Knöpfe",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier, Schichtprüfung und Tests grün; Tabu merkt sich die Aufstellung (Test)."
+        },
+        {
+          "id": "Al-12-10",
+          "title": "Schwimmen und Liar’s Bar entfernen",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; Dashboard neu erzeugt."
+        },
+        {
+          "id": "Al-12-11",
+          "title": "Meldungen beim Speichern und Entfernen",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier, Schichtprüfung und Tests grün; vom Auftraggeber noch anzusehen."
+        }
+      ]
+    },
+    {
       "id": "Al-06",
       "name": "Spätere Erweiterungen: Multiplayer und weitere Spiele",
       "area": "general",
@@ -583,11 +657,6 @@
         {
           "id": "Al-06-04",
           "title": "Revisionsbasierte Synchronisierung und Wiederbeitritt",
-          "status": "done"
-        },
-        {
-          "id": "Al-06-05",
-          "title": "Schwimmen an die Online-Sitzung anbinden",
           "status": "done"
         },
         {
@@ -3127,180 +3196,6 @@
       ]
     },
     {
-      "id": "Lb-01",
-      "name": "Liar’s Bar",
-      "area": "liars-bar",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Lb-01-01",
-          "title": "Kartenmodus und Grenzfälle am Tisch erproben",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-02",
-          "title": "Kartenstapel, Austeilen und Tischwert",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-03",
-          "title": "Anzweifeln und letzte Ablage auswerten",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-04",
-          "title": "Private Kartenhand für Liar’s Bar",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-05",
-          "title": "Spielmenü, Übersetzungen und mobile Abnahme",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-06",
-          "title": "Verdecktes Ablegen und Zugfolge",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-07",
-          "title": "Risikoauflösung, Folgerunde und Sieg",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-08",
-          "title": "Öffentliche Tischansicht",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-26",
-          "title": "Einrichtung für Liar’s Bar",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-27",
-          "title": "Geräteübergabe für Liar’s Bar",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-28",
-          "title": "Ansicht für die aufgedeckte Herausforderung",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-29",
-          "title": "Ansicht für die Risikoauflösung",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-30",
-          "title": "Ergebnisansicht für Liar’s Bar",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-01",
-      "name": "Regeln und offene Entscheidungen",
-      "area": "schwimmen",
-      "status": "planned",
-      "document": "GAMEHUB_SCHWIMMEN.md",
-      "tasks": [
-        {
-          "id": "Sw-01-01",
-          "title": "Rundenregeln und Grenzfälle festlegen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-02",
-      "name": "Karten, Züge und Wertung",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-02-01",
-          "title": "Deck, Austeilen und Handwertung umsetzen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-02-02",
-          "title": "Kartentausch und Schieben umsetzen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-02-03",
-          "title": "Blitz und die drei Fälle für 31 umsetzen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-02-04",
-          "title": "Klopfen und beide Wertungsarten umsetzen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-03",
-      "name": "Online-Raum und private Kartenhände",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-03-01",
-          "title": "Raum, Beitritt und Spielerzuordnung anbinden",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-03-02",
-          "title": "Züge prüfen und Karten pro Spieler übertragen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-03-03",
-          "title": "Wiederbeitritt und Verbindungsverlust behandeln",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-04",
-      "name": "Lobby, Spieltisch und Rundenergebnis",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-04-01",
-          "title": "Lobby für Raumbeitritt und Wertungswahl bauen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-04-02",
-          "title": "Spieltisch mit Hand, Tischkarten und Zugaktionen bauen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-04-03",
-          "title": "Rundenergebnis und neue Runde anzeigen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-05",
-      "name": "Spielmenü und Mehrgeräte-Abnahme",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-05-01",
-          "title": "Schwimmen ins Spielmenü einbinden und online abnehmen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
       "id": "Ta-11",
       "title": "Tabu – Logikprüfung und Sonderfälle",
       "area": "taboo",
@@ -3322,6 +3217,34 @@
       "name": "Tabu – Logikprüfung und Sonderfälle",
       "document": "GAMEHUB_TABOO_LOGIC.md",
       "description": "Tabu: RaceEvent verlangt bei answerCard und restartRun eine actionId von raceActionId(active). CountdownEvent verlangt bei answerCard und timeUp die active.actionId; sie wechselt bei jeder neuen Karte. Die vorhandenen UI-Aufrufer sind angepasst. Alte oder doppelte Ereignisse werden unverändert zurückgewiesen, auch nach automatischem Teamwechsel. stepTiebreak beendet bei elapsedMs >= 90000 den Versuch ohne zusätzliche Wertung und begrenzt die Zeit auf 90000. Die bestätigte Korrekturregel gilt unverändert nur für ursprünglich richtige Karten. Umsetzung ausschließlich auf game/taboo."
+    },
+    {
+      "id": "We-12",
+      "title": "Werwolf – Spielanleitung",
+      "area": "werewolf",
+      "status": "done",
+      "tasks": [
+        {
+          "id": "We-12-01",
+          "title": "Kurze Einleitung bei den Symbolen",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
+        }
+      ]
+    },
+    {
+      "id": "Wb-03",
+      "title": "Wortbombe – Explosion",
+      "area": "word-bomb",
+      "status": "done",
+      "tasks": [
+        {
+          "id": "Wb-03-01",
+          "title": "Bombenregen und Sperre nach der Explosion",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
+        }
+      ]
     },
     {
       "id": "Wb-02",
@@ -3368,69 +3291,6 @@
       "name": "Imposter – Logikprüfung und Sonderfälle",
       "document": "GAMEHUB_IMPOSTER.md",
       "description": "Imposter: Ungültige Abstimmungsmodi, Hinweiseinstellungen und Zufallswerte erzeugen keine Partie mehr. Dauerhafte Tests decken erfolgreichen letzten Rateversuch, geheimen Frühgleichstand und erfolgreiche Stichwahl ab. Die öffentlichen Schnittstellen bleiben erhalten; ungültige Konfiguration liefert null."
-    },
-    {
-      "id": "Lb-02",
-      "title": "Liar’s Bar – Logikprüfung und Sonderfälle",
-      "area": "liars-bar",
-      "status": "in_progress",
-      "tasks": [
-        {
-          "id": "Lb-02-01",
-          "title": "Liar’s Bar: Regeln, Sonderfälle und vorhandene Tests überprüfen",
-          "status": "done",
-          "validation": "6 vorhandene Tests und 3 isolierte Zusatzproben; statischer Regelabgleich abgeschlossen. Befunde und Entscheidungen in GAMEHUB_GAME_LOGIC_REVIEW.json. Keine Produktionsänderungen."
-        },
-        {
-          "id": "Lb-02-02",
-          "title": "Öffentlichen Tischwert im Herausforderungsergebnis erhalten",
-          "status": "done",
-          "validation": "9 Tests, TypeScript und ESLint bestanden. Coverage: 100 % Zeilen, 95,65 % Zweige."
-        },
-        {
-          "id": "Lb-02-03",
-          "title": "Noch offene Risikoregel verbindlich festlegen",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-02-04",
-          "title": "Optionale spätere Kartenmodi dokumentieren",
-          "status": "done",
-          "validation": "Dokumentation abgeglichen: klassischer Modus aktuell ausreichend; alle vier Varianten ausdrücklich optional. Keine Quellcodeänderung. Entwicklungs-HTML synchronisiert und Statusgleichheit geprüft."
-        }
-      ],
-      "name": "Liar’s Bar – Logikprüfung und Sonderfälle",
-      "document": "GAMEHUB_LIARS_BAR.md",
-      "description": "Liar's Bar: Ergebniszustand und Projektion behalten Tischwert und Wahrheitsurteil. Risikoregel bleibt offen. Liar’s Bar: Aktueller Umfang bleibt der klassische Kartenmodus Liar’s Deck. Devil, Chaos, Deck 2 und Chaos 2 als optionale spätere Erweiterungen vorgemerkt; noch keine Umsetzung oder verbindliche Regelplanung."
-    },
-    {
-      "id": "Sw-06",
-      "title": "Schwimmen – Logikprüfung und Sonderfälle",
-      "area": "schwimmen",
-      "status": "done",
-      "tasks": [
-        {
-          "id": "Sw-06-01",
-          "title": "Schwimmen: Regeln, Sonderfälle und vorhandene Tests überprüfen",
-          "status": "done",
-          "validation": "11 vorhandene Tests und 7 isolierte Zusatzproben; statischer Regelabgleich abgeschlossen. Befunde und Entscheidungen in GAMEHUB_GAME_LOGIC_REVIEW.json. Keine Produktionsänderungen."
-        },
-        {
-          "id": "Sw-06-02",
-          "title": "Bei Blitz und 31-Ansage nur die niedrigste übrige Hand als Verlierer bestimmen",
-          "status": "done",
-          "validation": "38 Spiel- und Sitzungstests bestanden; TypeScript, ESLint und Architekturprüfung erfolgreich. Coverage: 100 % Zeilen, 97,27 % Zweige insgesamt; Spiellogik 96,89 % Zweige."
-        },
-        {
-          "id": "Sw-06-03",
-          "title": "Ungültige Onlinekommandos vor Ausführung eindeutig abweisen",
-          "status": "done",
-          "validation": "38 Spiel- und Sitzungstests bestanden; TypeScript, ESLint und Architekturprüfung erfolgreich. Coverage: 100 % Zeilen, 97,27 % Zweige insgesamt; Spiellogik 96,89 % Zweige."
-        }
-      ],
-      "name": "Schwimmen – Logikprüfung und Sonderfälle",
-      "document": "GAMEHUB_SCHWIMMEN.md",
-      "description": "Schwimmen: Bei Blitz und 31-Ansage verliert ausschließlich die niedrigste übrige Hand, bei Gleichstand mehrere. Drillingränge und das laufende Klopfen ändern diese Sofortregel nicht. decodeSchwimmenCommand prüft unbekannte Befehle, Parameter, eindeutige Kartenauswahl und Kartennummern. transitionSchwimmen nimmt untrusted command als unknown entgegen und dekodiert vor jeder Änderung; ungültige Onlinebefehle ergeben invalid ohne Zustands- oder Revisionsänderung. Kartenrecycling bleibt wie vorläufig vereinbart."
     }
   ],
   "recentChanges": [
@@ -4123,14 +3983,6 @@
     {
       "id": "werewolf",
       "name": "Werwolf"
-    },
-    {
-      "id": "liars-bar",
-      "name": "Liar’s Bar"
-    },
-    {
-      "id": "schwimmen",
-      "name": "Schwimmen"
     }
   ],
   "werewolfLineupOverview": {

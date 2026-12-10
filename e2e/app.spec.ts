@@ -43,11 +43,11 @@ test("renders the GameHub game selection", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Choose a game" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Choose a game" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play", exact: true }).first()).toBeEnabled();
-  // Imposter, Taboo, Werewolf and the word bomb are finished: all four can be played in the published app. The other games are planned and cannot be opened.
+  // Imposter, Taboo, Werewolf and the word bomb are finished: all four can be played in the published app.
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(1)).toBeEnabled();
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(2)).toBeEnabled();
   await expect(page.getByRole("button", { name: "Play", exact: true }).nth(3)).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Play", exact: true }).nth(4)).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Play", exact: true })).toHaveCount(4);
 });
 
 test("persists the selected UI language", async ({ page }) => {
@@ -117,10 +117,6 @@ test("persists the UI language and the card language of Taboo independently", as
   await expect(
     page.getByRole("group", { name: "Kartensprache" }).getByRole("radio", { name: "Deutsch" }),
   ).toBeChecked();
-  // On a phone the settings are a view of their own: the header offers the way back to the line-up
-  // first. At the PC they stand beside the line-up and there is no way back to take.
-  const backToLineup = page.getByRole("button", { name: "Zurück" });
-  if (await backToLineup.isVisible()) await backToLineup.click();
   await page.getByRole("button", { name: "Spiel schließen" }).click();
   await page.getByRole("button", { name: "Einstellungen" }).click();
   await expect(
