@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-10 (App, Aktualisieren)
+
+### Al-12-03: Runterziehen nur in GameHub (Auftraggeber)
+
+- Das Runterziehen zum Aktualisieren gibt es nur noch auf der Spielauswahl.
+
 ## 2026-12-10 (App, obere Leiste)
 
 ### Al-12-02: Einheitliche obere Leiste (Auftraggeber)
