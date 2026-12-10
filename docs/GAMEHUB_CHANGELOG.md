@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-10 (App, Navigation)
+
+### Al-12-01: Feste Zurück-Kette (Auftraggeber)
+
+- GameHub → Hauptmenü → Einstellungen oder Spiel; der Startseiten-Knopf geht im Verlauf zurück, ein direkter Link bekommt GameHub darunter.
+- „Zurück“ schließt zuerst ein offenes Fenster; bei offener Abbruch-Frage spielt ein zweites „Zurück“ weiter.
+- Auf dem Handy noch nicht abgenommen. Übergabe: GAMEHUB_NAVIGATION.md.
+
 ## 2026-12-09 (Imposter, Eigene Karten)
 
 ### Im-01: Imposter ist spielbar (Auftraggeber)
