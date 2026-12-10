@@ -2,6 +2,12 @@
 
 ## 2026-12-10 (App, Spielerliste)
 
+### Fehlerbehebung: Gruppe anlegen startete das Spiel (Auftraggeber)
+
+- Wurde die Spielerliste aus der Aufstellung eines Spiels geöffnet, galt „Gruppe anlegen“ oder „Spieler hinzufügen“ zugleich als „Spiel starten“. Jetzt bleibt die Eingabe im Fenster.
+
+## 2026-12-10 (App, Spielerliste)
+
 ### Fehlerbehebung: Eingabefeld für eine neue Gruppe (Auftraggeber)
 
 - Das Feld und der „+“-Knopf für eine neue Gruppe sind wieder so hoch wie die anderen Bedienelemente (44 px).
