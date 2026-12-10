@@ -48,3 +48,9 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 - Farben: Grün = hinzufügen, speichern, fertig, starten, weiter; Rot = abbrechen, entfernen, löschen, Spiel beenden; Hellblau = Einstellungen und gewählte Option; Standard = zurück und Werkzeuge. Angeglichen: „+“ beim Spieler-Hinzufügen ist grün, „✕“ zum Entfernen in der Aufstellung ruhig rot. Spielspezifische Farben bleiben.
 - Verhalten und Schnittstellen bleiben sonst gleich.
 - Nicht geprüft: Gefühl der Animation auf einem echten Gerät.
+
+## Al-12-08: Kein blauer Rahmen um Spielerkacheln (Branch `gamehub/navigation`)
+
+- Der blaue Rahmen gilt nur für Navigations- und Entscheidungsknöpfe, nie für Kacheln zur Spielerwahl.
+- Entfernt: die Rahmen um alle Spielerkacheln bei der Imposter-Abstimmung. Mit Tastatur ist der Fokus auf Spielerkacheln weiß (`.kit-player-tiles`).
+- Verhalten sonst gleich.

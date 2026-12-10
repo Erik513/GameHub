@@ -12,7 +12,7 @@ interface PlayerTilesProps {
 /** One player out of the group: equally wide, equally high tiles; a second tap takes the choice back. */
 export function PlayerTiles({ names, chosen, onChoose }: PlayerTilesProps) {
   return (
-    <div className="kit-choice-grid kit-choice-grid--categories">
+    <div className="kit-choice-grid kit-choice-grid--categories kit-player-tiles">
       {names.map((name) => (
         <ChoiceTile
           checked={chosen === name}

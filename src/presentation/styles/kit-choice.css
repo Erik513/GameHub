@@ -64,6 +64,11 @@
   cursor: not-allowed;
 }
 
+/* Tiles that choose a player never get a blue frame; with the keyboard the frame is white. */
+.kit-player-tiles .kit-choice input:focus-visible + span {
+  outline-color: var(--color-ink);
+}
+
 .kit-choice input:checked + span {
   border-color: var(--color-accent);
   color: var(--color-accent-contrast);
