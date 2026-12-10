@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { wordBombPromptKinds, wordBombPromptsFor } from "../../app/wordBombGame";
 import type { SupportedLanguage } from "../../i18n";
-import { Button, ConfirmButton, Dialog } from "../components";
+import { Button, ConfirmButton, Dialog, Toast, useNotice } from "../components";
 import { ActionRow } from "../game-kit";
 
 interface WordBombPoolProps {
@@ -15,6 +15,7 @@ interface WordBombPoolProps {
 export function WordBombPool({ language, used, onForget }: WordBombPoolProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [forgotten, notifyForgotten] = useNotice<true>();
   const prompts = wordBombPromptsFor(language);
   const played = new Set(used);
   const count = prompts.filter((prompt) => played.has(prompt.id)).length;
@@ -33,11 +34,19 @@ export function WordBombPool({ language, used, onForget }: WordBombPoolProps) {
           armedLabel={t("wordBombGame.pool.resetConfirm")}
           disabled={count === 0}
           idleLabel={t("wordBombGame.pool.reset")}
-          onConfirm={onForget}
+          onConfirm={() => {
+            onForget();
+            notifyForgotten(true);
+          }}
         >
           {t("wordBombGame.pool.reset")}
         </ConfirmButton>
       </ActionRow>
+      {forgotten && (
+        <Toast key={forgotten.id} tone="success">
+          {t("wordBombGame.pool.resetDone")}
+        </Toast>
+      )}
       <Dialog
         closeLabel={t("settings.close")}
         onClose={() => setOpen(false)}

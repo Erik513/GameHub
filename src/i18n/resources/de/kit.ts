@@ -69,6 +69,12 @@ export const kitTexts = {
       duplicate: "Dieser Spieler ist schon in der Gruppe.",
       full: "Die Liste ist voll (höchstens 100 Spieler).",
     },
+    done: {
+      groupAdded: "Gruppe „{{name}}“ angelegt.",
+      groupRemoved: "Gruppe „{{name}}“ gelöscht.",
+      playerAdded: "{{name}} hinzugefügt.",
+      playerRemoved: "{{name}} entfernt.",
+    },
     pickOpen: "Aus Spielerliste wählen",
     pickTitle: "Spieler wählen",
     manage: "Spielerliste verwalten",

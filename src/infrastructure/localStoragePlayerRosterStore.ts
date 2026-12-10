@@ -3,7 +3,10 @@ import { parseSavedRoster, type PlayerRosterStore } from "../business/shared/pla
 export const playerRosterStorageKey = "gamehub.players";
 
 /** Keeps the saved players in the browser's local storage. */
-export function createLocalStoragePlayerRosterStore(storage: Storage): PlayerRosterStore {
+export function createLocalStoragePlayerRosterStore(
+  storage: Storage,
+  onWriteError?: () => void,
+): PlayerRosterStore {
   return {
     read() {
       try {
@@ -18,6 +21,7 @@ export function createLocalStoragePlayerRosterStore(storage: Storage): PlayerRos
         storage.setItem(playerRosterStorageKey, JSON.stringify(names));
       } catch {
         // Without storage the list works until the page is closed.
+        onWriteError?.();
       }
     },
   };

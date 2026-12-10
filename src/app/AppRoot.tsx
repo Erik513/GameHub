@@ -7,7 +7,9 @@ import type { InstallPrompt } from "../infrastructure/installPrompt";
 import type { PlayerRosterStore } from "../business/shared/playerRoster";
 import type { GameSettingsMemory } from "../business/shared/gameSettingsMemory";
 import type { LanguagePreferenceStore } from "../i18n/languagePreference";
+import type { StorageProblems } from "../business/shared/storageProblems";
 import { App } from "../presentation/App";
+import { SaveFailedNotice } from "../presentation/SaveFailedNotice";
 import { InstallProvider } from "../presentation/install/InstallProvider";
 import { GameSettingsMemoryProvider, PlayerRosterProvider } from "../presentation/game-kit";
 import { useDocumentLanguage } from "./useDocumentLanguage";
@@ -28,6 +30,8 @@ interface AppRootProps {
   playerGroupStore?: PlayerGroupStore;
   /** Remembers the settings of every game, so a new game starts with the last choices. */
   gameSettingsMemory?: GameSettingsMemory;
+  /** Tells when one of the stores could not save. */
+  storageProblems?: StorageProblems;
 }
 
 function DocumentLanguage() {
@@ -45,6 +49,7 @@ export function AppRoot({
   playerGroupStore,
   playerRosterStore,
   refreshApp,
+  storageProblems,
 }: AppRootProps) {
   const [cardLanguage, setCardLanguage] = useState(initialCardLanguage);
 
@@ -56,6 +61,7 @@ export function AppRoot({
   return (
     <I18nextProvider i18n={gameHubI18n}>
       <DocumentLanguage />
+      {storageProblems && <SaveFailedNotice problems={storageProblems} />}
       <InstallProvider prompt={installPrompt}>
         <PlayerRosterProvider
           defaultGroupName={gameHubI18n.t("kitRoster.defaultGroup")}

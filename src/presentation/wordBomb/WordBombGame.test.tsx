@@ -183,6 +183,7 @@ it("remembers played tasks across matches, shows them in the pool and forgets th
   expect(store.data.get("wordBomb.used")).toHaveLength(0);
   expect(screen.getByText("Task pool: 175 of 175 still open")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Reset pool" })).toBeDisabled();
+  expect(screen.getByText("Tasks reset.")).toBeInTheDocument();
 });
 
 it("shows the same seat circle as Werewolf, without a narrator", async () => {

@@ -72,6 +72,7 @@ export const wordBombTexts = {
       legend: "Crossed out tasks have been played. When a type is through, it starts again.",
       reset: "Reset pool",
       resetConfirm: "Tap again",
+      resetDone: "Tasks reset.",
     },
     kindRules: {
       category: {

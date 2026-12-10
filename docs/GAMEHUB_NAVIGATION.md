@@ -89,3 +89,10 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 - `gameCatalog` und `GameTranslationKey` kennen nur noch Tabu, Wortbombe, Imposter und Werwolf; die Texte `games.liarsBar` und `games.schwimmen` sind weg. `availability: "planned"` bleibt möglich.
 - Gelöscht: `GAMEHUB_SCHWIMMEN.md`, `GAMEHUB_LIARS_BAR.md`; im Status die Phasen `Sw-*`, `Lb-*` und die Aufgabe `Al-06-05`.
 - Für Codex: Die Branches `game/schwimmen` und `game/liars-bar` und der Online-Adapter auf `feature/multiplayer` sind unverändert.
+
+## Rückmeldungen beim Speichern und Entfernen (Al-12-11, Branch `gamehub/navigation`)
+
+- Meldungen über `Toast`/`useNotice` in `PlayerRosterDialog`, `TabooSetupForm` und `WordBombPool`. `useNotice` liefert zusätzlich `dismiss`.
+- Neuer Port `business/shared/storageProblems.ts`, Adapter `infrastructure/storageProblems.ts`, Anzeige `presentation/SaveFailedNotice.tsx`. Die Speicher für Spieler, Gruppen und Einstellungen nehmen optional `onWriteError`.
+- Spiellogik unverändert. Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1978 Tests.
+- Offen: Der Auftraggeber hat die Meldungen noch nicht angesehen.

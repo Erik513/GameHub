@@ -120,4 +120,5 @@ it("forgets every played card after a second tap on the reset button", async () 
   await user.click(screen.getByRole("button", { name: "Tap again to forget" }));
   expect(store.lists.en).toEqual([]);
   expect(screen.queryByRole("button", { name: /^Forget played cards/ })).not.toBeInTheDocument();
+  expect(screen.getByText("Played cards reset.")).toBeInTheDocument();
 });

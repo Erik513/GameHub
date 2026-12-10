@@ -11,5 +11,7 @@ export function useNotice<T>() {
     counter.current += 1;
     setNotice({ id: counter.current, value });
   }, []);
-  return [notice, notify] as const;
+  /** Drops the notification, for a view that is closed and must not show it again. */
+  const dismiss = useCallback(() => setNotice(undefined), []);
+  return [notice, notify, dismiss] as const;
 }

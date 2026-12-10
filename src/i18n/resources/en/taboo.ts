@@ -268,6 +268,7 @@ export const tabooTexts = {
     rememberPlayed: "Remember played cards",
     resetPlayed: "Forget played cards ({{count}})",
     resetPlayedConfirm: "Tap again to forget",
+    resetPlayedDone: "Played cards reset.",
     countdownSwitch: "Team change",
     countdownSwitchOptions: {
       manual: "Manual",

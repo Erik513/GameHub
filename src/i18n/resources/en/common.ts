@@ -75,6 +75,8 @@ export const common = {
     tip: 'Tip: from WhatsApp first choose "Open in browser".',
   },
   feedback: {
+    saveFailed:
+      "Could not save. The changes are lost when the app is closed (storage full or blocked).",
     emptyGames: {
       title: "No games available",
       description: "New games will appear here as soon as they are registered.",

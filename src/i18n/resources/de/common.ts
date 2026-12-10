@@ -75,6 +75,8 @@ export const common = {
     tip: "Tipp: Aus WhatsApp zuerst „Im Browser öffnen“ wählen.",
   },
   feedback: {
+    saveFailed:
+      "Speichern nicht möglich. Nach dem Schließen der App sind die Änderungen weg (Speicher voll oder gesperrt).",
     emptyGames: {
       title: "Keine Spiele verfügbar",
       description: "Neue Spiele erscheinen hier, sobald sie registriert sind.",

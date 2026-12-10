@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { maxPlayerNameLength } from "../../business/shared/playerRoster";
-import { Button, ConfirmButton, Dialog, Icon } from "../components";
+import { Button, ConfirmButton, Dialog, Icon, Toast, useNotice } from "../components";
 import { GroupButtons } from "./GroupBox";
 import { usePlayerRoster } from "./PlayerRosterContext";
 import { useScrollbarWidth } from "./useScrollbarWidth";
@@ -98,6 +98,8 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
   const [naming, setNaming] = useState(false);
   // The group whose players are shown instead of the list of groups.
   const [openGroup, setOpenGroup] = useState<string>();
+  // What was just saved or removed, for the notification above the window.
+  const [notice, notify, dismiss] = useNotice<string>();
   // The list shows whole rows only: its height is calculated in whole rows.
   const listRef = useRef<HTMLDivElement>(null);
   const listHeight = useWholeRows(
@@ -118,6 +120,7 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
     onClose();
     setNaming(false);
     setOpenGroup(undefined);
+    dismiss();
   }
 
   return (
@@ -129,6 +132,11 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
       size="large"
       title={t("kitRoster.title")}
     >
+      {notice && (
+        <Toast key={notice.id} tone="success">
+          {notice.value}
+        </Toast>
+      )}
       <div className="kit-roster kit-roster--manage">
         {shownGroup ? (
           <>
@@ -148,7 +156,10 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
                 className="kit-roster__plus"
                 idleLabel={t("kitRoster.groupRemove", { name: shownGroup.name })}
                 idleVariant="danger"
-                onConfirm={() => roster.removeGroup(shownGroup.name)}
+                onConfirm={() => {
+                  roster.removeGroup(shownGroup.name);
+                  notify(t("kitRoster.done.groupRemoved", { name: shownGroup.name }));
+                }}
               >
                 <Icon name="trash" />
               </ConfirmButton>
@@ -158,7 +169,13 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
               label={t("kitRoster.nameLabel")}
               onSubmit={(name) => {
                 const result = roster.addPlayerToGroup(shownGroup.name, name);
-                return result.ok ? undefined : result.reason;
+                if (!result.ok) return result.reason;
+                // The name as it was saved (a known player keeps the way it was written before).
+                const added = result.book.groups
+                  .find((group) => group.name === shownGroup.name)
+                  ?.members.find((member) => !shownGroup.members.includes(member));
+                notify(t("kitRoster.done.playerAdded", { name: added ?? name.trim() }));
+                return undefined;
               }}
               placeholder={t("kitRoster.namePlaceholder")}
               problemBelow
@@ -199,7 +216,10 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
                       className="icon-button--small"
                       idleLabel={t("kitRoster.remove", { name: player })}
                       idleVariant="danger"
-                      onConfirm={() => roster.removePlayerFromGroup(shownGroup.name, player)}
+                      onConfirm={() => {
+                        roster.removePlayerFromGroup(shownGroup.name, player);
+                        notify(t("kitRoster.done.playerRemoved", { name: player }));
+                      }}
                     >
                       <Icon name="trash" />
                     </ConfirmButton>
@@ -232,6 +252,10 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
               onSubmit={(name) => {
                 const result = roster.addGroup(name);
                 if (!result.ok) return result.reason;
+                const added = result.groups.find(
+                  (group) => !roster.groups.some((known) => known.name === group.name),
+                );
+                notify(t("kitRoster.done.groupAdded", { name: added?.name ?? name.trim() }));
                 setNaming(false);
                 return undefined;
               }}
