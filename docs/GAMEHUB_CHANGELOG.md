@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-10 (App, Aufstellung)
+
+### Al-12-09: Laden- und Leeren-Knöpfe entfernt (Auftraggeber)
+
+- In der Aufstellung gibt es kein „Letzte laden“ und „leeren“ mehr, für Spieler und Teams. Tabu merkt sich die Aufstellung jetzt selbst, wie die anderen Spiele.
+
 ## 2026-12-10 (Imposter, Rahmen)
 
 ### Al-12-08: Kein blauer Rahmen um Spielerkacheln (Auftraggeber)

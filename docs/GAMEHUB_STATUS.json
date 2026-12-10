@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 500,
-      "totalTasks": 547,
+      "completedTasks": 501,
+      "totalTasks": 548,
       "percent": 91.4
     }
   },
@@ -610,6 +610,12 @@
           "title": "Kein blauer Rahmen um Spielerkacheln",
           "status": "done",
           "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
+        },
+        {
+          "id": "Al-12-09",
+          "title": "Aufstellung ohne Laden- und Leeren-Knöpfe",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier, Schichtprüfung und Tests grün; Tabu merkt sich die Aufstellung (Test)."
         }
       ]
     },
