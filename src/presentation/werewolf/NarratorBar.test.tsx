@@ -121,7 +121,7 @@ describe("NarratorBar", () => {
 });
 
 describe("NarratorBar during the role reveal", () => {
-  it("shows neither the overview of all roles nor the rules, only the close button", async () => {
+  it("shows the rules and the close button, but not the overview of all roles", async () => {
     const i18n = await createGameHubI18n("en");
     render(
       <I18nextProvider i18n={i18n}>
@@ -136,7 +136,7 @@ describe("NarratorBar during the role reveal", () => {
     // The state of the line-up is the role reveal.
     expect(state.status).toBe("roles");
     expect(screen.queryByRole("button", { name: /^All players and roles/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Rules" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Rules" })).toBeInTheDocument();
     // No moon and no night while the players look at their roles.
     expect(screen.queryByRole("img", { name: /Night|Nacht/ })).toBeNull();
     expect(screen.getByText("Role reveal")).toBeInTheDocument();

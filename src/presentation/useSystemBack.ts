@@ -12,6 +12,8 @@ const guardState: GuardState = { gamehubGuard: true };
 let guards = 0;
 /** The app is on its way back to the hub; a guard that ends now must not go back a second time. */
 let leaving = false;
+/** A Back of the app itself is on its way; the history still shows where it started. */
+let ownBack = false;
 
 function currentState(): object {
   const state: unknown = window.history.state;
@@ -34,10 +36,12 @@ function pushGuard() {
 
 /** The next Back was started by the app itself: no guard may take it for a real Back. */
 function ignoreNextBack(after?: () => void) {
+  ownBack = true;
   window.addEventListener(
     "popstate",
     (event) => {
       event.stopImmediatePropagation();
+      ownBack = false;
       after?.();
     },
     { capture: true, once: true },
@@ -71,6 +75,8 @@ export function returnToHub() {
  * below it, and a guard left over from before a reload is removed.
  */
 export function ensureHubBelow(route: string) {
+  // Going back twice from the same entry would leave one answer waiting that never comes.
+  if (ownBack) return;
   if (guards === 0 && guardOnTop()) {
     ignoreNextBack();
     window.history.back();

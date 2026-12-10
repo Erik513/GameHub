@@ -43,10 +43,9 @@ export function AppShell({
     }
     setGameExits(registeredExits.current);
   }, []);
-  // What the header shows: windows and sub pages that only catch the Back key keep the header as it is.
-  const headerExit = [...gameExits].reverse().find((exit) => !exit.headerUnchanged);
-  // A running game (no sub page): its bar takes the place of the header.
-  const runningGame = headerExit && !headerExit.back ? headerExit : undefined;
+  // A running or just finished game: its bar takes the place of the header. Sub pages and windows only catch the
+  // Back key and leave the header as it is.
+  const runningGame = [...gameExits].reverse().find((exit) => !exit.back);
   // The Back key of the system: it closes an open window first; in a sub page of a game it goes one
   // step back like the arrow in the header; in a running game it asks first, and a running round is
   // paused while the question is open. A second Back closes the question again.
@@ -60,7 +59,7 @@ export function AppShell({
     const top =
       [...gameExits].reverse().find((exit) => exit.window) ?? gameExits[gameExits.length - 1];
     if (!top) return;
-    if (top.back) {
+    if (top.back || top.ended) {
       top.run();
       return;
     }
@@ -118,8 +117,7 @@ export function AppShell({
           <GameBar
             icon="cards"
             {...(rulesAction ? { onRules: rulesAction.open } : {})}
-            // While a turn can be paused the game is ended from the pause card, not from the bar.
-            {...(runningGame.pause ? {} : { onEnd: () => runningGame.run() })}
+            onEnd={() => runningGame.run()}
             status={runningGame.status ?? gameTitle ?? ""}
           >
             {runningGame.pause && (
@@ -173,27 +171,21 @@ export function AppShell({
               </a>
             )}
             <div className="site-header__actions">
-              {headerExit?.back ? (
-                <Button
-                  aria-label={t("navigation.back")}
-                  className="icon-button"
-                  title={t("navigation.back")}
-                  variant="secondary"
-                  onClick={() => headerExit.run()}
-                >
-                  <Icon name="arrowLeft" />
-                </Button>
-              ) : (
+              {gameTitle ? (
+                // A game has its rules and the way back to the GameHub, nothing else.
                 <>
-                  {rulesAction ? (
+                  {rulesAction && (
                     <Button onClick={rulesAction.open} variant="secondary">
                       <Icon name="book" />
                       {t("kitSetup.rulesButton")}
                     </Button>
-                  ) : gameTitle ? null : (
-                    // The player list is managed in the GameHub only, never inside a game.
-                    <PlayerRosterButton />
                   )}
+                  {homeButton}
+                </>
+              ) : (
+                // The player list and the settings of the app are managed in the GameHub only.
+                <>
+                  <PlayerRosterButton />
                   <Button
                     aria-label={t("settings.open")}
                     className="icon-button"
@@ -233,7 +225,6 @@ export function AppShell({
                       />
                     </svg>
                   </Button>
-                  {homeButton}
                 </>
               )}
             </div>
@@ -253,7 +244,7 @@ export function AppShell({
         closeLabel={t("settings.close")}
         description={t("navigation.leaveGameText")}
         onClose={keepPlaying}
-        open={leaveAsked && runningGame !== undefined}
+        open={leaveAsked && runningGame !== undefined && !runningGame.ended}
         title={t("navigation.leaveGameTitle")}
       >
         <ActionRow>

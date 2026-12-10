@@ -21,6 +21,7 @@ export const kitTexts = {
     rulesButton: "Spielregeln",
     menuTabs: "Einstellungen",
     sure: "Sicher?",
+    done: "Fertig",
   },
   kitTeams: {
     loadLastTeams: "Letzte Teams laden",

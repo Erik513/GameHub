@@ -33,6 +33,7 @@ it("puts the buttons of an action row next to each other in the given order", ()
 it("frames an editor with title, tabs, a row of actions pinned to the bottom and messages", () => {
   render(
     <ManageScreen
+      onDone={() => undefined}
       messages={<p role="status">Imported 3</p>}
       tabs={[
         {

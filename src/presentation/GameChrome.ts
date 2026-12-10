@@ -6,13 +6,13 @@ export interface GamePauseControl {
 }
 
 export interface GameExit {
-  /** A plain back button without confirmation, for a sub page inside a game. */
+  /** Only the Back key of the system goes one step back (a sub page, a window); the header stays as it is. */
   readonly back?: boolean;
-  /** Only the Back key of the system goes back; the header stays as it is (with the rules of the game, for example). */
-  readonly headerUnchanged?: boolean;
   /** An open window above everything: the Back key closes it first. */
   readonly window?: boolean;
   readonly run: () => void;
+  /** The game is over, but its screen still belongs to it: the bar stays, nothing has to be asked any more. */
+  readonly ended?: boolean;
   readonly pause?: GamePauseControl;
   /** Where the game stands, for the bar of the running game (the round …); without it the name of the game. */
   readonly status?: string;
@@ -43,14 +43,18 @@ export function useGameExit(
   active: boolean,
   onExit: () => void,
   pause?: PauseOptions,
-  options: { readonly status?: string; readonly ownBar?: boolean } = {},
+  options: {
+    readonly status?: string;
+    readonly ownBar?: boolean;
+    readonly ended?: boolean;
+  } = {},
 ) {
   const register = useContext(GameChromeContext);
   const latestExit = useRef(onExit);
   const latestToggle = useRef(pause?.onToggle);
   const hasPause = pause !== undefined;
   const paused = pause?.paused ?? false;
-  const { status, ownBar = false } = options;
+  const { status, ownBar = false, ended = false } = options;
 
   useEffect(() => {
     latestExit.current = onExit;
@@ -64,24 +68,20 @@ export function useGameExit(
       ...(hasPause ? { pause: { paused, toggle: () => latestToggle.current?.() } } : {}),
       ...(status === undefined ? {} : { status }),
       ...(ownBar ? { ownBar: true } : {}),
+      ...(ended ? { ended: true } : {}),
     };
     register(entry);
     return () => register(undefined, entry);
-  }, [active, hasPause, ownBar, paused, register, status]);
+  }, [active, ended, hasPause, ownBar, paused, register, status]);
 }
 
 /**
- * Lets a game show a sub page (for example its card library). While active, the shell hides the
- * hub navigation and settings and shows one back button that calls `onBack` directly.
+ * Lets a game show a sub page (its settings, its card library). While active, the Back key of the system calls
+ * `onBack`; the header stays the same as in the main menu of the game.
  */
-export function useGameBack(
-  active: boolean,
-  onBack: () => void,
-  options: { readonly headerUnchanged?: boolean } = {},
-) {
+export function useGameBack(active: boolean, onBack: () => void) {
   const register = useContext(GameChromeContext);
   const latestBack = useRef(onBack);
-  const headerUnchanged = options.headerUnchanged === true;
 
   useEffect(() => {
     latestBack.current = onBack;
@@ -89,14 +89,10 @@ export function useGameBack(
 
   useEffect(() => {
     if (!active) return;
-    const entry: GameExit = {
-      back: true,
-      run: () => latestBack.current(),
-      ...(headerUnchanged ? { headerUnchanged: true } : {}),
-    };
+    const entry: GameExit = { back: true, run: () => latestBack.current() };
     register(entry);
     return () => register(undefined, entry);
-  }, [active, headerUnchanged, register]);
+  }, [active, register]);
 }
 
 /** Lets the Back key of the system close an open window before it does anything else. */
@@ -112,7 +108,6 @@ export function useBackClosesWindow(open: boolean, onClose: () => void) {
     if (!open) return;
     const entry: GameExit = {
       back: true,
-      headerUnchanged: true,
       window: true,
       run: () => latestClose.current(),
     };
@@ -127,9 +122,10 @@ export type GameScreen = "menu" | "setup" | "game" | "end";
 /**
  * The flow of the screens, the same in every game. The game only tells which screen is shown and what "back" means
  * there; the header and the Back key of the system follow from it:
- * - main menu: the normal header, the Back key leads to the GameHub;
- * - settings and end of the game: the normal header, the Back key leads to the main menu of the game, without asking;
- * - running game: the bar of the game, the Back key asks "End game?" first.
+ * - main menu: the header with the rules and the way to the GameHub, the Back key leads to the GameHub;
+ * - settings: the same header, the Back key leads to the main menu of the game, without asking;
+ * - running game: the bar of the game with the rules and "End game", the Back key asks "End game?" first;
+ * - end of the game: the same bar, nothing has to be asked any more.
  */
 export function useGameScreen(
   screen: GameScreen,
@@ -141,11 +137,12 @@ export function useGameScreen(
   } = {},
 ) {
   const { pause, status, ownBar } = options;
-  useGameExit(screen === "game", onBack, pause, {
+  useGameExit(screen === "game" || screen === "end", onBack, pause, {
     ...(status === undefined ? {} : { status }),
     ...(ownBar ? { ownBar } : {}),
+    ...(screen === "end" ? { ended: true } : {}),
   });
-  useGameBack(screen === "setup" || screen === "end", onBack, { headerUnchanged: true });
+  useGameBack(screen === "setup", onBack);
 }
 
 /** What a game offers for the "Rules" button in the header of its main menu. */

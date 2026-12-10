@@ -35,19 +35,27 @@ async function renderGame(shown: GameScreen) {
   return onBack;
 }
 
-it.each(["setup", "end"] as const)(
-  "keeps the normal header in the %s screen and goes back to the main menu without asking",
-  async (shown) => {
-    const onBack = await renderGame(shown);
-    const header = within(screen.getByRole("banner"));
-    expect(header.getByRole("button", { name: "Settings" })).toBeVisible();
-    expect(header.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
+it("keeps the header of the main menu in the setup screen and goes back without asking", async () => {
+  const onBack = await renderGame("setup");
+  const header = within(screen.getByRole("banner"));
+  expect(header.getByRole("button", { name: "Close game" })).toBeVisible();
+  expect(header.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
 
-    await pressSystemBack();
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(onBack).toHaveBeenCalledOnce();
-  },
-);
+  await pressSystemBack();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(onBack).toHaveBeenCalledOnce();
+});
+
+it("keeps the bar of the game in the end screen and goes back without asking", async () => {
+  const onBack = await renderGame("end");
+  expect(screen.getByText("Round 2/5")).toBeVisible();
+  expect(screen.getByRole("button", { name: "End game" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Close game" })).not.toBeInTheDocument();
+
+  await pressSystemBack();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(onBack).toHaveBeenCalledOnce();
+});
 
 it("shows the bar of the game while it runs and asks before the Back key ends it", async () => {
   const onBack = await renderGame("game");
@@ -62,7 +70,7 @@ it("shows the bar of the game while it runs and asks before the Back key ends it
 it("leaves the main menu alone: nothing of the game is registered", async () => {
   const onBack = await renderGame("menu");
   expect(
-    within(screen.getByRole("banner")).getByRole("button", { name: "Settings" }),
+    within(screen.getByRole("banner")).getByRole("button", { name: "Close game" }),
   ).toBeVisible();
   expect(screen.queryByText("Round 2/5")).not.toBeInTheDocument();
   expect(onBack).not.toHaveBeenCalled();

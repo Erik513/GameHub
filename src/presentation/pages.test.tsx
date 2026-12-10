@@ -182,9 +182,8 @@ describe("header of the app", () => {
         </AppShell>
       </PlayerRosterProvider>,
     );
-    // The name is at the left; the buttons at the right end with the settings and then home.
-    // The player list belongs to the GameHub; inside a game it is not offered.
-    expect(buttons()).toEqual(["Settings", "Close game"]);
+    // The name is at the left, home at the right. The player list and the settings belong to the GameHub.
+    expect(buttons()).toEqual(["Close game"]);
     const header = document.querySelector<HTMLElement>("header")!;
     expect(within(header).getByText("Taboo").closest(".brand")).not.toBeNull();
     expect(document.querySelector(".brand__mark")).toBeNull();

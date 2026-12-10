@@ -41,10 +41,13 @@ it.each(modes)(
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
     fireEvent.click(screen.getByRole("button", { name: start }));
 
-    // The header only pauses; ending the game is on the pause card.
-    expect(screen.queryByRole("button", { name: "End game" })).not.toBeInTheDocument();
+    // The bar can always end the game; the pause card offers it, too.
+    expect(
+      within(screen.getByRole("banner")).getByRole("button", { name: "End game" }),
+    ).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Pause" }));
-    const endGame = screen.getByRole("button", { name: "End game" });
+    const card = screen.getByRole("heading", { name: "Paused" }).closest("section")!;
+    const endGame = within(card).getByRole("button", { name: "End game" });
     fireEvent.click(endGame);
     // The first tap only asks; the game goes on.
     expect(screen.getByRole("button", { name: "Tap again to end" })).toBeVisible();

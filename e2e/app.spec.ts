@@ -117,10 +117,6 @@ test("persists the UI language and the card language of Taboo independently", as
   await expect(
     page.getByRole("group", { name: "Kartensprache" }).getByRole("radio", { name: "Deutsch" }),
   ).toBeChecked();
-  // On a phone the settings are a view of their own: the header offers the way back to the line-up
-  // first. At the PC they stand beside the line-up and there is no way back to take.
-  const backToLineup = page.getByRole("button", { name: "Zurück" });
-  if (await backToLineup.isVisible()) await backToLineup.click();
   await page.getByRole("button", { name: "Spiel schließen" }).click();
   await page.getByRole("button", { name: "Einstellungen" }).click();
   await expect(

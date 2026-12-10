@@ -108,12 +108,11 @@ describe.each(["de", "en"] as const)("every Taboo screen in %s", (language) => {
       </I18nextProvider>,
     );
     checkScreen("game selection");
-    fireEvent.click(screen.getAllByRole("button", { name: t("gameSelection.action.play") }).at(1)!);
-
-    // Settings are reachable from the main window of the game.
+    // The settings of the app are reachable from the GameHub.
     press("settings.open");
     checkScreen("settings");
     press("settings.close");
+    fireEvent.click(screen.getAllByRole("button", { name: t("gameSelection.action.play") }).at(1)!);
 
     // The game opens on its line-up; the settings are their own screen above it.
     checkScreen("line-up");

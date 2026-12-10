@@ -132,7 +132,7 @@ it("ignores an empty file selection and works without a repository", async () =>
   expect(repository.addAll).not.toHaveBeenCalled();
 });
 
-it("shows the card tools on their own page with the back button in the app header", async () => {
+it("shows the card tools on their own page and closes it with its own button", async () => {
   const i18n = await createGameHubI18n("en");
   render(
     <I18nextProvider i18n={i18n}>
@@ -146,28 +146,21 @@ it("shows the card tools on their own page with the back button in the app heade
     </I18nextProvider>,
   );
   const header = within(screen.getByRole("banner"));
-  // The line-up shows settings and home in the header; the back button is not there yet.
-  expect(header.getByRole("button", { name: "Settings" })).toBeVisible();
+  // The header of a game has the way home; it stays the same in the settings and on the card page.
   expect(header.getByRole("button", { name: "Close game" })).toBeVisible();
-  expect(header.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
-  // The game's settings keep the normal header, like in every game: "Done" or the Back key lead to the line-up.
   openGameSettings();
-  expect(header.getByRole("button", { name: "Settings" })).toBeVisible();
-  expect(header.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "Taboo cards" })).not.toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: "Categories and cards" }));
   expect(screen.getByRole("heading", { name: "Taboo cards" })).toBeVisible();
-  expect(header.getByRole("button", { name: "Back" })).toBeVisible();
-  expect(header.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
-  expect(header.queryByRole("button", { name: "Close game" })).not.toBeInTheDocument();
+  expect(header.getByRole("button", { name: "Close game" })).toBeVisible();
+  expect(header.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
 
-  // Back leads from the card tools to the settings, which show the normal header again.
-  fireEvent.click(header.getByRole("button", { name: "Back" }));
+  // "Done" leads from the card tools back to the settings.
+  const manage = screen.getByRole("heading", { name: "Taboo cards" }).closest("section")!;
+  fireEvent.click(within(manage).getByRole("button", { name: "Done" }));
   expect(screen.queryByRole("heading", { name: "Taboo cards" })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Categories and cards" })).toBeVisible();
-  expect(header.getByRole("button", { name: "Settings" })).toBeVisible();
-  expect(header.queryByRole("button", { name: "Back" })).not.toBeInTheDocument();
 });
 
 it("opens the file chooser from the import button", async () => {

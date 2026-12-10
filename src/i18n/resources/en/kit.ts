@@ -20,6 +20,7 @@ export const kitTexts = {
     rulesButton: "Rules",
     menuTabs: "Settings",
     sure: "Sure?",
+    done: "Done",
   },
   kitTeams: {
     loadLastTeams: "Load last teams",

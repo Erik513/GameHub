@@ -1,5 +1,8 @@
 import { useId, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "../components";
 import { SetupTabs, type SetupTab } from "./SetupTabs";
+import { StartBar } from "./StartBar";
 import { useFocusOnShow } from "./useFocusOnShow";
 
 interface ManageScreenProps {
@@ -10,6 +13,8 @@ interface ManageScreenProps {
   /** The parts of the editor as tabs, for example "Cards" and "Add card". */
   readonly tabs: readonly SetupTab[];
   readonly title: string;
+  /** Closes the editor ("Done"), back to where it was opened. */
+  readonly onDone: () => void;
 }
 
 /**
@@ -17,7 +22,8 @@ interface ManageScreenProps {
  * controls in place (`TabPane`). Like every screen it is one page: only the box of the chosen tab scrolls. Every game with
  * own content (cards, questions, words) uses it.
  */
-export function ManageScreen({ messages, tabs, tabsLabel, title }: ManageScreenProps) {
+export function ManageScreen({ messages, onDone, tabs, tabsLabel, title }: ManageScreenProps) {
+  const { t } = useTranslation();
   const titleId = useId();
   const focus = useFocusOnShow<HTMLElement>();
   return (
@@ -33,6 +39,11 @@ export function ManageScreen({ messages, tabs, tabsLabel, title }: ManageScreenP
       </h2>
       {messages}
       <SetupTabs ariaLabel={tabsLabel} tabs={tabs} />
+      <StartBar>
+        <Button onClick={onDone} variant="success">
+          {t("kitSetup.done")}
+        </Button>
+      </StartBar>
     </section>
   );
 }

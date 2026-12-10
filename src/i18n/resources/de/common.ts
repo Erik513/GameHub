@@ -43,7 +43,6 @@ export const common = {
     leaveGameTitle: "Spiel beenden?",
     leaveGameText: "Das laufende Spiel geht verloren.",
     keepPlaying: "Weiterspielen",
-    back: "Zurück",
     closeGame: "Spiel schließen",
   },
   settings: {
