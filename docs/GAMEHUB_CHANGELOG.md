@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-10 (Werwolf, Spielanleitung)
+
+### We-12-01: Kurze Einleitung bei den Symbolen (Auftraggeber)
+
+- Der lange Text am Anfang des Tabs „Symbole“ ist auf zwei Sätze gekürzt; die Darstellungen der Fähigkeiten stehen als Beispiele bei den Fähigkeiten.
+
 ## 2026-12-10 (App, Spielerliste)
 
 ### Fehlerbehebung: Gruppe anlegen startete das Spiel (Auftraggeber)
