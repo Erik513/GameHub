@@ -1,5 +1,17 @@
 # GameHub Changelog
 
+## 2026-12-10 (App, Größen)
+
+### Al-12-05: Gleich große Bedienelemente in beiden Sprachen (Auftraggeber)
+
+- Knöpfe in Fenstern, Werwolf-Rollenvarianten und die Imposter-Wahlkacheln sind in beiden Sprachen gleich groß.
+
+## 2026-12-10 (App, Spielauswahl)
+
+### Al-12-04: Feste Größe der Spielkarten (Auftraggeber)
+
+- Alle Spielkarten sind in beiden Sprachen und bei jeder Breite gleich hoch.
+
 ## 2026-12-10 (App, Aktualisieren)
 
 ### Al-12-03: Runterziehen nur in GameHub (Auftraggeber)
