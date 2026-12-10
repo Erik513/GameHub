@@ -17,7 +17,6 @@ import { createLocalStoragePlayerGroupStore } from "./infrastructure/localStorag
 import { createLocalStoragePlayerRosterStore } from "./infrastructure/localStoragePlayerRosterStore";
 import { createLocalStoragePlayedCardsStore } from "./infrastructure/localStoragePlayedCardsStore";
 import { createLocalStorageGameSettingsMemory } from "./infrastructure/localStorageGameSettingsMemory";
-import { createLocalStorageTeamSetupMemory } from "./infrastructure/localStorageTeamSetupMemory";
 import { createTabooModule } from "./presentation/taboo/tabooModule";
 import { createWerewolfModule } from "./presentation/werewolf/werewolfModule";
 import { createWordBombModule } from "./presentation/wordBomb/wordBombModule";
@@ -91,7 +90,6 @@ createRoot(rootElement).render(
       playerGroupStore={createLocalStoragePlayerGroupStore(window.localStorage, playerRosterStore)}
       playerRosterStore={playerRosterStore}
       gameSettingsMemory={createLocalStorageGameSettingsMemory(window.localStorage)}
-      teamSetupMemory={createLocalStorageTeamSetupMemory(window.localStorage)}
     />
   </StrictMode>,
 );

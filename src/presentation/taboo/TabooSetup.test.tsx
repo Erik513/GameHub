@@ -4,7 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import { expect, it, vi } from "vitest";
 import { createGameHubI18n } from "../../i18n";
 import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
-import { GameSettingsMemoryProvider, TeamSetupMemoryProvider } from "../game-kit";
+import { GameSettingsMemoryProvider } from "../game-kit";
 import { TabooSetup } from "./TabooSetup";
 import { tabooStandardCards } from "../../data/tabooStandardCards";
 import { rowText } from "../testing/scoreRows";
@@ -376,28 +376,27 @@ it.each([
   },
 );
 
-it("remembers the group for the next game when a game starts, but not an empty setup", async () => {
+it("remembers the line-up when the game is opened again", async () => {
   const user = userEvent.setup();
   const i18n = await createGameHubI18n("en");
-  const written: unknown[] = [];
-  const memory = { read: () => undefined, write: (value: unknown) => written.push(value) };
+  const saved = new Map<string, unknown>();
+  const memory = {
+    read: (key: string) => saved.get(key),
+    write: (key: string, value: unknown) => void saved.set(key, value),
+  };
   const view = () => (
     <I18nextProvider i18n={i18n}>
-      <TeamSetupMemoryProvider memory={memory}>
+      <GameSettingsMemoryProvider memory={memory}>
         <TabooSetup roundChoices={[1, 3]} cardLanguage="en" cards={tabooStandardCards} />
-      </TeamSetupMemoryProvider>
+      </GameSettingsMemoryProvider>
     </I18nextProvider>
   );
   const first = render(view());
-  await user.click(screen.getByRole("button", { name: "Start game" }));
-  expect(written).toEqual([]);
+  await user.type(screen.getByRole("textbox", { name: "Name of team 1" }), "Foxes");
   first.unmount();
 
   render(view());
-  await user.type(screen.getByRole("textbox", { name: "Name of team 1" }), "Foxes");
-  await user.click(screen.getByRole("button", { name: "Start game" }));
-  expect(written).toHaveLength(1);
-  expect(written[0]).toMatchObject({ count: 2, names: ["Foxes", ""], order: [] });
+  expect(screen.getByRole("textbox", { name: "Name of team 1" })).toHaveValue("Foxes");
 });
 
 it.each([

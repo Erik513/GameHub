@@ -54,3 +54,12 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 - Der blaue Rahmen gilt nur für Navigations- und Entscheidungsknöpfe, nie für Kacheln zur Spielerwahl.
 - Entfernt: die Rahmen um alle Spielerkacheln bei der Imposter-Abstimmung. Mit Tastatur ist der Fokus auf Spielerkacheln weiß (`.kit-player-tiles`).
 - Verhalten sonst gleich.
+
+## Ta-Aufstellung (Al-12-09): „Letzte laden“ und „leeren“ entfernt (Branch `gamehub/navigation`)
+
+- Entfernt: „Letzte Spieler laden“, „Spieler leeren“, „Letzte Teams laden“, „Teams leeren“ samt Logik. Kein Spiel hat diese Knöpfe mehr.
+- Entfernt für Codex: `TeamSetupMemory` (Port, Provider, Hook, localStorage-Adapter, Schlüssel `gamehub.teamSetup`), `hasTeamSetupContent`, `sameTeamSetup`, `PlayersSetup.above`; `AppRoot` hat kein `teamSetupMemory` mehr. In `savedTeamSetup.ts` bleibt nur `parseSavedTeamSetup`.
+- Tabu merkt sich seine Aufstellung jetzt wie die anderen Spiele über `usePersistentState("taboo.lineup")`.
+- „Neues Setup“ nach einem Tabu-Spiel setzt nur die Einstellungen zurück; die Aufstellung bleibt.
+- Folge: Was bisher unter „Letzte laden“ gespeichert war, wird nicht übernommen.
+- Die gemeinsame Spielerliste und ihre Gruppen sind nicht betroffen.

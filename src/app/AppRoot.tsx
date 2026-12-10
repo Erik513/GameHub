@@ -6,15 +6,10 @@ import type { AppRefreshResult } from "../infrastructure/appUpdate";
 import type { InstallPrompt } from "../infrastructure/installPrompt";
 import type { PlayerRosterStore } from "../business/shared/playerRoster";
 import type { GameSettingsMemory } from "../business/shared/gameSettingsMemory";
-import type { TeamSetupMemory } from "../business/shared/savedTeamSetup";
 import type { LanguagePreferenceStore } from "../i18n/languagePreference";
 import { App } from "../presentation/App";
 import { InstallProvider } from "../presentation/install/InstallProvider";
-import {
-  GameSettingsMemoryProvider,
-  PlayerRosterProvider,
-  TeamSetupMemoryProvider,
-} from "../presentation/game-kit";
+import { GameSettingsMemoryProvider, PlayerRosterProvider } from "../presentation/game-kit";
 import { useDocumentLanguage } from "./useDocumentLanguage";
 import type { GameModule } from "../presentation/gameModule";
 
@@ -31,8 +26,6 @@ interface AppRootProps {
   playerRosterStore?: PlayerRosterStore;
   /** Keeps the groups of the saved players. */
   playerGroupStore?: PlayerGroupStore;
-  /** Remembers the last teams and players for all games. */
-  teamSetupMemory?: TeamSetupMemory;
   /** Remembers the settings of every game, so a new game starts with the last choices. */
   gameSettingsMemory?: GameSettingsMemory;
 }
@@ -52,7 +45,6 @@ export function AppRoot({
   playerGroupStore,
   playerRosterStore,
   refreshApp,
-  teamSetupMemory,
 }: AppRootProps) {
   const [cardLanguage, setCardLanguage] = useState(initialCardLanguage);
 
@@ -70,17 +62,15 @@ export function AppRoot({
           groupStore={playerGroupStore}
           store={playerRosterStore}
         >
-          <TeamSetupMemoryProvider memory={teamSetupMemory}>
-            <GameSettingsMemoryProvider memory={gameSettingsMemory}>
-              <App
-                modules={modules}
-                cardLanguage={cardLanguage}
-                onCardLanguageChange={handleCardLanguageChange}
-                onLanguageChange={(language) => languagePreferenceStore?.write(language)}
-                {...(refreshApp ? { onRefresh: refreshApp } : {})}
-              />
-            </GameSettingsMemoryProvider>
-          </TeamSetupMemoryProvider>
+          <GameSettingsMemoryProvider memory={gameSettingsMemory}>
+            <App
+              modules={modules}
+              cardLanguage={cardLanguage}
+              onCardLanguageChange={handleCardLanguageChange}
+              onLanguageChange={(language) => languagePreferenceStore?.write(language)}
+              {...(refreshApp ? { onRefresh: refreshApp } : {})}
+            />
+          </GameSettingsMemoryProvider>
         </PlayerRosterProvider>
       </InstallProvider>
     </I18nextProvider>

@@ -39,8 +39,6 @@ export { TeamsSetup } from "./TeamsSetup";
 export { GameSettingsMemoryProvider } from "./GameSettingsMemoryProvider";
 export { useGameSettingsMemory } from "./GameSettingsMemoryContext";
 export { usePersistentState } from "./usePersistentState";
-export { TeamSetupMemoryProvider } from "./TeamSetupMemoryProvider";
-export { useTeamSetupMemory } from "./TeamSetupMemoryContext";
 export { TimerHud } from "./TimerHud";
 export { useCountdown } from "./useCountdown";
 export { dropAttribute, usePlayerDrag } from "./usePlayerDrag";

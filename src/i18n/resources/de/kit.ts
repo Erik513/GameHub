@@ -20,13 +20,9 @@ export const kitTexts = {
     tabSettings: "Spieleinstellungen",
     rulesButton: "Spielregeln",
     menuTabs: "Einstellungen",
-    sure: "Sicher?",
     done: "Fertig",
   },
   kitTeams: {
-    loadLastTeams: "Letzte Teams laden",
-    clear: "Teams leeren",
-    clearConfirm: "Teams wirklich leeren? Nochmal tippen",
     draw: "Teams auslosen",
     redraw: "Neu mischen",
     dragHint: "Spieler in ein Team ziehen",
@@ -40,9 +36,6 @@ export const kitTexts = {
     orderMove: "{{team}} verschieben, Platz {{place}}",
   },
   kitPlayers: {
-    loadLast: "Letzte Spieler laden",
-    clear: "Spieler leeren",
-    clearConfirm: "Spieler wirklich leeren? Nochmal tippen",
     addLabel: "Spieler hinzufügen",
     addPlaceholder: "Name des Spielers",
     someAdded: "Nur {{added}} von {{total}} Namen hinzugefügt: Die Liste ist voll.",
