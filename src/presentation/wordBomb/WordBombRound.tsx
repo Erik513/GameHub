@@ -1,8 +1,12 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { WordBombAction, WordBombView } from "../../app/wordBombGame";
 import { Button } from "../components";
-import { ActionRow, StartBar, TurnBox, useFocusOnShow } from "../game-kit";
+import { ActionRow, Confetti, StartBar, TurnBox, useFocusOnShow } from "../game-kit";
 import { TaskCard } from "./TaskCard";
+
+/** After the explosion the buttons wait this long, so a tap on "Next" that came too late decides nothing. */
+const explosionLockMs = 2500;
 
 interface WordBombRoundProps {
   readonly view: Exclude<WordBombView, { status: "finished" }>;
@@ -74,40 +78,62 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
           </StartBar>
         </>
       )}
-      {view.status === "exploded" && (
-        <>
-          <div className="wb-stage" role="alert">
-            <span aria-hidden="true" className="wb-symbol wb-symbol--boom">
-              💥
-            </span>
-            <h2 className="wb-big">{t("wordBombGame.round.boom")}</h2>
-            <p>{t("wordBombGame.round.wasActive", { player: view.activePlayer })}</p>
-            {view.challengePlayer !== null && (
-              <p className="wb-muted wb-note">
-                {t("wordBombGame.round.challenge", { player: view.challengePlayer })}
-              </p>
-            )}
-          </div>
-          <StartBar>
-            <ActionRow>
-              {view.challengePlayer !== null && (
-                <Button
-                  onClick={() => dispatch({ type: "confirm", round, challenge: true })}
-                  variant="secondary"
-                >
-                  {t("wordBombGame.round.out", { player: view.challengePlayer })}
-                </Button>
-              )}
-              <Button
-                onClick={() => dispatch({ type: "confirm", round, challenge: false })}
-                variant="success"
-              >
-                {t("wordBombGame.round.out", { player: view.activePlayer })}
-              </Button>
-            </ActionRow>
-          </StartBar>
-        </>
-      )}
+      {view.status === "exploded" && <Explosion dispatch={dispatch} view={view} />}
     </section>
+  );
+}
+
+/** The explosion: small bombs rain down and, after a short lock, the one who is out is chosen. */
+function Explosion({
+  view,
+  dispatch,
+}: {
+  readonly view: Extract<WordBombView, { status: "exploded" }>;
+  readonly dispatch: (action: WordBombAction) => void;
+}) {
+  const { t } = useTranslation();
+  const { round } = view;
+  const [locked, setLocked] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLocked(false), explosionLockMs);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <>
+      <Confetti symbol="💣" />
+      <div className="wb-stage" role="alert">
+        <span aria-hidden="true" className="wb-symbol wb-symbol--boom">
+          💥
+        </span>
+        <h2 className="wb-big">{t("wordBombGame.round.boom")}</h2>
+        <p>{t("wordBombGame.round.wasActive", { player: view.activePlayer })}</p>
+        {view.challengePlayer !== null && (
+          <p className="wb-muted wb-note">
+            {t("wordBombGame.round.challenge", { player: view.challengePlayer })}
+          </p>
+        )}
+      </div>
+      <StartBar>
+        <ActionRow>
+          {view.challengePlayer !== null && (
+            <Button
+              disabled={locked}
+              onClick={() => dispatch({ type: "confirm", round, challenge: true })}
+              variant="secondary"
+            >
+              {t("wordBombGame.round.out", { player: view.challengePlayer })}
+            </Button>
+          )}
+          <Button
+            disabled={locked}
+            onClick={() => dispatch({ type: "confirm", round, challenge: false })}
+            variant="success"
+          >
+            {t("wordBombGame.round.out", { player: view.activePlayer })}
+          </Button>
+        </ActionRow>
+      </StartBar>
+    </>
   );
 }

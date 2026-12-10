@@ -63,3 +63,13 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 - „Neues Setup“ nach einem Tabu-Spiel setzt nur die Einstellungen zurück; die Aufstellung bleibt.
 - Folge: Was bisher unter „Letzte laden“ gespeichert war, wird nicht übernommen.
 - Die gemeinsame Spielerliste und ihre Gruppen sind nicht betroffen.
+
+## Wortbombe (Wb-03-01): Bombenregen und Sperre nach der Explosion (Branch `gamehub/navigation`)
+
+- Bei der Explosion regnet es kleine Bomben: derselbe Effekt wie das Konfetti (`Confetti` hat jetzt die optionale Eigenschaft `symbol`). Bei „weniger Bewegung“ entfällt er.
+- Die Knöpfe „… ist raus“ sind nach der Explosion 2,5 Sekunden gesperrt, damit ein verspätetes „Weiter“ nichts auslöst.
+- Nur Oberfläche; die Spiellogik bleibt gleich.
+
+## Spielerliste: Höhe des Felds für eine neue Gruppe (Branch `gamehub/navigation`)
+
+- Die Fußzeile des Fensters hatte die Größenvariablen der Liste nicht; Feld und „+“ schrumpften. Sie gelten jetzt auch für `.kit-roster__footer`. Im Browser gemessen: 44 px.
