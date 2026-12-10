@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-10 (Browsertests)
+
+### Al-12-12: Browsertests an die neue Bedienung angepasst
+
+- Vier veraltete Browsertests hielten die Veröffentlichung auf (Auswahl über den sichtbaren Button, Startadresse nach dem Schließen, Drückeffekt). An der App ändert sich nichts.
+
 ## 2026-12-10 (Rückmeldungen)
 
 ### Al-12-11: Meldungen beim Speichern und Entfernen (Auftraggeber)
