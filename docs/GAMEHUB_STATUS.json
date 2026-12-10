@@ -14,8 +14,8 @@
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
       "completedTasks": 494,
-      "totalTasks": 540,
-      "percent": 91.5
+      "totalTasks": 541,
+      "percent": 91.3
     }
   },
   "environment": {
@@ -568,6 +568,12 @@
           "title": "Navigation: feste Zurück-Kette GameHub, Hauptmenü, Einstellungen oder Spiel",
           "status": "in_progress",
           "validation": "Oberflächentests für Startseiten-Knopf, direkten Link, offene Fenster und Abbruch-Frage; Abnahme auf dem Handy steht aus."
+        },
+        {
+          "id": "Al-12-02",
+          "title": "Einheitliche obere Leiste: GameHub, Spielmenü, Einstellungen und laufendes Spiel",
+          "status": "in_progress",
+          "validation": "Oberflächentests für alle Ansichten angepasst und grün; Abnahme durch den Auftraggeber steht aus."
         }
       ]
     },

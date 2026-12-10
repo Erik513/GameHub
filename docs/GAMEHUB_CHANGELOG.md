@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-10 (App, obere Leiste)
+
+### Al-12-02: Einheitliche obere Leiste (Auftraggeber)
+
+- GameHub: Spielerliste und Einstellungen. Spielmenü und Einstellungen: Spielregeln und Startseite. Laufendes Spiel und Spielende: Leiste des Spiels mit Spielregeln und „Spiel beenden“.
+- Die Kartenverwaltung wird unten mit „Fertig“ geschlossen.
+- Geprüft: 1990 Tests und ESLint grün; e2e erst in der CI, in der App noch nicht abgenommen.
+
 ## 2026-12-10 (App, Navigation)
 
 ### Al-12-01: Feste Zurück-Kette (Auftraggeber)
