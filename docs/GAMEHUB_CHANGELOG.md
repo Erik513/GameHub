@@ -1,5 +1,15 @@
 # GameHub Changelog
 
+## 2026-12-10 (App, Knöpfe und Farben)
+
+### Al-12-06: Einheitlicher Drückeffekt (Auftraggeber)
+
+- Alle Knöpfe werden beim Gedrückthalten kleiner und blasser und springen beim Loslassen zurück; am Touchscreen bleibt keine Farbe mehr stehen.
+
+### Al-12-07: Gleiche Farben (Auftraggeber)
+
+- „+“ beim Spieler-Hinzufügen ist grün, „✕“ zum Entfernen ruhig rot, wie die entsprechenden Knöpfe überall.
+
 ## 2026-12-10 (App, Größen)
 
 ### Al-12-05: Gleich große Bedienelemente in beiden Sprachen (Auftraggeber)

@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 497,
-      "totalTasks": 544,
+      "completedTasks": 499,
+      "totalTasks": 546,
       "percent": 91.4
     }
   },
@@ -592,6 +592,18 @@
           "title": "Bedienelemente in beiden Sprachen gleich groß",
           "status": "done",
           "validation": "Im Browser bei 320, 375 und 1280 px gemessen; die Rollenmarken der variablen Werwolf-Rollen bleiben auf Wunsch so breit wie der Name."
+        },
+        {
+          "id": "Al-12-06",
+          "title": "Einheitlicher Drückeffekt für alle Knöpfe",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; auf einem echten Gerät noch nicht ausprobiert."
+        },
+        {
+          "id": "Al-12-07",
+          "title": "Gleiche Farben für gleiche Bedienelemente",
+          "status": "done",
+          "validation": "Farben aller Knöpfe im Browser erfasst und Varianten im Quellcode verglichen; zwei Abweichungen angeglichen."
         }
       ]
     },
