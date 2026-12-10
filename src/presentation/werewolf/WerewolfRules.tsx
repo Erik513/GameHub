@@ -18,6 +18,9 @@ interface WerewolfRulesDialogProps {
   open: boolean;
 }
 
+/** The looks of an ability in the narrator view, shown in the legend as they appear there. */
+const abilityStates = ["ready", "used", "blocked", "dim"] as const;
+
 /** The lines of a text (one line per entry in the translation). */
 const linesOf = (text: string): readonly string[] => text.split("\n").filter((line) => line !== "");
 
@@ -176,6 +179,20 @@ export function WerewolfRulesDialog({ onClose, open }: WerewolfRulesDialogProps)
         ))}
       {/* The abilities: the same drawings as the states, but in a circle (as in the narrator view). */}
       <RulesSection title={t("werewolfSymbols.abilities.title")}>
+        <ul className="ww-legend-states">
+          {abilityStates.map((state) => (
+            <li key={state}>
+              <span className="ww-ability" data-state={state}>
+                <span className="ww-ability__symbol">
+                  <WerewolfSymbol id="attacked" ring size={24} />
+                </span>
+                <span className="ww-ability__name">
+                  {t(`werewolfSymbols.abilities.states.${state}`)}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
         <ul className="ww-legend">
           {abilityLegend.map((entry) => (
             <li className="ww-legend__item" key={entry.ability}>

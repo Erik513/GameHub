@@ -78,3 +78,8 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 
 - Ursache: React reicht das Absenden eines Formulars auch aus einem Fenster (Portal) an das umgebende Formular weiter. Aus der Aufstellung geöffnet, startete „Gruppe anlegen“ das Spiel bzw. zeigte „mindestens 3 Spieler“.
 - `Dialog` hält `submit` jetzt im Fenster fest (gilt für alle Fenster); Test in `components.test.tsx`. Knöpfe mit `form="…"` sind nicht betroffen.
+
+## Werwolf-Spielanleitung (We-12-01): Kurze Einleitung bei den Symbolen (Branch `gamehub/navigation`)
+
+- Einleitung in `werewolfSymbols.intro` (de/en) gekürzt. Bei „Fähigkeiten“ zeigen vier Beispiele die Zustände ready, used, blocked und dim mit denselben Klassen wie in der Erzähleransicht (`.ww-ability`); neue Texte `werewolfSymbols.abilities.states`.
+- Die Erklärungen zum Erzählerbildschirm (blauer Rahmen, gelbe und blaue Kästen, Auge, Reihenfolge der Zustände) entfallen. Keine Logikänderung.
