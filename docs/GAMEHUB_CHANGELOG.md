@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-10 (Umfang)
+
+### Al-12-10: Schwimmen und Liar’s Bar entfernt (Auftraggeber)
+
+- Beide Spiele sind aus der Spielauswahl, den Texten, den Anleitungen, dem Projektplan und dem Fortschritt entfernt. Ältere Einträge zur Vorgeschichte bleiben stehen.
+
 ## 2026-12-10 (Werwolf, Spielanleitung)
 
 ### We-12-01: Kurze Einleitung bei den Symbolen (Auftraggeber)

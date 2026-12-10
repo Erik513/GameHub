@@ -246,9 +246,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 503,
-      "totalTasks": 550,
-      "percent": 91.5
+      "completedTasks": 497,
+      "totalTasks": 518,
+      "percent": 95.9
     }
   },
   "environment": {
@@ -849,6 +849,12 @@
           "title": "Aufstellung ohne Laden- und Leeren-Knöpfe",
           "status": "done",
           "validation": "tsc, ESLint, Prettier, Schichtprüfung und Tests grün; Tabu merkt sich die Aufstellung (Test)."
+        },
+        {
+          "id": "Al-12-10",
+          "title": "Schwimmen und Liar’s Bar entfernen",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; Dashboard neu erzeugt."
         }
       ]
     },
@@ -878,11 +884,6 @@
         {
           "id": "Al-06-04",
           "title": "Revisionsbasierte Synchronisierung und Wiederbeitritt",
-          "status": "done"
-        },
-        {
-          "id": "Al-06-05",
-          "title": "Schwimmen an die Online-Sitzung anbinden",
           "status": "done"
         },
         {
@@ -3422,180 +3423,6 @@
       ]
     },
     {
-      "id": "Lb-01",
-      "name": "Liar’s Bar",
-      "area": "liars-bar",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Lb-01-01",
-          "title": "Kartenmodus und Grenzfälle am Tisch erproben",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-02",
-          "title": "Kartenstapel, Austeilen und Tischwert",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-03",
-          "title": "Anzweifeln und letzte Ablage auswerten",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-04",
-          "title": "Private Kartenhand für Liar’s Bar",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-05",
-          "title": "Spielmenü, Übersetzungen und mobile Abnahme",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-06",
-          "title": "Verdecktes Ablegen und Zugfolge",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-07",
-          "title": "Risikoauflösung, Folgerunde und Sieg",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-08",
-          "title": "Öffentliche Tischansicht",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-26",
-          "title": "Einrichtung für Liar’s Bar",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-27",
-          "title": "Geräteübergabe für Liar’s Bar",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-28",
-          "title": "Ansicht für die aufgedeckte Herausforderung",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-29",
-          "title": "Ansicht für die Risikoauflösung",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-01-30",
-          "title": "Ergebnisansicht für Liar’s Bar",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-01",
-      "name": "Regeln und offene Entscheidungen",
-      "area": "schwimmen",
-      "status": "planned",
-      "document": "GAMEHUB_SCHWIMMEN.md",
-      "tasks": [
-        {
-          "id": "Sw-01-01",
-          "title": "Rundenregeln und Grenzfälle festlegen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-02",
-      "name": "Karten, Züge und Wertung",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-02-01",
-          "title": "Deck, Austeilen und Handwertung umsetzen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-02-02",
-          "title": "Kartentausch und Schieben umsetzen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-02-03",
-          "title": "Blitz und die drei Fälle für 31 umsetzen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-02-04",
-          "title": "Klopfen und beide Wertungsarten umsetzen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-03",
-      "name": "Online-Raum und private Kartenhände",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-03-01",
-          "title": "Raum, Beitritt und Spielerzuordnung anbinden",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-03-02",
-          "title": "Züge prüfen und Karten pro Spieler übertragen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-03-03",
-          "title": "Wiederbeitritt und Verbindungsverlust behandeln",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-04",
-      "name": "Lobby, Spieltisch und Rundenergebnis",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-04-01",
-          "title": "Lobby für Raumbeitritt und Wertungswahl bauen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-04-02",
-          "title": "Spieltisch mit Hand, Tischkarten und Zugaktionen bauen",
-          "status": "planned"
-        },
-        {
-          "id": "Sw-04-03",
-          "title": "Rundenergebnis und neue Runde anzeigen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "id": "Sw-05",
-      "name": "Spielmenü und Mehrgeräte-Abnahme",
-      "area": "schwimmen",
-      "status": "planned",
-      "tasks": [
-        {
-          "id": "Sw-05-01",
-          "title": "Schwimmen ins Spielmenü einbinden und online abnehmen",
-          "status": "planned"
-        }
-      ]
-    },
-    {
       "id": "Ta-11",
       "title": "Tabu – Logikprüfung und Sonderfälle",
       "area": "taboo",
@@ -3691,69 +3518,6 @@
       "name": "Imposter – Logikprüfung und Sonderfälle",
       "document": "GAMEHUB_IMPOSTER.md",
       "description": "Imposter: Ungültige Abstimmungsmodi, Hinweiseinstellungen und Zufallswerte erzeugen keine Partie mehr. Dauerhafte Tests decken erfolgreichen letzten Rateversuch, geheimen Frühgleichstand und erfolgreiche Stichwahl ab. Die öffentlichen Schnittstellen bleiben erhalten; ungültige Konfiguration liefert null."
-    },
-    {
-      "id": "Lb-02",
-      "title": "Liar’s Bar – Logikprüfung und Sonderfälle",
-      "area": "liars-bar",
-      "status": "in_progress",
-      "tasks": [
-        {
-          "id": "Lb-02-01",
-          "title": "Liar’s Bar: Regeln, Sonderfälle und vorhandene Tests überprüfen",
-          "status": "done",
-          "validation": "6 vorhandene Tests und 3 isolierte Zusatzproben; statischer Regelabgleich abgeschlossen. Befunde und Entscheidungen in GAMEHUB_GAME_LOGIC_REVIEW.json. Keine Produktionsänderungen."
-        },
-        {
-          "id": "Lb-02-02",
-          "title": "Öffentlichen Tischwert im Herausforderungsergebnis erhalten",
-          "status": "done",
-          "validation": "9 Tests, TypeScript und ESLint bestanden. Coverage: 100 % Zeilen, 95,65 % Zweige."
-        },
-        {
-          "id": "Lb-02-03",
-          "title": "Noch offene Risikoregel verbindlich festlegen",
-          "status": "planned"
-        },
-        {
-          "id": "Lb-02-04",
-          "title": "Optionale spätere Kartenmodi dokumentieren",
-          "status": "done",
-          "validation": "Dokumentation abgeglichen: klassischer Modus aktuell ausreichend; alle vier Varianten ausdrücklich optional. Keine Quellcodeänderung. Entwicklungs-HTML synchronisiert und Statusgleichheit geprüft."
-        }
-      ],
-      "name": "Liar’s Bar – Logikprüfung und Sonderfälle",
-      "document": "GAMEHUB_LIARS_BAR.md",
-      "description": "Liar's Bar: Ergebniszustand und Projektion behalten Tischwert und Wahrheitsurteil. Risikoregel bleibt offen. Liar’s Bar: Aktueller Umfang bleibt der klassische Kartenmodus Liar’s Deck. Devil, Chaos, Deck 2 und Chaos 2 als optionale spätere Erweiterungen vorgemerkt; noch keine Umsetzung oder verbindliche Regelplanung."
-    },
-    {
-      "id": "Sw-06",
-      "title": "Schwimmen – Logikprüfung und Sonderfälle",
-      "area": "schwimmen",
-      "status": "done",
-      "tasks": [
-        {
-          "id": "Sw-06-01",
-          "title": "Schwimmen: Regeln, Sonderfälle und vorhandene Tests überprüfen",
-          "status": "done",
-          "validation": "11 vorhandene Tests und 7 isolierte Zusatzproben; statischer Regelabgleich abgeschlossen. Befunde und Entscheidungen in GAMEHUB_GAME_LOGIC_REVIEW.json. Keine Produktionsänderungen."
-        },
-        {
-          "id": "Sw-06-02",
-          "title": "Bei Blitz und 31-Ansage nur die niedrigste übrige Hand als Verlierer bestimmen",
-          "status": "done",
-          "validation": "38 Spiel- und Sitzungstests bestanden; TypeScript, ESLint und Architekturprüfung erfolgreich. Coverage: 100 % Zeilen, 97,27 % Zweige insgesamt; Spiellogik 96,89 % Zweige."
-        },
-        {
-          "id": "Sw-06-03",
-          "title": "Ungültige Onlinekommandos vor Ausführung eindeutig abweisen",
-          "status": "done",
-          "validation": "38 Spiel- und Sitzungstests bestanden; TypeScript, ESLint und Architekturprüfung erfolgreich. Coverage: 100 % Zeilen, 97,27 % Zweige insgesamt; Spiellogik 96,89 % Zweige."
-        }
-      ],
-      "name": "Schwimmen – Logikprüfung und Sonderfälle",
-      "document": "GAMEHUB_SCHWIMMEN.md",
-      "description": "Schwimmen: Bei Blitz und 31-Ansage verliert ausschließlich die niedrigste übrige Hand, bei Gleichstand mehrere. Drillingränge und das laufende Klopfen ändern diese Sofortregel nicht. decodeSchwimmenCommand prüft unbekannte Befehle, Parameter, eindeutige Kartenauswahl und Kartennummern. transitionSchwimmen nimmt untrusted command als unknown entgegen und dekodiert vor jeder Änderung; ungültige Onlinebefehle ergeben invalid ohne Zustands- oder Revisionsänderung. Kartenrecycling bleibt wie vorläufig vereinbart."
     }
   ],
   "recentChanges": [
@@ -4446,14 +4210,6 @@
     {
       "id": "werewolf",
       "name": "Werwolf"
-    },
-    {
-      "id": "liars-bar",
-      "name": "Liar’s Bar"
-    },
-    {
-      "id": "schwimmen",
-      "name": "Schwimmen"
     }
   ],
   "werewolfLineupOverview": {
