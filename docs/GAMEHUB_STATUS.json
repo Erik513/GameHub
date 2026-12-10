@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 499,
-      "totalTasks": 546,
+      "completedTasks": 500,
+      "totalTasks": 547,
       "percent": 91.4
     }
   },
@@ -604,6 +604,12 @@
           "title": "Gleiche Farben für gleiche Bedienelemente",
           "status": "done",
           "validation": "Farben aller Knöpfe im Browser erfasst und Varianten im Quellcode verglichen; zwei Abweichungen angeglichen."
+        },
+        {
+          "id": "Al-12-08",
+          "title": "Kein blauer Rahmen um Spielerkacheln",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
         }
       ]
     },

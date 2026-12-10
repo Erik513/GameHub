@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-10 (Imposter, Rahmen)
+
+### Al-12-08: Kein blauer Rahmen um Spielerkacheln (Auftraggeber)
+
+- Bei der Imposter-Abstimmung haben die Spielerkacheln keinen blauen Rahmen mehr.
+
 ## 2026-12-10 (App, Knöpfe und Farben)
 
 ### Al-12-06: Einheitlicher Drückeffekt (Auftraggeber)
