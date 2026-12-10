@@ -355,6 +355,8 @@
 }
 
 .ww-split > .ww-tile-wrap .kit-choice span {
+  /* Room for a second line, so a variant is as high in every language. */
+  min-height: 3.375rem;
   border-radius: 0;
 }
 

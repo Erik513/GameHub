@@ -273,12 +273,20 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+/* The description always takes exactly two lines, so a card has the same size in every language and at every
+   width. A description must therefore fit into two lines on a 320 px wide screen. */
 .game-card__body p {
+  display: -webkit-box;
   grid-area: desc;
+  height: 3em;
   margin: 0;
+  overflow: hidden;
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
   line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .game-card .button {
@@ -1025,4 +1033,9 @@ body {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* A button on its own in a window is as wide as the window: its size does not follow the length of its words. */
+.dialog__content > .button {
+  width: 100%;
 }

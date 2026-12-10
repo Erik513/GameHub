@@ -26,3 +26,17 @@ Vorgabe: GameHub zeigt Spielerliste und Einstellungen; Hauptmenü und Einstellun
 ## Al-12-03: Runterziehen nur in GameHub (Branch `gamehub/navigation`)
 
 - Das Runterziehen zum Aktualisieren gibt es nur auf der Spielauswahl, nicht mehr in Hauptmenüs, Einstellungen und Spielen (`AppShell`: `PullToRefresh enabled={!gameTitle}`). In Dialogen bleibt es aus.
+
+## Al-12-04: Feste Größe der Spielkarten (Branch `gamehub/navigation`)
+
+- Jede Karte der Spielauswahl ist 224 px hoch, auf Deutsch und Englisch und bei jeder Breite: Die Beschreibung hat immer genau zwei Zeilen.
+- Folge für neue Spiele: Die Beschreibung muss bei 320 px Breite in zwei Zeilen passen, sonst wird sie abgeschnitten.
+- Geprüft im Browser bei 320 bis 1920 px in beiden Sprachen, nichts abgeschnitten.
+
+## Al-12-05: Gleich große Bedienelemente in beiden Sprachen (Branch `gamehub/navigation`)
+
+Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
+
+- Behoben: Einzelne Knöpfe in Fenstern sind so breit wie das Fenster („Alle Regeln“, „Kein Erzähler“); die Varianten der Werwolf-Rollen haben immer Platz für zwei Zeilen; die Imposter-Frage zur Abstimmung ist kürzer („Wie wählt ihr?“), damit die beiden Wahlkacheln gleich hoch sind.
+- Gemessen mit rund 155 Ansichten je Breite (320, 375, 1280 px). Nicht erfasst: Spielenden, Tabu gegen die Zeit und Wettlauf im laufenden Spiel, die geplatzte Bombe.
+- Ausnahme (Entscheidung des Auftraggebers): Die Rollenmarken bei variablen Werwolf-Rollen bleiben so breit wie der Rollenname.
