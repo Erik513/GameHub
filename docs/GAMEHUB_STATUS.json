@@ -13,9 +13,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 497,
-      "totalTasks": 518,
-      "percent": 95.9
+      "completedTasks": 498,
+      "totalTasks": 519,
+      "percent": 96
     }
   },
   "environment": {
@@ -622,6 +622,12 @@
           "title": "Schwimmen und Liar’s Bar entfernen",
           "status": "done",
           "validation": "tsc, ESLint, Prettier und Tests grün; Dashboard neu erzeugt."
+        },
+        {
+          "id": "Al-12-11",
+          "title": "Meldungen beim Speichern und Entfernen",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier, Schichtprüfung und Tests grün; vom Auftraggeber noch anzusehen."
         }
       ]
     },

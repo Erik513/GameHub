@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-10 (Rückmeldungen)
+
+### Al-12-11: Meldungen beim Speichern und Entfernen (Auftraggeber)
+
+- Spielerliste: Meldung nach Gruppe angelegt oder gelöscht und Spieler hinzugefügt oder entfernt.
+- Meldung nach dem Zurücksetzen der gespielten Tabu-Karten und Wortbomben-Aufgaben.
+- Fehlermeldung, wenn Spielerliste oder Einstellungen nicht gespeichert werden können.
+
 ## 2026-12-10 (Umfang)
 
 ### Al-12-10: Schwimmen und Liar’s Bar entfernt (Auftraggeber)
