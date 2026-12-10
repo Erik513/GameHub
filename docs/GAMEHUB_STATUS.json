@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 498,
-      "totalTasks": 519,
+      "completedTasks": 499,
+      "totalTasks": 520,
       "percent": 96
     }
   },
@@ -628,6 +628,12 @@
           "title": "Meldungen beim Speichern und Entfernen",
           "status": "done",
           "validation": "tsc, ESLint, Prettier, Schichtprüfung und Tests grün; vom Auftraggeber noch anzusehen."
+        },
+        {
+          "id": "Al-12-12",
+          "title": "Browsertests an die neue Bedienung anpassen",
+          "status": "done",
+          "validation": "Playwright lokal: 68 bestanden, 40 übersprungen."
         }
       ]
     },
