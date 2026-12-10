@@ -1,5 +1,17 @@
 # GameHub Changelog
 
+## 2026-12-10 (App, Spielerliste)
+
+### Fehlerbehebung: Eingabefeld für eine neue Gruppe (Auftraggeber)
+
+- Das Feld und der „+“-Knopf für eine neue Gruppe sind wieder so hoch wie die anderen Bedienelemente (44 px).
+
+## 2026-12-10 (Wortbombe)
+
+### Wb-03-01: Bombenregen und Sperre nach der Explosion (Auftraggeber)
+
+- Bei der Explosion regnet es kleine Bomben; die Knöpfe sind danach 2,5 Sekunden gesperrt.
+
 ## 2026-12-10 (App, Aufstellung)
 
 ### Al-12-09: Laden- und Leeren-Knöpfe entfernt (Auftraggeber)

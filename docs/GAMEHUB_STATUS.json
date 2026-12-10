@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 501,
-      "totalTasks": 548,
+      "completedTasks": 502,
+      "totalTasks": 549,
       "percent": 91.4
     }
   },
@@ -3384,6 +3384,20 @@
       "name": "Tabu – Logikprüfung und Sonderfälle",
       "document": "GAMEHUB_TABOO_LOGIC.md",
       "description": "Tabu: RaceEvent verlangt bei answerCard und restartRun eine actionId von raceActionId(active). CountdownEvent verlangt bei answerCard und timeUp die active.actionId; sie wechselt bei jeder neuen Karte. Die vorhandenen UI-Aufrufer sind angepasst. Alte oder doppelte Ereignisse werden unverändert zurückgewiesen, auch nach automatischem Teamwechsel. stepTiebreak beendet bei elapsedMs >= 90000 den Versuch ohne zusätzliche Wertung und begrenzt die Zeit auf 90000. Die bestätigte Korrekturregel gilt unverändert nur für ursprünglich richtige Karten. Umsetzung ausschließlich auf game/taboo."
+    },
+    {
+      "id": "Wb-03",
+      "title": "Wortbombe – Explosion",
+      "area": "word-bomb",
+      "status": "done",
+      "tasks": [
+        {
+          "id": "Wb-03-01",
+          "title": "Bombenregen und Sperre nach der Explosion",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
+        }
+      ]
     },
     {
       "id": "Wb-02",
