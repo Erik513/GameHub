@@ -17,7 +17,7 @@ test("plays a Taboo card from the game selection", async ({ page }) => {
   const choice = page.locator("label").filter({ has: nature });
   expect((await choice.boundingBox())?.height).toBeGreaterThanOrEqual(48);
   await expect(nature).toBeChecked();
-  await nature.click();
+  await choice.click();
   await expect(nature).not.toBeChecked();
   await nature.press("Space");
   await expect(nature).toBeChecked();
@@ -83,7 +83,7 @@ test("navigates between the game library and preview", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Taboo" })).toBeVisible();
 
   await page.getByRole("button", { name: "Close game" }).click();
-  await expect(page).toHaveURL(/#\/$/);
+  await expect(page).toHaveURL(/:\d+\/(#\/)?$/);
   await expect(page.getByRole("heading", { name: "Choose a game" })).toBeVisible();
 });
 

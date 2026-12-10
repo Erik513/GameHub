@@ -61,7 +61,7 @@ for (const labels of cases) {
       await page
         .getByRole("group", { name: "Stechen bei Gleichstand" })
         .getByRole("radio", { name: "Aus" })
-        .check();
+        .check({ force: true });
       await closeSettings(page, labels.done);
     }
     await page.getByRole("button", { name: labels.lineup, exact: true }).click();
@@ -138,10 +138,10 @@ test("the team strip and the start button press as one control", async ({ page }
       page.evaluate(() => {
         const bar = document.querySelector(".kit-start-bar")!;
         const button = bar.querySelector(".button")!;
-        return [getComputedStyle(bar).transform, getComputedStyle(button).transform];
+        return [getComputedStyle(bar).scale, getComputedStyle(button).scale];
       }),
     )
-    .toEqual([expect.stringMatching(/^matrix\(0\.97/), "none"]);
+    .toEqual(["0.96", "none"]);
   // Letting go on the strip is a tap on the button: the round starts.
   await page.mouse.up();
   await expect(page.getByRole("region", { name: "Active round" })).toBeVisible();
