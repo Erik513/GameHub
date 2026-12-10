@@ -49,6 +49,9 @@ const cardLanguagePreferenceStore = createLocalStorageCardLanguagePreferenceStor
 const initialCardLanguage =
   parseSupportedLanguage(cardLanguagePreferenceStore.read()) ?? initialLanguage;
 const playerRosterStore = createLocalStoragePlayerRosterStore(window.localStorage);
+// Safari on iPhone and iPad shows the pressed look (`:active`) only when the page listens for touches.
+document.addEventListener("touchstart", () => undefined, { passive: true });
+
 // The browser offers the installation once and early: it is caught here, before the first screen.
 const installPrompt = createInstallPrompt(window);
 const refreshApp = createAppRefresh({

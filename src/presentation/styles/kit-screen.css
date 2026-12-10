@@ -57,16 +57,20 @@
 }
 
 .kit-start-bar {
-  transition: transform 80ms ease-out;
+  transition:
+    scale 80ms ease-out,
+    opacity 80ms ease-out;
 }
 
 .kit-start-bar:has(.kit-turn-strip + .button:active:not(:disabled)) {
-  transform: scale(0.97);
+  scale: 0.96;
+  opacity: 0.7;
 }
 
-/* The bar shrinks as a whole, so the button does not shrink once more on its own. */
+/* The bar is pressed as a whole, so the button does not shrink once more on its own. */
 .kit-start-bar .kit-turn-strip + .button:active:not(:disabled) {
-  transform: none;
+  scale: none;
+  opacity: 1;
 }
 
 .kit-start-bar--stack {

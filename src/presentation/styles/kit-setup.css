@@ -675,15 +675,18 @@
   height: var(--control-height);
   margin: 0;
   padding: 0;
-  border: 1px solid var(--color-line);
+  /* The same calm red as every other button that removes something. */
+  border: 1px solid color-mix(in srgb, var(--color-danger-fill) 45%, transparent);
   border-radius: var(--radius-md);
-  color: var(--color-ink-muted);
-  background: none;
+  color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger-fill) 16%, transparent);
   cursor: pointer;
 }
 
-.kit-member__remove:hover {
-  color: var(--color-danger);
+@media (hover: hover) {
+  .kit-member__remove:hover {
+    background: color-mix(in srgb, var(--color-danger-fill) 26%, transparent);
+  }
 }
 
 /* "Add player": the field and the plus button side by side, both as high as a field. */

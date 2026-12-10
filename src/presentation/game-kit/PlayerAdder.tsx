@@ -58,7 +58,7 @@ export function PlayerAdder({
           className="icon-button"
           disabled={full || text.trim() === ""}
           onClick={add}
-          variant="secondary"
+          variant="success"
         >
           <Icon name="plus" />
         </Button>

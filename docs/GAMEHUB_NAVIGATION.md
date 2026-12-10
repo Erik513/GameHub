@@ -40,3 +40,11 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 - Behoben: Einzelne Knöpfe in Fenstern sind so breit wie das Fenster („Alle Regeln“, „Kein Erzähler“); die Varianten der Werwolf-Rollen haben immer Platz für zwei Zeilen; die Imposter-Frage zur Abstimmung ist kürzer („Wie wählt ihr?“), damit die beiden Wahlkacheln gleich hoch sind.
 - Gemessen mit rund 155 Ansichten je Breite (320, 375, 1280 px). Nicht erfasst: Spielenden, Tabu gegen die Zeit und Wettlauf im laufenden Spiel, die geplatzte Bombe.
 - Ausnahme (Entscheidung des Auftraggebers): Die Rollenmarken bei variablen Werwolf-Rollen bleiben so breit wie der Rollenname.
+
+## Al-12-06 und Al-12-07: Drückeffekt und gleiche Farben (Branch `gamehub/navigation`)
+
+- Drückeffekt: Alles Drückbare (Knöpfe und Auswahlleisten) wird beim Gedrückthalten etwas kleiner und blasser, beim Loslassen wieder normal. Regel in `styles/global.css`; sie nutzt `scale` und `opacity`. `main.tsx` registriert einen leeren `touchstart`-Listener, damit Safari am iPhone `:active` zeigt.
+- Hover-Farben gelten nur noch bei echtem Mauszeiger (`@media (hover: hover)`); am Touchscreen bleibt nach dem Loslassen keine Farbe stehen.
+- Farben: Grün = hinzufügen, speichern, fertig, starten, weiter; Rot = abbrechen, entfernen, löschen, Spiel beenden; Hellblau = Einstellungen und gewählte Option; Standard = zurück und Werkzeuge. Angeglichen: „+“ beim Spieler-Hinzufügen ist grün, „✕“ zum Entfernen in der Aufstellung ruhig rot. Spielspezifische Farben bleiben.
+- Verhalten und Schnittstellen bleiben sonst gleich.
+- Nicht geprüft: Gefühl der Animation auf einem echten Gerät.
