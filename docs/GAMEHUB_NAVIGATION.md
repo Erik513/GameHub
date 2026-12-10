@@ -73,3 +73,8 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 ## Spielerliste: Höhe des Felds für eine neue Gruppe (Branch `gamehub/navigation`)
 
 - Die Fußzeile des Fensters hatte die Größenvariablen der Liste nicht; Feld und „+“ schrumpften. Sie gelten jetzt auch für `.kit-roster__footer`. Im Browser gemessen: 44 px.
+
+## Fenster: Eingaben schicken nicht mehr die Seite darunter ab (Branch `gamehub/navigation`)
+
+- Ursache: React reicht das Absenden eines Formulars auch aus einem Fenster (Portal) an das umgebende Formular weiter. Aus der Aufstellung geöffnet, startete „Gruppe anlegen“ das Spiel bzw. zeigte „mindestens 3 Spieler“.
+- `Dialog` hält `submit` jetzt im Fenster fest (gilt für alle Fenster); Test in `components.test.tsx`. Knöpfe mit `form="…"` sind nicht betroffen.

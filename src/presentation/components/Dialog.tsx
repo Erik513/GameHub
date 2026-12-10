@@ -72,6 +72,9 @@ export function Dialog({
       className="dialog-backdrop"
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+      // React hands events on to the parents of the component, also out of the window. A form in the window must not
+      // submit the form around it: adding a group would otherwise try to start the game.
+      onSubmit={(event) => event.stopPropagation()}
     >
       <section
         aria-describedby={description ? descriptionId : undefined}

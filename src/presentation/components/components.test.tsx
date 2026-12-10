@@ -11,6 +11,24 @@ import { useNotice } from "./useNotice";
 import { TextField } from "./TextField";
 
 describe("presentation components", () => {
+  it("keeps the submit of a form in a window away from the form that holds the window", () => {
+    const outer = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    const inner = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    render(
+      <form onSubmit={outer}>
+        <Dialog closeLabel="Close" onClose={vi.fn()} open title="Players">
+          <form aria-label="New group" onSubmit={inner}>
+            <input aria-label="Name" />
+          </form>
+        </Dialog>
+      </form>,
+    );
+
+    fireEvent.submit(screen.getByRole("form", { name: "New group" }));
+    expect(inner).toHaveBeenCalledOnce();
+    expect(outer).not.toHaveBeenCalled();
+  });
+
   it("supports button activation and disabled states", async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
