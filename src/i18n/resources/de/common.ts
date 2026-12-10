@@ -110,14 +110,6 @@ export const common = {
       title: "Werwolf",
       description: "Das Dorf schläft, die Werwölfe jagen. Findet sie, bevor es zu spät ist.",
     },
-    liarsBar: {
-      title: "Liar’s Bar",
-      description: "Lege Karten verdeckt ab, bluffe und zweifle die Lügner an.",
-    },
-    schwimmen: {
-      title: "Schwimmen",
-      description: "Tausche Karten und bilde 31 Punkte, ohne unterzugehen.",
-    },
   },
   pullRefresh: {
     pull: "Zum Aktualisieren ziehen",

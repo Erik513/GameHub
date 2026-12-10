@@ -83,3 +83,9 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 
 - Einleitung in `werewolfSymbols.intro` (de/en) gekürzt. Bei „Fähigkeiten“ zeigen vier Beispiele die Zustände ready, used, blocked und dim mit denselben Klassen wie in der Erzähleransicht (`.ww-ability`); neue Texte `werewolfSymbols.abilities.states`.
 - Die Erklärungen zum Erzählerbildschirm (blauer Rahmen, gelbe und blaue Kästen, Auge, Reihenfolge der Zustände) entfallen. Keine Logikänderung.
+
+## Schwimmen und Liar’s Bar entfernt (Al-12-10, Branch `gamehub/navigation`)
+
+- `gameCatalog` und `GameTranslationKey` kennen nur noch Tabu, Wortbombe, Imposter und Werwolf; die Texte `games.liarsBar` und `games.schwimmen` sind weg. `availability: "planned"` bleibt möglich.
+- Gelöscht: `GAMEHUB_SCHWIMMEN.md`, `GAMEHUB_LIARS_BAR.md`; im Status die Phasen `Sw-*`, `Lb-*` und die Aufgabe `Al-06-05`.
+- Für Codex: Die Branches `game/schwimmen` und `game/liars-bar` und der Online-Adapter auf `feature/multiplayer` sind unverändert.

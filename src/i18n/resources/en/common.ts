@@ -109,14 +109,6 @@ export const common = {
       title: "Werewolf",
       description: "The village sleeps while the werewolves hunt. Find them in time.",
     },
-    liarsBar: {
-      title: "Liar’s Bar",
-      description: "Play cards face down, bluff, and call out the liars.",
-    },
-    schwimmen: {
-      title: "Schwimmen",
-      description: "Swap cards and reach 31 points without sinking.",
-    },
   },
   pullRefresh: {
     pull: "Pull to refresh",

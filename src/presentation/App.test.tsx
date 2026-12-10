@@ -53,7 +53,7 @@ describe("App", () => {
       expect(screen.getByText(intro)).toBeVisible();
       expect(
         within(screen.getByRole("list", { name: heading })).getAllByRole("listitem"),
-      ).toHaveLength(6);
+      ).toHaveLength(4);
     },
   );
 
@@ -67,12 +67,11 @@ describe("App", () => {
       </I18nextProvider>,
     );
 
-    expect(screen.getAllByRole("button", { name: "Play" })).toHaveLength(6);
+    expect(screen.getAllByRole("button", { name: "Play" })).toHaveLength(4);
     expect(screen.getAllByRole("button", { name: "Play" })[0]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[1]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[2]).toBeEnabled();
     expect(screen.getAllByRole("button", { name: "Play" })[3]).toBeEnabled();
-    expect(screen.getAllByRole("button", { name: "Play" })[4]).toBeDisabled();
 
     await user.click(screen.getAllByRole("button", { name: "Play" }).at(1)!);
 
