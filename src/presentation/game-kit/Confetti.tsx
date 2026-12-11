@@ -47,21 +47,25 @@ function reducedMotion(): boolean {
     : false;
 }
 
+/** Keeps the decoration for its short life; nothing at all when the device asks for less motion. */
+function useShortLived<T>(make: () => T, lifetime: number): T | undefined {
+  const [value, setValue] = useState<T | undefined>(() => (reducedMotion() ? undefined : make()));
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setValue(undefined), lifetime);
+    return () => window.clearTimeout(timer);
+  }, [lifetime]);
+
+  return value;
+}
+
 /**
  * A short shower of confetti over the whole screen, for example when the game is won. It is only
  * decoration: it takes no taps, is hidden from screen readers, disappears by itself and is not shown
- * at all when the device asks for less motion. With a `symbol` the same shower drops that symbol instead of paper
- * (the word bomb drops small bombs when it explodes).
+ * at all when the device asks for less motion.
  */
-export function Confetti({ symbol }: { readonly symbol?: string }) {
-  const [pieces, setPieces] = useState<readonly Piece[] | undefined>(() =>
-    reducedMotion() ? undefined : makePieces(),
-  );
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setPieces(undefined), lifetimeMs);
-    return () => window.clearTimeout(timer);
-  }, []);
+export function Confetti() {
+  const pieces = useShortLived(makePieces, lifetimeMs);
 
   if (!pieces) return null;
   return (
@@ -73,16 +77,63 @@ export function Confetti({ symbol }: { readonly symbol?: string }) {
           style={{
             animationDelay: `${piece.delay}s`,
             animationDuration: `${piece.duration}s`,
+            background: piece.color,
+            height: `${piece.size * 1.6}px`,
             left: `${piece.left}%`,
-            ...(symbol
-              ? { fontSize: `${piece.size * 2.2}px` }
-              : {
-                  background: piece.color,
-                  height: `${piece.size * 1.6}px`,
-                  width: `${piece.size}px`,
-                }),
+            width: `${piece.size}px`,
             ["--confetti-drift" as string]: `${piece.drift}px`,
             ["--confetti-spin" as string]: `${piece.spin}deg`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** The burst is over within the lock of the buttons after the explosion. */
+const sparkCount = 48;
+const maxSparkDelay = 0.7;
+const maxSparkDuration = 1.8;
+const burstLifetimeMs = (maxSparkDelay + maxSparkDuration) * 1000 + 100;
+
+function makeSparks() {
+  return Array.from({ length: sparkCount }, (_, index) => {
+    // Spread evenly around the circle, with a little chance so it does not look like a wheel.
+    const angle = ((index + Math.random()) / sparkCount) * 2 * Math.PI;
+    // Far enough to leave every screen from its middle.
+    const distance = 75 + Math.random() * 35;
+    return {
+      delay: Math.random() * maxSparkDelay,
+      duration: 1.1 + Math.random() * (maxSparkDuration - 1.1),
+      size: 6 + Math.random() * 6,
+      spin: (Math.random() - 0.5) * 1080,
+      x: Math.cos(angle) * distance,
+      y: Math.sin(angle) * distance,
+    };
+  });
+}
+
+/**
+ * Symbols that fly from the middle of the screen to all sides (the word bomb bursts into small
+ * bombs when it explodes). Only decoration, like the confetti.
+ */
+export function Burst({ symbol }: { readonly symbol: string }) {
+  const sparks = useShortLived(makeSparks, burstLifetimeMs);
+
+  if (!sparks) return null;
+  return (
+    <div aria-hidden="true" className="kit-confetti" data-testid="burst">
+      {sparks.map((spark, index) => (
+        <span
+          className="kit-burst__piece"
+          key={index}
+          style={{
+            animationDelay: `${spark.delay}s`,
+            animationDuration: `${spark.duration}s`,
+            fontSize: `${spark.size * 2.6}px`,
+            ["--burst-x" as string]: `${spark.x}vmax`,
+            ["--burst-y" as string]: `${spark.y}vmax`,
+            ["--burst-spin" as string]: `${spark.spin}deg`,
           }}
         >
           {symbol}

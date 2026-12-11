@@ -1109,6 +1109,32 @@ body:has(.kit-onepage) {
   }
 }
 
+/* A piece of the burst starts in the middle of the screen, grows and flies out of it. */
+.kit-burst__piece {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  animation: kit-burst-fly cubic-bezier(0.2, 0.6, 0.45, 1) both;
+  will-change: transform;
+}
+
+@keyframes kit-burst-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(calc(var(--burst-x) - 50%), calc(var(--burst-y) - 50%)) scale(1.4)
+      rotate(var(--burst-spin));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kit-confetti {
     display: none;

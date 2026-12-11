@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { WordBombAction, WordBombView } from "../../app/wordBombGame";
 import { Button } from "../components";
-import { ActionRow, Confetti, StartBar, TurnBox, useFocusOnShow } from "../game-kit";
+import { ActionRow, Burst, StartBar, TurnBox, useFocusOnShow } from "../game-kit";
 import { TaskCard } from "./TaskCard";
 
 /** After the explosion the buttons wait this long, so a tap on "Next" that came too late decides nothing. */
@@ -83,7 +83,7 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
   );
 }
 
-/** The explosion: small bombs rain down and, after a short lock, the one who is out is chosen. */
+/** The explosion: small bombs fly from the middle to all sides and, after a short lock, the one who is out is chosen. */
 function Explosion({
   view,
   dispatch,
@@ -101,7 +101,7 @@ function Explosion({
 
   return (
     <>
-      <Confetti symbol="💣" />
+      <Burst symbol="💣" />
       <div className="wb-stage" role="alert">
         <span aria-hidden="true" className="wb-symbol wb-symbol--boom">
           💥
