@@ -4,7 +4,7 @@ export { RevealCard } from "./RevealCard";
 export { TurnBox } from "./TurnBox";
 export { ChoiceTile } from "./ChoiceTile";
 export { ActionRow } from "./ActionRow";
-export { Confetti } from "./Confetti";
+export { Burst, Confetti } from "./Confetti";
 export { ChoiceGroup, type ChoiceOption } from "./ChoiceGroup";
 export { FileImportInput } from "./FileImportInput";
 export { PlayerTiles } from "./PlayerTiles";

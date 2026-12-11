@@ -99,7 +99,7 @@ describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
     const out = screen.getAllByRole("button", { name: /Lea|Ben/ });
     expect(out).toHaveLength(2);
     // Small bombs rain down, and a tap that was meant for "Next" decides nothing: the buttons open a moment later.
-    expect(screen.getByTestId("confetti")).toHaveTextContent("💣");
+    expect(screen.getByTestId("burst")).toHaveTextContent("💣");
     for (const button of out) expect(button).toBeDisabled();
     act(() => {
       vi.advanceTimersByTime(2_400);

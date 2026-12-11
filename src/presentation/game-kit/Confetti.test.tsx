@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { Confetti } from "./Confetti";
+import { Burst, Confetti } from "./Confetti";
 
 function mockMotion(reduce: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
@@ -35,4 +35,21 @@ it("shows nothing when the device asks for less motion", () => {
   mockMotion(true);
   render(<Confetti />);
   expect(screen.queryByTestId("confetti")).not.toBeInTheDocument();
+});
+
+it("bursts a symbol from the middle to all sides and clears it away", () => {
+  vi.useFakeTimers();
+  render(<Burst symbol="💣" />);
+  const pieces = [...screen.getByTestId("burst").querySelectorAll<HTMLElement>("span")];
+  const side = (name: string) =>
+    pieces.map((piece) => parseFloat(piece.style.getPropertyValue(name)));
+  for (const name of ["--burst-x", "--burst-y"]) {
+    expect(Math.min(...side(name))).toBeLessThan(-50);
+    expect(Math.max(...side(name))).toBeGreaterThan(50);
+  }
+
+  act(() => {
+    vi.advanceTimersByTime(2_700);
+  });
+  expect(screen.queryByTestId("burst")).not.toBeInTheDocument();
 });

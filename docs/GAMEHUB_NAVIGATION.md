@@ -96,3 +96,9 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 - Neuer Port `business/shared/storageProblems.ts`, Adapter `infrastructure/storageProblems.ts`, Anzeige `presentation/SaveFailedNotice.tsx`. Die Speicher für Spieler, Gruppen und Einstellungen nehmen optional `onWriteError`.
 - Spiellogik unverändert. Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1978 Tests.
 - Offen: Der Auftraggeber hat die Meldungen noch nicht angesehen.
+
+## Wortbombe: Explosion von der Mitte (Wb-03-02, Branch `gamehub/navigation`)
+
+- Neuer Baustein `Burst` in `game-kit/Confetti.tsx`; `Confetti` hat die Eigenschaft `symbol` nicht mehr.
+- Spiellogik und Sperrzeit unverändert. Geprüft: tsc, ESLint, Prettier, 1979 Tests.
+- Offen: vom Auftraggeber noch anzusehen.
