@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-11 (Logik vereinheitlicht)
+
+### Al-12-13: Gleiche Dinge nur noch einmal (Auftraggeber)
+
+- Zufall und Mischen liegen in `business/shared/random.ts`; Tabu zieht und prüft Karten über `taboo/cardPicking.ts`; Wortbombe und Imposter teilen den Rahmen `app/matchStore.ts`.
+- Die Grenzen der Spielerzahl für Imposter (3–12) und Wortbombe (2–20) stehen in der Spiellogik und werden dort auch durchgesetzt.
+- Am Spielablauf ändert sich nichts.
+
 ## 2026-12-11 (Tabu-Logik)
 
 ### Ta-11-03: Fehlende Korrektur aus game/taboo übernommen
