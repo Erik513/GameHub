@@ -1,5 +1,15 @@
 # GameHub Changelog
 
+## 2026-12-11 (Tabu-Logik)
+
+### Ta-11-03: Fehlende Korrektur aus game/taboo übernommen
+
+- Die Korrektur zu Ta-11-02 stand nur auf `game/taboo` (`0869b44`) und fehlte in der veröffentlichten App: Doppelte oder verspätete Aktionen in „Auf Zeit“ und „Gegen die Zeit“ werden jetzt abgewiesen, im Stechen zählt nach 90 Sekunden nichts mehr.
+
+### Ta-11-04: Stechen gegen doppelte Antworten abgesichert
+
+- Auch im Stechen trägt jede Antwort jetzt die Kennung der angezeigten Karte. Eine doppelt oder verspätet ankommende Antwort zählt die nächste Karte nicht mehr.
+
 ## 2026-12-11 (Wortbombe)
 
 ### Wb-03-02: Bomben von der Mitte nach außen (Auftraggeber)

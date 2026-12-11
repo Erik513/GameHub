@@ -1,5 +1,16 @@
 # Tabu: Spiellogik und Randfälle
 
+## Aktueller Stand nach Fehlerbehebung am 23.11.2026
+
+Tabu: RaceEvent verlangt bei answerCard und restartRun eine actionId von raceActionId(active). CountdownEvent verlangt bei answerCard und timeUp die active.actionId; sie wechselt bei jeder neuen Karte. Die vorhandenen UI-Aufrufer sind angepasst. Alte oder doppelte Ereignisse werden unverändert zurückgewiesen, auch nach automatischem Teamwechsel. stepTiebreak beendet bei elapsedMs >= 90000 den Versuch ohne zusätzliche Wertung und begrenzt die Zeit auf 90000. Die bestätigte Korrekturregel gilt unverändert nur für ursprünglich richtige Karten. Umsetzung ausschließlich auf game/taboo.
+
+435 Business- und betroffene UI-Tests bestanden; TypeScript und ESLint erfolgreich. Coverage der drei betroffenen Logikmodule: 100 % Zeilen, 95,12 % Zweige.
+
+Nachtrag 11.12.2026 (Ta-11-03, Branch `gamehub/navigation`): Die Umsetzung lag bis dahin nur auf `game/taboo`. Sie ist jetzt übernommen (tsc, ESLint, Prettier, Schichtprüfung und 1988 Tests grün). Ta-11-04 am selben Tag: Auch `answerTiebreak` und `endTiebreakAttempt` verlangen eine `actionId` von `tiebreakActionId(active)` (alle drei Modi); `TabooTiebreakRound` liefert sie mit. Die Tests nutzen dafür `src/test/tabooEvents.ts`.
+
+Die darunter aufgeführten Prüfberichte beschreiben den damaligen Fundstand; maßgeblich für die behobenen Punkte ist dieser aktuelle Abschnitt. Umsetzung: `C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/taboo` auf `game/taboo`.
+
+
 Dieses Dokument beschreibt die Regeln der Zustandsmaschine (`src/business/games/taboo/stateMachine.ts`) und die geprüften Randfälle. Es entstand in `Ta-05-01`.
 
 ## Zustände
@@ -8,7 +19,7 @@ Dieses Dokument beschreibt die Regeln der Zustandsmaschine (`src/business/games/
 
 - Ergebnisse korrigieren: Im Stechen speichert jeder Versuch alle Karten mit ihrem Ergebnis (`results`). Das Ereignis `reviseTiebreakResult` ändert eine Karte zwischen richtig und falsch (verbotenes Wort), solange kein Versuch läuft, auch nach dem Spielende. Gewertet werden neu berechnet: Anzahl richtiger Karten (höchstens 3), danach die Zeit; die Sieger werden neu bestimmt. Übersprungene Karten bleiben unverändert. Im Modus „Auf Zeit“ gilt dasselbe mit `reviseRunResult`: Eine auf falsch korrigierte Karte zählt nicht; das Team hat dann weniger Karten geschafft und steht hinter allen Teams mit mehr Karten, bei gleich vielen entscheidet die Zeit. Es gibt keine Zeitstrafe.
 - `tiebreak` entsteht nur aus `roundEnded`, wenn `tiebreak` aktiv ist und **zwei oder mehr** Teams gleichauf führen (seit 2026-11-18 ohne Obergrenze, Entscheidung `Al-10-06`).
-- `gameEnded` ist endgültig: Jedes weitere Ereignis liefert denselben Zustand zurück.
+- Nach Spielende bleiben ausschließlich die ausdrücklich erlaubten Ergebniskorrekturen des Stechens möglich; normale Spielaktionen ändern nichts.
 - Jedes unzulässige oder ungültige Ereignis liefert exakt dasselbe Zustandsobjekt zurück (keine Teiländerung).
 
 ## Regeln
@@ -20,10 +31,10 @@ Dieses Dokument beschreibt die Regeln der Zustandsmaschine (`src/business/games/
 | Karten über Züge | Ungespielte Karten kommen zuerst, danach früher gespielte in neuer Reihenfolge. |
 | Wertung | Nur „richtig“ gibt einen Punkt. „Überspringen“ und „Verbotenes Wort“ geben keinen. |
 | Überspringen | Pro Zug begrenzt (`skipsPerRound`, Standard 1). Die Zählung kommt aus den Ergebnissen des Zuges. |
-| Rundenübersicht | Richtig/falsch lässt sich nachträglich ändern, Übersprungenes nicht. Punkte passen sich an. |
+| Rundenübersicht | Nur ursprünglich richtige Karten lassen sich auf falsch und zurück ändern; ursprünglich falsche und übersprungene nicht. Punkte passen sich an. |
 | Neustart eines Zuges | Verwirft Punkte und Ergebnisse. Neue Karten, nichts aus diesem Zug darf zurückkehren. |
 | Unbegrenzte Runden | Nach dem letzten Team einer Runde darf das Spiel beendet werden, mitten in einer Runde nicht. |
-| Gleichstand | Zwei bis drei führende Teams spielen ein Stechen. Mehr als drei oder deaktiviert: gemeinsamer Sieg. |
+| Gleichstand | Zwei oder mehr führende Teams spielen bei aktiviertem Stechen mit. Bei deaktiviertem Stechen bleibt es beim gemeinsamen Sieg. |
 | Stechen | Pro Team drei Karten (leicht, mittel, schwer), 90 Sekunden. Verbotenes Wort: falsch, neue Karte gleicher Schwierigkeit. Überspringen einmal. Mehr richtige Karten vor kürzerer Zeit. Gleiches Ergebnis: gemeinsamer Sieg. |
 
 ## Modus „Auf Zeit“ (`race.ts`)
@@ -88,3 +99,24 @@ Absicherung: `countdown.test.ts` (Regeln und Randfälle), `countdown.invariants.
 - In `TabooSetup.tsx` ist der Zustand `deckEmpty` mit Meldung praktisch nicht mehr erreichbar, weil der Kartensatz vor dem Start auf mindestens die nötige Kartenzahl geprüft wird und früher gespielte Karten wiederverwendet werden. Er kann bei der Strukturprüfung entfernt oder bewusst als Schutz behalten werden.
 - Die Datei `TabooSetup.tsx` bündelt Formular, Kartenaufbereitung, Nachladen, Rundenablauf, Pause, Neustart und Stechen. Eine Aufteilung in Hooks und Bausteine würde Tests und die Wiederverwendung für neue Spiele erleichtern.
 
+
+
+## Spielweise Logikprüfung vom 23.11.2026
+
+Geprüfter Code: C:/Users/Kosta/source/repos/GameHub (Branch game/werewolf-ui). 391 vorhandene Tests bestanden; 3 zusätzliche isolierte Prüfungen durchgeführt. Diese Zusatzproben sind Review-Artefakte und teils bewusst Fehler-Reproduktionen, noch keine dauerhaften Tests im normalen Prüfbestand.
+
+Auftraggeber bestätigt am 23.11.2026: Nur ursprünglich richtig erfasste Karten dürfen nachträglich auf falsch und wieder zurück gestellt werden. Ursprünglich falsche oder übersprungene Karten bleiben unveränderlich. Das vorhandene Verhalten von reviseOutcome ist richtig; ältere allgemein formulierte Umschalttexte sind entsprechend eingeschränkt. Stechen gilt bei zwei oder mehr führenden Teams, ohne die ältere Obergrenze drei.
+
+- TA-R1 (medium): RaceEvent und CountdownEvent besitzen keine Karten-/Zugkennung. Wiederholung desselben Richtig-Ereignisses zählt im Rennen die nächste Karte und kann bei autoSwitch im Countdown dem nächsten Team Zeit abziehen. Grenze des Befunds: Business-Grenze geprüft; tatsächliche UI-Doppelklickauslösung nicht nachgewiesen.
+- TA-R2 (medium): stepTiebreak akzeptiert eine Antwort mit elapsedMs=91000 trotz dokumentiertem 90-Sekunden-Limit. Zeitablauf hängt vollständig vom äußeren Controller ab.
+- TA-R3 (medium): Der allgemeine Korrekturvertrag beschreibt richtig/falsch umschalten. reviseOutcome verbietet ursprünglich forbiddenWord markierte Karten auf correct zu setzen, erlaubt aber ursprünglich correct markierte zurückzusetzen. Auftraggeber bestätigt: Nur ursprünglich richtige Karten dürfen korrigiert und zurückgesetzt werden. Code ist damit richtig, Dokumentation muss die Einschränkung nennen.
+- TA-R4 (low): GAMEHUB_TABOO_LOGIC.md beschreibt teils noch höchstens drei Stechenteams und endgültiges gameEnded; neuerer Beschluss und Code erlauben mehr Stechenteams bzw. Ergebnisrevisionen.
+
+[Gesamter Prüfbericht mit Reproduktionen und Dateiprüfsummen](GAMEHUB_GAME_LOGIC_REVIEW.json). Korrekturen sind als Folgeaufgaben erfasst, in dieser Prüfung wurde keine Produktionslogik geändert.
+
+
+### Fehlerbehebung Ta-11 vom 23.11.2026
+
+Tabu: RaceEvent verlangt bei answerCard und restartRun eine actionId von raceActionId(active). CountdownEvent verlangt bei answerCard und timeUp die active.actionId; sie wechselt bei jeder neuen Karte. Die vorhandenen UI-Aufrufer sind angepasst. Alte oder doppelte Ereignisse werden unverändert zurückgewiesen, auch nach automatischem Teamwechsel. stepTiebreak beendet bei elapsedMs >= 90000 den Versuch ohne zusätzliche Wertung und begrenzt die Zeit auf 90000. Die bestätigte Korrekturregel gilt unverändert nur für ursprünglich richtige Karten. Umsetzung ausschließlich auf game/taboo.
+
+Prüfung: 435 Business- und betroffene UI-Tests bestanden; TypeScript und ESLint erfolgreich. Coverage der drei betroffenen Logikmodule: 100 % Zeilen, 95,12 % Zweige.
