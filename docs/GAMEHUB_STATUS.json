@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 499,
-      "totalTasks": 520,
+      "completedTasks": 500,
+      "totalTasks": 521,
       "percent": 96
     }
   },
@@ -3247,6 +3247,12 @@
         {
           "id": "Wb-03-01",
           "title": "Bombenregen und Sperre nach der Explosion",
+          "status": "done",
+          "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
+        },
+        {
+          "id": "Wb-03-02",
+          "title": "Bomben von der Mitte nach außen",
           "status": "done",
           "validation": "tsc, ESLint, Prettier und Tests grün; vom Auftraggeber noch anzusehen."
         }

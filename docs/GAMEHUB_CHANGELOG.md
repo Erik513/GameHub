@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-11 (Wortbombe)
+
+### Wb-03-02: Bomben von der Mitte nach außen (Auftraggeber)
+
+- Beim Explodieren fliegen die kleinen Bomben von der Bildschirmmitte in alle Richtungen, statt von oben zu regnen.
+
 ## 2026-12-10 (Browsertests)
 
 ### Al-12-12: Browsertests an die neue Bedienung angepasst
