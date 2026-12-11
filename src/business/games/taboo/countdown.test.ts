@@ -1,3 +1,4 @@
+import { transitionCountdown, type CountdownEvent } from "../../../test/tabooEvents";
 import { describe, expect, it } from "vitest";
 import {
   countdownBudgetChoices,
@@ -7,9 +8,7 @@ import {
   getCountdownNextTeam,
   maxCountdownBudgetMs,
   rankCountdownTeams,
-  transitionCountdown,
   type CountdownConfiguration,
-  type CountdownEvent,
   type CountdownState,
 } from "./countdown";
 import {

@@ -48,6 +48,8 @@ export interface CountdownTeam {
 
 /** The turn that is going on right now. */
 export interface CountdownActive {
+  /** Changes for every displayed card, even when an old card is reused later. */
+  readonly actionId: string;
   readonly teamIndex: number;
   /** The card on the table; a skipped or wrong card is replaced by one of the same difficulty. */
   readonly card: TabooCard;
@@ -84,6 +86,7 @@ export type CountdownEvent =
    */
   | {
       readonly type: "answerCard";
+      readonly actionId: string;
       readonly outcome: TabooOutcome;
       readonly elapsedMs: number;
       readonly replacement?: TabooCard;
@@ -91,7 +94,7 @@ export type CountdownEvent =
       readonly nextCard?: TabooCard;
     }
   /** The clock of the account reached zero: the team is out. */
-  | { readonly type: "timeUp"; readonly nextCard?: TabooCard };
+  | { readonly type: "timeUp"; readonly actionId: string; readonly nextCard?: TabooCard };
 
 export function createCountdownGame(
   input: CountdownConfiguration,
@@ -235,12 +238,13 @@ export function transitionCountdown(state: CountdownState, event: CountdownEvent
       ...state,
       status: "running",
       usedCardIds: [...state.usedCardIds, card.id],
-      active: { teamIndex: state.teamIndex, card },
+      active: { teamIndex: state.teamIndex, card, actionId: String(state.usedCardIds.length) },
     };
   }
 
   if (state.status !== "running") return state;
   const { active } = state;
+  if (event.actionId !== active.actionId) return state;
   const team = state.teams[active.teamIndex];
   if (!team) return state;
 
@@ -276,7 +280,7 @@ export function transitionCountdown(state: CountdownState, event: CountdownEvent
     teams: state.teams.map((candidate, index) =>
       index === active.teamIndex && skipping ? { ...candidate, skipUsed: true } : candidate,
     ),
-    active: { ...active, card: replacement },
+    active: { ...active, card: replacement, actionId: String(state.usedCardIds.length) },
   };
 }
 

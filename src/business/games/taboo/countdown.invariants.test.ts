@@ -1,10 +1,9 @@
+import { transitionCountdown, type CountdownEvent } from "../../../test/tabooEvents";
 import { describe, expect, it } from "vitest";
 import {
   countdownRemainingTeams,
   createCountdownGame,
   rankCountdownTeams,
-  transitionCountdown,
-  type CountdownEvent,
   type CountdownState,
 } from "./countdown";
 import { countdownDifficultyForTurn, pickCountdownCard } from "./countdownCards";

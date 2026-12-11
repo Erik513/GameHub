@@ -1,3 +1,4 @@
+import { transitionRace, type RaceEvent } from "../../../test/tabooEvents";
 import { describe, expect, it } from "vitest";
 import type { Difficulty, TabooCard } from "./model";
 import {
@@ -13,9 +14,7 @@ import {
   raceTimeTenths,
   raceTotals,
   rankRaceTotals,
-  transitionRace,
   type RaceConfiguration,
-  type RaceEvent,
   type RaceState,
 } from "./race";
 

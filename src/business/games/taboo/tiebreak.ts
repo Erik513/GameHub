@@ -38,11 +38,12 @@ export type TiebreakEvent =
   | { readonly type: "beginTiebreakAttempt"; readonly cards: readonly TabooCard[] }
   | {
       readonly type: "answerTiebreak";
+      readonly actionId: string;
       readonly outcome: TabooOutcome;
       readonly elapsedMs: number;
       readonly replacement?: TabooCard;
     }
-  | { readonly type: "endTiebreakAttempt"; readonly elapsedMs: number }
+  | { readonly type: "endTiebreakAttempt"; readonly actionId: string; readonly elapsedMs: number }
   /**
    * Corrects the outcome of one card of a finished tiebreak attempt, for example "correct" that
    * had a forbidden word. The ranking and the winners are calculated again.
@@ -156,6 +157,11 @@ function finishAttempt(
   return { attempts, winnerIds: tiebreakWinnerIds(context.teams, attempts) };
 }
 
+/** Identifies the displayed card within its attempt, including replacement history. */
+export function tiebreakActionId(active: TiebreakActive): string {
+  return JSON.stringify([active.teamIndex, active.cards[active.index]?.id, active.results.length]);
+}
+
 /**
  * Applies a start, an answer or the end of an attempt to a tiebreak that is going on. Nothing comes
  * back when the event does not fit (the caller keeps its state then). A correction is not a step of
@@ -187,9 +193,14 @@ export function stepTiebreak(
       },
     };
   }
-  if (!active) return undefined;
+  // A repeated or late event belongs to a card that is not on the table any more.
+  if (!active || event.actionId !== tiebreakActionId(active)) return undefined;
   // A broken clock value must never reach the ranking.
   if (!Number.isFinite(event.elapsedMs)) return undefined;
+  const limitMs = TIEBREAK_LIMIT_SECONDS * 1000;
+  if (event.elapsedMs >= limitMs) {
+    return finishAttempt(context, part, active, limitMs);
+  }
   if (event.type === "endTiebreakAttempt") {
     return finishAttempt(context, part, active, event.elapsedMs);
   }

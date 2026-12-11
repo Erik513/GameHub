@@ -21,7 +21,7 @@ import {
 /**
  * Mode "Auf Zeit" (race): in every round each team plays one run in which it has to solve the same
  * number of cards. The times of all runs of a team add up; the shortest total time wins. A tie of two
- * or three teams is decided by the tiebreak (`tiebreak.ts`) when the game has it switched on.
+ * or more teams is decided by the tiebreak (`tiebreak.ts`) when the game has it switched on.
  */
 
 /** The target numbers the player can choose in the setup. */
@@ -116,12 +116,13 @@ export type RaceEvent =
    */
   | {
       readonly type: "answerCard";
+      readonly actionId: string;
       readonly outcome: TabooOutcome;
       readonly elapsedMs: number;
       readonly replacement?: TabooCard;
     }
   /** Throws the running run away; the team starts again with new cards. */
-  | { readonly type: "restartRun" }
+  | { readonly type: "restartRun"; readonly actionId: string }
   /**
    * Corrects the outcome of one card of a finished run, for example "correct" that had a forbidden
    * word. The team then has fewer solved cards; the ranking and the winners are calculated again.
@@ -322,6 +323,16 @@ function finishRun(state: Extract<RaceState, { status: "running" }>, elapsedMs: 
   return { ...base, status: "finished", winnerIds: raceWinnerIds(configuration, attempts) };
 }
 
+/** Identifies the displayed card within its run, including replacement history. */
+export function raceActionId(active: RaceActive): string {
+  return JSON.stringify([
+    active.round,
+    active.teamIndex,
+    active.cards[active.solved]?.id,
+    active.results.length,
+  ]);
+}
+
 export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
   const { configuration } = state;
 
@@ -433,6 +444,7 @@ export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
 
   if (state.status !== "running") return state;
   const { active } = state;
+  if (event.actionId !== raceActionId(active)) return state;
 
   if (event.type === "restartRun") {
     // The cards of the thrown away run stay used, nothing from it comes back.

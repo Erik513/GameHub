@@ -3,11 +3,10 @@ import type { Difficulty, GameConfiguration, TabooCard } from "./model";
 import {
   TIEBREAK_CARD_COUNT,
   createTabooGame,
-  transitionTaboo,
-  type TabooEvent,
   type TabooOutcome,
   type TabooState,
 } from "./stateMachine";
+import { transitionTaboo, type TabooEvent } from "../../../test/tabooEvents";
 
 /** Small deterministic generator so failures are reproducible. */
 function createRandom(seed: number) {

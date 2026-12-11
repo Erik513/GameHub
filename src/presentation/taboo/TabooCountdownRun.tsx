@@ -63,7 +63,7 @@ export function TabooCountdownRun({
   const { seconds } = useCountdown({
     deadline: startedAt + remainingAtStartMs + pausedMs,
     durationMs: remainingAtStartMs,
-    onElapsed: () => dispatch({ type: "timeUp" }),
+    onElapsed: () => dispatch({ type: "timeUp", actionId: active.actionId }),
     paused,
   });
   const time = formatMinutes(seconds);
@@ -71,12 +71,12 @@ export function TabooCountdownRun({
   function answer(outcome: TabooOutcome) {
     const elapsedMs = readClock.current() - startedAt - pausedMs;
     if (outcome === "correct") {
-      dispatch({ type: "answerCard", outcome, elapsedMs });
+      dispatch({ type: "answerCard", actionId: active.actionId, outcome, elapsedMs });
       return;
     }
     const replacement = pickReplacement(card);
     if (!replacement) return;
-    dispatch({ type: "answerCard", outcome, elapsedMs, replacement });
+    dispatch({ type: "answerCard", actionId: active.actionId, outcome, elapsedMs, replacement });
   }
 
   const canReplace = pickReplacement(card) !== undefined;
