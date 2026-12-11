@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Difficulty, TabooCard } from "../../business/games/taboo/model";
 import type { TabooEvent, TabooState } from "../../business/games/taboo/stateMachine";
-import { shuffle } from "../../business/shared/shuffle";
+import { shuffle } from "../../business/shared/random";
 import type { SupportedLanguage } from "../../i18n";
 import { generateHiddenCards, type TabooGenerators } from "./TabooGeneration";
 import { maxCardsPerRequest, refillThreshold } from "../../business/games/taboo/cardPlan";

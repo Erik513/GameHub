@@ -1,4 +1,4 @@
-import { shuffle } from "./shuffle";
+import { shuffle } from "./random";
 
 /**
  * The playing order of the teams as the indexes of the teams (0-based), first team first. Anything

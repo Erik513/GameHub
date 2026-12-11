@@ -5,7 +5,7 @@ import { buildDeck, interleaveByDifficulty } from "../../business/games/taboo/de
 import type { TabooCard, ValidationIssue } from "../../business/games/taboo/model";
 import { tabooLineup } from "../../business/games/taboo/lineup";
 import { resolveLineup, validateLineup, type LineupIssue } from "../../business/shared/lineup";
-import { shuffle } from "../../business/shared/shuffle";
+import { shuffle } from "../../business/shared/random";
 import { buildTeams, type TeamSetupValue } from "../../business/shared/teamSetup";
 import type { SupportedLanguage } from "../../i18n";
 import type { PlayedCards } from "./usePlayedCards";

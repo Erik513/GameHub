@@ -1,4 +1,4 @@
-import { shuffle } from "./shuffle";
+import { shuffle } from "./random";
 
 /** Splits free text (one name per line or separated by commas) into unique, trimmed player names. */
 export function parsePlayers(text: string): string[] {

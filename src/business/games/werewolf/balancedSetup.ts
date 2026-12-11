@@ -1,4 +1,5 @@
 import { parsePlayers } from "../../shared/players";
+import { guardRandom } from "../../shared/random";
 import {
   drawAutomaticWerewolfLineup,
   resolveAutomaticWerewolfLineup,
@@ -60,15 +61,7 @@ export function createCheckedWerewolf(
   roles: readonly WerewolfSpecialRole[],
   settings: Partial<WerewolfSettings>,
 ): WerewolfState | null {
-  let invalid = false;
-  const checkedRandom = () => {
-    const value = random();
-    if (!Number.isFinite(value) || value < 0 || value >= 1) {
-      invalid = true;
-      return 0;
-    }
-    return value;
-  };
-  const match = createWerewolf(playersText, narrator, checkedRandom, roles, settings);
-  return invalid ? null : match;
+  const guard = guardRandom(random);
+  const match = createWerewolf(playersText, narrator, guard.random, roles, settings);
+  return guard.broken() ? null : match;
 }

@@ -1,3 +1,4 @@
+import { pickCardOfDifficulty } from "./cardPicking";
 import type { Difficulty, TabooCard } from "./model";
 
 /** The difficulties in the order the remainder of a split is handed out. */
@@ -26,24 +27,6 @@ export function raceDifficultyMix(
 }
 
 /**
- * Picks one card of exactly the given difficulty, preferring cards that were never played. There
- * is no fallback to another difficulty: that would make the run of one team easier or harder than
- * the run of the others.
- */
-function pickOfDifficulty(
-  pool: readonly TabooCard[],
-  difficulty: Difficulty,
-  excludedIds: ReadonlySet<string>,
-  playedIds: ReadonlySet<string>,
-  random: () => number,
-): TabooCard | undefined {
-  const free = pool.filter((card) => card.difficulty === difficulty && !excludedIds.has(card.id));
-  const fresh = free.filter((card) => !playedIds.has(card.id));
-  const choices = fresh.length > 0 ? fresh : free;
-  return choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))];
-}
-
-/**
  * Picks the cards of one run: exactly the shared difficulty mix, never repeating a card. The cards
  * come from easy to hard, so the hard ones are always at the end of the run; inside a difficulty the
  * order is random. Returns nothing when a difficulty has too few cards.
@@ -61,7 +44,7 @@ export function pickRaceCards(
   const cards: TabooCard[] = [];
   for (const difficulty of orderedDifficulties) {
     for (let count = 0; count < mix[difficulty]; count += 1) {
-      const card = pickOfDifficulty(pool, difficulty, taken, playedIds, random);
+      const card = pickCardOfDifficulty(pool, difficulty, taken, playedIds, random);
       if (!card) return undefined;
       taken.add(card.id);
       cards.push(card);
@@ -81,7 +64,7 @@ export function pickRaceReplacement(
   playedIds: ReadonlySet<string>,
   random: () => number = Math.random,
 ): TabooCard | undefined {
-  return pickOfDifficulty(pool, replaced.difficulty, excludedIds, playedIds, random);
+  return pickCardOfDifficulty(pool, replaced.difficulty, excludedIds, playedIds, random);
 }
 
 /** A difficulty that has too few cards for a fair game. */

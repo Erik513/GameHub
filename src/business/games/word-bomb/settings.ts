@@ -36,3 +36,6 @@ export function toggleWordBombKind(
   );
   return { ...settings, kinds };
 }
+
+/** The bomb needs two people; the app takes up to twenty. */
+export const wordBombPlayerLimits = { minimum: 2, maximum: 20 } as const;

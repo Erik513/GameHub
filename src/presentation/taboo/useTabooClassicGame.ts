@@ -6,7 +6,7 @@ import {
   type TabooEvent,
   type TabooState,
 } from "../../business/games/taboo/stateMachine";
-import { shuffle } from "../../business/shared/shuffle";
+import { shuffle } from "../../business/shared/random";
 import type { SupportedLanguage } from "../../i18n";
 import type { TabooGenerators } from "./TabooGeneration";
 import type { SetupState } from "./tabooSetupModel";

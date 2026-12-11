@@ -1,6 +1,6 @@
+import { validCardFor } from "./cardPicking";
 import type { GameHubLanguage } from "../../settings/languageSettings";
 import {
-  validateCard,
   validateTeams,
   type Team,
   type TabooCard,
@@ -278,22 +278,6 @@ export function racePlayedCardIds(state: RaceState): ReadonlySet<string> {
   return played;
 }
 
-function validRaceCard(
-  configuration: RaceConfiguration,
-  input: TabooCard,
-  taken: ReadonlySet<string>,
-): TabooCard | undefined {
-  const result = validateCard(input);
-  if (
-    !result.valid ||
-    result.value.language !== configuration.cardLanguage ||
-    taken.has(result.value.id)
-  ) {
-    return undefined;
-  }
-  return result.value;
-}
-
 function finishRun(state: Extract<RaceState, { status: "running" }>, elapsedMs: number): RaceState {
   const { active, configuration } = state;
   const attempts = [
@@ -421,7 +405,7 @@ export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
     const taken = new Set(state.usedCardIds);
     const cards: TabooCard[] = [];
     for (const input of event.cards) {
-      const card = validRaceCard(configuration, input, taken);
+      const card = validCardFor(configuration.cardLanguage, input, taken);
       if (!card) return state;
       taken.add(card.id);
       cards.push(card);
@@ -474,7 +458,11 @@ export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
   // A skip is allowed once per run; a forbidden word is simply wrong. Both get a new card.
   const skipping = event.outcome === "skipped";
   if ((skipping && active.skipUsed) || !event.replacement) return state;
-  const replacement = validRaceCard(configuration, event.replacement, new Set(state.usedCardIds));
+  const replacement = validCardFor(
+    configuration.cardLanguage,
+    event.replacement,
+    new Set(state.usedCardIds),
+  );
   if (!replacement) return state;
   return {
     ...state,

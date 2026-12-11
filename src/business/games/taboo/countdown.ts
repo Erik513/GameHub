@@ -1,6 +1,6 @@
+import { validCardFor } from "./cardPicking";
 import type { GameHubLanguage } from "../../settings/languageSettings";
 import {
-  validateCard,
   validateTeams,
   type Team,
   type TabooCard,
@@ -155,22 +155,6 @@ export function rankCountdownTeams(state: CountdownState): readonly number[] {
   return [...inGame, ...[...state.eliminationOrder].reverse()];
 }
 
-function validCountdownCard(
-  configuration: CountdownConfiguration,
-  input: TabooCard,
-  taken: ReadonlySet<string>,
-): TabooCard | undefined {
-  const result = validateCard(input);
-  if (
-    !result.valid ||
-    result.value.language !== configuration.cardLanguage ||
-    taken.has(result.value.id)
-  ) {
-    return undefined;
-  }
-  return result.value;
-}
-
 /** Ends the turn of the running team: the time it used leaves its account. */
 function endTurn(
   state: Extract<CountdownState, { status: "running" }>,
@@ -232,7 +216,7 @@ export function transitionCountdown(state: CountdownState, event: CountdownEvent
 
   if (event.type === "beginTurn") {
     if (state.status !== "overview") return state;
-    const card = validCountdownCard(configuration, event.card, new Set());
+    const card = validCardFor(configuration.cardLanguage, event.card, new Set());
     if (!card) return state;
     return {
       ...state,
@@ -268,8 +252,8 @@ export function transitionCountdown(state: CountdownState, event: CountdownEvent
   const skipping = event.outcome === "skipped";
   if ((skipping && team.skipUsed) || !event.replacement) return state;
   // A game can last longer than the cards: a card may come back, only not right after itself.
-  const replacement = validCountdownCard(
-    configuration,
+  const replacement = validCardFor(
+    configuration.cardLanguage,
     event.replacement,
     new Set([active.card.id]),
   );

@@ -7,10 +7,8 @@ import {
   type CountdownEvent,
   type CountdownState,
 } from "../../business/games/taboo/countdown";
-import {
-  countdownDifficultyForTurn,
-  pickCountdownCard,
-} from "../../business/games/taboo/countdownCards";
+import { pickCardOfDifficulty } from "../../business/games/taboo/cardPicking";
+import { countdownDifficultyForTurn } from "../../business/games/taboo/countdownCards";
 import type { Difficulty, TabooCard } from "../../business/games/taboo/model";
 import { Button, Toast, useNotice } from "../components";
 import { useGameScreen } from "../GameChrome";
@@ -75,7 +73,7 @@ export function TabooCountdownGame({
       const account = after === undefined ? undefined : current.teams[after];
       const card =
         account &&
-        pickCountdownCard(
+        pickCardOfDifficulty(
           pool,
           countdownDifficultyForTurn(account.turns, difficulties),
           new Set(),
@@ -131,7 +129,7 @@ export function TabooCountdownGame({
   function beginTurn() {
     const account = state.teams[state.teamIndex];
     const difficulty = countdownDifficultyForTurn(account?.turns ?? 0, difficulties);
-    const card = pickCountdownCard(pool, difficulty, new Set(), played);
+    const card = pickCardOfDifficulty(pool, difficulty, new Set(), played);
     const next = card ? transitionCountdown(state, { type: "beginTurn", card }) : state;
     if (next === state) {
       notifyNoCards(true);
@@ -157,7 +155,7 @@ export function TabooCountdownGame({
           pausedAt={clock.pausedAt}
           pausedMs={clock.pausedMs}
           pickReplacement={(card) =>
-            pickCountdownCard(pool, card.difficulty, new Set([card.id]), played)
+            pickCardOfDifficulty(pool, card.difficulty, new Set([card.id]), played)
           }
           remainingAtStartMs={account?.remainingMs ?? 0}
           skipUsed={account?.skipUsed ?? false}

@@ -4,7 +4,7 @@
  * stateQueries.ts (who has which role) and eventLog.ts (the history that is written at every step).
  */
 import { parsePlayers } from "../../shared/players";
-import { shuffle } from "../../shared/shuffle";
+import { randomIndex, shuffle } from "../../shared/random";
 import {
   standardWerewolfCount,
   validWerewolfRoles,
@@ -59,12 +59,12 @@ export function createWerewolf(
   const roles = shuffle(deck, random);
   const players = names.map((name, i): Player => ({ name, role: roles[i] ?? "villager" }));
   const eligible = settings.drunk ? players.filter((player) => player.role !== "cupid") : [];
-  const drunk = eligible.length ? eligible[Math.floor(random() * eligible.length)] : undefined;
+  const drunk = eligible.length ? eligible[randomIndex(eligible.length, random)] : undefined;
   const amuletCandidates = settings.amulet
     ? players.filter((player) => player.role !== "wolf")
     : [];
   const holder = amuletCandidates.length
-    ? amuletCandidates[Math.floor(random() * amuletCandidates.length)]
+    ? amuletCandidates[randomIndex(amuletCandidates.length, random)]
     : undefined;
   return {
     status: "roles",
