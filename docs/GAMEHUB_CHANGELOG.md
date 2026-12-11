@@ -1,5 +1,10 @@
 # GameHub Changelog
 
+## 2026-12-11 (Imposter-Stand geprüft)
+
+- Im-01-01, -02, -05 bis -08, -10, -28 und -30 sind im Code umgesetzt und stehen jetzt auf erledigt. Kein Code geändert.
+- Im-01-29 (Stichwahlansicht) ist als entfallen abgeschlossen. Offen bleibt Im-01-11 (Abnahme am Handy durch den Auftraggeber).
+
 ## 2026-12-11 (Logik vereinheitlicht)
 
 ### Al-12-13: Gleiche Dinge nur noch einmal (Auftraggeber)

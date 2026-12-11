@@ -237,7 +237,7 @@
     "id": "gamehub",
     "name": "GameHub",
     "stage": "first_release_accepted",
-    "updatedAt": "2026-12-10",
+    "updatedAt": "2026-12-11",
     "statusValues": [
       "planned",
       "in_progress",
@@ -246,9 +246,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 503,
+      "completedTasks": 513,
       "totalTasks": 524,
-      "percent": 96
+      "percent": 97.9
     }
   },
   "environment": {
@@ -1508,12 +1508,14 @@
         {
           "id": "Im-01-01",
           "title": "Rollen und Geheimwort zuteilen",
-          "status": "planned"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Genau ein Imposter, alle anderen erhalten dasselbe Wort; mit vorgegebener Zufallsquelle getestet (stateMachine.test.ts). 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-02",
           "title": "Verdeckte Rollenanzeige",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Verdeckte Karte zum Antippen (ersetzt auf Wunsch des Auftraggebers das Hochschieben); wird beim Weitergeben und im Hintergrund verdeckt. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-04",
@@ -1525,27 +1527,32 @@
         {
           "id": "Im-01-05",
           "title": "Einrichtung für Imposter",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. 3 bis 12 Personen, Kartensprache, Kartenquelle, Modus und Hilfswort; die Abstimmungsart wird erst bei der Abstimmung gewählt. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-06",
           "title": "Ablauf der Hinweisrunden",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Bis zu drei Hinweisrunden, früher abstimmen möglich, nach Runde drei nur noch abstimmen. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-07",
           "title": "Offene Abstimmungsansicht",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Am Tisch trägt die Gruppe genau eine Person ein; Gleichplatzierte gibt es seit Im-01-34 nicht mehr. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-08",
           "title": "Abstimmung, Stichwahl und Rateversuch auswerten",
-          "status": "planned"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Auswertung nach den neuen Gewinnregeln (Im-01-34): eine Abstimmung, ein Rateversuch, keine Stichwahl. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-10",
           "title": "Ansicht für Hinweisrunden",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Rundenbox mit Fortschritt und Beginner, Sprechreihenfolge, Knöpfe zum Abstimmen und Weiterspielen. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-11",
@@ -1555,17 +1562,20 @@
         {
           "id": "Im-01-28",
           "title": "Geheime Abstimmungsansicht",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Stimmen in Sprechreihenfolge ohne Selbstwahl, mit Zurück; Ergebnis erst am Ende. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-29",
           "title": "Stichwahlansicht",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Entfallen (Entscheidung des Auftraggebers, 11.12.2026): Seit den neuen Gewinnregeln (Im-01-34) gibt es keine Stichwahl."
         },
         {
           "id": "Im-01-30",
           "title": "Ansicht für den letzten Rateversuch",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Am 11.12.2026 gegen den Code geprüft. Der Imposter rät immer einmal, die Gruppe bewertet, erst danach erscheint das Wort. 63 Imposter-Tests grün."
         },
         {
           "id": "Im-01-31",
