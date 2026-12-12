@@ -119,5 +119,13 @@ Reiner Umbau, das Verhalten bleibt gleich (die Auswahl „Kartenquelle“ war se
 
 - Gelöscht: `taboo/cardGenerator`, `taboo/validateGeneratedCards`, `infrastructure/localTabooCardGenerator`, `infrastructure/ollamaTabooCardGenerator`, `data/tabooLocalCandidates`, `presentation/taboo/TabooGeneration`, `useTabooRefill` und deren Tests.
 - `cardPlan.ts` enthält nur noch `requiredCards`. `TabooSettings` hat kein `cardSource` mehr; gemerkte Einstellungen mit dem Feld werden weiter gelesen. `useTabooStart.startGame` ist nicht mehr asynchron.
-- Unverändert: das Ereignis `addCards` der Zustandsmaschine (jetzt ohne Aufrufer in der Oberfläche) und die Werkzeuge für den Kartenpool (`poolGeneration`, `poolReview`, `ollamaModel`, Skripte).
+- Das Ereignis `addCards` der Tabu-Zustandsmaschine hatte keinen Aufrufer mehr und ist mit Al-12-15 entfernt.
 - Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1954 Tests.
+
+## Ungenutztes entfernt (Al-12-15, Branch `gamehub/navigation`)
+
+Reiner Umbau, das Verhalten bleibt gleich.
+
+- Tabu: Ereignis `addCards` (Zustandsmaschine, Tests) entfernt.
+- Werwolf: `createBalancedWerewolf` und `createRandomWerewolf` standen nur in Tests; sie liegen jetzt in `src/test/werewolfSetup.ts`. `balancedSetup.ts` enthält nur noch `createCheckedWerewolf`, das Festlegen und Variablen Start nutzen.
+- Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1953 Tests mit Coverage.

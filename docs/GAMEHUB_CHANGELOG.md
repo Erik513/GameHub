@@ -2,6 +2,10 @@
 
 ## 2026-12-12 (Aufgeräumt)
 
+### Al-12-15: Ungenutzten Code entfernt (Auftraggeber)
+
+- Tabu: das Ereignis `addCards` ist entfernt. Werwolf: zwei Start-Funktionen, die nur Tests nutzten, wohnen jetzt bei den Tests. Das Spiel ändert sich nicht.
+
 ### Al-12-14: Abgeschaltete KI-Kartenerzeugung entfernt (Auftraggeber)
 
 - Entfernt: Kartengenerator-Port und Prüfung, die Adapter für Ollama und die feste Liste, die Planung der Anfragen, das Nachladen im laufenden Spiel und die Einstellung „Kartenquelle“ samt Texten (de und en). Am Spiel ändert sich nichts, die Auswahl war schon ausgeblendet.

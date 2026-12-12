@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createBalancedWerewolf, createRandomWerewolf } from "./balancedSetup";
+import { createBalancedWerewolf, createRandomWerewolf } from "../../../test/werewolfSetup";
 import { resolveAutomaticWerewolfLineup } from "./automaticSetup";
 import {
   availableWerewolfCounts,

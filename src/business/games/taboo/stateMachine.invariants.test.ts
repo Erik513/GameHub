@@ -165,7 +165,6 @@ function simulate(seed: number) {
         { type: "reviseResult", turn, cardId: "unknown", outcome: "correct" },
         { type: "answerTiebreak", outcome: "correct", elapsedMs: Number.NaN },
         { type: "endTiebreakAttempt", elapsedMs: Number.POSITIVE_INFINITY },
-        { type: "addCards", turn, cards: [pick(known)] },
         { type: "startRound", card: pick(known) },
       ]);
     }
@@ -178,7 +177,6 @@ function simulate(seed: number) {
           return { type: "resolveCard", turn, cardId: current.card.id, outcome: pick(outcomes) };
         }
         if (roll < 0.72) return { type: "endRound", turn };
-        if (roll < 0.82) return { type: "addCards", turn, cards: [makeCard(), pick(known)] };
         if (roll < 0.92) {
           return { type: "restartRound", turn, card: makeCard(), remainingCards: [makeCard()] };
         }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { createBalancedWerewolf, createRandomWerewolf } from "./balancedSetup";
+import { createBalancedWerewolf, createRandomWerewolf } from "../../../test/werewolfSetup";
 import {
   automaticWerewolfSettings,
   drawAutomaticWerewolfLineup,

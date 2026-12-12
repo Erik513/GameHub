@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { createRandomWerewolf } from "./balancedSetup";
+import { createRandomWerewolf } from "../../../test/werewolfSetup";
 import { availableWerewolfRoles } from "./configuration";
 import { nightScript, type NightRole } from "./nightScript";
 import { createWerewolf, transitionWerewolf, type WerewolfState } from "./stateMachine";

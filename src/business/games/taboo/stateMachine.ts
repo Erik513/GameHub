@@ -82,11 +82,6 @@ export type TabooEvent =
       readonly outcome: TabooOutcome;
     }
   | {
-      readonly type: "addCards";
-      readonly turn: Turn;
-      readonly cards: readonly TabooCard[];
-    }
-  | {
       readonly type: "restartRound";
       readonly turn: Turn;
       readonly card: TabooCard;
@@ -173,35 +168,6 @@ export function transitionTaboo(state: TabooState, event: TabooEvent): TabooStat
     return card
       ? { ...updated, status: "roundRunning", card, remainingCards }
       : { ...updated, status: "roundEnded" };
-  }
-  if (event.type === "addCards") {
-    if (
-      state.status !== "roundRunning" ||
-      event.turn.round !== state.turn.round ||
-      event.turn.teamIndex !== state.turn.teamIndex
-    )
-      return state;
-    // Cards may return in a later turn, but never twice within the same turn.
-    const seen = new Set([
-      state.card.id,
-      ...state.remainingCards.map((c) => c.id),
-      ...state.results.map((result) => result.card.id),
-    ]);
-    const additions: TabooCard[] = [];
-    for (const input of event.cards) {
-      const result = validateCard(input);
-      if (
-        !result.valid ||
-        result.value.language !== configuration.cardLanguage ||
-        seen.has(result.value.id)
-      )
-        continue;
-      seen.add(result.value.id);
-      additions.push(result.value);
-    }
-    return additions.length === 0
-      ? state
-      : { ...state, remainingCards: [...state.remainingCards, ...additions] };
   }
   if (event.type === "restartRound") {
     if (
