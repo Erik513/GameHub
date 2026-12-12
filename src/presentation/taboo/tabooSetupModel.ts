@@ -16,7 +16,6 @@ import type { TiebreakRow } from "./TabooTiebreakResults";
 export type TabooScreen = "menu" | "lineup" | "preparing" | "game" | "race" | "countdown";
 
 export const difficulties = ["easy", "medium", "hard"] as const;
-export const cardSources = ["both", "local", "ai"] as const;
 /** The game modes the player can choose in the setup. */
 export const tabooModes = ["classic", "countdown", "race"] as const;
 export type TabooMode = (typeof tabooModes)[number];
@@ -130,7 +129,6 @@ export function raceRoundOption(value: number, t: TFunction): ChoiceOption {
 
 /** The settings of the main menu, read once when "Start" is pressed. */
 export interface TabooSettings {
-  readonly cardSource: (typeof cardSources)[number];
   /** The time account of every team in the mode "Gegen die Zeit", in milliseconds. */
   readonly countdownBudgetMs: number;
   /** Whether the next team of the mode "Gegen die Zeit" starts by itself when a turn ends. */
@@ -162,14 +160,12 @@ export function parseSavedTabooSettings(raw: unknown): TabooSettings | undefined
   if (typeof raw !== "object" || raw === null) return undefined;
   const r = raw as Record<string, unknown>;
   const mode = tabooModes.find((candidate) => candidate === r.mode);
-  const cardSource = cardSources.find((candidate) => candidate === r.cardSource);
   const integer = (value: unknown): value is number =>
     typeof value === "number" && Number.isSafeInteger(value);
   const strings = (value: unknown): value is string[] =>
     Array.isArray(value) && value.every((entry) => typeof entry === "string");
   if (
     mode === undefined ||
-    cardSource === undefined ||
     !integer(r.countdownBudgetMs) ||
     r.countdownBudgetMs < 1 ||
     typeof r.countdownAutoSwitch !== "boolean" ||
@@ -188,7 +184,6 @@ export function parseSavedTabooSettings(raw: unknown): TabooSettings | undefined
     return undefined;
   }
   return {
-    cardSource,
     categories: r.categories,
     countdownAutoSwitch: r.countdownAutoSwitch,
     countdownBudgetMs: r.countdownBudgetMs,
@@ -210,17 +205,13 @@ export function parseSavedTabooSettings(raw: unknown): TabooSettings | undefined
 /** Reads the form of the main menu. Settings of the mode that is not chosen are read too, but unused. */
 export function readTabooSettings(
   data: FormData,
-  options: { categoryIds: readonly string[]; hasGenerators: boolean; mode: TabooMode },
+  options: { categoryIds: readonly string[]; mode: TabooMode },
 ): TabooSettings {
-  const source = data.get("cardSource");
   const rounds = data.get("rounds");
   const skips = data.get("skips");
   const raceRounds = Number(data.get("raceRounds"));
   const countdownBudget = Number(data.get("countdownBudget"));
   return {
-    cardSource: options.hasGenerators
-      ? (cardSources.find((candidate) => candidate === source) ?? "both")
-      : "local",
     countdownAutoSwitch: data.get("countdownSwitch") !== "manual",
     countdownBudgetMs:
       Number.isSafeInteger(countdownBudget) && countdownBudget >= 1

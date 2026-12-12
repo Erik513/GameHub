@@ -322,7 +322,6 @@ it("lets the group finish an unlimited game after every completed round", async 
 });
 
 it.each([
-  ["Card source", "Local only: the cards that come with the app", "Card source"],
   // The tiebreak has its own window with its own title.
   ["Tiebreak on a tie", "the teams play 3 cards in 90 seconds", "Tiebreak"],
   ["Skips per round", "How often a team may skip a card per round.", "Skips per round"],
@@ -331,16 +330,7 @@ it.each([
   const i18n = await createGameHubI18n("en");
   render(
     <I18nextProvider i18n={i18n}>
-      <TabooSetup
-        cardLanguage="en"
-        cards={tabooStandardCards}
-        generators={{
-          local: {
-            capabilities: { languages: ["en"], maxCardsPerRequest: 10, worksOffline: true },
-            generate: vi.fn(),
-          },
-        }}
-      />
+      <TabooSetup cardLanguage="en" cards={tabooStandardCards} />
     </I18nextProvider>,
   );
   openGameSettings();

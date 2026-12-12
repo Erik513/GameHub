@@ -15,10 +15,10 @@ const languages = { de: germanCommon, en: englishCommon } as const;
 for (const [language, resources] of Object.entries(languages)) {
   const infos = {
     ...Object.fromEntries(
-      Object.entries(resources.tabooSetup.info)
-        // The source of the cards is switched off (ADR-024), its info is not shown.
-        .filter(([key]) => key !== "cardSource")
-        .map(([key, text]) => [`tabooSetup.info.${key}`, text]),
+      Object.entries(resources.tabooSetup.info).map(([key, text]) => [
+        `tabooSetup.info.${key}`,
+        text,
+      ]),
     ),
     "tabooMode.classicInfo": resources.tabooMode.classicInfo,
     "tabooMode.raceInfo": resources.tabooMode.raceInfo,
