@@ -1,4 +1,4 @@
-import { randomIndex } from "../../shared/randomIndex";
+import { shuffle } from "../../shared/random";
 import { validateCard, type Difficulty, type TabooCard } from "./model";
 
 export interface DeckCriteria {
@@ -36,11 +36,10 @@ export function buildDeck(
   }
 
   if (deck.length === 0) return { status: "empty", cards: [] };
-  for (let index = deck.length - 1; index > 0; index -= 1) {
-    const target = randomIndex(index + 1, random);
-    [deck[index], deck[target]] = [deck[target]!, deck[index]!];
-  }
-  return { status: deck.length < criteria.minimumCards ? "insufficient" : "ready", cards: deck };
+  return {
+    status: deck.length < criteria.minimumCards ? "insufficient" : "ready",
+    cards: shuffle(deck, random),
+  };
 }
 
 /**
@@ -78,12 +77,7 @@ export function interleaveByDifficulty(
   let open = [...queues.values()].filter((queue) => queue.length > 0);
   while (open.length > 0) {
     // The order of the difficulties is drawn anew for every round of the cards.
-    const order = [...open];
-    for (let index = order.length - 1; index > 0; index -= 1) {
-      const pick = Math.floor(random() * (index + 1));
-      [order[index], order[pick]] = [order[pick]!, order[index]!];
-    }
-    for (const queue of order) {
+    for (const queue of shuffle(open, random)) {
       const card = queue.shift();
       if (card) result.push(card);
     }

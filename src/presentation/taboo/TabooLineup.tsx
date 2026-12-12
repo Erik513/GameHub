@@ -13,8 +13,6 @@ interface TabooLineupProps {
   /** Counts the start attempts (see `TabooSetupMessages`). */
   readonly attempt: number;
   readonly deckEmpty: boolean;
-  /** True while the cards are being prepared; the start button then waits. */
-  readonly generating: boolean;
   readonly issues: readonly ValidationIssue[];
   /** The latest problem of the line-up itself (too few players and so on), shown as a message. */
   readonly lineupNotice: { readonly id: number; readonly value: LineupIssue } | undefined;
@@ -33,7 +31,6 @@ interface TabooLineupProps {
 export function TabooLineup({
   attempt,
   deckEmpty,
-  generating,
   issues,
   lineupNotice,
   onChange,
@@ -74,8 +71,7 @@ export function TabooLineup({
         </>
       }
       onSubmit={onSubmit}
-      startDisabled={generating}
-      startLabel={t(generating ? "tabooSetup.preparingCards" : "tabooLineup.start")}
+      startLabel={t("tabooLineup.start")}
     >
       <LineupSetup config={tabooLineup} onChange={onChange} value={value} />
     </LineupScreen>

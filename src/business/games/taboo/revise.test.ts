@@ -1,7 +1,8 @@
+import { transitionRace, transitionTaboo, type RaceEvent } from "../../../test/tabooEvents";
 import { describe, expect, it } from "vitest";
 import type { Difficulty, TabooCard } from "./model";
-import { createRaceGame, transitionRace, type RaceEvent, type RaceState } from "./race";
-import { createTabooGame, transitionTaboo, type TabooState } from "./stateMachine";
+import { createRaceGame, type RaceState } from "./race";
+import { createTabooGame, type TabooState } from "./stateMachine";
 
 function card(id: string, difficulty: Difficulty = "easy"): TabooCard {
   return {

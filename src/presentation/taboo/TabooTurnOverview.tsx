@@ -10,7 +10,6 @@ interface TabooTurnOverviewProps {
   deckEmpty: boolean;
   /** The finished turn whose results are reviewed; undefined before the first turn. */
   ended: EndedState | undefined;
-  generationEmpty: boolean;
   onFinish: () => void;
   onNewSetup: () => void;
   onRevise: (cardId: string, outcome: TabooOutcome) => void;
@@ -23,7 +22,6 @@ export function TabooTurnOverview({
   canFinishEarly,
   deckEmpty,
   ended,
-  generationEmpty,
   onFinish,
   onNewSetup,
   onRevise,
@@ -96,11 +94,6 @@ export function TabooTurnOverview({
       ariaLabel={t("tabooRound.overview")}
       intro={
         <>
-          {generationEmpty && !ended && (
-            <p className="taboo-tiebreak__rules" role="status">
-              {t("tabooSetup.noExtraCards")}
-            </p>
-          )}
           {!overview.turn && (
             <p>{t(toTiebreak ? "tabooRound.tieNext" : "tabooRound.allRoundsPlayed")}</p>
           )}

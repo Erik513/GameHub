@@ -23,12 +23,10 @@ import { TabooCardExport } from "./TabooCardExport";
 import { TabooCardList } from "./TabooCardList";
 import { TabooSetup } from "./TabooSetup";
 import type { TabooScreen } from "./tabooSetupModel";
-import type { TabooGenerators } from "./TabooGeneration";
 
 interface TabooLibraryProps {
   /** Loads the card pack of a language; resolves to nothing when there is none. */
   loadCardPack?: ((language: SupportedLanguage) => Promise<TabooCardPack | undefined>) | undefined;
-  generators?: TabooGenerators | undefined;
   cardLanguage: SupportedLanguage;
   cards: readonly TabooCard[];
   /** Changes the card language from the game settings. */
@@ -45,7 +43,6 @@ export function TabooLibrary({
   cards,
   onCardLanguageChange,
   repository,
-  generators,
   loadCardPack,
 }: TabooLibraryProps) {
   const { t } = useTranslation();
@@ -170,7 +167,6 @@ export function TabooLibrary({
           cardLanguage={cardLanguage}
           cards={allCards}
           categoryInfos={categoryInfos}
-          generators={generators}
           onCardLanguageChange={onCardLanguageChange}
           onScreenChange={setSetupScreen}
         >

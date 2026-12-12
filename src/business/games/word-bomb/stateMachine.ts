@@ -1,5 +1,6 @@
 import type { GameHubLanguage } from "../../settings/languageSettings";
-import { randomIndex } from "../../shared/randomIndex";
+import { randomIndex } from "../../shared/random";
+import { wordBombPlayerLimits } from "./settings";
 import { parsePlayers } from "../../shared/players";
 
 export interface Prompt {
@@ -49,7 +50,10 @@ export type WordBombEvent =
 
 export function createWordBomb(playersText: string): WordBombState | null {
   const players = parsePlayers(playersText);
-  return players.length >= 2 ? { status: "ready", players, active: 0, round: 1, used: [] } : null;
+  const { minimum, maximum } = wordBombPlayerLimits;
+  return players.length >= minimum && players.length <= maximum
+    ? { status: "ready", players, active: 0, round: 1, used: [] }
+    : null;
 }
 
 export function drawFuseSeconds(random: () => number): number {

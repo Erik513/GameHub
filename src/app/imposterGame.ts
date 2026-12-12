@@ -1,5 +1,6 @@
 import {
   createImposter,
+  imposterPlayerLimits,
   roleForCurrentPlayer,
   transitionImposter,
   type ImposterEvent,
@@ -14,8 +15,9 @@ import {
 } from "../business/games/imposter/customCards";
 import type { GameHubLanguage } from "../business/settings/languageSettings";
 import { parsePlayers } from "../business/shared/players";
-import { randomIndex } from "../business/shared/randomIndex";
+import { guardRandom, randomIndex } from "../business/shared/random";
 import { imposterWordsFor } from "../data/imposterWords";
+import { createMatchStore } from "./matchStore";
 import { onImposterPageHide } from "../infrastructure/imposterPrivacy";
 
 /** The cards that come with the app in a language, to look at them. */
@@ -152,7 +154,7 @@ export function createImposterGame(
   givenWords?: { readonly word: string; readonly clue: string },
 ): ImposterGame | null {
   if (
-    parsePlayers(playersText).length < 3 ||
+    parsePlayers(playersText).length < imposterPlayerLimits.minimum ||
     (settings.language !== "de" && settings.language !== "en") ||
     typeof settings.hint !== "boolean"
   )
@@ -185,14 +187,9 @@ export function createImposterGame(
     }
     const words = [...wordsByKey.values()];
     if (!words.length) return null;
-    const sample = random();
-    let selected: number;
-    try {
-      selected = randomIndex(words.length, () => sample);
-    } catch (error) {
-      if (error instanceof RangeError) return null;
-      throw error;
-    }
+    const guard = guardRandom(random);
+    const selected = randomIndex(words.length, guard.random);
+    if (guard.broken()) return null;
     pair = words[selected]!;
   }
   const initial = createImposter(
@@ -205,34 +202,27 @@ export function createImposterGame(
   );
   if (!initial) return null;
 
-  const listeners = new Set<() => void>();
   let state = initial;
   let visible = false;
   // Who has looked at their card: going back and forth does not ask them to look again.
   const seen = new Set<string>();
-  let disposed = false;
-  let view = viewOf(state, configuration, visible, seen);
-
-  function publish() {
-    view = viewOf(state, configuration, visible, seen);
-    for (const listener of listeners) listener();
-  }
+  const store = createMatchStore(() => viewOf(state, configuration, visible, seen));
 
   function cover() {
     if (!visible) return;
     visible = false;
-    publish();
+    store.publish();
   }
 
   function dispatch(action: ImposterAction): boolean {
-    if (disposed) return false;
+    if (store.isDisposed()) return false;
     if (action.type === "revealRole" || action.type === "hideRole") {
       if (state.status !== "roles" || state.players[state.index] !== action.player) return false;
       const reveal = action.type === "revealRole";
       if (visible === reveal) return false;
       visible = reveal;
       seen.add(action.player);
-      publish();
+      store.publish();
       return true;
     }
     if (action.type === "roleSeen" && !seen.has(action.player)) return false;
@@ -241,26 +231,20 @@ export function createImposterGame(
     state = next;
     // Every card is covered when the phone is handed on.
     visible = false;
-    publish();
+    store.publish();
     return true;
   }
 
   const stopCover = onImposterPageHide(cover);
   return {
-    getSnapshot: () => view,
-    subscribe(listener) {
-      if (!disposed) listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    getSnapshot: store.getSnapshot,
+    subscribe: store.subscribe,
     dispatch,
     dispose() {
-      if (disposed) return;
-      disposed = true;
-      cover();
-      stopCover();
-      listeners.clear();
+      store.dispose(() => {
+        cover();
+        stopCover();
+      });
     },
   };
 }

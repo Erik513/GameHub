@@ -106,7 +106,7 @@ export const common = {
     },
     imposter: {
       title: "Imposter",
-      description: "Alle kennen den geheimen Begriff – außer dem Imposter. Wer fliegt auf?",
+      description: "Alle kennen das Geheimwort – nur der Imposter nicht. Wer ist es?",
     },
     werewolf: {
       title: "Werwolf",

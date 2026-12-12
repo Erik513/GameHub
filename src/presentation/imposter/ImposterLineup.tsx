@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { CircleLineup } from "../game-kit";
-import { imposterPlayerLimits } from "./imposterSettings";
+import { imposterPlayerLimits } from "../../business/games/imposter/stateMachine";
 
 interface ImposterLineupProps {
   readonly playersText: string;

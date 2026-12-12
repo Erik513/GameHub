@@ -21,7 +21,6 @@ import type { PlayedCards } from "./usePlayedCards";
 import { TabooRulesDialog } from "./TabooRules";
 import { TabooSetupMessages } from "./TabooSetupMessages";
 import {
-  cardSources,
   difficulties,
   raceRoundOption,
   roundOption,
@@ -45,7 +44,6 @@ interface TabooSetupFormProps {
   /** The header button "Rules" is offered (on the line-up and in the settings, not during a game). */
   rulesActive: boolean;
   deckEmpty: boolean;
-  hasGenerators: boolean;
   issues: readonly ValidationIssue[];
   /** The game mode; the settings below depend on it. */
   mode: TabooMode;
@@ -77,7 +75,6 @@ export function TabooSetupForm({
   messagesVisible,
   rulesActive,
   deckEmpty,
-  hasGenerators,
   issues,
   menuTab,
   mode,
@@ -141,10 +138,7 @@ export function TabooSetupForm({
   const categoryLabel = useCategoryLabel(categoryInfos);
   const sortCategories = useCategorySorter(categoryInfos);
   const isStandard = (id: string) => categoryInfos.some((info) => info.id === id);
-  const info = (
-    key: "raceTarget" | "cardSource" | "skips" | "difficulty" | "rememberPlayed",
-    legend: string,
-  ) => ({
+  const info = (key: "raceTarget" | "skips" | "difficulty" | "rememberPlayed", legend: string) => ({
     closeLabel: t("settings.close"),
     label: t("tabooSetup.infoLabel", { setting: legend }),
     text: t(`tabooSetup.info.${key}`),
@@ -338,20 +332,6 @@ export function TabooSetupForm({
                       { value: "de", label: t("language.options.de") },
                     ]}
                     value={cardLanguage}
-                  />
-                )}
-                {hasGenerators && (
-                  <ChoiceGroup
-                    info={info("cardSource", t("tabooSetup.cardSource"))}
-                    legend={t("tabooSetup.cardSource")}
-                    name="cardSource"
-                    initial={
-                      saved && cardSources.includes(saved.cardSource) ? saved.cardSource : "both"
-                    }
-                    options={cardSources.map((value) => ({
-                      value,
-                      label: t(`tabooSetup.cardSources.${value}`),
-                    }))}
                   />
                 )}
                 <ChoiceGroup

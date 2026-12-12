@@ -1,3 +1,4 @@
+import { transitionCountdown, type CountdownEvent } from "../../../test/tabooEvents";
 import { describe, expect, it } from "vitest";
 import {
   countdownBudgetChoices,
@@ -7,16 +8,11 @@ import {
   getCountdownNextTeam,
   maxCountdownBudgetMs,
   rankCountdownTeams,
-  transitionCountdown,
   type CountdownConfiguration,
-  type CountdownEvent,
   type CountdownState,
 } from "./countdown";
-import {
-  countdownCardShortage,
-  countdownDifficultyForTurn,
-  pickCountdownCard,
-} from "./countdownCards";
+import { pickCardOfDifficulty } from "./cardPicking";
+import { countdownCardShortage, countdownDifficultyForTurn } from "./countdownCards";
 import type { Difficulty, TabooCard } from "./model";
 
 const teams = [
@@ -229,11 +225,13 @@ describe("countdown cards", () => {
   });
 
   it("picks a card of exactly that difficulty, new cards first, never an excluded one", () => {
-    expect(pickCountdownCard(pool, "medium", new Set(), new Set(["m1"]), () => 0)?.id).toBe("m2");
+    expect(pickCardOfDifficulty(pool, "medium", new Set(), new Set(["m1"]), () => 0)?.id).toBe(
+      "m2",
+    );
     expect(
-      pickCountdownCard(pool, "medium", new Set(["m2"]), new Set(["m1"]), () => 0.99)?.id,
+      pickCardOfDifficulty(pool, "medium", new Set(["m2"]), new Set(["m1"]), () => 0.99)?.id,
     ).toBe("m1");
-    expect(pickCountdownCard(pool, "hard", new Set(["h1"]), new Set())).toBeUndefined();
+    expect(pickCardOfDifficulty(pool, "hard", new Set(["h1"]), new Set())).toBeUndefined();
   });
 
   it("reports the first difficulty with too few cards", () => {

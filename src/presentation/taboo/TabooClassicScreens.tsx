@@ -8,8 +8,6 @@ import type { TabooClassicGame } from "./useTabooClassicGame";
 
 interface TabooClassicScreensProps {
   readonly game: TabooClassicGame;
-  /** Whether the next turn found no cards or the generation brought none (shown on the overview). */
-  readonly generationEmpty: boolean;
   /** Gives the running game up and returns to the main menu (from the pause card). */
   readonly onEndGame: () => void;
   /** Back to the main menu with an empty setup. */
@@ -25,7 +23,6 @@ interface TabooClassicScreensProps {
  */
 export function TabooClassicScreens({
   game,
-  generationEmpty,
   onEndGame,
   onNewSetup,
   onSameSetup,
@@ -82,7 +79,6 @@ export function TabooClassicScreens({
           canFinishEarly={game.canFinishEarly}
           deckEmpty={game.deckEmpty}
           ended={ended}
-          generationEmpty={generationEmpty}
           onFinish={() => dispatch({ type: "finishGame" })}
           onNewSetup={onNewSetup}
           onRevise={(cardId, outcome) =>

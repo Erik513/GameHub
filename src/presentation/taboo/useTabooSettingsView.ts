@@ -15,7 +15,6 @@ const settingsKey = "taboo.settings";
 interface SettingsViewOptions {
   /** Every category of the card language. */
   readonly categoryIds: readonly string[];
-  readonly hasGenerators: boolean;
   readonly setIssues: (issues: readonly ValidationIssue[]) => void;
 }
 
@@ -24,11 +23,7 @@ interface SettingsViewOptions {
  * is closed (hidden), so its values are kept and read when the game starts. Here live: whether the
  * view is open, the chosen tab, the game mode, the form itself, and reading the settings from it.
  */
-export function useTabooSettingsView({
-  categoryIds,
-  hasGenerators,
-  setIssues,
-}: SettingsViewOptions) {
+export function useTabooSettingsView({ categoryIds, setIssues }: SettingsViewOptions) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [menuTab, setMenuTab] = useState("settings");
   // The settings of the last game: the form starts with them, and every change is saved.
@@ -54,7 +49,7 @@ export function useTabooSettingsView({
     const data = new FormData(form);
     // The mode radios are part of the form, so the mode that was just picked is read from there.
     const formMode = tabooModes.find((candidate) => candidate === data.get("mode")) ?? mode;
-    const read = readTabooSettings(data, { categoryIds, hasGenerators, mode: formMode });
+    const read = readTabooSettings(data, { categoryIds, mode: formMode });
     if (read.categories.length === 0) return;
     memory?.write(settingsKey, read);
     setSaved(read);
@@ -63,7 +58,7 @@ export function useTabooSettingsView({
   function readSettings(): TabooSettings | undefined {
     const form = formRef.current;
     if (!form) return undefined;
-    const read = readTabooSettings(new FormData(form), { categoryIds, hasGenerators, mode });
+    const read = readTabooSettings(new FormData(form), { categoryIds, mode });
     if (read.categories.length === 0) {
       setIssues([{ field: "categories", code: "required" }]);
       setMenuTab("cards");

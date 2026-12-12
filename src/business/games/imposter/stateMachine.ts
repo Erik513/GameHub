@@ -1,5 +1,8 @@
 import { parsePlayers } from "../../shared/players";
-import { shuffle } from "../../shared/shuffle";
+import { guardRandom, randomIndex, shuffle } from "../../shared/random";
+
+/** The roles need three people; more than twelve make the hint rounds drag. */
+export const imposterPlayerLimits = { minimum: 3, maximum: 12 } as const;
 
 export interface WordPair {
   readonly word: string;
@@ -72,7 +75,8 @@ export function createImposter(
 ): ImposterState | null {
   const players = parsePlayers(text);
   if (
-    players.length < 3 ||
+    players.length < imposterPlayerLimits.minimum ||
+    players.length > imposterPlayerLimits.maximum ||
     !settings ||
     typeof settings.hint !== "boolean" ||
     !words ||
@@ -82,18 +86,10 @@ export function createImposter(
     (settings.hint && !words.clue.trim())
   )
     return null;
-  let invalidRandom = false;
-  const checkedRandom = () => {
-    const value = random();
-    if (!Number.isFinite(value) || value < 0 || value >= 1) {
-      invalidRandom = true;
-      return 0;
-    }
-    return value;
-  };
-  const [imposter] = shuffle(players, checkedRandom);
-  const first = Math.floor(checkedRandom() * players.length);
-  if (!imposter || invalidRandom) return null;
+  const guard = guardRandom(random);
+  const [imposter] = shuffle(players, guard.random);
+  const first = randomIndex(players.length, guard.random);
+  if (!imposter || guard.broken()) return null;
   return {
     status: "roles",
     index: 0,

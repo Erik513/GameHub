@@ -1,5 +1,6 @@
+import { validCardFor } from "./cardPicking";
 import type { GameHubLanguage } from "../../settings/languageSettings";
-import { validateCard, type TabooCard } from "./model";
+import type { TabooCard } from "./model";
 import { reviseOutcome, type TabooOutcome, type TabooResult } from "./outcome";
 
 /**
@@ -38,11 +39,12 @@ export type TiebreakEvent =
   | { readonly type: "beginTiebreakAttempt"; readonly cards: readonly TabooCard[] }
   | {
       readonly type: "answerTiebreak";
+      readonly actionId: string;
       readonly outcome: TabooOutcome;
       readonly elapsedMs: number;
       readonly replacement?: TabooCard;
     }
-  | { readonly type: "endTiebreakAttempt"; readonly elapsedMs: number }
+  | { readonly type: "endTiebreakAttempt"; readonly actionId: string; readonly elapsedMs: number }
   /**
    * Corrects the outcome of one card of a finished tiebreak attempt, for example "correct" that
    * had a forbidden word. The ranking and the winners are calculated again.
@@ -119,17 +121,6 @@ export function reviseTiebreakAttempts(
   );
 }
 
-function validTiebreakCard(
-  context: TiebreakContext,
-  input: TabooCard,
-  taken: ReadonlySet<string>,
-): TabooCard | undefined {
-  const result = validateCard(input);
-  if (!result.valid || result.value.language !== context.cardLanguage || taken.has(result.value.id))
-    return undefined;
-  return result.value;
-}
-
 /** The result of an event in a tiebreak that is going on. */
 export type TiebreakStep =
   | { readonly part: TiebreakPart }
@@ -156,6 +147,11 @@ function finishAttempt(
   return { attempts, winnerIds: tiebreakWinnerIds(context.teams, attempts) };
 }
 
+/** Identifies the displayed card within its attempt, including replacement history. */
+export function tiebreakActionId(active: TiebreakActive): string {
+  return JSON.stringify([active.teamIndex, active.cards[active.index]?.id, active.results.length]);
+}
+
 /**
  * Applies a start, an answer or the end of an attempt to a tiebreak that is going on. Nothing comes
  * back when the event does not fit (the caller keeps its state then). A correction is not a step of
@@ -174,7 +170,7 @@ export function stepTiebreak(
     const taken = new Set(part.usedCardIds);
     const cards: TabooCard[] = [];
     for (const input of event.cards) {
-      const card = validTiebreakCard(context, input, taken);
+      const card = validCardFor(context.cardLanguage, input, taken);
       if (!card) return undefined;
       taken.add(card.id);
       cards.push(card);
@@ -187,9 +183,14 @@ export function stepTiebreak(
       },
     };
   }
-  if (!active) return undefined;
+  // A repeated or late event belongs to a card that is not on the table any more.
+  if (!active || event.actionId !== tiebreakActionId(active)) return undefined;
   // A broken clock value must never reach the ranking.
   if (!Number.isFinite(event.elapsedMs)) return undefined;
+  const limitMs = TIEBREAK_LIMIT_SECONDS * 1000;
+  if (event.elapsedMs >= limitMs) {
+    return finishAttempt(context, part, active, limitMs);
+  }
   if (event.type === "endTiebreakAttempt") {
     return finishAttempt(context, part, active, event.elapsedMs);
   }
@@ -197,7 +198,11 @@ export function stepTiebreak(
     const skipping = event.outcome === "skipped";
     // A skip is limited to once; a forbidden word is simply wrong and always gets a new card.
     if ((skipping && active.skipUsed) || !event.replacement) return undefined;
-    const replacement = validTiebreakCard(context, event.replacement, new Set(part.usedCardIds));
+    const replacement = validCardFor(
+      context.cardLanguage,
+      event.replacement,
+      new Set(part.usedCardIds),
+    );
     if (!replacement) return undefined;
     const shown = active.cards[active.index];
     return {

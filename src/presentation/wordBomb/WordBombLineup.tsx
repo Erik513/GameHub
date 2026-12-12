@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { CircleLineup } from "../game-kit";
-import { wordBombPlayerLimits } from "./wordBombSettings";
+import { wordBombPlayerLimits } from "../../business/games/word-bomb/settings";
 
 interface WordBombLineupProps {
   readonly playersText: string;

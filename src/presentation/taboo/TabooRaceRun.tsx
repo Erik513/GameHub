@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { EndGameButton } from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { TabooCard } from "../../business/games/taboo/model";
-import type { RaceActive, RaceEvent } from "../../business/games/taboo/race";
+import { raceActionId, type RaceActive, type RaceEvent } from "../../business/games/taboo/race";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button, ConfirmButton } from "../components";
 import { TimerHud, useStopwatch } from "../game-kit";
@@ -51,6 +51,7 @@ export function TabooRaceRun({
   const focus = useFocusOnShow<HTMLElement>();
   const paused = pausedAt !== undefined;
   const card = active.cards[active.solved];
+  const actionId = raceActionId(active);
   const readClock = useRef(monotonicNow);
   const totalMs = useStopwatch({ pausedAt, pausedMs, startedAt });
 
@@ -59,12 +60,12 @@ export function TabooRaceRun({
   function answer(outcome: TabooOutcome) {
     const elapsedMs = readClock.current() - startedAt - pausedMs;
     if (outcome === "correct") {
-      dispatch({ type: "answerCard", outcome, elapsedMs });
+      dispatch({ type: "answerCard", actionId, outcome, elapsedMs });
       return;
     }
     const replacement = card ? pickReplacement(card) : undefined;
     if (!replacement) return;
-    dispatch({ type: "answerCard", outcome, elapsedMs, replacement });
+    dispatch({ type: "answerCard", actionId, outcome, elapsedMs, replacement });
   }
 
   const time = formatSeconds(totalMs, i18n.language);
@@ -93,7 +94,7 @@ export function TabooRaceRun({
           <ConfirmButton
             armedLabel={t("tabooRace.restartRunConfirm")}
             idleLabel={t("tabooRace.restartRun")}
-            onConfirm={() => dispatch({ type: "restartRun" })}
+            onConfirm={() => dispatch({ type: "restartRun", actionId })}
           >
             {t("tabooRace.restartRun")}
           </ConfirmButton>

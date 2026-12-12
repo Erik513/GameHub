@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shuffle } from "./shuffle";
+import { shuffle } from "./random";
 
 describe("shuffle", () => {
   const items = [1, 2, 3, 4, 5];

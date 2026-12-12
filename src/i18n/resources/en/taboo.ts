@@ -252,8 +252,6 @@ export const tabooTexts = {
     info: {
       raceTarget:
         "How many cards every team solves per round.\nEasy cards first, hard ones last; the same mix for every team.",
-      cardSource:
-        "Local only: the cards that come with the app, also offline.\nAI only: the local AI makes the cards.\nBoth: mixed.",
       tiebreak:
         "On a tie the teams play 3 cards in 90 seconds.\nMore hits win, then the faster time.",
       rememberPlayed: "New games prefer cards you have not played yet.",
@@ -275,16 +273,12 @@ export const tabooTexts = {
       auto: "Automatic",
     },
     cardsSection: "Categories",
-    cardSource: "Card source",
-    cardSources: { local: "Local only", ai: "AI only", both: "Both" },
     tiebreak: "Tiebreak on a tie",
     tiebreakOptions: { on: "On", off: "Off" },
     unlimited: "Unlimited",
     roundOptions: { short: "Short", medium: "Medium", long: "Long", unlimited: "∞" },
     skips: "Skips per round",
     skipOptions: { "0": "None", "1": "1", "2": "2", "3": "3", unlimited: "∞" },
-    preparingCards: "Preparing cards…",
-    noExtraCards: "No new extra cards are available.",
     cardShortage:
       "The filters match {{available}} cards. The scheduled turns need at least {{required}}.",
     rounds: "Rounds per team",

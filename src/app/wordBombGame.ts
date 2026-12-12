@@ -1,5 +1,6 @@
-import { randomIndex } from "../business/shared/randomIndex";
+import { randomIndex } from "../business/shared/random";
 import { wordBombPromptsFor } from "../data/wordBombPrompts";
+import { createMatchStore } from "./matchStore";
 import { browserWordBombRuntime, type WordBombRuntime } from "../infrastructure/wordBombRuntime";
 import { wordBombPromptKinds, type WordBombSettings } from "../business/games/word-bomb/settings";
 import {
@@ -123,7 +124,6 @@ export function createWordBombGame(
 
   const configuration = { ...settings, kinds };
   const prompts = wordBombPromptsFor(configuration.language);
-  const listeners = new Set<() => void>();
   // Who begins a match is drawn; the seats keep their order.
   let state: WordBombState = {
     ...initial,
@@ -132,9 +132,8 @@ export function createWordBombGame(
   };
   let lastElimination: WordBombElimination | null = null;
   let eliminated: readonly string[] = [];
-  let view = viewOf(state, configuration, lastElimination, eliminated);
+  const store = createMatchStore(() => viewOf(state, configuration, lastElimination, eliminated));
   let stopTimer: (() => void) | undefined;
-  let disposed = false;
 
   function apply(event: WordBombEvent): boolean {
     const next = transitionWordBomb(state, event);
@@ -156,13 +155,12 @@ export function createWordBombGame(
     } else if (startsTimer) {
       armTimer(state);
     }
-    view = viewOf(state, configuration, lastElimination, eliminated);
-    for (const listener of listeners) listener();
+    store.publish();
     return true;
   }
 
   function tick() {
-    if (!disposed && state.status === "running") {
+    if (!store.isDisposed() && state.status === "running") {
       apply({ type: "tick", round: state.round, now: runtime.now() });
     }
   }
@@ -171,7 +169,7 @@ export function createWordBombGame(
     const { round, deadline } = running;
     stopTimer = runtime.schedule(
       () => {
-        if (disposed || state.status !== "running" || state.round !== round) return;
+        if (store.isDisposed() || state.status !== "running" || state.round !== round) return;
         stopTimer = undefined;
         tick();
         if (state.status === "running" && state.round === round) armTimer(state);
@@ -181,7 +179,7 @@ export function createWordBombGame(
   }
 
   function dispatch(action: WordBombAction): boolean {
-    if (disposed || action.round !== state.round) return false;
+    if (store.isDisposed() || action.round !== state.round) return false;
     if (action.type === "start") {
       if (state.status !== "ready") return false;
       const now = runtime.now();
@@ -200,20 +198,14 @@ export function createWordBombGame(
   const stopWake = runtime.onWake(tick);
 
   return {
-    getSnapshot: () => view,
-    subscribe(listener) {
-      if (!disposed) listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    getSnapshot: store.getSnapshot,
+    subscribe: store.subscribe,
     dispatch,
     dispose() {
-      if (disposed) return;
-      disposed = true;
-      stopTimer?.();
-      stopWake();
-      listeners.clear();
+      store.dispose(() => {
+        stopTimer?.();
+        stopWake();
+      });
     },
   };
 }

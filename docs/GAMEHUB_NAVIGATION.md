@@ -102,3 +102,22 @@ Vorgabe: Alle Bedienelemente sind auf Deutsch und Englisch gleich groß.
 - Neuer Baustein `Burst` in `game-kit/Confetti.tsx`; `Confetti` hat die Eigenschaft `symbol` nicht mehr.
 - Spiellogik und Sperrzeit unverändert. Geprüft: tsc, ESLint, Prettier, 1979 Tests.
 - Offen: vom Auftraggeber noch anzusehen.
+
+## Logik vereinheitlicht (Al-12-13, Branch `gamehub/navigation`)
+
+Reiner Umbau, das Verhalten bleibt gleich; Ausnahme: Die Logik weist jetzt auch zu große Runden ab (die Oberfläche ließ sie schon nicht zu).
+
+- `business/shared/random.ts` ersetzt `shuffle.ts` und `randomIndex.ts` (`randomIndex`, `shuffle`, `guardRandom`). `shuffle` wirft bei einem Zufallswert außerhalb [0, 1).
+- `business/games/taboo/cardPicking.ts`: `pickCardOfDifficulty` (vorher `pickCountdownCard` und die gleiche Funktion im Rennen), `pickPreferringUnplayed`, `validCardFor`.
+- `imposterPlayerLimits` in `imposter/stateMachine.ts`, `wordBombPlayerLimits` in `word-bomb/settings.ts`.
+- `app/matchStore.ts`: Beobachten, Benachrichtigen und Schließen einer Partie; Schnittstellen der Controller unverändert.
+- Geprüft: tsc, ESLint, Prettier, Schichtprüfung, Build, 1989 Tests mit Coverage.
+
+## KI-Kartenerzeugung entfernt (Al-12-14, Branch `gamehub/navigation`)
+
+Reiner Umbau, das Verhalten bleibt gleich (die Auswahl „Kartenquelle“ war seit ADR-024 ausgeblendet).
+
+- Gelöscht: `taboo/cardGenerator`, `taboo/validateGeneratedCards`, `infrastructure/localTabooCardGenerator`, `infrastructure/ollamaTabooCardGenerator`, `data/tabooLocalCandidates`, `presentation/taboo/TabooGeneration`, `useTabooRefill` und deren Tests.
+- `cardPlan.ts` enthält nur noch `requiredCards`. `TabooSettings` hat kein `cardSource` mehr; gemerkte Einstellungen mit dem Feld werden weiter gelesen. `useTabooStart.startGame` ist nicht mehr asynchron.
+- Unverändert: das Ereignis `addCards` der Zustandsmaschine (jetzt ohne Aufrufer in der Oberfläche) und die Werkzeuge für den Kartenpool (`poolGeneration`, `poolReview`, `ollamaModel`, Skripte).
+- Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1954 Tests.

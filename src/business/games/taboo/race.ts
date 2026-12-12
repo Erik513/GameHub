@@ -1,6 +1,6 @@
+import { validCardFor } from "./cardPicking";
 import type { GameHubLanguage } from "../../settings/languageSettings";
 import {
-  validateCard,
   validateTeams,
   type Team,
   type TabooCard,
@@ -21,7 +21,7 @@ import {
 /**
  * Mode "Auf Zeit" (race): in every round each team plays one run in which it has to solve the same
  * number of cards. The times of all runs of a team add up; the shortest total time wins. A tie of two
- * or three teams is decided by the tiebreak (`tiebreak.ts`) when the game has it switched on.
+ * or more teams is decided by the tiebreak (`tiebreak.ts`) when the game has it switched on.
  */
 
 /** The target numbers the player can choose in the setup. */
@@ -116,12 +116,13 @@ export type RaceEvent =
    */
   | {
       readonly type: "answerCard";
+      readonly actionId: string;
       readonly outcome: TabooOutcome;
       readonly elapsedMs: number;
       readonly replacement?: TabooCard;
     }
   /** Throws the running run away; the team starts again with new cards. */
-  | { readonly type: "restartRun" }
+  | { readonly type: "restartRun"; readonly actionId: string }
   /**
    * Corrects the outcome of one card of a finished run, for example "correct" that had a forbidden
    * word. The team then has fewer solved cards; the ranking and the winners are calculated again.
@@ -277,22 +278,6 @@ export function racePlayedCardIds(state: RaceState): ReadonlySet<string> {
   return played;
 }
 
-function validRaceCard(
-  configuration: RaceConfiguration,
-  input: TabooCard,
-  taken: ReadonlySet<string>,
-): TabooCard | undefined {
-  const result = validateCard(input);
-  if (
-    !result.valid ||
-    result.value.language !== configuration.cardLanguage ||
-    taken.has(result.value.id)
-  ) {
-    return undefined;
-  }
-  return result.value;
-}
-
 function finishRun(state: Extract<RaceState, { status: "running" }>, elapsedMs: number): RaceState {
   const { active, configuration } = state;
   const attempts = [
@@ -320,6 +305,16 @@ function finishRun(state: Extract<RaceState, { status: "running" }>, elapsedMs: 
     return { ...base, status: "overview" };
   }
   return { ...base, status: "finished", winnerIds: raceWinnerIds(configuration, attempts) };
+}
+
+/** Identifies the displayed card within its run, including replacement history. */
+export function raceActionId(active: RaceActive): string {
+  return JSON.stringify([
+    active.round,
+    active.teamIndex,
+    active.cards[active.solved]?.id,
+    active.results.length,
+  ]);
 }
 
 export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
@@ -410,7 +405,7 @@ export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
     const taken = new Set(state.usedCardIds);
     const cards: TabooCard[] = [];
     for (const input of event.cards) {
-      const card = validRaceCard(configuration, input, taken);
+      const card = validCardFor(configuration.cardLanguage, input, taken);
       if (!card) return state;
       taken.add(card.id);
       cards.push(card);
@@ -433,6 +428,7 @@ export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
 
   if (state.status !== "running") return state;
   const { active } = state;
+  if (event.actionId !== raceActionId(active)) return state;
 
   if (event.type === "restartRun") {
     // The cards of the thrown away run stay used, nothing from it comes back.
@@ -462,7 +458,11 @@ export function transitionRace(state: RaceState, event: RaceEvent): RaceState {
   // A skip is allowed once per run; a forbidden word is simply wrong. Both get a new card.
   const skipping = event.outcome === "skipped";
   if ((skipping && active.skipUsed) || !event.replacement) return state;
-  const replacement = validRaceCard(configuration, event.replacement, new Set(state.usedCardIds));
+  const replacement = validCardFor(
+    configuration.cardLanguage,
+    event.replacement,
+    new Set(state.usedCardIds),
+  );
   if (!replacement) return state;
   return {
     ...state,

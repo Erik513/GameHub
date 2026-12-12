@@ -5,10 +5,9 @@ import {
   getNextTabooTurn,
   reviseOutcome,
   tiebreakFollows,
-  transitionTaboo,
-  type TabooEvent,
   type TabooState,
 } from "./stateMachine";
+import { transitionTaboo, type TabooEvent } from "../../../test/tabooEvents";
 
 const configuration: GameConfiguration = {
   teams: [
@@ -478,7 +477,7 @@ describe("Taboo state machine", () => {
           { teamIndex: 1, solved: 3, timeMs: 15000 },
         ],
       });
-      expect(play(play(tied, "a", 2, 90000), "b", 1, 10000)).toMatchObject({ winnerIds: ["a"] });
+      expect(play(play(tied, "a", 2, 89999), "b", 1, 10000)).toMatchObject({ winnerIds: ["a"] });
       expect(play(play(tied, "a", 3, 12000), "b", 3, 12000)).toMatchObject({
         winnerIds: ["a", "b"],
       });

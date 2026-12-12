@@ -253,8 +253,6 @@ export const tabooTexts = {
     info: {
       raceTarget:
         "So viele Karten löst jedes Team pro Runde.\nLeichte zuerst, schwere zuletzt; gleiche Mischung für alle.",
-      cardSource:
-        "Nur lokal: Karten aus der App, auch ohne Internet.\nNur KI: Die lokale KI macht die Karten.\nBeides: gemischt.",
       tiebreak:
         "Bei Gleichstand spielen die Teams 3 Karten in 90 Sekunden.\nMehr Treffer gewinnen, dann die schnellere Zeit.",
       rememberPlayed: "Neue Spiele nehmen bevorzugt Karten, die ihr noch nicht gespielt habt.",
@@ -276,16 +274,12 @@ export const tabooTexts = {
       auto: "Automatisch",
     },
     cardsSection: "Kategorien",
-    cardSource: "Kartenquelle",
-    cardSources: { local: "Nur lokal", ai: "Nur KI", both: "Beides" },
     tiebreak: "Stechen bei Gleichstand",
     tiebreakOptions: { on: "An", off: "Aus" },
     unlimited: "Unbegrenzt",
     roundOptions: { short: "Kurz", medium: "Mittel", long: "Lang", unlimited: "∞" },
     skips: "Überspringen pro Runde",
     skipOptions: { "0": "Nie", "1": "1", "2": "2", "3": "3", unlimited: "∞" },
-    preparingCards: "Karten werden vorbereitet …",
-    noExtraCards: "Keine neuen Zusatzkarten verfügbar.",
     cardShortage:
       "Die Auswahl enthält {{available}} Karten. Für die geplanten Teamrunden werden mindestens {{required}} benötigt.",
     rounds: "Runden pro Team",

@@ -1,13 +1,13 @@
+import { transitionCountdown, type CountdownEvent } from "../../../test/tabooEvents";
 import { describe, expect, it } from "vitest";
 import {
   countdownRemainingTeams,
   createCountdownGame,
   rankCountdownTeams,
-  transitionCountdown,
-  type CountdownEvent,
   type CountdownState,
 } from "./countdown";
-import { countdownDifficultyForTurn, pickCountdownCard } from "./countdownCards";
+import { pickCardOfDifficulty } from "./cardPicking";
+import { countdownDifficultyForTurn } from "./countdownCards";
 import type { Difficulty, TabooCard } from "./model";
 
 /** A small seeded random generator so a failing run can be repeated. */
@@ -62,7 +62,7 @@ describe("countdown invariants", () => {
         expect(own?.eliminated).toBe(false);
         const played = new Set(before.usedCardIds);
         const difficulty = countdownDifficultyForTurn(own?.turns ?? 0);
-        const first = pickCountdownCard(pool, difficulty, played, played, random);
+        const first = pickCardOfDifficulty(pool, difficulty, played, played, random);
         if (!first) throw new Error("The pool is too small.");
         state = transitionCountdown(state, { type: "beginTurn", card: first });
         expect(state.status).toBe("running");
@@ -76,7 +76,7 @@ describe("countdown invariants", () => {
           const roll = random();
           const shown = state.active.card;
           const taken = new Set(state.usedCardIds);
-          const replacement = pickCountdownCard(pool, shown.difficulty, taken, taken, random);
+          const replacement = pickCardOfDifficulty(pool, shown.difficulty, taken, taken, random);
           let event: CountdownEvent;
           if (roll < 0.05) event = { type: "timeUp" };
           else if (roll < 0.5) event = { type: "answerCard", outcome: "correct", elapsedMs };

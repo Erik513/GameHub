@@ -4,14 +4,12 @@ import type { TabooCard } from "../../business/games/taboo/model";
 import type { PlayedCardsStore } from "../../business/games/taboo/playedCards";
 import type { SupportedLanguage } from "../../i18n";
 import type { GameModule } from "../gameModule";
-import type { TabooGenerators } from "./TabooGeneration";
 import { PlayedCardsProvider } from "./PlayedCardsProvider";
 import { TabooLibrary } from "./TabooLibrary";
 
 interface TabooModuleOptions {
   /** The standard cards that ship with the app. */
   readonly cards?: readonly TabooCard[];
-  readonly generators?: TabooGenerators | undefined;
   /** Remembers which cards were played, so new games prefer unplayed ones. */
   readonly playedCards?: PlayedCardsStore | undefined;
   /** Loads the card pack of a language, the part of the cards that is not in the code. */
@@ -21,10 +19,9 @@ interface TabooModuleOptions {
   readonly repository?: TabooCardRepository | undefined;
 }
 
-/** Wires Taboo with its cards, storage and generators for the composition root. */
+/** Wires Taboo with its cards and storage for the composition root. */
 export function createTabooModule({
   cards = [],
-  generators,
   loadCardPack,
   playedCards,
   repository,
@@ -37,7 +34,6 @@ export function createTabooModule({
           cardLanguage={cardLanguage}
           onCardLanguageChange={onCardLanguageChange}
           cards={cards}
-          generators={generators}
           loadCardPack={loadCardPack}
           repository={repository}
         />

@@ -43,7 +43,6 @@ export interface TabooCountdownSession {
 
 /** What a start needs to know before the cards are prepared. */
 export interface TabooStartPlan {
-  readonly cardSource: TabooSettings["cardSource"];
   readonly chosenDifficulties: readonly Difficulty[];
   /** The prepared game of the mode "Klassisch" (exactly one of `classic`, `race` and `countdown` is set). */
   readonly classic?: SetupState;
@@ -131,7 +130,6 @@ export function planTabooStart({
   return {
     valid: true,
     plan: {
-      cardSource: settings.cardSource,
       chosenDifficulties: filters.difficulties?.length ? filters.difficulties : difficulties,
       ...(classic?.valid ? { classic: classic.value } : {}),
       ...(countdown?.valid ? { countdown: countdown.value } : {}),

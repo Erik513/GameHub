@@ -19,23 +19,6 @@ export function countdownDifficultyForTurn(
   return sequence[turn % sequence.length] ?? "easy";
 }
 
-/**
- * Picks one card of exactly the given difficulty that is not excluded, preferring cards that were
- * never played. There is no fallback to another difficulty, so the cards stay comparable.
- */
-export function pickCountdownCard(
-  pool: readonly TabooCard[],
-  difficulty: Difficulty,
-  excludedIds: ReadonlySet<string>,
-  playedIds: ReadonlySet<string>,
-  random: () => number = Math.random,
-): TabooCard | undefined {
-  const free = pool.filter((card) => card.difficulty === difficulty && !excludedIds.has(card.id));
-  const fresh = free.filter((card) => !playedIds.has(card.id));
-  const choices = fresh.length > 0 ? fresh : free;
-  return choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))];
-}
-
 /** A difficulty that has too few cards for a fair game. */
 export interface CountdownCardShortage {
   readonly available: number;

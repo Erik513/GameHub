@@ -1,5 +1,37 @@
 # GameHub Changelog
 
+## 2026-12-12 (Aufgeräumt)
+
+### Al-12-14: Abgeschaltete KI-Kartenerzeugung entfernt (Auftraggeber)
+
+- Entfernt: Kartengenerator-Port und Prüfung, die Adapter für Ollama und die feste Liste, die Planung der Anfragen, das Nachladen im laufenden Spiel und die Einstellung „Kartenquelle“ samt Texten (de und en). Am Spiel ändert sich nichts, die Auswahl war schon ausgeblendet.
+- Der Kartenpool am Rechner (`pool:generate`) bleibt.
+- Im-01-11 (Abnahme am Handy) vom Auftraggeber abgehakt; damit ist Imposter vollständig erledigt.
+- Entscheidung über die Entwürfe von Codex: verworfen und gesichert (`Dokumente/GameHub-codex-docs-backup-2026-12-12`); drei Berichtsdateien, auf die Status und Dokumente verweisen, bleiben im Projekt.
+
+## 2026-12-11 (Imposter-Stand geprüft)
+
+- Im-01-01, -02, -05 bis -08, -10, -28 und -30 sind im Code umgesetzt und stehen jetzt auf erledigt. Kein Code geändert.
+- Im-01-29 (Stichwahlansicht) ist als entfallen abgeschlossen. Offen bleibt Im-01-11 (Abnahme am Handy durch den Auftraggeber).
+
+## 2026-12-11 (Logik vereinheitlicht)
+
+### Al-12-13: Gleiche Dinge nur noch einmal (Auftraggeber)
+
+- Zufall und Mischen liegen in `business/shared/random.ts`; Tabu zieht und prüft Karten über `taboo/cardPicking.ts`; Wortbombe und Imposter teilen den Rahmen `app/matchStore.ts`.
+- Die Grenzen der Spielerzahl für Imposter (3–12) und Wortbombe (2–20) stehen in der Spiellogik und werden dort auch durchgesetzt.
+- Am Spielablauf ändert sich nichts.
+
+## 2026-12-11 (Tabu-Logik)
+
+### Ta-11-03: Fehlende Korrektur aus game/taboo übernommen
+
+- Die Korrektur zu Ta-11-02 stand nur auf `game/taboo` (`0869b44`) und fehlte in der veröffentlichten App: Doppelte oder verspätete Aktionen in „Auf Zeit“ und „Gegen die Zeit“ werden jetzt abgewiesen, im Stechen zählt nach 90 Sekunden nichts mehr.
+
+### Ta-11-04: Stechen gegen doppelte Antworten abgesichert
+
+- Auch im Stechen trägt jede Antwort jetzt die Kennung der angezeigten Karte. Eine doppelt oder verspätet ankommende Antwort zählt die nächste Karte nicht mehr.
+
 ## 2026-12-11 (Wortbombe)
 
 ### Wb-03-02: Bomben von der Mitte nach außen (Auftraggeber)

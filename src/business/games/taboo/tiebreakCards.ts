@@ -1,3 +1,4 @@
+import { pickPreferringUnplayed } from "./cardPicking";
 import type { Difficulty, TabooCard } from "./model";
 
 export const tiebreakDifficulties: readonly Difficulty[] = ["easy", "medium", "hard"];
@@ -16,9 +17,7 @@ export function pickTiebreakCard(
   const free = pool.filter((card) => !excludedIds.has(card.id));
   const sameDifficulty = free.filter((card) => card.difficulty === difficulty);
   const candidates = sameDifficulty.length > 0 ? sameDifficulty : free;
-  const fresh = candidates.filter((card) => !playedIds.has(card.id));
-  const choices = fresh.length > 0 ? fresh : candidates;
-  return choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))];
+  return pickPreferringUnplayed(candidates, playedIds, random);
 }
 
 /** One card per difficulty (easy, medium, hard) so every contender gets a comparable task. */

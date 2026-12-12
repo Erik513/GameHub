@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { EndGameButton } from "../game-kit";
 import { useTranslation } from "react-i18next";
+import { tiebreakActionId } from "../../business/games/taboo/tiebreak";
 import type { TabooCard } from "../../business/games/taboo/model";
 import {
   TIEBREAK_CARD_COUNT,
@@ -48,21 +49,23 @@ export function TabooTiebreakRound({
   const focus = useFocusOnShow<HTMLElement>();
   const paused = pausedAt !== undefined;
   const card = active.cards[active.index];
+  const actionId = tiebreakActionId(active);
   const readClock = useRef(monotonicNow);
   const totalMs = useStopwatch({ pausedAt, pausedMs, startedAt });
   const timeUp = totalMs >= limitMs;
 
   useEffect(() => {
     if (timeUp && !paused) {
-      dispatch({ type: "endTiebreakAttempt", elapsedMs: limitMs });
+      dispatch({ type: "endTiebreakAttempt", actionId, elapsedMs: limitMs });
     }
-  }, [dispatch, paused, timeUp]);
+  }, [actionId, dispatch, paused, timeUp]);
 
   if (!card) return null;
 
   function answer(outcome: TabooOutcome) {
     const event: TiebreakEvent = {
       type: "answerTiebreak",
+      actionId,
       outcome,
       elapsedMs: readClock.current() - startedAt - pausedMs,
     };
@@ -105,6 +108,7 @@ export function TabooTiebreakRound({
             onConfirm={() =>
               dispatch({
                 type: "endTiebreakAttempt",
+                actionId,
                 elapsedMs: totalMs,
               })
             }

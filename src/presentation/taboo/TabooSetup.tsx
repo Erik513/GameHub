@@ -15,7 +15,6 @@ import { useNotice } from "../components";
 import { useGameScreen, type GameScreen } from "../GameChrome";
 import { focusIsLost, useIsDesktop, usePersistentState } from "../game-kit";
 import { TabooClassicScreens } from "./TabooClassicScreens";
-import type { TabooGenerators } from "./TabooGeneration";
 import { TabooLineup } from "./TabooLineup";
 import { usePlayedCards } from "./usePlayedCards";
 import { TabooCountdownGame } from "./TabooCountdownGame";
@@ -33,7 +32,6 @@ interface TabooSetupProps {
   /** The standard categories with their names; only those with cards are offered. */
   categoryInfos?: readonly TabooCategoryInfo[];
   children?: ReactNode;
-  generators?: TabooGenerators | undefined;
   /** Changes the card language; without it the language is not offered in the settings. */
   onCardLanguageChange?: ((language: SupportedLanguage) => void) | undefined;
   /** Tells the host which screen is shown, so it can keep the scroll position of the menu. */
@@ -54,7 +52,6 @@ export function TabooSetup({
   cards,
   categoryInfos = builtInCategories,
   children,
-  generators,
   onCardLanguageChange,
   onScreenChange,
   roundChoices = defaultRoundChoices,
@@ -83,11 +80,10 @@ export function TabooSetup({
 
   const settings = useTabooSettingsView({
     categoryIds,
-    hasGenerators: Boolean(generators),
     setIssues,
   });
   const { t } = useTranslation();
-  const game = useTabooClassicGame({ cardLanguage, cards, generators });
+  const game = useTabooClassicGame({ cardLanguage, cards });
   const played = usePlayedCards(cardLanguage);
   const { round, session, setSession } = game;
   const start = useTabooStart({
@@ -96,7 +92,6 @@ export function TabooSetup({
     categoryIds,
     countAttempt: () => setAttempt((count) => count + 1),
     game,
-    generators,
     notifyLineup,
     played,
     readSettings: settings.readSettings,
@@ -123,7 +118,6 @@ export function TabooSetup({
   }
 
   function restart(keepConfiguration: boolean) {
-    start.setGenerationEmpty(false);
     game.clearRound();
     setIssues([]);
     if (!keepConfiguration) {
@@ -225,7 +219,6 @@ export function TabooSetup({
     flowScreen,
     settingsOnItsOwn
       ? () => {
-          start.abort();
           settings.setSettingsOpen(false);
         }
       : leaveClassicGame,
@@ -246,14 +239,12 @@ export function TabooSetup({
     setIssues([]);
     start.setShortage(undefined);
     game.setDeckEmpty(false);
-    start.setGenerationEmpty(false);
     settings.setSettingsOpen(false);
   }
 
-  /** Any change of the setup invalidates the prepared cards and a running preparation. */
+  /** Any change of the setup invalidates the prepared cards. */
   function handleFormChange() {
     settings.remember();
-    start.abort();
     start.setShortage(undefined);
     setSession(undefined);
     setRaceSession(undefined);
@@ -265,7 +256,6 @@ export function TabooSetup({
     <div className="taboo-setup" data-split={splitVisible}>
       <TabooClassicScreens
         game={game}
-        generationEmpty={start.generationEmpty}
         onEndGame={leaveClassicGame}
         onNewSetup={() => restart(false)}
         onSameSetup={() => restart(true)}
@@ -274,22 +264,19 @@ export function TabooSetup({
         <TabooLineup
           attempt={attempt}
           deckEmpty={game.deckEmpty}
-          generating={start.generating}
           issues={issues}
           lineupNotice={lineupNotice}
           onChange={(next) => {
-            // A changed line-up invalidates the cards that are being prepared.
-            start.abort();
+            // A changed line-up invalidates the prepared cards.
             start.setShortage(undefined);
             setIssues([]);
             setTeamSetup(next);
           }}
           onOpenSettings={() => {
-            start.abort();
             start.setShortage(undefined);
             settings.setSettingsOpen(true);
           }}
-          onSubmit={(event) => void start.startGame(event)}
+          onSubmit={start.startGame}
           shortage={start.shortage}
           value={teamSetup}
         />
@@ -334,7 +321,6 @@ export function TabooSetup({
           categoryIds={categoryIds}
           categoryInfos={categoryInfos}
           deckEmpty={game.deckEmpty}
-          hasGenerators={Boolean(generators)}
           issues={issues}
           menuTab={settings.menuTab}
           mode={settings.mode}

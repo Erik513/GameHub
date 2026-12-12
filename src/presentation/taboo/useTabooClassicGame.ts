@@ -6,11 +6,9 @@ import {
   type TabooEvent,
   type TabooState,
 } from "../../business/games/taboo/stateMachine";
-import { shuffle } from "../../business/shared/shuffle";
+import { shuffle } from "../../business/shared/random";
 import type { SupportedLanguage } from "../../i18n";
-import type { TabooGenerators } from "./TabooGeneration";
 import type { SetupState } from "./tabooSetupModel";
-import { useTabooRefill } from "./useTabooRefill";
 import { useTabooTiebreak, type ActiveGame } from "./useTabooTiebreak";
 import { monotonicNow } from "../monotonicClock";
 
@@ -23,15 +21,13 @@ export interface TabooSession {
 interface ClassicGameOptions {
   readonly cardLanguage: SupportedLanguage;
   readonly cards: readonly TabooCard[];
-  readonly generators: TabooGenerators | undefined;
 }
 
 /**
  * The game of the mode "Klassisch" while it is played: the prepared game, the running turn with its
- * clock, pause, restart of a turn, the next turn, the tiebreak and the cards that are added in the
- * background. The rules are in the state machine; this hook drives them with the clock and the deck.
+ * clock, pause, restart of a turn, the next turn and the tiebreak. The rules are in the state machine; this hook drives them with the clock and the deck.
  */
-export function useTabooClassicGame({ cardLanguage, cards, generators }: ClassicGameOptions) {
+export function useTabooClassicGame({ cardLanguage, cards }: ClassicGameOptions) {
   const [session, setSession] = useState<TabooSession>();
   const [round, setRound] = useState<ActiveGame>();
   const [deckEmpty, setDeckEmpty] = useState(false);
@@ -48,14 +44,6 @@ export function useTabooClassicGame({ cardLanguage, cards, generators }: Classic
     });
   }, []);
 
-  const runningRound = round?.state.status === "roundRunning" ? round.state : undefined;
-  const refill = useTabooRefill({
-    cards,
-    deck: session?.deck,
-    dispatch,
-    generators,
-    running: runningRound,
-  });
   const tiebreak = useTabooTiebreak({
     cards,
     cardLanguage,
@@ -81,7 +69,7 @@ export function useTabooClassicGame({ cardLanguage, cards, generators }: Classic
       : session && !round
         ? { ...session.state, turn: { round: 1, teamIndex: 0 } }
         : undefined;
-  const runningTurn = runningRound?.turn;
+  const runningTurn = round?.state.status === "roundRunning" ? round.state.turn : undefined;
   const tiebreakState = round?.state.status === "tiebreak" ? round.state : undefined;
   const tiebreakActive = tiebreakState?.active !== undefined;
 
@@ -167,7 +155,6 @@ export function useTabooClassicGame({ cardLanguage, cards, generators }: Classic
 
   /** Forgets the running turn and what belongs to it; the prepared game stays. */
   function clearRound() {
-    refill.reset();
     setRound(undefined);
     setDeckEmpty(false);
   }
@@ -180,7 +167,6 @@ export function useTabooClassicGame({ cardLanguage, cards, generators }: Classic
     ended,
     finished,
     overview,
-    refill,
     restartTurn,
     restartUnavailable,
     round,
