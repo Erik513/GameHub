@@ -15,7 +15,7 @@ Ein Skript hat den Importgraphen aller Produktionsdateien aufgebaut:
 - **0 Schichtverstöße.** `business` importiert nichts von außerhalb und kein React, `i18next` oder Browser-API; kein Spiel importiert ein anderes Spiel; `data` und `infrastructure` kennen keine Oberfläche; die Oberfläche importiert nie direkt `data` oder `infrastructure`; `game-kit` und `components` hängen von keinem Spiel ab. `scripts/check-business-boundaries.mjs` ist grün.
 - **0 Importzyklen.**
 - **Abhängigkeiten schlank:** vier Laufzeitpakete (`react`, `react-dom`, `i18next`, `react-i18next`), keines ungenutzt. Paket `dist`: 750 KB, Hauptdatei 440 KB (etwa 135 KB gepackt), die Kartenpools laden erst bei Bedarf.
-- **Kein toter Code von Bedeutung.** Ungenutzte Exporte gibt es nur in der bewusst abgeschalteten KI-Kette (Ollama-Anbieter, lokaler Rückfall, Pool-Erzeugung und -Prüfung, `ADR-024`). Keine `any`, keine `@ts-ignore`, keine `eslint-disable`, kein `TODO`, kein `innerHTML`; ein einziger `console.warn` (Offline-Fehler in `main.tsx`). Zufall wird überall eingespeist (`random`-Parameter), die Logik ist deterministisch testbar.
+- **Kein toter Code von Bedeutung.** Die abgeschaltete KI-Kette (Ollama-Anbieter, lokaler Rückfall, Nachladen, `ADR-024`) ist am 2026-12-12 entfernt; übrig bleiben nur die Werkzeuge für den Kartenpool am Rechner. Keine `any`, keine `@ts-ignore`, keine `eslint-disable`, kein `TODO`, kein `innerHTML`; ein einziger `console.warn` (Offline-Fehler in `main.tsx`). Zufall wird überall eingespeist (`random`-Parameter), die Logik ist deterministisch testbar.
 
 ### 2. Befunde (nach Dringlichkeit)
 
@@ -115,16 +115,9 @@ Neu im `game-kit` (für jedes Spiel): `RulesDialog` und `RulesButton` (ein Regel
 
 **Hinweis zur Prüfung:** Das Browser-Fenster in der Entwicklungsumgebung ist verdeckt und sendet dort keine Scroll-Ereignisse und keine Animationen; ein sichtbarer Browser tut das. Die Ereignisse wurden deshalb von Hand gesendet.
 
-## 5. Kartenquelle „KI“ (abgeschaltet, `ADR-024`)
+## 5. Kartenquelle „KI“ (entfernt, `ADR-024`)
 
-**Entscheidung des Auftraggebers (2026-11-13):** Die KI-Einstellung wird vorerst ignoriert und ist nicht mehr auswählbar. Gespielt werden nur die mitgelieferten und die eigenen Karten. `main.tsx` verdrahtet keinen Generator mehr; der Code (Adapter, Prüfung, Planung, Nachladen) bleibt ungenutzt im Projekt, bis eine Aufräumrunde es entfernt.
-
-Stand der Prüfung davor:
-
-- Die Option „Kartenquelle“ erscheint nur, wenn die App Kartengeneratoren hat (`hasGenerators`); sie sind in `main.tsx` verdrahtet.
-- **Ollama am selben Rechner** (`127.0.0.1:11434`): die App nimmt das erste Textmodell, das Ollama meldet (kein festes Modell; Modelle mit „embed“ und „cloud“ im Namen werden übergangen). Das geht nur am Rechner, nie am Handy (`ADR-018`). Von einer veröffentlichten Seite aus braucht Ollama die Einstellung `OLLAMA_ORIGINS`.
-- **Ohne erreichbares Ollama** greift ein lokaler Rückfall: ein Generator, der nur eine kleine feste Liste von Karten (`tabooLocalCandidates.ts`, 18 Einträge) anbietet. Das ist keine KI.
-- **LM Studio wird nicht unterstützt** (wurde auf Wunsch wieder entfernt, `ADR-018`). Auf dem Rechner des Auftraggebers läuft LM Studio, kein Ollama: dort ist die KI-Quelle also derzeit ohne Wirkung.
+**Entscheidung des Auftraggebers (2026-11-13, Aufräumen 2026-12-12):** Gespielt werden nur die mitgelieferten und die eigenen Karten. Die Einstellung „Kartenquelle“ und der gesamte Code dafür (Adapter, Prüfung, Planung, Nachladen) sind entfernt. Die Erzeugung des Kartenpools am Rechner (`pool:generate`) bleibt.
 
 ## 6. Offen (Folgeaufgaben)
 

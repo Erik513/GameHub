@@ -1,5 +1,14 @@
 # GameHub Changelog
 
+## 2026-12-12 (Aufgeräumt)
+
+### Al-12-14: Abgeschaltete KI-Kartenerzeugung entfernt (Auftraggeber)
+
+- Entfernt: Kartengenerator-Port und Prüfung, die Adapter für Ollama und die feste Liste, die Planung der Anfragen, das Nachladen im laufenden Spiel und die Einstellung „Kartenquelle“ samt Texten (de und en). Am Spiel ändert sich nichts, die Auswahl war schon ausgeblendet.
+- Der Kartenpool am Rechner (`pool:generate`) bleibt.
+- Im-01-11 (Abnahme am Handy) vom Auftraggeber abgehakt; damit ist Imposter vollständig erledigt.
+- Entscheidung über die Entwürfe von Codex: verworfen und gesichert (`Dokumente/GameHub-codex-docs-backup-2026-12-12`); drei Berichtsdateien, auf die Status und Dokumente verweisen, bleiben im Projekt.
+
 ## 2026-12-11 (Imposter-Stand geprüft)
 
 - Im-01-01, -02, -05 bis -08, -10, -28 und -30 sind im Code umgesetzt und stehen jetzt auf erledigt. Kein Code geändert.

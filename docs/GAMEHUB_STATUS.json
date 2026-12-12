@@ -4,7 +4,7 @@
     "id": "gamehub",
     "name": "GameHub",
     "stage": "first_release_accepted",
-    "updatedAt": "2026-12-11",
+    "updatedAt": "2026-12-12",
     "statusValues": [
       "planned",
       "in_progress",
@@ -13,9 +13,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 513,
-      "totalTasks": 524,
-      "percent": 97.9
+      "completedTasks": 515,
+      "totalTasks": 525,
+      "percent": 98.1
     }
   },
   "environment": {
@@ -640,6 +640,12 @@
           "title": "Logik vereinheitlichen: Zufall, Tabu-Karten, Spielerzahlen, Steuerung",
           "status": "done",
           "validation": "tsc, ESLint, Prettier, Schichtprüfung, Build und 1989 Tests mit Coverage grün."
+        },
+        {
+          "id": "Al-12-14",
+          "title": "Abgeschaltete KI-Kartenerzeugung aus Tabu entfernen",
+          "status": "done",
+          "validation": "Adapter, Prüfung, Planung, Nachladen und die Einstellung Kartenquelle entfernt (ADR-024); gemerkte Einstellungen bleiben lesbar. tsc, ESLint, Prettier, Schichtprüfung und 1954 Tests grün."
         }
       ]
     },
@@ -1270,7 +1276,7 @@
       "id": "Im-01",
       "name": "Imposter",
       "area": "imposter",
-      "status": "in_progress",
+      "status": "done",
       "tasks": [
         {
           "id": "Im-01-01",
@@ -1324,7 +1330,8 @@
         {
           "id": "Im-01-11",
           "title": "Spielmenü und mobile Abnahme",
-          "status": "in_progress"
+          "status": "done",
+          "validation": "Abnahme am Handy vom Auftraggeber abgehakt (12.12.2026)."
         },
         {
           "id": "Im-01-28",

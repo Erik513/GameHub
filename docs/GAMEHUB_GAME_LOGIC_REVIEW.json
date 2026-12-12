@@ -1,0 +1,359 @@
+{
+  "date": "2026-11-23",
+  "scope": "Alle Spiele außer Werwolf; Regeln, Business-Logik und Sonderfälle, keine Produktionsänderungen.",
+  "games": [
+    {
+      "id": "taboo",
+      "branch": "game/werewolf-ui",
+      "root": "C:/Users/Kosta/source/repos/GameHub",
+      "tests": 391,
+      "probes": 3,
+      "status": "reviewed",
+      "findings": [
+        {
+          "id": "TA-R1",
+          "severity": "medium",
+          "kind": "boundary-gap",
+          "description": "RaceEvent und CountdownEvent besitzen keine Karten-/Zugkennung. Wiederholung desselben Richtig-Ereignisses zählt im Rennen die nächste Karte und kann bei autoSwitch im Countdown dem nächsten Team Zeit abziehen.",
+          "files": [
+            "src/business/games/taboo/race.ts",
+            "src/business/games/taboo/countdown.ts"
+          ],
+          "reproduced": true,
+          "limit": "Business-Grenze geprüft; tatsächliche UI-Doppelklickauslösung nicht nachgewiesen.",
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "TA-R2",
+          "severity": "medium",
+          "kind": "boundary-gap",
+          "description": "stepTiebreak akzeptiert eine Antwort mit elapsedMs=91000 trotz dokumentiertem 90-Sekunden-Limit. Zeitablauf hängt vollständig vom äußeren Controller ab.",
+          "file": "src/business/games/taboo/tiebreak.ts",
+          "reproduced": true,
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "TA-R3",
+          "severity": "medium",
+          "kind": "documentation",
+          "description": "Der allgemeine Korrekturvertrag beschreibt richtig/falsch umschalten. reviseOutcome verbietet ursprünglich forbiddenWord markierte Karten auf correct zu setzen, erlaubt aber ursprünglich correct markierte zurückzusetzen.",
+          "file": "src/business/games/taboo/outcome.ts",
+          "decisionNeeded": false,
+          "resolution": "Auftraggeber bestätigt: Nur ursprünglich richtige Karten dürfen korrigiert und zurückgesetzt werden. Code ist damit richtig, Dokumentation muss die Einschränkung nennen.",
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "TA-R4",
+          "severity": "low",
+          "kind": "documentation",
+          "description": "GAMEHUB_TABOO_LOGIC.md beschreibt teils noch höchstens drei Stechenteams und endgültiges gameEnded; neuerer Beschluss und Code erlauben mehr Stechenteams bzw. Ergebnisrevisionen.",
+          "currentStatus": "resolved"
+        }
+      ],
+      "probe": {
+        "file": "coverage/logic-review/taboo.test.ts",
+        "source": "import { expect, it } from \"vitest\";\nimport { createRaceGame, transitionRace } from \"../../src/business/games/taboo/race\";\nimport { createCountdownGame, transitionCountdown } from \"../../src/business/games/taboo/countdown\";\nimport { stepTiebreak } from \"../../src/business/games/taboo/tiebreak\";\nconst teams=[{id:\"a\",name:\"A\"},{id:\"b\",name:\"B\"},{id:\"c\",name:\"C\"}];\nconst card=(id:string)=>({id,language:\"en\" as const,term:`Term ${id}`,forbiddenWords:[\"alpha\",\"bravo\",\"charlie\",\"delta\"],categoryId:\"everyday\",difficulty:\"easy\" as const});\nit(\"reproduces a repeated race action counting the next card too\",()=>{\n const setup=createRaceGame({cardLanguage:\"en\",target:2,teams}); if(!setup.valid)throw Error(\"setup\");\n const start=transitionRace(setup.value,{type:\"beginRun\",cards:[card(\"one\"),card(\"two\")]});\n const event={type:\"answerCard\",outcome:\"correct\",elapsedMs:1000} as const;\n const once=transitionRace(start,event), twice=transitionRace(once,event);\n expect(once.status===\"running\"&&once.active.solved).toBe(1);\n expect(twice.attempts[0]?.solved).toBe(2);\n});\nit(\"reproduces an old countdown action affecting the automatically started next team\",()=>{\n const setup=createCountdownGame({cardLanguage:\"en\",budgetMs:10000,teams,autoSwitch:true}); if(!setup.valid)throw Error(\"setup\");\n const start=transitionCountdown(setup.value,{type:\"beginTurn\",card:card(\"one\")});\n const event={type:\"answerCard\",outcome:\"correct\",elapsedMs:1000,nextCard:card(\"two\")} as const;\n const once=transitionCountdown(start,event),twice=transitionCountdown(once,event);\n expect(once.teams[1]?.remainingMs).toBe(10000);\n expect(twice.teams[1]?.remainingMs).toBe(9000);\n expect(twice.teams[1]?.solved).toBe(1);\n});\nit(\"reproduces a tiebreak answer accepted after the ninety second limit at the business boundary\",()=>{\n const context={teams,cardLanguage:\"en\" as const};\n const start=stepTiebreak(context,{contenders:[0,1],attempts:[],usedCardIds:[]},{type:\"beginTiebreakAttempt\",cards:[card(\"one\"),card(\"two\"),card(\"three\")]});\n if(!start||!(\"part\" in start))throw Error(\"setup\");\n const next=stepTiebreak(context,start.part,{type:\"answerTiebreak\",outcome:\"correct\",elapsedMs:91000});\n expect(next&&\"part\" in next&&next.part.active?.solved).toBe(1);\n});\r\n",
+        "command": "node node_modules/vitest/vitest.mjs run --configLoader runner --config coverage/logic-review.config.mjs coverage/logic-review/taboo.test.ts"
+      },
+      "sourceHashes": {
+        "src/business/games/taboo/stateMachine.ts": "d3c754a219830112bbbc70f9529b0407edf20821580b27a106498d967251c70a",
+        "src/business/games/taboo/race.ts": "d33eaea501b3dc8a6c14e0ec1ec50218ed27a0148861634f22838a45dbe49543",
+        "src/business/games/taboo/countdown.ts": "33c838510e023ab4bc7ba57ad828f2bc38bd61a14cd1cafd214b45f04d0b3fb5",
+        "src/business/games/taboo/tiebreak.ts": "8d7169dfdd634f9f762a736929dc3cde18cfd8c4c4d3b20de06d3f34a08cf0ea",
+        "src/business/games/taboo/outcome.ts": "a5c59816076d0cf87c70030e515e031be43826c35f3e26c003a0cce3becaf291"
+      },
+      "remediation": {
+        "date": "2026-11-23",
+        "branch": "game/taboo",
+        "summary": "Tabu: RaceEvent verlangt bei answerCard und restartRun eine actionId von raceActionId(active). CountdownEvent verlangt bei answerCard und timeUp die active.actionId; sie wechselt bei jeder neuen Karte. Die vorhandenen UI-Aufrufer sind angepasst. Alte oder doppelte Ereignisse werden unverändert zurückgewiesen, auch nach automatischem Teamwechsel. stepTiebreak beendet bei elapsedMs >= 90000 den Versuch ohne zusätzliche Wertung und begrenzt die Zeit auf 90000. Die bestätigte Korrekturregel gilt unverändert nur für ursprünglich richtige Karten. Umsetzung ausschließlich auf game/taboo.",
+        "validation": "435 Business- und betroffene UI-Tests bestanden; TypeScript und ESLint erfolgreich. Coverage der drei betroffenen Logikmodule: 100 % Zeilen, 95,12 % Zweige.",
+        "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/taboo",
+        "sourceHashes": {
+          "src/business/games/taboo/race.ts": "2df0f2897da60c5ae45719ee2dead94faf9c86856cb8c3399416740d5a222eba",
+          "src/business/games/taboo/countdown.ts": "aac29fc272c43927c627589d6064ae2e93c2ff79f758e0fdcd1d6091b28c11fc",
+          "src/business/games/taboo/tiebreak.ts": "b9dd04c2de38c21a0e8204beda9693969abb0a6e085c9d3e7d69897fb805c3f4"
+        }
+      }
+    },
+    {
+      "id": "word-bomb",
+      "branch": "game/wortbombe",
+      "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/wortbombe",
+      "tests": 4,
+      "probes": 4,
+      "status": "reviewed",
+      "findings": [
+        {
+          "id": "WB-R1",
+          "severity": "low",
+          "kind": "input-hardening",
+          "description": "Ungültige Zufallswerte werden nicht abgefangen: drawFuseSeconds mit 1 liefert 46, mit NaN kein gültiges Zeitlimit. Doppelte Prompt-IDs können drawPrompt vorzeitig leer laufen lassen.",
+          "file": "src/business/games/word-bomb/stateMachine.ts",
+          "reproduced": true,
+          "limit": "Ungültige Anbieterwerte/Daten vorausgesetzt; mit Math.random und eindeutigem statischem Kartensatz kein nachgewiesener Ablaufdefekt.",
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "WB-R2",
+          "severity": "medium",
+          "kind": "test-gap",
+          "description": "Nur vier bestehende Tests. Per Zusatzprobe bestätigt: Ausscheiden in der Mitte mit richtigem Folgestarter, doppelte Bestätigung, Zurück nach mehreren Übergaben und per-Typ Kartenzyklus. Dauerhafte Tests für diese Kombinationen fehlen.",
+          "currentStatus": "resolved"
+        }
+      ],
+      "covered": [
+        "Deadline exakt am Limit vor Übergabe",
+        "Final-Einspruch",
+        "Einmaliges Zurück und danach kein offener Einspruch",
+        "Alte Rundenticks und doppelte Übergabe",
+        "Typauswahl vor Kartenauswahl",
+        "Rundenstarter nach Ausscheiden"
+      ],
+      "questions": [],
+      "probe": {
+        "file": "coverage/logic-review/word-bomb.test.ts",
+        "source": "import {expect,it} from \"vitest\";\nimport {createWordBomb,transitionWordBomb,drawPrompt,drawFuseSeconds} from \"C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/wortbombe/src/business/games/word-bomb/stateMachine\";\nconst prompt={id:\"one\",language:\"en\" as const,kind:\"category\",text:\"Animals\"};\nconst start=()=>transitionWordBomb(createWordBomb(\"A,B,C\")!,{type:\"start\",round:1,now:1000,seconds:15,prompt});\nit(\"keeps the exact deadline and starts after an eliminated middle player\",()=>{\n const a=start();const b=transitionWordBomb(a,{type:\"pass\",round:1,turn:0,now:1500});\n const exploded=transitionWordBomb(b,{type:\"tick\",round:1,now:16000});\n const next=transitionWordBomb(exploded,{type:\"confirm\",round:1,challenge:false});\n expect(next).toMatchObject({status:\"ready\",players:[\"A\",\"C\"],active:1,round:2});\n expect(transitionWordBomb(next,{type:\"confirm\",round:1,challenge:false})).toBe(next);\n});\nit(\"has no pending challenge after undoing the last of multiple passes\",()=>{\n let s=start();s=transitionWordBomb(s,{type:\"pass\",round:1,turn:0,now:1100});s=transitionWordBomb(s,{type:\"pass\",round:1,turn:1,now:1200});s=transitionWordBomb(s,{type:\"undo\",round:1,turn:2,now:1300});\n const e=transitionWordBomb(s,{type:\"tick\",round:1,now:16000});expect(e).toMatchObject({active:1,previous:null});expect(transitionWordBomb(e,{type:\"confirm\",round:1,challenge:true})).toBe(e);\n});\nit(\"draws types first and exhausts the per-type cycle\",()=>{\n const prompts=[prompt,{...prompt,id:\"two\"},{...prompt,id:\"three\",kind:\"contains\"}];\n const used:string[]=[];for(let i=0;i<3;i++){const p=drawPrompt(prompts,[\"category\"],\"en\",used,()=>0)!;used.push(p.id);}expect(used).toEqual([\"one\",\"two\",\"one\"]);\n let n=0;expect(drawPrompt(prompts,[\"category\",\"contains\"],\"en\",[],()=>n++===0?0.75:0)?.id).toBe(\"three\");\n});\nit(\"documents invalid RNG and duplicate prompt-id boundaries\",()=>{\n expect(drawFuseSeconds(()=>1)).toBe(46);\n expect(Number.isNaN(drawFuseSeconds(()=>NaN))).toBe(true);\n expect(drawPrompt([prompt,{...prompt,text:\"Different\"}],[\"category\"],\"en\",[\"one\"],()=>0)).toBeUndefined();\n});\r\n",
+        "command": "node node_modules/vitest/vitest.mjs run --configLoader runner --config coverage/logic-review.config.mjs coverage/logic-review/word-bomb.test.ts"
+      },
+      "sourceHashes": {
+        "src/business/games/word-bomb/stateMachine.ts": "7ae4784e09c9e27e166e62580087a35e5b05ff884b46fbffd4fb34020ec1696c"
+      },
+      "remediation": {
+        "date": "2026-11-23",
+        "branch": "game/wortbombe",
+        "summary": "Wortbombe: Ungültige Zufallswerte und doppelte/ungültige Aufgabenkarten werden ausdrücklich abgewiesen. Zusätzliche dauerhafte Tests sichern Rundenwechsel, mehrfaches Bestätigen, Zurück und Kartenzyklen ab. drawFuseSeconds/drawPrompt werfen bei fehlerhaften Anbietern oder Kartendaten RangeError; keine passende Karte bleibt undefined.",
+        "validation": "13 Tests bestanden; TypeScript und ESLint erfolgreich; Coverage: 100 % Zeilen, 97,1 % Zweige.",
+        "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/wortbombe",
+        "sourceHashes": {
+          "src/business/games/word-bomb/stateMachine.ts": "a78cddfc07e965f8311576cae1f9cb00c81821d146da15452a3de815382ebbea"
+        }
+      }
+    },
+    {
+      "id": "imposter",
+      "branch": "game/imposter",
+      "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/imposter",
+      "tests": 3,
+      "probes": 4,
+      "status": "reviewed",
+      "findings": [
+        {
+          "id": "IM-R1",
+          "severity": "low",
+          "kind": "input-hardening",
+          "description": "createImposter prüft mode und Zufallsquelle nicht zur Laufzeit. Ein außerhalb des typisierten Vertrags ungültiger Modus erzeugt eine Partie, deren Abstimmung keine Ereignisse mehr annimmt.",
+          "file": "src/business/games/imposter/stateMachine.ts",
+          "reproduced": true,
+          "limit": "Nur bei ungültiger Konfiguration außerhalb der TS-Union nachgewiesen.",
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "IM-R2",
+          "severity": "low",
+          "kind": "test-gap",
+          "description": "Erfolgreicher letzter Rateversuch, dreifacher geheimer Frühgleichstand und erfolgreiche Auflösung einer Stichwahl werden bisher nicht ausdrücklich dauerhaft getestet; isolierte Zusatzproben bestanden.",
+          "currentStatus": "resolved"
+        }
+      ],
+      "covered": [
+        "Frühe Abstimmung und Frühgleichstand",
+        "Optionale dritte Hinweisrunde und verpflichtende finale Abstimmung",
+        "Nur Erstplatzierte in Stichwahl",
+        "Zweiter finaler Gleichstand lässt Imposter gewinnen",
+        "Genau ein letzter Rateversuch",
+        "Geheime Stimmfolge und gesperrte Selbstwahl",
+        "Hilfswort nur für Imposter"
+      ],
+      "questions": [],
+      "probe": {
+        "file": "coverage/logic-review/imposter.test.ts",
+        "source": "import {expect,it} from \"vitest\";\nimport {createImposter,transitionImposter} from \"C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/imposter/src/business/games/imposter/stateMachine\";\nconst players=[\"A\",\"B\",\"C\"];\nconst start=(mode:\"table\"|\"secret\")=>{const s=createImposter(players.join(\",\"),{word:\"Kino\",clue:\"Freizeit\"},{mode,hint:false},()=>0.9)!;return players.reduce((s,player)=>transitionImposter(s,{type:\"roleSeen\",player}),s);};\nit(\"lets the found imposter win by the last guess, with no second attempt\",()=>{\n let s=start(\"table\");s=transitionImposter(s,{type:\"vote\",round:1});s=transitionImposter(s,{type:\"tableResult\",kind:\"early\",leaders:[s.imposter]});expect(s.status).toBe(\"guess\");s=transitionImposter(s,{type:\"guess\",correct:true});expect(s).toMatchObject({status:\"finished\",winner:\"imposter\"});expect(transitionImposter(s,{type:\"guess\",correct:false})).toBe(s);\n});\nit(\"takes a three-way secret early tie into round two, then a valid final vote\",()=>{\n let s=transitionImposter(start(\"secret\"),{type:\"vote\",round:1});for(let i=0;i<3;i++)s=transitionImposter(s,{type:\"ballot\",kind:\"early\",voter:players[i]!,candidate:players[(i+1)%3]!});expect(s).toMatchObject({status:\"hints\",round:2});s=transitionImposter(s,{type:\"vote\",round:2});expect(s).toMatchObject({status:\"vote\",kind:\"final\"});\n});\nit(\"limits a runoff to tied candidates and resolves an identified imposter normally\",()=>{\n let s=transitionImposter(start(\"table\"),{type:\"continue\",round:1});s=transitionImposter(s,{type:\"vote\",round:2});const other=players.find(p=>p!==s.imposter)!;s=transitionImposter(s,{type:\"tableResult\",kind:\"final\",leaders:[s.imposter,other]});s=transitionImposter(s,{type:\"tableResult\",kind:\"runoff\",leaders:[s.imposter]});expect(s.status).toBe(\"guess\");expect(transitionImposter(s,{type:\"guess\",correct:false})).toMatchObject({status:\"finished\",winner:\"group\"});\n});\nit(\"documents that setup has no runtime guard for an invalid vote mode\",()=>{\n let s=createImposter(players.join(\",\"),{word:\"Kino\",clue:\"Freizeit\"},{mode:\"invalid\",hint:false} as any,()=>0.9)!;expect(s).not.toBeNull();s=players.reduce((s,player)=>transitionImposter(s,{type:\"roleSeen\",player}),s);s=transitionImposter(s,{type:\"vote\",round:1});expect(transitionImposter(s,{type:\"tableResult\",kind:\"early\",leaders:[s.imposter]})).toBe(s);expect(transitionImposter(s,{type:\"ballot\",kind:\"early\",voter:\"A\",candidate:\"B\"})).toBe(s);\n});\r\n",
+        "command": "node node_modules/vitest/vitest.mjs run --configLoader runner --config coverage/logic-review.config.mjs coverage/logic-review/imposter.test.ts"
+      },
+      "sourceHashes": {
+        "src/business/games/imposter/stateMachine.ts": "0b6eabb0568fcbcf5fb1d4b38212a41f819ca9e8a0d4202ee410158807098c4f"
+      },
+      "remediation": {
+        "date": "2026-11-23",
+        "branch": "game/imposter",
+        "summary": "Imposter: Ungültige Abstimmungsmodi, Hinweiseinstellungen und Zufallswerte erzeugen keine Partie mehr. Dauerhafte Tests decken erfolgreichen letzten Rateversuch, geheimen Frühgleichstand und erfolgreiche Stichwahl ab. Die öffentlichen Schnittstellen bleiben erhalten; ungültige Konfiguration liefert null.",
+        "validation": "11 Tests bestanden; TypeScript und ESLint erfolgreich; Coverage der Zustandsmaschine: 100 % Zeilen und Zweige.",
+        "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/imposter",
+        "sourceHashes": {
+          "src/business/games/imposter/stateMachine.ts": "b855e7d77f41fffa630917132e40a22415e9e243c7979d4f5fc79c06859a5c24"
+        }
+      }
+    },
+    {
+      "id": "liars-bar",
+      "branch": "game/liars-bar",
+      "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/liars-bar",
+      "tests": 6,
+      "probes": 3,
+      "status": "reviewed",
+      "findings": [
+        {
+          "id": "LB-R1",
+          "severity": "medium",
+          "kind": "projection-gap",
+          "description": "Nach einer Herausforderung verliert der Ergebniszustand den zuvor öffentlichen Tischwert. Das Urteil ist aus loser und revealed.player ableitbar, aber der beanspruchte Rang ist im vorgesehenen View nicht mehr verfügbar. Für eine unabhängig nachvollziehbare Ergebnisanzeige fehlt dieser öffentliche Kontext.",
+          "file": "src/business/games/liars-bar/stateMachine.ts",
+          "reproduced": true,
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "LB-R2",
+          "severity": "medium",
+          "kind": "open-rule",
+          "description": "Geheime zufällige Ausscheidensschwelle 1–6 ist weiterhin nur ein Vorschlag. Auftraggeber bestätigt in dieser Prüfung: Noch offen lassen.",
+          "decisionNeeded": true,
+          "currentStatus": "deliberately_open"
+        }
+      ],
+      "covered": [
+        "Deck 20 Karten, fünf je Person, keine doppelten Karten",
+        "Joker gelten passend",
+        "Nur letzte Ablage wird aufgedeckt",
+        "Kartenlose Personen werden übersprungen",
+        "Erzwungene Herausforderung bei leeren Händen",
+        "Nur Verlierer bekommt einen Risikoschritt",
+        "Nächster Startspieler nach Ausscheiden",
+        "Runden-/Zugschutz und private Hände"
+      ],
+      "questions": [
+        "Risikoregel bleibt bewusst offen; vor endgültiger Umsetzung entscheiden."
+      ],
+      "probe": {
+        "file": "coverage/logic-review/liars-bar.test.ts",
+        "source": "import {expect,it} from \"vitest\";\nimport {createLiarsBar,transitionLiarsBar,liarsBarView} from \"C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/liars-bar/src/business/games/liars-bar/stateMachine\";\nit(\"preserves total deck uniqueness and hides thresholds for all viewer roles\",()=>{\n const s=transitionLiarsBar(createLiarsBar(\"A,B,C,D\",()=>0.4)!,{type:\"deal\",round:1},()=>0.99);\n expect(new Set(s.seats.flatMap(p=>p.hand.map(c=>c.id))).size).toBe(20);\n for(const name of [\"A\",\"B\",\"C\",\"D\",\"outside\"]){const v=liarsBarView(s,name);expect(JSON.stringify(v)).not.toContain(\"threshold\");expect(v.hand.length).toBe(name===\"A\"?5:0);}\n});\nit(\"forces a challenge of the last card even if all hands are empty\",()=>{\n let s=transitionLiarsBar(createLiarsBar(\"A,B,C\",()=>0.99)!,{type:\"deal\",round:1},()=>0.99);\n while(s.status===\"playing\"){\n  const seat=s.seats.find(p=>p.name===s.active)!;\n  if(!seat.hand.length){expect(s.last).not.toBeNull();const next=transitionLiarsBar(s,{type:\"challenge\",round:s.round,turn:s.turn,player:s.active},()=>0.5);expect(next.status).toBe(\"result\");return;}\n  s=transitionLiarsBar(s,{type:\"play\",round:s.round,turn:s.turn,player:s.active,cards:seat.hand.slice(0,3).map(c=>c.id)},()=>0.5);\n }\n throw Error(\"Did not reach the forced challenge\");\n});\nit(\"documents that the challenge result projection loses the public table rank\",()=>{\n let s=transitionLiarsBar(createLiarsBar(\"A,B,C\",()=>0.99)!,{type:\"deal\",round:1},()=>0.99);\n if(s.status!==\"playing\")throw Error(\"setup\");const card=s.seats[0]!.hand[0]!.id;\n s=transitionLiarsBar(s,{type:\"play\",round:1,turn:0,player:\"A\",cards:[card]},()=>0.5);\n s=transitionLiarsBar(s,{type:\"challenge\",round:1,turn:1,player:\"B\"},()=>0.5);\n const view=liarsBarView(s,\"A\");expect(s.status).toBe(\"result\");expect(view.table).toBeNull();expect(view.result).not.toHaveProperty(\"rank\");expect(view.result).not.toHaveProperty(\"liar\");\n});\r\n",
+        "command": "node node_modules/vitest/vitest.mjs run --configLoader runner --config coverage/logic-review.config.mjs coverage/logic-review/liars-bar.test.ts"
+      },
+      "sourceHashes": {
+        "src/business/games/liars-bar/stateMachine.ts": "6f39fff862dea10ff2cf389e4adb5b1a73fdf43846d6fdad4a27e54a278d3659"
+      },
+      "remediation": {
+        "date": "2026-11-23",
+        "branch": "game/liars-bar",
+        "summary": "Liar's Bar: Ergebniszustand und Projektion behalten Tischwert und Wahrheitsurteil. Risikoregel bleibt offen.",
+        "validation": "9 Tests, TypeScript und ESLint bestanden. Coverage: 100 % Zeilen, 95,65 % Zweige.",
+        "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/liars-bar",
+        "sourceHashes": {
+          "src/business/games/liars-bar/stateMachine.ts": "96ba115c8f42cc09bdab835622f610d5dce11b5800d331901466428500bba579"
+        }
+      }
+    },
+    {
+      "id": "schwimmen",
+      "branch": "game/schwimmen",
+      "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/schwimmen",
+      "tests": 11,
+      "probes": 7,
+      "status": "reviewed",
+      "findings": [
+        {
+          "id": "SW-R1",
+          "severity": "high-before-online-release",
+          "kind": "input-validation",
+          "description": "Ein unbekannter Kommandotyp wird im else-Zweig wie swapAll behandelt. Auch applyMatchCommand akzeptiert diesen Befehl ohne vorgeschaltete Laufzeitvalidierung; Zusatzprobe not-a-command tauscht die Hand und löst einen held31-Verlust aus.",
+          "files": [
+            "src/business/games/schwimmen/stateMachine.ts",
+            "src/business/shared/matchSession.ts"
+          ],
+          "reproduced": true,
+          "limit": "Ungültiger JSON-/Laufzeitbefehl außerhalb der TypeScript-Union vorausgesetzt; kein erreichbarer öffentlicher Server im Hauptprojekt nachgewiesen. Vor Online-Anbindung Decoder und explizite Kommandoprüfung nötig.",
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "SW-R2",
+          "severity": "info",
+          "kind": "resolved-rule",
+          "description": "31-Ansage nur am eigenen Zug ist im Code festgelegt, aber in den vereinbarten Regeln nicht ausdrücklich entschieden. Rückfrage gestellt.",
+          "decisionNeeded": false,
+          "resolution": "Auftraggeber bestätigt: 31 nur im eigenen Zug. Code entspricht dem Beschluss.",
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "SW-R3",
+          "severity": "high",
+          "kind": "rule-mismatch",
+          "description": "Auftraggeber entscheidet: Bei Blitz oder deklarierter 31 verliert nur die niedrigste übrige Hand (bei Gleichstand mehrere). specialWin markiert derzeit alle anderen als Verlierer. Mit drei Händen für declare31 reproduziert.",
+          "decisionNeeded": false,
+          "reproduced": true,
+          "currentStatus": "resolved"
+        },
+        {
+          "id": "SW-R4",
+          "severity": "info",
+          "kind": "resolved-rule",
+          "description": "Bestätigt: 2–8 Spieler, Tischkarten direkt austeilen, Blitz-Vorrang beim Austeilen, sofortiger alleiniger held31-Verlust und gemeinsame niedrigste Farbsummen (alle gleich = unentschieden). Nur die Wiederverwendung früher abgelegter Tischkarten wird nach Erklärung noch bestätigt.",
+          "decisionNeeded": false,
+          "resolution": "Auftraggeber bestätigt die Prototypvorgaben. Wiederverwendung früherer Tischkarten ist vorläufig als Reservefall akzeptiert.",
+          "currentStatus": "resolved"
+        }
+      ],
+      "covered": [
+        "Alle Drillingränge getrennt und Blitz nur mit drei Assen",
+        "Deklarierte 31 und gehaltene 31 getrennt",
+        "Klopfen erst nach vollständigem Umlauf und eigene Aktion",
+        "Geteilter Höchstwert genügt, fehlgeschlagenes Klopfen nur Klopfer verliert",
+        "Genau ein letzter Zug für jeden Gegner",
+        "36 eindeutige Karten, private Hände, stets drei Tischkarten",
+        "Nachziehen bei Stapelknappheit in Stichproben 2/5/8 Spieler",
+        "Vergleich-und-Set schützt gegen gleichzeitige Befehle mit gleicher Revision"
+      ],
+      "questions": [],
+      "probe": {
+        "file": "coverage/logic-review/schwimmen.test.ts",
+        "source": "import {expect,it} from \"vitest\";\nimport {createSchwimmen,transitionSchwimmen,scoreHand} from \"C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/schwimmen/src/business/games/schwimmen/stateMachine\";\nimport {applyMatchCommand} from \"C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/schwimmen/src/business/shared/matchSession\";\nimport {InMemoryMatchSessionStore} from \"C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/schwimmen/src/data/inMemoryMatchSessionStore\";\nconst rng=(seed:number)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};\nit(\"keeps 36 unique cards and three table cards through stock recycling at all supported sample sizes\",()=>{\n for(const count of [2,5,8])for(let seed=1;seed<=6;seed++){\n const random=rng(seed);let state=createSchwimmen(Array.from({length:count},(_,i)=>`P${i}`).join(\",\"),\"lowest\",random)!;\n for(let step=0;step<count*5&&state.status===\"playing\";step++){\n  const ids=[...state.seats.flatMap(s=>s.hand),...state.table,...state.stock,...state.discard].map(c=>c.id);\n  expect(ids).toHaveLength(36);expect(new Set(ids).size).toBe(36);expect(state.table).toHaveLength(3);expect(state.seats.every(s=>s.hand.length===3)).toBe(true);\n  state=transitionSchwimmen(state,state.seats[state.active]!.name,{type:\"pass\"},random);\n }\n }\n});\nit(\"gives start blitz priority over a different player's initial 31\",()=>{\n const target=[8,17,26,35,34,33,...Array.from({length:36},(_,i)=>i).filter(i=>![8,17,26,35,34,33].includes(i))];\n const current=Array.from({length:36},(_,i)=>i),values:number[]=[];\n for(let i=35;i>0;i--){const j=current.indexOf(target[i]!,0);if(j>i)throw Error(\"shuffle\");values.push((j+0.25)/(i+1));[current[i],current[j]]=[current[j]!,current[i]!];}\n const state=createSchwimmen(\"A,B\",\"lowest\",()=>values.shift()??0.99)!;expect(state).toMatchObject({status:\"finished\",reason:\"blitz\",winners:[\"A\"],losers:[\"B\"]});expect(scoreHand(state.seats[1]!.hand).points).toBe(31);\n});\nit(\"documents that an unknown network command is treated as a three-card swap\",async()=>{\n const state=createSchwimmen(\"A,B\",\"lowest\",()=>0.999)!;expect(state.status).toBe(\"playing\");\n const store=new InMemoryMatchSessionStore<any>();store.create(\"room\",{members:[\"A\",\"B\"],revision:0,state});\n const result=await applyMatchCommand(store,\"room\",\"A\",0,{type:\"not-a-command\"},(s,p,c)=>transitionSchwimmen(s,p,c as any,()=>0.999));\n expect(result).toBe(\"accepted\");expect((await store.read(\"room\"))?.state).toMatchObject({status:\"finished\",reason:\"held31\",losers:[\"A\"]});\n});\nit(\"accepts at most one of two concurrent valid commands at the same revision\",async()=>{\n const state=createSchwimmen(\"A,B\",\"lowest\",()=>0.999)!;const store=new InMemoryMatchSessionStore<any>();store.create(\"room\",{members:[\"A\",\"B\"],revision:0,state});\n const send=()=>applyMatchCommand(store,\"room\",\"A\",0,{type:\"pass\"},(s,p,c)=>transitionSchwimmen(s,p,c as any,()=>0.999));\n expect((await Promise.all([send(),send()])).sort()).toEqual([\"accepted\",\"stale\"]);\n});\nit(\"keeps held31 as the immediate loss even while somebody else has knocked\",()=>{\n const state=createSchwimmen(\"A,B\",\"strict\",()=>0.999)!;if(state.status!==\"playing\")throw Error(\"setup\");\n const next=transitionSchwimmen({...state,knocker:1,turn:2},\"A\",{type:\"swapAll\"},()=>0.999);\n expect(next).toMatchObject({status:\"finished\",reason:\"held31\",losers:[\"A\"]});\n});\nit(\"orders every non-ace triple separately\",()=>{\n let previous=0;for(let rank=6;rank<=13;rank++){const value=scoreHand([\"hearts\",\"clubs\",\"spades\"].map((suit,i)=>({id:i,suit:suit as any,rank})));expect(value.points).toBe(30.5);expect(value.triple).toBeGreaterThan(previous);previous=value.triple;}\n});\r\n\nit(\"documents that declared31 currently marks more than the lowest other hand as losers\",()=>{\n const suits=[\"hearts\",\"diamonds\",\"spades\",\"clubs\"] as const;\n const deck=suits.flatMap((suit,j)=>Array.from({length:9},(_,i)=>({id:j*9+i,suit,rank:i+6})));\n const seats=[{name:\"A\",hand:[deck[8]!,deck[7]!,deck[27]!]},{name:\"B\",hand:[deck[22]!,deck[21]!,deck[20]!]},{name:\"C\",hand:[deck[9]!,deck[10]!,deck[30]!]}];\n const table=[deck[6]!,deck[18]!,deck[28]!];const used=new Set([...seats.flatMap(s=>s.hand),...table].map(c=>c.id));\n const state={status:\"playing\" as const,mode:\"lowest\" as const,seats,table,stock:deck.filter(c=>!used.has(c.id)),discard:[],active:0,turn:0,passes:0,knocker:null};\n const end=transitionSchwimmen(state,\"A\",{type:\"declare31\",tableCard:6,handCards:[8,7]},()=>0.5);\n expect(scoreHand(seats[1]!.hand).points).toBeGreaterThan(scoreHand(seats[2]!.hand).points);\n expect(end).toMatchObject({reason:\"declared31\",winners:[\"A\"],losers:[\"B\",\"C\"]});\n});\n",
+        "command": "node node_modules/vitest/vitest.mjs run --configLoader runner --config coverage/logic-review.config.mjs coverage/logic-review/schwimmen.test.ts"
+      },
+      "sourceHashes": {
+        "src/business/games/schwimmen/stateMachine.ts": "950bc9a448d12dc067cefe7ddc4cd929dc177cb33571b51ba5944118ad4a7f9a"
+      },
+      "remediation": {
+        "date": "2026-11-23",
+        "branch": "game/schwimmen",
+        "summary": "Schwimmen: Bei Blitz und 31-Ansage verliert ausschließlich die niedrigste übrige Hand, bei Gleichstand mehrere. Drillingränge und das laufende Klopfen ändern diese Sofortregel nicht. decodeSchwimmenCommand prüft unbekannte Befehle, Parameter, eindeutige Kartenauswahl und Kartennummern. transitionSchwimmen nimmt untrusted command als unknown entgegen und dekodiert vor jeder Änderung; ungültige Onlinebefehle ergeben invalid ohne Zustands- oder Revisionsänderung. Kartenrecycling bleibt wie vorläufig vereinbart.",
+        "validation": "38 Spiel- und Sitzungstests bestanden; TypeScript, ESLint und Architekturprüfung erfolgreich. Coverage: 100 % Zeilen, 97,27 % Zweige insgesamt; Spiellogik 96,89 % Zweige.",
+        "root": "C:/Users/Kosta/Documents/Codex/2026-11-09/p/work/gamehub-branches/schwimmen",
+        "sourceHashes": {
+          "src/business/games/schwimmen/stateMachine.ts": "e78d8963545e8beb73200ffdffa6c37f1ae01e5626e7d03ea81bb9dc7face157"
+        }
+      }
+    }
+  ],
+  "totalExistingTests": 415,
+  "totalAdditionalProbes": 21,
+  "productionChanges": false,
+  "decisions": {
+    "tabooCorrection": "Nur ursprünglich richtige Karten korrigierbar.",
+    "liarsBarRisk": "Bewusst offen.",
+    "schwimmenDeclare31Timing": "Nur im eigenen Zug.",
+    "schwimmenSpecialLoss": "Nur niedrigste übrige Hand, gleich niedrige gemeinsam.",
+    "schwimmenSetup": "2–8 Spieler, Tischkarten direkt, Blitz vor Start-31.",
+    "schwimmenHeld31": "Sofortiges Ende, nur diese Person verliert.",
+    "schwimmenTies": "Gleich niedrige verlieren gemeinsam; alle gleich = unentschieden.",
+    "schwimmenRecycle": "Vorläufig als Reservefall akzeptiert: früher entfernte Tischkarten wieder mischen, Hände bleiben unberührt."
+  },
+  "completedAt": "2026-11-23T19:21:52.015Z",
+  "notes": [
+    "Vier Spiele liegen nur in eigenen Spiel-Branches, im aktuellen Haupt-Arbeitsstand sind als Business-Spiele nur Tabu und Werwolf integriert.",
+    "Zusatzproben sind Review-Artefakte und noch keine dauerhaften Tests der normalen Spiel-Suites.",
+    "Einige Zusatzproben bestätigen absichtlich unerwünschtes Verhalten; grüne Proben bedeuten deshalb nicht, dass alle Befunde behoben sind.",
+    "Es wurden keine Produktionsdateien geändert und keine langen Simulationen ausgeführt."
+  ],
+  "probeConfig": {
+    "file": "coverage/logic-review.config.mjs",
+    "source": "import { defineConfig } from \"vitest/config\";\nexport default defineConfig({ test: { environment: \"node\", include: [\"coverage/logic-review/*.test.ts\"] } });\r\n"
+  },
+  "remediationSummary": {
+    "date": "2026-11-23",
+    "status": "all_confirmed_findings_resolved",
+    "deliberatelyOpen": [
+      "LB-R2"
+    ],
+    "targetedTestsPassed": 506,
+    "merged": false,
+    "notes": "Alle Korrekturen liegen in getrennten Spiel-Arbeitsordnern. Im Werwolf/UI-Arbeitsordner wurde ausschließlich Dokumentation und Entwicklungsstatus aktualisiert. Die ursprünglichen Audit-Proben sind historische Fehler-Reproduktionen; dauerhafte Regressionstests liegen nun in den Spiel-Branches."
+  }
+}

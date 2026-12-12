@@ -112,3 +112,12 @@ Reiner Umbau, das Verhalten bleibt gleich; Ausnahme: Die Logik weist jetzt auch 
 - `imposterPlayerLimits` in `imposter/stateMachine.ts`, `wordBombPlayerLimits` in `word-bomb/settings.ts`.
 - `app/matchStore.ts`: Beobachten, Benachrichtigen und Schließen einer Partie; Schnittstellen der Controller unverändert.
 - Geprüft: tsc, ESLint, Prettier, Schichtprüfung, Build, 1989 Tests mit Coverage.
+
+## KI-Kartenerzeugung entfernt (Al-12-14, Branch `gamehub/navigation`)
+
+Reiner Umbau, das Verhalten bleibt gleich (die Auswahl „Kartenquelle“ war seit ADR-024 ausgeblendet).
+
+- Gelöscht: `taboo/cardGenerator`, `taboo/validateGeneratedCards`, `infrastructure/localTabooCardGenerator`, `infrastructure/ollamaTabooCardGenerator`, `data/tabooLocalCandidates`, `presentation/taboo/TabooGeneration`, `useTabooRefill` und deren Tests.
+- `cardPlan.ts` enthält nur noch `requiredCards`. `TabooSettings` hat kein `cardSource` mehr; gemerkte Einstellungen mit dem Feld werden weiter gelesen. `useTabooStart.startGame` ist nicht mehr asynchron.
+- Unverändert: das Ereignis `addCards` der Zustandsmaschine (jetzt ohne Aufrufer in der Oberfläche) und die Werkzeuge für den Kartenpool (`poolGeneration`, `poolReview`, `ollamaModel`, Skripte).
+- Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1954 Tests.
