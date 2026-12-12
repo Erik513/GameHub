@@ -105,7 +105,7 @@ export const common = {
     },
     imposter: {
       title: "Imposter",
-      description: "Everyone knows the secret word except the imposter. Who gets caught?",
+      description: "Everyone knows the secret word – except the imposter. Who is it?",
     },
     werewolf: {
       title: "Werewolf",
