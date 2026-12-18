@@ -31,6 +31,9 @@ import {
 } from "./tabooSetupModel";
 
 interface TabooSetupFormProps {
+  /** How the words are explained; the cards and categories depend on it. */
+  explain: "speak" | "mime";
+  onExplainChange: (explain: "speak" | "mime") => void;
   cardLanguage: SupportedLanguage;
   categoryIds: readonly string[];
   categoryInfos: readonly TabooCategoryInfo[];
@@ -66,6 +69,8 @@ interface TabooSetupFormProps {
 
 /** The setup form of a Taboo game with its error messages and the start button. */
 export function TabooSetupForm({
+  explain,
+  onExplainChange,
   cardLanguage,
   categoryIds,
   categoryInfos,
@@ -208,6 +213,17 @@ export function TabooSetupForm({
             label: t("kitSetup.tabSettings"),
             content: (
               <>
+                <ChoiceGroup
+                  initial={explain}
+                  legend={t("tabooExplain.legend")}
+                  name="explain"
+                  onChange={(next) => onExplainChange(next === "mime" ? "mime" : "speak")}
+                  options={[
+                    { value: "speak", label: t("tabooExplain.speak") },
+                    { value: "mime", label: t("tabooExplain.mime") },
+                  ]}
+                  value={explain}
+                />
                 <ChoiceGroup
                   initial={mode}
                   legend={t("tabooMode.legend")}

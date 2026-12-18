@@ -33,7 +33,15 @@ export interface GuideSelection {
   readonly counts?: Readonly<Record<string, number>>;
   /** At the vote: the nominated person who gets the second vote of the mayor with the double vote. */
   readonly bonus?: string;
+  /**
+   * At the vote without numbers (the experienced narrator): the result he tapped. One nominated person: he leaves,
+   * stays or the votes tie; several: the people with the most votes (one leads, more than one is a tie).
+   */
+  readonly outcome?: VoteChoice;
 }
+
+/** What the narrator tapped at the vote without numbers. */
+export type VoteChoice = "leaves" | "stays" | "tie" | readonly string[];
 
 export const emptySelection: GuideSelection = {
   ability: null,
@@ -118,6 +126,8 @@ export interface GuideView {
   /** At the vote: the votes entered for each nominated person, how many votes there are and how many were entered. */
   readonly voteCounts: Readonly<Record<string, number>>;
   readonly voteTotal: number;
+  /** At the vote without numbers: what the narrator tapped so far; null when he enters numbers or tapped nothing. */
+  readonly voteOutcome: VoteChoice | null;
   /** At the vote: the most votes each nominated person can get (all votes minus his own). */
   readonly voteMax: Readonly<Record<string, number>>;
   readonly voteSum: number;

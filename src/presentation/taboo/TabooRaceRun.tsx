@@ -6,6 +6,7 @@ import { raceActionId, type RaceActive, type RaceEvent } from "../../business/ga
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button, ConfirmButton } from "../components";
 import { TimerHud, useStopwatch } from "../game-kit";
+import { TabooCardWords } from "./TabooCardWords";
 import { formatSeconds } from "./formatTime";
 import { monotonicNow } from "../monotonicClock";
 import { useFocusOnShow } from "../game-kit/useFocusOnShow";
@@ -111,12 +112,7 @@ export function TabooRaceRun({
             {t(`tabooSetup.difficulties.${card.difficulty}`)}
           </p>
           <h2>{card.term}</h2>
-          <p className="taboo-round__forbidden-label">{t("tabooRound.forbiddenLabel")}</p>
-          <ul>
-            {card.forbiddenWords.map((word) => (
-              <li key={word}>{word}</li>
-            ))}
-          </ul>
+          <TabooCardWords card={card} />
         </div>
       )}
       <TabooTurnSidebar rows={standings} title={t("tabooSidebar.times")} />

@@ -24,7 +24,7 @@ import type {
   WerewolfEvent,
   WerewolfState,
 } from "./stateTypes";
-import { countBallots, countVotes } from "./stateVoting";
+import { countBallots, countVotes, outcomeVote } from "./stateVoting";
 import { delaysToughGuyAttack, type WoundCause } from "./wounds";
 
 export type { WerewolfSettings, WerewolfSpecialRole } from "./configuration";
@@ -753,14 +753,16 @@ function applyDayEvent(state: WerewolfState, event: WerewolfEvent): WerewolfStat
     }
     case "vote": {
       if (
-        (event.type !== "vote" && event.type !== "voteCount") ||
+        (event.type !== "vote" && event.type !== "voteCount" && event.type !== "voteOutcome") ||
         event.nomination !== state.nomination
       )
         return state;
       const result =
         event.type === "vote"
           ? countBallots(state, state.candidates, event.ballots)
-          : countVotes(state, state.candidates, event.counts);
+          : event.type === "voteCount"
+            ? countVotes(state, state.candidates, event.counts)
+            : outcomeVote(state, state.candidates, event);
       if (!result) return state;
       // One nominated person who did not get enough yes votes stays in the game: the day goes on. With as many yes as
       // no votes the vote is held once more; a second tie leaves him in the game.

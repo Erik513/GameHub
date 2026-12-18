@@ -71,7 +71,10 @@ function targetsOf(before: WerewolfState, event: WerewolfEvent): string[] {
   if ("target" in event && event.target !== null) targets.push(event.target);
   if (event.type === "bond") targets.push(...event.players);
   if (event.type === "roleSeen") targets.push(event.player);
-  if ((event.type === "vote" || event.type === "voteCount") && before.status === "vote")
+  if (
+    (event.type === "vote" || event.type === "voteCount" || event.type === "voteOutcome") &&
+    before.status === "vote"
+  )
     targets.push(...before.candidates);
   if (event.type === "potions") {
     if (event.poison) targets.push(event.poison);
@@ -134,7 +137,11 @@ function deathSources(
     const vote = [...before.history]
       .reverse()
       .find(
-        (e) => e.kind === "action" && (e.event.type === "vote" || e.event.type === "voteCount"),
+        (e) =>
+          e.kind === "action" &&
+          (e.event.type === "vote" ||
+            e.event.type === "voteCount" ||
+            e.event.type === "voteOutcome"),
       );
     // Those who voted for the person who leaves the game.
     const voters =

@@ -6,6 +6,7 @@ import type { TabooCard } from "../../business/games/taboo/model";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button } from "../components";
 import { TimerHud, useCountdown } from "../game-kit";
+import { TabooCardWords } from "./TabooCardWords";
 import { TabooCountdownStrip, type CountdownStripTeam } from "./TabooCountdownStrip";
 import { formatMinutes } from "./formatTime";
 import { monotonicNow } from "../monotonicClock";
@@ -128,12 +129,7 @@ export function TabooCountdownRun({
             {t(`tabooSetup.difficulties.${card.difficulty}`)}
           </p>
           <h2>{card.term}</h2>
-          <p className="taboo-round__forbidden-label">{t("tabooRound.forbiddenLabel")}</p>
-          <ul>
-            {card.forbiddenWords.map((word) => (
-              <li key={word}>{word}</li>
-            ))}
-          </ul>
+          <TabooCardWords card={card} />
         </div>
       )}
       <TabooTurnSidebar

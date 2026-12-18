@@ -97,6 +97,16 @@ interface NarratorCardProps {
     readonly onCancel: () => void;
     readonly onConfirm: () => void;
     readonly canConfirm: boolean;
+    /**
+     * The vote without numbers (experienced narrator): instead of the rows with numbers the narrator taps the result.
+     * One nominated person: leaves, stays, tie; several: the people with the most votes (more than one is a tie).
+     */
+    readonly result?: {
+      readonly question: string;
+      readonly options: readonly { readonly key: string; readonly label: string }[];
+      readonly selected: readonly string[];
+      readonly onChoose: (key: string) => void;
+    };
     /** The most votes each nominated person can get (all votes minus his own). */
     readonly max: Readonly<Record<string, number>>;
     /** Who has the majority right now (or the tie, or whether the one nominated person leaves): shown next to the check. */
@@ -184,7 +194,7 @@ export function NarratorCard({
             ))}
           </div>
           {/* One nominated person: the table of the lower box says what the yes votes mean, no sum is needed. */}
-          {votes.names.length > 1 && (
+          {votes.names.length > 1 && !votes.result && (
             <span className="ww-guide__chosen ww-vote__sum" data-complete={votes.complete}>
               {votes.summary}
             </span>

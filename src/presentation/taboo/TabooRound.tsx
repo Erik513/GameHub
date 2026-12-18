@@ -9,6 +9,7 @@ import { Button, ConfirmButton } from "../components";
 import { TimerHud, useCountdown } from "../game-kit";
 import { monotonicNow } from "../monotonicClock";
 import { useFocusOnShow } from "../game-kit/useFocusOnShow";
+import { TabooCardWords } from "./TabooCardWords";
 import { TabooTurnActions } from "./TabooTurnActions";
 import { TabooTurnSidebar } from "./TabooTurnSidebar";
 
@@ -109,12 +110,7 @@ export function TabooRound({
             {t(`tabooSetup.difficulties.${card.difficulty}`)}
           </p>
           <h2>{card.term}</h2>
-          <p className="taboo-round__forbidden-label">{t("tabooRound.forbiddenLabel")}</p>
-          <ul>
-            {card.forbiddenWords.map((word) => (
-              <li key={word}>{word}</li>
-            ))}
-          </ul>
+          <TabooCardWords card={card} />
         </div>
       )}
       <TabooTurnSidebar

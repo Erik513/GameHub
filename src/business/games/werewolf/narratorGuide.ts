@@ -119,6 +119,14 @@ function eventOf(state: WerewolfState, selection: GuideSelection): WerewolfEvent
       return { night, nominees: selection.picks, type: "nominate" };
     case "vote": {
       if (state.status !== "vote") return null;
+      const { outcome } = selection;
+      if (outcome !== undefined) {
+        const base = { night, nomination: state.nomination, type: "voteOutcome" } as const;
+        if (outcome === "leaves") return { ...base, leaders: [state.candidates[0]!] };
+        if (outcome === "stays") return { ...base, leaders: [], rejected: true };
+        if (outcome === "tie") return { ...base, leaders: [], rejected: true, tie: true };
+        return outcome.length > 0 ? { ...base, leaders: outcome } : null;
+      }
       const counts = Object.fromEntries(
         state.candidates.map((name) => [
           name,
@@ -169,7 +177,9 @@ function votedToday(state: WerewolfState): boolean {
       (entry) =>
         entry.kind === "action" &&
         entry.night === state.night &&
-        (entry.event.type === "vote" || entry.event.type === "voteCount"),
+        (entry.event.type === "vote" ||
+          entry.event.type === "voteCount" ||
+          entry.event.type === "voteOutcome"),
     )
   );
 }
@@ -321,7 +331,8 @@ export function describeGuide(guide: Guide): GuideView {
       selection.heal ||
       selection.none ||
       Object.values(selection.counts ?? {}).some((count) => count > 0) ||
-      selection.bonus !== undefined,
+      selection.bonus !== undefined ||
+      selection.outcome !== undefined,
     card: frame.phase === "ready" ? null : describeNarratorCard(state),
     deaths:
       state.status === "morning" || state.status === "exile"
@@ -360,6 +371,7 @@ export function describeGuide(guide: Guide): GuideView {
       state.status === "vote"
         ? Object.fromEntries(state.candidates.map((name) => [name, selection.counts?.[name] ?? 0]))
         : {},
+    voteOutcome: state.status === "vote" ? (selection.outcome ?? null) : null,
     voteBonus: voteBonusOf(state, selection),
     voteSum:
       Object.values(selection.counts ?? {}).reduce((sum, count) => sum + count, 0) +
@@ -879,4 +891,4 @@ export {
   type WinnerGroup,
 } from "./guideWinners";
 export { backGuide } from "./guideBack";
-export { setVoteBonus, setVoteCount } from "./guideVote";
+export { setVoteBonus, setVoteCount, setVoteResult, toggleVoteLeader } from "./guideVote";

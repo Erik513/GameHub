@@ -3,6 +3,38 @@ import type { Match, Player, WerewolfState } from "./stateTypes";
 
 /** The count of a vote: who votes, how many votes there are, who leads, who is needed. */
 
+/**
+ * Reads a vote result that was entered without numbers. Returns null when it does not fit the vote: the leaders have to
+ * be nominated people; one nominated person leaves (leaders), stays (rejected) or ties (only where a tie is possible);
+ * several nominated people need at least one leader, more than one is a tie.
+ */
+export function outcomeVote(
+  state: WerewolfState,
+  candidates: readonly string[],
+  outcome: {
+    readonly leaders: readonly string[];
+    readonly rejected?: true;
+    readonly tie?: true;
+  },
+): {
+  readonly leaders: readonly string[];
+  readonly rejected?: true;
+  readonly tie?: true;
+} | null {
+  const { leaders } = outcome;
+  if (
+    new Set(leaders).size !== leaders.length ||
+    !leaders.every((name) => candidates.includes(name))
+  )
+    return null;
+  if (candidates.length > 1)
+    return outcome.rejected || outcome.tie || leaders.length === 0 ? null : { leaders };
+  if (leaders.length === 1) return outcome.rejected || outcome.tie ? null : { leaders };
+  if (!outcome.rejected) return null;
+  if (!outcome.tie) return { leaders: [], rejected: true };
+  return voteTieAt(state) === null ? null : { leaders: [], rejected: true, tie: true };
+}
+
 /** The people who vote at the day: the living, except the silenced person. */
 export function dayVoters(state: Match): readonly Player[] {
   return state.alive.filter((player) => player.name !== state.silencedPlayer);

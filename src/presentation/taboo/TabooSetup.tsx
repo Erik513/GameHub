@@ -11,6 +11,7 @@ import type { LineupIssue } from "../../business/shared/lineup";
 import { parseSavedTeamSetup } from "../../business/shared/savedTeamSetup";
 import { initialTeamSetup } from "../../business/shared/teamSetup";
 import type { SupportedLanguage } from "../../i18n";
+import { pantomimeCards, pantomimeCategories } from "../../data/tabooPantomimeCards";
 import { useNotice } from "../components";
 import { useGameScreen, type GameScreen } from "../GameChrome";
 import { focusIsLost, useIsDesktop, usePersistentState } from "../game-kit";
@@ -26,6 +27,9 @@ import { useTabooClassicGame } from "./useTabooClassicGame";
 import { useTabooSettingsView } from "./useTabooSettingsView";
 import { useTabooStart } from "./useTabooStart";
 
+/** How a word is explained: said (Taboo) or mimed (pantomime). */
+export type ExplainStyle = "speak" | "mime";
+
 interface TabooSetupProps {
   cardLanguage: SupportedLanguage;
   cards: readonly TabooCard[];
@@ -40,6 +44,10 @@ interface TabooSetupProps {
   roundChoices?: readonly RoundChoice[];
 }
 
+function parseExplain(raw: unknown): ExplainStyle | undefined {
+  return raw === "speak" || raw === "mime" ? raw : undefined;
+}
+
 /**
  * Taboo as a whole: the line-up is the first view, the settings are their own view above it, and a
  * started game runs in its mode. This container only joins the parts and keeps what they share:
@@ -49,13 +57,21 @@ interface TabooSetupProps {
  */
 export function TabooSetup({
   cardLanguage,
-  cards,
-  categoryInfos = builtInCategories,
+  cards: standardCards,
+  categoryInfos: standardInfos = builtInCategories,
   children,
   onCardLanguageChange,
   onScreenChange,
   roundChoices = defaultRoundChoices,
 }: TabooSetupProps) {
+  // How the words are explained: said (Taboo, with forbidden words) or mimed (own cards without forbidden words).
+  const [explain, setExplain] = usePersistentState<ExplainStyle>(
+    "taboo.explain",
+    () => "speak",
+    parseExplain,
+  );
+  const cards = explain === "mime" ? pantomimeCards : standardCards.filter((card) => !card.mime);
+  const categoryInfos = explain === "mime" ? pantomimeCategories : standardInfos;
   const categoryIds = [
     ...availableCategories(categoryInfos, cards, cardLanguage).map((info) => info.id),
     ...customCategoryIds(
@@ -310,7 +326,7 @@ export function TabooSetup({
         className="taboo-setup__screen"
         hidden={!settingsVisible}
         ref={settingsScreen}
-        key={`form-${settings.formVersion}`}
+        key={`form-${settings.formVersion}-${explain}`}
       >
         <TabooSetupForm
           attempt={attempt}
@@ -320,6 +336,8 @@ export function TabooSetup({
           cardLanguage={cardLanguage}
           categoryIds={categoryIds}
           categoryInfos={categoryInfos}
+          explain={explain}
+          onExplainChange={setExplain}
           deckEmpty={game.deckEmpty}
           issues={issues}
           menuTab={settings.menuTab}

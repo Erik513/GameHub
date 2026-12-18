@@ -1,7 +1,7 @@
 import { current, withSelection } from "./guideFrames";
 import type { Guide, GuideSelection, GuideView } from "./guideTypes";
 import { votingPlayers } from "./selectors";
-import { voteMaximum, voteTotal, type WerewolfState } from "./stateMachine";
+import { voteMaximum, voteTieAt, voteTotal, type WerewolfState } from "./stateMachine";
 
 /**
  * At the vote: the narrator enters how many votes a nominated person got. The number is a whole number between 0 and the
@@ -76,6 +76,42 @@ export function setVoteBonus(guide: Guide, candidate: string | null): Guide {
   const next =
     candidate === null || candidate === bonus.chosen ? rest : { ...rest, bonus: candidate };
   return withSelection(guide, next);
+}
+
+/**
+ * The vote without numbers, one nominated person: the narrator taps whether he leaves, stays or the votes tie (a tie
+ * only where one is possible). Tapping the same result again takes it back.
+ */
+export function setVoteResult(guide: Guide, result: "leaves" | "stays" | "tie"): Guide {
+  const frame = current(guide);
+  const state = guide.session.present;
+  if (frame.phase !== "act" || state.status !== "vote" || state.candidates.length !== 1)
+    return guide;
+  if (result === "tie" && voteTieAt(state) === null) return guide;
+  const { outcome, ...rest } = frame.selection;
+  return withSelection(guide, outcome === result ? rest : { ...rest, outcome: result });
+}
+
+/**
+ * The vote without numbers, several nominated people: the narrator taps the person with the most votes; tapping more
+ * than one person is a tie between them. Tapping a person again takes the tap back.
+ */
+export function toggleVoteLeader(guide: Guide, name: string): Guide {
+  const frame = current(guide);
+  const state = guide.session.present;
+  if (
+    frame.phase !== "act" ||
+    state.status !== "vote" ||
+    state.candidates.length < 2 ||
+    !state.candidates.includes(name)
+  )
+    return guide;
+  const { outcome, ...rest } = frame.selection;
+  const chosen = Array.isArray(outcome) ? (outcome as readonly string[]) : [];
+  const next = chosen.includes(name)
+    ? chosen.filter((entry) => entry !== name)
+    : state.candidates.filter((entry) => entry === name || chosen.includes(entry));
+  return withSelection(guide, next.length === 0 ? rest : { ...rest, outcome: next });
 }
 
 export function voterNotesOf(state: WerewolfState): Record<string, "double" | "setByNarrator"> {

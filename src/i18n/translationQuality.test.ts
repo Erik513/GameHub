@@ -20,6 +20,7 @@ const allowedIdenticalValues = [
   "kitTeams.defaultName",
   "kitTeams.legend",
   "navigation.pause",
+  "tabooExplain.mime",
   "tabooList.count",
   "tabooList.views.standard",
   "tabooRace.time",

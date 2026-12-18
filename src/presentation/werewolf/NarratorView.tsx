@@ -35,9 +35,10 @@ interface NarratorViewProps {
  * step is complete.
  */
 /** What the box next to the check says while the votes are entered: who has the majority, a tie, or the result about one person. */
-function voteLeaderText(view: GuideView, t: TFunction): string {
+function voteLeaderText(view: GuideView, t: TFunction, byResult = false): string {
   const { state } = view;
   if (state.status !== "vote") return "";
+  if (byResult) return voteResultText(view, t);
   const second = view.voteBonus?.chosen ?? null;
   const votesOf = (name: string) => (view.voteCounts[name] ?? 0) + (second === name ? 1 : 0);
   if (state.candidates.length === 1) {
@@ -65,6 +66,67 @@ function voteLeaderText(view: GuideView, t: TFunction): string {
     state.round === 2 ? "werewolfNarrator.guide.vote.tieAgain" : "werewolfNarrator.guide.vote.tie",
     { names: leaders.join(", ") },
   );
+}
+
+/** The vote without numbers: what the narrator tapped, in words (nothing tapped yet: the question stays open). */
+function voteResultText(view: GuideView, t: TFunction): string {
+  const { state, voteOutcome } = view;
+  if (state.status !== "vote" || voteOutcome === null) return "";
+  if (voteOutcome === "leaves")
+    return t("werewolfNarrator.guide.vote.leaves", { name: state.candidates[0] });
+  if (voteOutcome === "stays")
+    return t("werewolfNarrator.guide.vote.stays", { name: state.candidates[0] });
+  if (voteOutcome === "tie")
+    return t(
+      state.round === 2
+        ? "werewolfNarrator.guide.vote.tieSingleAgain"
+        : "werewolfNarrator.guide.vote.tieSingle",
+      { name: state.candidates[0] },
+    );
+  if (voteOutcome.length === 1)
+    return t("werewolfNarrator.guide.vote.leader", { name: voteOutcome[0] });
+  return t(
+    state.round === 2 ? "werewolfNarrator.guide.vote.tieAgain" : "werewolfNarrator.guide.vote.tie",
+    { names: voteOutcome.join(", ") },
+  );
+}
+
+/** The vote without numbers ends in a tie that is held once more (the first time). */
+function resultTies(view: GuideView): boolean {
+  const { state, voteOutcome } = view;
+  if (state.status !== "vote" || state.round !== 1 || voteOutcome === null) return false;
+  return voteOutcome === "tie" || (Array.isArray(voteOutcome) && voteOutcome.length > 1);
+}
+
+/** The buttons of the vote without numbers: one nominated person (leaves, stays, tie) or the people with the most votes. */
+function voteResultOf(
+  view: GuideView,
+  t: TFunction,
+  guide: ReturnType<typeof useNarratorGuide>,
+): NonNullable<VoteProps["result"]> {
+  const { state, voteOutcome } = view;
+  const candidates = state.status === "vote" ? state.candidates : [];
+  if (candidates.length === 1) {
+    const name = candidates[0]!;
+    return {
+      question: t("werewolfNarrator.guide.vote.resultQuestionSingle", { name }),
+      options: [
+        { key: "leaves", label: t("werewolfNarrator.guide.vote.resultLeaves") },
+        { key: "stays", label: t("werewolfNarrator.guide.vote.resultStays") },
+        ...(view.voteTieAt !== null
+          ? [{ key: "tie", label: t("werewolfNarrator.guide.vote.resultTie") }]
+          : []),
+      ],
+      selected: typeof voteOutcome === "string" ? [voteOutcome] : [],
+      onChoose: (key) => guide.result(key as "leaves" | "stays" | "tie"),
+    };
+  }
+  return {
+    question: t("werewolfNarrator.guide.vote.resultQuestion"),
+    options: candidates.map((name) => ({ key: name, label: name })),
+    selected: Array.isArray(voteOutcome) ? (voteOutcome as readonly string[]) : [],
+    onChoose: guide.leader,
+  };
 }
 
 /** The heading of the upper box at the day: it says what the narrator is doing now (and changes with the step). */
@@ -184,13 +246,18 @@ export function NarratorView({
   const votes: VoteProps | undefined =
     view.state.status === "vote"
       ? {
-          canConfirm: view.canContinue,
-          leader: voteLeaderText(view, t),
-          tie: voteTies(view),
-          ...(voteLegend(view, t) ? { legend: voteLegend(view, t)! } : {}),
+          // Without numbers the narrator has to tap a result first (no tap is not "nobody voted yes").
+          canConfirm: view.canContinue && (!experienced || view.voteOutcome !== null),
+          leader: voteLeaderText(view, t, experienced),
+          tie: experienced ? resultTies(view) : voteTies(view),
+          ...(!experienced && voteLegend(view, t) ? { legend: voteLegend(view, t)! } : {}),
+          ...(experienced ? { result: voteResultOf(view, t, guide) } : {}),
           max: view.voteMax,
-          complete:
-            view.voteNeeded > 0 ? view.voteSum >= view.voteNeeded : view.voteSum === view.voteTotal,
+          complete: experienced
+            ? view.canContinue && view.voteOutcome !== null
+            : view.voteNeeded > 0
+              ? view.voteSum >= view.voteNeeded
+              : view.voteSum === view.voteTotal,
           counts: view.voteCounts,
           summary:
             view.voteNeeded > 0
@@ -202,7 +269,7 @@ export function NarratorView({
                   sum: view.voteSum,
                   total: view.voteTotal,
                 }),
-          ...(view.voteBonus
+          ...(view.voteBonus && !experienced
             ? {
                 bonus: {
                   chosen: view.voteBonus.chosen,

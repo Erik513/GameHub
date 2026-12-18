@@ -14,6 +14,8 @@ export interface TabooCard {
   readonly forbiddenWords: readonly [string, string, string, string];
   readonly categoryId: string;
   readonly difficulty: Difficulty;
+  /** A pantomime card: only the term is shown, nothing is forbidden (the forbidden words stay empty). */
+  readonly mime?: true;
 }
 export interface GameConfiguration {
   readonly teams: readonly Team[];
@@ -119,16 +121,21 @@ export function validateCard(
     issues.push({ field: "language", code: "unsupported_language" });
   if (!["easy", "medium", "hard"].includes(input.difficulty))
     issues.push({ field: "difficulty", code: "unsupported_difficulty" });
-  if (words.length !== 4) issues.push({ field: "forbiddenWords", code: "exactly_four" });
-  if (words.some((word) => !word)) issues.push({ field: "forbiddenWords", code: "required" });
-  if (new Set(words.map(identity)).size !== words.length)
-    issues.push({ field: "forbiddenWords", code: "duplicate" });
-  if (words.some((word) => identity(word) === identity(term)))
-    issues.push({ field: "forbiddenWords", code: "matches_term" });
-  // A part of the term is forbidden anyway, so it must not take one of the four places
-  // (for "Fußball" the word "Ball" is no forbidden word). Very short words are not checked.
-  if (words.some((word) => identity(word).length >= 3 && identity(term).includes(identity(word))))
-    issues.push({ field: "forbiddenWords", code: "part_of_term" });
+  // A pantomime card has no forbidden words; every other card has exactly four different ones.
+  if (input.mime) {
+    if (words.some(Boolean)) issues.push({ field: "forbiddenWords", code: "not_allowed" });
+  } else {
+    if (words.length !== 4) issues.push({ field: "forbiddenWords", code: "exactly_four" });
+    if (words.some((word) => !word)) issues.push({ field: "forbiddenWords", code: "required" });
+    if (new Set(words.map(identity)).size !== words.length)
+      issues.push({ field: "forbiddenWords", code: "duplicate" });
+    if (words.some((word) => identity(word) === identity(term)))
+      issues.push({ field: "forbiddenWords", code: "matches_term" });
+    // A part of the term is forbidden anyway, so it must not take one of the four places
+    // (for "Fußball" the word "Ball" is no forbidden word). Very short words are not checked.
+    if (words.some((word) => identity(word).length >= 3 && identity(term).includes(identity(word))))
+      issues.push({ field: "forbiddenWords", code: "part_of_term" });
+  }
   return issues.length
     ? { valid: false, issues }
     : {

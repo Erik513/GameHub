@@ -130,6 +130,11 @@ export const tabooTexts = {
   tabooTiebreakInfo: {
     title: "Tiebreak",
   },
+  tabooExplain: {
+    legend: "How to explain",
+    speak: "Speak (Taboo)",
+    mime: "Pantomime",
+  },
   tabooMode: {
     classicInfo: "Several rounds with a timer. The most points win.",
     raceInfo:
@@ -239,6 +244,7 @@ export const tabooTexts = {
     paused: "Paused",
     pausedHint: "The card is hidden.",
     forbiddenLabel: "Forbidden words",
+    mimeLabel: "Pantomime: no talking, no sounds",
     skipOnce: "once per round",
     skipsLeft: "{{left}} of {{total}} left",
     skipped: "Skip",

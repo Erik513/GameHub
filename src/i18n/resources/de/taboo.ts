@@ -131,6 +131,11 @@ export const tabooTexts = {
   tabooTiebreakInfo: {
     title: "Stechen",
   },
+  tabooExplain: {
+    legend: "Erklärart",
+    speak: "Sprechen (Tabu)",
+    mime: "Pantomime",
+  },
   tabooMode: {
     classicInfo: "Mehrere Runden mit Zeit. Die meisten Punkte gewinnen.",
     raceInfo:
@@ -240,6 +245,7 @@ export const tabooTexts = {
     paused: "Pausiert",
     pausedHint: "Die Karte ist verdeckt.",
     forbiddenLabel: "Verbotene Wörter",
+    mimeLabel: "Pantomime: nicht sprechen, keine Geräusche",
     skipOnce: "nur 1× pro Runde",
     skipsLeft: "noch {{left}} von {{total}}",
     skipped: "Überspringen",

@@ -213,4 +213,17 @@ export type WerewolfEvent =
       readonly night: number;
       readonly nomination: number;
       readonly counts: Readonly<Record<string, number>>;
+    }
+  | {
+      /**
+       * The result of the vote without numbers (the experienced narrator counts for himself and enters only the result):
+       * the one candidate who has the most votes, several candidates for a tie, or for one nominated person: he leaves
+       * (leaders is him), stays (rejected) or the votes are tied (rejected and tie).
+       */
+      readonly type: "voteOutcome";
+      readonly night: number;
+      readonly nomination: number;
+      readonly leaders: readonly string[];
+      readonly rejected?: true;
+      readonly tie?: true;
     };

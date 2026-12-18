@@ -11,6 +11,26 @@ export function VoteInput({ votes }: { readonly votes: VoteProps }) {
   // With the double vote of the mayor (several nominated people) one vote is kept free for the second vote.
   const limit =
     votes.total - (votes.bonus && !votes.bonus.yesNo && votes.bonus.chosen === null ? 1 : 0);
+  if (votes.result) {
+    const { result } = votes;
+    return (
+      <div className="ww-voteinput">
+        <strong className="ww-voteresult__question">{result.question}</strong>
+        <div className="ww-voteresult" role="group" aria-label={result.question}>
+          {result.options.map((option) => (
+            <button
+              aria-pressed={result.selected.includes(option.key)}
+              key={option.key}
+              onClick={() => result.onChoose(option.key)}
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="ww-voteinput">
       <ul aria-label={t("werewolfNarrator.guide.vote.nominees")} className="ww-nominees">
