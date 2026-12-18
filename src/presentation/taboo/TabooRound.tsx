@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { EndGameButton } from "../game-kit";
+import { EndGameButton, TurnSidebar } from "../game-kit";
 import {
   countSkips,
   type TabooEvent,
@@ -11,7 +11,7 @@ import { monotonicNow } from "../monotonicClock";
 import { useFocusOnShow } from "../game-kit/useFocusOnShow";
 import { TabooCardWords } from "./TabooCardWords";
 import { TabooTurnActions } from "./TabooTurnActions";
-import { TabooTurnSidebar } from "./TabooTurnSidebar";
+import { useTabooKeyLines } from "./useTabooKeyLines";
 
 type RunningRound = Extract<TabooState, { status: "roundRunning" }>;
 
@@ -39,6 +39,7 @@ export function TabooRound({
 }: TabooRoundProps) {
   const { t } = useTranslation();
   const focus = useFocusOnShow<HTMLElement>();
+  const keyLines = useTabooKeyLines(paused);
   const { card, configuration, turn } = state;
   const { round, teamIndex } = turn;
   const { skipsPerRound } = configuration;
@@ -113,7 +114,8 @@ export function TabooRound({
           <TabooCardWords card={card} />
         </div>
       )}
-      <TabooTurnSidebar
+      <TurnSidebar
+        keys={keyLines}
         rows={configuration.teams.map((team, index) => ({
           active: index === teamIndex,
           id: team.id,

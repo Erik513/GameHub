@@ -50,6 +50,12 @@ function useNoScrollbarForRounding(body: { readonly current: HTMLElement | null 
       element.removeAttribute("data-snug");
       const over = element.scrollHeight - element.clientHeight;
       if (over > 0 && over <= roundingTolerance) element.setAttribute("data-snug", "true");
+      // The scrollbar takes room inside the body; the padding gives back that much, so the rows end at the
+      // same edge as the controls above them (the CSS reads `--pane-scrollbar`).
+      element.style.setProperty(
+        "--pane-scrollbar",
+        `${Math.max(0, element.offsetWidth - element.clientWidth)}px`,
+      );
     }
     check();
     if (typeof ResizeObserver === "undefined") return;

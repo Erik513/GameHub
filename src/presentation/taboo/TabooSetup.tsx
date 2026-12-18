@@ -273,7 +273,7 @@ export function TabooSetup({
   }
 
   return (
-    <div className="taboo-setup" data-split={splitVisible}>
+    <div className="taboo-setup kit-menu-split" data-split={splitVisible}>
       <TabooClassicScreens
         game={game}
         onEndGame={leaveClassicGame}
@@ -327,7 +327,7 @@ export function TabooSetup({
         />
       )}
       <div
-        className="taboo-setup__screen"
+        className="taboo-setup__screen kit-menu-split__screen"
         hidden={!settingsVisible}
         ref={settingsScreen}
         key={`form-${settings.formVersion}-${explain}`}

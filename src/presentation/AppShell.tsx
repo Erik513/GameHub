@@ -116,7 +116,7 @@ export function AppShell({
         {onRefresh && <PullToRefresh enabled={!gameTitle} onRefresh={onRefresh} />}
         {runningGame?.ownBar ? null : runningGame ? (
           <GameBar
-            icon="cards"
+            icon={runningGame.ended ? "trophy" : "cards"}
             {...(rulesAction ? { onRules: rulesAction.open } : {})}
             onEnd={() => runningGame.run()}
             status={runningGame.status ?? gameTitle ?? ""}

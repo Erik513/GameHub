@@ -5,6 +5,7 @@ const paths = {
   crown: "M4 18h16M5 17 3 8l5 4 4-7 4 7 5-4-2 9",
   sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
   check: "m5 12.5 4.5 4.5L19 7",
+  trophy: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3",
   cards: "M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 9h6M9 13h4",
   reset: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",
   repeat: "M4 12V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3M20 12v3a3 3 0 0 1-3 3H4m3 3-3-3 3-3",

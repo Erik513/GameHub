@@ -992,9 +992,14 @@ body:has(.kit-onepage) {
 }
 
 .kit-pane__body {
-  padding: var(--focus-room) calc(var(--space-4) - var(--scroll-edge-gap)) var(--focus-room)
-    var(--focus-room);
-  margin: calc(-1 * var(--focus-room)) calc(var(--scroll-edge-gap) - var(--space-4))
+  /*
+   * The scrollbar (measured, see TabPane) lies in the margin of the pane, right of the rows, and always keeps a
+   * gap to them (`--pane-gap`, smaller only where the margin is too narrow for a wide system bar). The rows
+   * end at the edge of the controls above them.
+   */
+  --pane-gap: min(var(--space-2), max(0px, calc(var(--space-4) - var(--pane-scrollbar, 0px))));
+  padding: var(--focus-room) var(--pane-gap) var(--focus-room) var(--focus-room);
+  margin: calc(-1 * var(--focus-room)) calc(-1 * (var(--pane-scrollbar, 0px) + var(--pane-gap)))
     calc(-1 * var(--focus-room)) calc(-1 * var(--focus-room));
 }
 
@@ -1332,9 +1337,11 @@ body:has(.kit-onepage) {
   display: grid;
   flex: none;
   place-items: center;
-  min-width: 4.5rem;
+  /* A square as big as the plus button below it; two or three digits fit. */
+  width: var(--control-height);
+  min-width: var(--control-height);
   min-height: var(--control-height);
-  padding-inline: var(--space-3);
+  padding: 0;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-surface-muted);

@@ -2,6 +2,11 @@
 
 ## 2026-12-18 (Erfahrener Erzähler)
 
+### Al-08-06: Gemeinsame PC-Bausteine, Tabu umgestellt (Auftraggeber)
+
+- Neue Bausteine TurnSidebar (Seitenleiste mit Stand und Tastenkürzeln) und .kit-menu-split (Menü zweispaltig am PC); Tabu nutzt sie, das eigene CSS entfällt. Die unterste Zeile ist die Navigation.
+- Allgemein: TabPane mit Mindestabstand zum Scrollbalken und bündigen Zeilen, Spieleranzahlfeld als Quadrat, Pokal im Endbildschirm, kleinerer Spieltitel.
+
 ### Ta-11-05: Pantomime in Tabu (Auftraggeber)
 
 - Neue Einstellung „Erklärart“: Sprechen (Tabu) oder Pantomime. Bei Pantomime gibt es eigene Karten ohne verbotene Wörter (sechs Kategorien, 108 Begriffe in Deutsch und Englisch); alle Spielarten funktionieren damit.

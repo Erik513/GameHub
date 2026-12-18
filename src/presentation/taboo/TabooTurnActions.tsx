@@ -80,10 +80,6 @@ export function TabooTurnActions({
             {hints[outcome] && <small aria-hidden="true">{hints[outcome]}</small>}
           </Button>
         ))}
-      <p className="taboo-round__keys">
-        <ShortcutHint label={t("tabooShortcuts.pause")} />
-        {t(paused ? "tabooShortcuts.pauseResume" : "tabooShortcuts.pauseHint")}
-      </p>
     </div>
   );
 }

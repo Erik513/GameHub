@@ -2,6 +2,7 @@ export { StepNav } from "./StepNav";
 export { CircleLineup } from "./CircleLineup";
 export { RevealCard } from "./RevealCard";
 export { TurnBox } from "./TurnBox";
+export { TurnSidebar, type TurnSidebarRow } from "./TurnSidebar";
 export { ChoiceTile } from "./ChoiceTile";
 export { ActionRow } from "./ActionRow";
 export { Burst, Confetti } from "./Confetti";

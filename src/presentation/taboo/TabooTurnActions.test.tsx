@@ -1,9 +1,10 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { expect, it, vi } from "vitest";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { createGameHubI18n } from "../../i18n";
 import { TabooTurnActions } from "./TabooTurnActions";
+import { useTabooKeyLines } from "./useTabooKeyLines";
 
 async function renderActions(
   language: "en" | "de",
@@ -27,6 +28,7 @@ async function renderActions(
   );
   const { rerender } = render(view({}));
   return {
+    i18n,
     onPress,
     onTogglePause,
     update: (props: Partial<React.ComponentProps<typeof TabooTurnActions>>) =>
@@ -40,7 +42,11 @@ it.each([
 ] as const)(
   "shows the keys at the buttons and names them for screen readers in %s",
   async (language, space, skip, forbidden, pause, resume) => {
-    const { update } = await renderActions(language);
+    const { i18n, update } = await renderActions(language);
+    const keyLinesFor = (_language: string, paused: boolean) =>
+      renderHook(() => useTabooKeyLines(paused), {
+        wrapper: ({ children }) => <I18nextProvider i18n={i18n}>{children}</I18nextProvider>,
+      }).result.current;
     expect(screen.getByRole("button", { name: /^(Correct|Richtig)/ })).toHaveAttribute(
       "aria-keyshortcuts",
       "Space Enter",
@@ -57,9 +63,12 @@ it.each([
     expect(screen.getByText(space)).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByText("S")).toHaveClass("kit-shortcut-hint");
     expect(screen.getByText("V")).toHaveClass("kit-shortcut-hint");
-    expect(screen.getByText(pause, { selector: "p" })).toBeInTheDocument();
+    // The pause key is not a line under the buttons: it stands in the side panel (`useTabooKeyLines`).
+    expect(screen.queryByText(pause, { selector: "p" })).not.toBeInTheDocument();
+    expect(keyLinesFor(language, false)).toEqual([`P: ${pause}`]);
+    expect(keyLinesFor(language, true)).toEqual([`P: ${resume}`]);
     update({ paused: true });
-    expect(screen.getByText(resume, { selector: "p" })).toBeInTheDocument();
+    expect(screen.queryByText(resume, { selector: "p" })).not.toBeInTheDocument();
   },
 );
 

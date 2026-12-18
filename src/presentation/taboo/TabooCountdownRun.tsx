@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { EndGameButton } from "../game-kit";
+import { EndGameButton, TurnSidebar } from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { CountdownActive, CountdownEvent } from "../../business/games/taboo/countdown";
 import type { TabooCard } from "../../business/games/taboo/model";
@@ -12,7 +12,7 @@ import { formatMinutes } from "./formatTime";
 import { monotonicNow } from "../monotonicClock";
 import { useFocusOnShow } from "../game-kit/useFocusOnShow";
 import { TabooTurnActions } from "./TabooTurnActions";
-import { TabooTurnSidebar } from "./TabooTurnSidebar";
+import { useTabooKeyLines } from "./useTabooKeyLines";
 
 interface TabooCountdownRunProps {
   active: CountdownActive;
@@ -57,6 +57,7 @@ export function TabooCountdownRun({
 }: TabooCountdownRunProps) {
   const { t } = useTranslation();
   const focus = useFocusOnShow<HTMLElement>();
+  const keyLines = useTabooKeyLines(pausedAt !== undefined);
   const paused = pausedAt !== undefined;
   const { card } = active;
   const readClock = useRef(monotonicNow);
@@ -132,7 +133,8 @@ export function TabooCountdownRun({
           <TabooCardWords card={card} />
         </div>
       )}
-      <TabooTurnSidebar
+      <TurnSidebar
+        keys={keyLines}
         rows={teams.map((team, index) => ({
           active: index === active.teamIndex,
           id: team.id,

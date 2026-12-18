@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 519,
-      "totalTasks": 529,
+      "completedTasks": 520,
+      "totalTasks": 530,
       "percent": 98.1
     }
   },
@@ -469,6 +469,12 @@
           "id": "Al-08-05",
           "title": "Layoutprüfung für den PC bei 1024, 1280 und 1920 Pixel in beiden Sprachen",
           "status": "done"
+        },
+        {
+          "id": "Al-08-06",
+          "title": "Gemeinsame Bausteine: Seitenleiste TurnSidebar, Menü-Layout .kit-menu-split, Tabu darauf umgestellt",
+          "status": "done",
+          "validation": "TurnSidebar (game-kit) mit .kit-turn-layout/.kit-turn-sidebar in kit-desktop.css: Stand, Zielzeile und Tastenkürzel am Fuß, ab 64 rem rechts, auf dem Handy verborgen. .kit-menu-split: Aufstellung links, Einstellungen rechts, Start unten über die ganze Breite. Tabu nutzt beides (TabooTurnSidebar und das eigene Split-CSS entfallen); „P: Pause“ steht in der Seitenleiste (useTabooKeyLines), die Antwortknöpfe sind die unterste Zeile. Neuer Test TurnSidebar.test.tsx. Dazu die allgemeinen Änderungen aus der Arbeit an Gleiches Wort: TabPane hält Scrollbalken-Abstand und bündige Zeilen, Spieleranzahlfeld als Quadrat, Pokal im Endbildschirm, kleinerer Spieltitel. Im Browser bei 1024 px geprüft (Tabu Menü und laufende Runde)."
         }
       ]
     },

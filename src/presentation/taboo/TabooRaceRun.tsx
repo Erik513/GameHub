@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { EndGameButton } from "../game-kit";
+import { EndGameButton, TurnSidebar, type TurnSidebarRow } from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { TabooCard } from "../../business/games/taboo/model";
 import { raceActionId, type RaceActive, type RaceEvent } from "../../business/games/taboo/race";
@@ -11,7 +11,7 @@ import { formatSeconds } from "./formatTime";
 import { monotonicNow } from "../monotonicClock";
 import { useFocusOnShow } from "../game-kit/useFocusOnShow";
 import { TabooTurnActions } from "./TabooTurnActions";
-import { TabooTurnSidebar, type SidebarRow } from "./TabooTurnSidebar";
+import { useTabooKeyLines } from "./useTabooKeyLines";
 
 interface TabooRaceRunProps {
   active: RaceActive;
@@ -27,7 +27,7 @@ interface TabooRaceRunProps {
   /** Finds a new card for a skipped or wrong one; nothing when the cards are used up. */
   pickReplacement: (card: TabooCard) => TabooCard | undefined;
   /** The total times of all teams so far, for the side panel at the PC. */
-  standings: readonly SidebarRow[];
+  standings: readonly TurnSidebarRow[];
   startedAt: number;
   target: number;
   teamName: string;
@@ -50,6 +50,7 @@ export function TabooRaceRun({
 }: TabooRaceRunProps) {
   const { t, i18n } = useTranslation();
   const focus = useFocusOnShow<HTMLElement>();
+  const keyLines = useTabooKeyLines(pausedAt !== undefined);
   const paused = pausedAt !== undefined;
   const card = active.cards[active.solved];
   const actionId = raceActionId(active);
@@ -115,7 +116,7 @@ export function TabooRaceRun({
           <TabooCardWords card={card} />
         </div>
       )}
-      <TabooTurnSidebar rows={standings} title={t("tabooSidebar.times")} />
+      <TurnSidebar keys={keyLines} rows={standings} title={t("tabooSidebar.times")} />
       <TabooTurnActions
         disabled={(outcome) => outcome !== "correct" && !canReplace}
         hints={{ skipped: t("tabooRound.skipOnce") }}

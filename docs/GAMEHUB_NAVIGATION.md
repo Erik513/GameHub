@@ -154,3 +154,10 @@ Fachliche Änderung: Tabu hat die Einstellung „Erklärart“ (`taboo.explain`,
 
 - `TabooCardEntry`: Auswahl Kartenart; eigene Kategorien je Kartenart getrennt. `TabooCardList`: Pantomime-Karten ohne Wörterfeld. `cardExchange`: `mime` wird gelesen und geschrieben, `termKey` trennt Duplikate nach Kartenart. `TabooSetup` nimmt bei „Pantomime“ die Karten der App plus eigene Pantomime-Karten.
 - Geprüft: tsc, ESLint, Prettier, 1971 Tests.
+
+## Gemeinsame PC-Bausteine und Tabu (Al-08-06, Branch `gamehub/pc-bausteine`)
+
+Umbau der Darstellung, Spielverhalten gleich. Neu: `game-kit/TurnSidebar.tsx` (+ Test), `.kit-turn-layout`, `.kit-turn-sidebar`, `.kit-menu-split` in `kit-desktop.css`. Tabu: `TabooRound`, `TabooCountdownRun`, `TabooRaceRun` nutzen `TurnSidebar`, `TabooSetup` trägt `kit-menu-split`; `TabooTurnSidebar.tsx` und das Tabu-eigene Split-/Seitenleisten-CSS sind gelöscht; die Zeile „P: Pause“ kommt aus `useTabooKeyLines.ts` in die Seitenleiste. Aus der Arbeit an Gleiches Wort übernommen (gleicher Inhalt wie dort, damit ein späteres Zusammenführen sauber geht): `TabPane`/`.kit-pane__body` (Scrollbalken-Abstand), `.kit-count` (Quadrat), Pokal in `AppShell`/`Icon`, Spieltitel in `global.css`.
+
+- Geprüft: Tests, tsc, ESLint, Prettier, Schichtenprüfung; Browser bei 1024 px (Tabu Menü und laufende Runde).
+- Offen: Stechen-Runde von Tabu ohne Seitenleiste (kein Hinweis auf P); Rundenübersicht und Ergebnis von Tabu am PC nicht angesehen; Imposter, Wortbombe, Werwolf noch ohne die Bausteine. Gleiches Wort nutzt TurnSidebar und .kit-menu-split auf `game/same-word`.
