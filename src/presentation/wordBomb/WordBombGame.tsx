@@ -9,7 +9,7 @@ import {
 } from "../../app/wordBombGame";
 import { useGameRulesButton, useGameScreen, type GameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
-import { usePersistentState } from "../game-kit";
+import { GameMenu, usePersistentState } from "../game-kit";
 import { WordBombConfiguration } from "./WordBombConfiguration";
 import { WordBombEnd } from "./WordBombEnd";
 import { WordBombLineup } from "./WordBombLineup";
@@ -40,7 +40,6 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
   );
   // The logic knows two ways to use the phone; they differ in nothing on screen, so the app always passes it on.
   const settings: WordBombSettings = { phoneMode: "passPhone", kinds, language: cardLanguage };
-  const [configuring, setConfiguring] = useState(false);
   const [game, setGame] = useState<Controller | null>(null);
   // The bomb and the listeners of the browser end with the game, also when the game is left through the app.
   useEffect(() => () => game?.dispose(), [game]);
@@ -60,40 +59,33 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
     <>
       {game ? (
         <RunningWordBomb game={game} onLeave={() => setGame(null)} />
-      ) : configuring ? (
-        <SettingsScreen
-          onDone={() => setConfiguring(false)}
-          onLanguageChange={onCardLanguageChange}
-          onChange={(next) => {
-            setKinds(next.kinds);
-          }}
-          settings={settings}
-          used={used}
-          onForget={() =>
-            setUsed((current) => current.filter((id) => !id.startsWith(`${cardLanguage}-`)))
-          }
-        />
       ) : (
-        <Menu
-          onChange={setPlayersText}
-          onOpenSettings={() => setConfiguring(true)}
-          onStart={start}
-          playersText={playersText}
+        <GameMenu
+          lineup={(openSettings) => (
+            <WordBombLineup
+              onChange={setPlayersText}
+              onOpenSettings={openSettings}
+              onStart={start}
+              playersText={playersText}
+            />
+          )}
+          settings={(done) => (
+            <WordBombConfiguration
+              onChange={(next) => setKinds(next.kinds)}
+              onDone={done}
+              onForget={() =>
+                setUsed((current) => current.filter((id) => !id.startsWith(`${cardLanguage}-`)))
+              }
+              onLanguageChange={onCardLanguageChange}
+              settings={settings}
+              used={used}
+            />
+          )}
         />
       )}
       <WordBombRules onClose={() => setRulesOpen(false)} open={rulesOpen} />
     </>
   );
-}
-
-function Menu(props: Parameters<typeof WordBombLineup>[0]) {
-  useGameScreen("menu", () => undefined);
-  return <WordBombLineup {...props} />;
-}
-
-function SettingsScreen(props: Parameters<typeof WordBombConfiguration>[0]) {
-  useGameScreen("setup", props.onDone);
-  return <WordBombConfiguration {...props} />;
 }
 
 function RunningWordBomb({

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { EndGameButton, TurnSidebar } from "../game-kit";
+import { EndGameButton, TurnScreen, TurnSidebar } from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { CountdownActive, CountdownEvent } from "../../business/games/taboo/countdown";
 import type { TabooCard } from "../../business/games/taboo/model";
@@ -10,7 +10,6 @@ import { TabooCardWords } from "./TabooCardWords";
 import { TabooCountdownStrip, type CountdownStripTeam } from "./TabooCountdownStrip";
 import { formatMinutes } from "./formatTime";
 import { monotonicNow } from "../monotonicClock";
-import { useFocusOnShow } from "../game-kit/useFocusOnShow";
 import { TabooTurnActions } from "./TabooTurnActions";
 import { useTabooKeyLines } from "./useTabooKeyLines";
 
@@ -56,7 +55,6 @@ export function TabooCountdownRun({
   teams,
 }: TabooCountdownRunProps) {
   const { t } = useTranslation();
-  const focus = useFocusOnShow<HTMLElement>();
   const keyLines = useTabooKeyLines(pausedAt !== undefined);
   const paused = pausedAt !== undefined;
   const { card } = active;
@@ -84,15 +82,14 @@ export function TabooCountdownRun({
   const canReplace = pickReplacement(card) !== undefined;
 
   return (
-    <section
+    <TurnScreen
       className={
         showRow
-          ? "taboo-round taboo-round--running taboo-round--with-row taboo-round--with-sidebar focus-target"
-          : "taboo-round taboo-round--running taboo-round--with-sidebar focus-target"
+          ? "taboo-round taboo-round--running taboo-round--with-row taboo-round--with-sidebar"
+          : "taboo-round taboo-round--running taboo-round--with-sidebar"
       }
-      aria-label={t("tabooCountdown.run")}
-      ref={focus}
-      tabIndex={-1}
+      label={t("tabooCountdown.run")}
+      onePage={false}
     >
       <TimerHud
         fraction={Math.min(1, (seconds * 1000) / budgetMs)}
@@ -156,6 +153,6 @@ export function TabooCountdownRun({
         paused={paused}
         skipHidden={skipUsed}
       />
-    </section>
+    </TurnScreen>
   );
 }

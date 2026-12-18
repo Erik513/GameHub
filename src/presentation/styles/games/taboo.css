@@ -867,15 +867,6 @@
  * the side panel is only shown here.
  */
 @media (min-width: 64rem) {
-  .app-shell:has(.taboo-round--with-sidebar) .site-header,
-  .app-shell:has(.taboo-round--with-sidebar) .main-content {
-    width: min(100%, var(--desktop-width));
-  }
-
-  .app-shell:has(.taboo-round--with-sidebar) .game-preview--playable {
-    max-width: none;
-  }
-
   .taboo-round--running.taboo-round--with-sidebar {
     grid-template-columns: minmax(0, 1fr) 16rem;
     grid-template-rows: auto minmax(0, 1fr) auto;

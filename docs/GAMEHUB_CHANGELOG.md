@@ -2,6 +2,10 @@
 
 ## 2026-12-18 (Erfahrener Erzähler)
 
+### Al-08-07: Imposter, Wortbombe, Werwolf auf die PC-Bausteine (Auftraggeber)
+
+- Menü am PC zweispaltig (Baustein GameMenu, im Spiel nur noch Aufstellung und Einstellungen); in Imposter und Wortbombe zeigt das laufende Spiel die Seitenleiste „Spieler“. Werwolf: nur das Menü, die Erzähleransicht folgt.
+
 ### Al-08-06: Gemeinsame PC-Bausteine, Tabu umgestellt (Auftraggeber)
 
 - Neue Bausteine TurnSidebar (Seitenleiste mit Stand und Tastenkürzeln) und .kit-menu-split (Menü zweispaltig am PC); Tabu nutzt sie, das eigene CSS entfällt. Die unterste Zeile ist die Navigation.

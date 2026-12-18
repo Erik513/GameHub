@@ -14,7 +14,7 @@ import type { SupportedLanguage } from "../../i18n";
 import { pantomimeCards, pantomimeCategories } from "../../data/tabooPantomimeCards";
 import { useNotice } from "../components";
 import { useGameScreen, type GameScreen } from "../GameChrome";
-import { focusIsLost, useIsDesktop, usePersistentState } from "../game-kit";
+import { focusIsLost, useMenuLayout, usePersistentState } from "../game-kit";
 import { TabooClassicScreens } from "./TabooClassicScreens";
 import { TabooLineup } from "./TabooLineup";
 import { usePlayedCards } from "./usePlayedCards";
@@ -196,12 +196,13 @@ export function TabooSetup({
 
   // At the PC the line-up and the settings are side by side; on a phone the settings are a view of
   // their own above the line-up.
-  const desktop = useIsDesktop();
   const noGame = !session && !round && !raceSession && !countdownSession;
-  const lineupVisible = (desktop || !settings.settingsOpen) && noGame;
-  const splitVisible = desktop && noGame;
-  const settingsOnItsOwn = !desktop && settings.settingsOpen && noGame;
-  const settingsVisible = settingsOnItsOwn || splitVisible;
+  const {
+    lineupVisible,
+    settingsOnItsOwn,
+    settingsVisible,
+    split: splitVisible,
+  } = useMenuLayout(settings.settingsOpen, noGame);
   // When the settings open, the line-up goes away with the button that was pressed: the focus goes to
   // the chosen tab of the settings, so the keyboard and screen readers start there.
   const settingsScreen = useRef<HTMLDivElement>(null);

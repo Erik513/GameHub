@@ -16,7 +16,7 @@ import {
   parseSavedVariableDraft,
 } from "../../business/games/werewolf/variableConfiguration";
 import { useGameRulesButton, useGameScreen } from "../GameChrome";
-import { usePersistentState } from "../game-kit";
+import { GameMenu, usePersistentState } from "../game-kit";
 import { WerewolfConfiguration, type RolesMode } from "./WerewolfConfiguration";
 import { NarratorView } from "./NarratorView";
 import { parseNarratorLevel, type NarratorLevel } from "./experiencedFlow";
@@ -79,21 +79,14 @@ export function WerewolfGame() {
     [lineup.seats.length, variableDraft],
   );
   const game = useWerewolfSession();
-  const [configuring, setConfiguring] = useState(false);
   // The rules stay reachable from the header in both views.
   const [rulesOpen, setRulesOpen] = useState(false);
   useGameRulesButton(true, () => setRulesOpen(true));
-  // The shared flow of the screens: the configuration and the end lead back to the main menu, the running game asks
-  // first. While it runs the narrator shows its own bar.
+  // The shared flow of the screens: the end leads back to the main menu, the running game asks first (the
+  // configuration belongs to `GameMenu`). While it runs the narrator shows its own bar.
   useGameScreen(
-    game.session
-      ? game.session.present.status === "finished"
-        ? "end"
-        : "game"
-      : configuring
-        ? "setup"
-        : "menu",
-    game.session ? game.end : () => setConfiguring(false),
+    game.session ? (game.session.present.status === "finished" ? "end" : "game") : "menu",
+    game.end,
     // The result page has the bar of every game.
     { ownBar: game.session?.present.status !== "finished" },
   );
@@ -109,37 +102,42 @@ export function WerewolfGame() {
         trail={game.trail}
       />
     </NarratorErrorBoundary>
-  ) : configuring ? (
-    <WerewolfConfiguration
-      draft={draft}
-      onChange={setDraft}
-      mode={mode}
-      narratorLevel={narratorLevel}
-      onDone={() => setConfiguring(false)}
-      onModeChange={setMode}
-      onNarratorLevelChange={setNarratorLevel}
-      onVariableChange={setVariableDraft}
-      players={lineup.seats.length}
-      variableDraft={normalizedVariable}
-    />
   ) : (
-    <WerewolfLineup
-      lineup={lineup}
-      onChange={(next) => {
-        setLineup(next);
-        // Fewer players take back the roles that no longer fit, so the configuration stays playable.
-        setDraft((current) => normalizeFixedDraft(next.seats.length, current));
-      }}
-      onOpenConfiguration={() => setConfiguring(true)}
-      onStart={() =>
-        game.start({
-          fixedDraft: draft,
-          lineup,
-          mode,
-          random: Math.random,
-          variableDraft: normalizedVariable,
-        })
-      }
+    <GameMenu
+      lineup={(openConfiguration) => (
+        <WerewolfLineup
+          lineup={lineup}
+          onChange={(next) => {
+            setLineup(next);
+            // Fewer players take back the roles that no longer fit, so the configuration stays playable.
+            setDraft((current) => normalizeFixedDraft(next.seats.length, current));
+          }}
+          onOpenConfiguration={openConfiguration}
+          onStart={() =>
+            game.start({
+              fixedDraft: draft,
+              lineup,
+              mode,
+              random: Math.random,
+              variableDraft: normalizedVariable,
+            })
+          }
+        />
+      )}
+      settings={(done) => (
+        <WerewolfConfiguration
+          draft={draft}
+          onChange={setDraft}
+          mode={mode}
+          narratorLevel={narratorLevel}
+          onDone={done}
+          onModeChange={setMode}
+          onNarratorLevelChange={setNarratorLevel}
+          onVariableChange={setVariableDraft}
+          players={lineup.seats.length}
+          variableDraft={normalizedVariable}
+        />
+      )}
     />
   );
   return (

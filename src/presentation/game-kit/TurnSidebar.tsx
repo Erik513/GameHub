@@ -9,7 +9,7 @@ export interface TurnSidebarRow {
   /** True for a team that is out (the tiebreak is played without it). */
   readonly out?: boolean;
   /** What the team has, for example the points. */
-  readonly value: string;
+  readonly value?: string;
 }
 
 interface TurnSidebarProps {
@@ -37,7 +37,9 @@ export function TurnSidebar({ keys = [], note, rows, title }: TurnSidebarProps) 
               {row.place !== undefined && `${row.place} `}
               {row.name}
             </span>
-            <span className="kit-turn-sidebar__value">{row.value}</span>
+            {row.value !== undefined && (
+              <span className="kit-turn-sidebar__value">{row.value}</span>
+            )}
           </li>
         ))}
       </ol>

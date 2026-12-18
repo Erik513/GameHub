@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { EndGameButton, TurnSidebar } from "../game-kit";
+import { EndGameButton, TurnScreen, TurnSidebar } from "../game-kit";
 import {
   countSkips,
   type TabooEvent,
@@ -8,7 +8,6 @@ import {
 import { Button, ConfirmButton } from "../components";
 import { TimerHud, useCountdown } from "../game-kit";
 import { monotonicNow } from "../monotonicClock";
-import { useFocusOnShow } from "../game-kit/useFocusOnShow";
 import { TabooCardWords } from "./TabooCardWords";
 import { TabooTurnActions } from "./TabooTurnActions";
 import { useTabooKeyLines } from "./useTabooKeyLines";
@@ -38,7 +37,6 @@ export function TabooRound({
   state,
 }: TabooRoundProps) {
   const { t } = useTranslation();
-  const focus = useFocusOnShow<HTMLElement>();
   const keyLines = useTabooKeyLines(paused);
   const { card, configuration, turn } = state;
   const { round, teamIndex } = turn;
@@ -62,11 +60,10 @@ export function TabooRound({
   });
 
   return (
-    <section
-      className="taboo-round taboo-round--running taboo-round--with-sidebar focus-target"
-      aria-label={t("tabooRound.title")}
-      ref={focus}
-      tabIndex={-1}
+    <TurnScreen
+      className="taboo-round taboo-round--running taboo-round--with-sidebar"
+      label={t("tabooRound.title")}
+      onePage={false}
     >
       <TimerHud
         fraction={fraction}
@@ -138,6 +135,6 @@ export function TabooRound({
         paused={paused}
         skipHidden={skipsUsedUp}
       />
-    </section>
+    </TurnScreen>
   );
 }

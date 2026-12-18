@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { I18nextProvider } from "react-i18next";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
 import { createGameHubI18n } from "../../i18n";
 import { GameSettingsMemoryProvider } from "../game-kit";
@@ -378,4 +378,20 @@ it("starts a game of the variable roles from the line-up and leads through the r
   expect(await screen.findByText(/wake up|wakes up|is up/)).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: /All players and roles/ }));
   expect(await screen.findByText(/Witch/)).toBeInTheDocument();
+});
+
+it("shows the configuration next to the line-up at the PC", async () => {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: true,
+    media: query,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+  try {
+    await renderGame("en");
+    expect(screen.getByRole("button", { name: "Start game" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Configuration" })).toBeInTheDocument();
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

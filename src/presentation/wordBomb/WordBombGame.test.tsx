@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
@@ -193,4 +193,37 @@ it("shows the same seat circle as Werewolf, without a narrator", async () => {
   const dialog = screen.getByRole("dialog", { name: "Seat circle" });
   expect(dialog.querySelectorAll(".kit-circle__ring .kit-seat")).toHaveLength(3);
   expect(dialog.querySelector(".kit-seat--narrator")).toBeNull();
+});
+
+it("names the players in the side panel of the round and marks the one who holds the bomb", async () => {
+  await renderGame("en", "Lea\nBen\nKim");
+  press("Start game");
+  press("Start round");
+  const panel = screen.getByRole("complementary", { name: "Players" });
+  const rows = within(panel).getAllByRole("listitem");
+  expect(rows.map((row) => row.textContent)).toEqual(["Lea", "Ben", "Kim"]);
+  expect(rows[0]).toHaveAttribute("data-active", "true");
+  expect(rows[1]).toHaveAttribute("data-active", "false");
+});
+
+it("names the side panel in German", async () => {
+  await renderGame("de", "Lea\nBen");
+  press("Spiel starten");
+  expect(screen.getByRole("complementary", { name: "Spieler" })).toBeInTheDocument();
+});
+
+describe("at the PC", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("shows the settings next to the line-up instead of behind the settings button", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: true,
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }));
+    await renderGame("en", "Lea\nBen");
+    expect(screen.getByRole("button", { name: "Start game" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Card language" })).toBeInTheDocument();
+  });
 });

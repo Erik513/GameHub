@@ -5,11 +5,12 @@ import { Button } from "../components";
 import {
   ActionRow,
   PlayerTiles,
+  PlayersSidebar,
   RevealCard,
   StartBar,
   StepNav,
   TurnBox,
-  useFocusOnShow,
+  TurnScreen,
 } from "../game-kit";
 import { ImposterEnd } from "./ImposterEnd";
 
@@ -46,17 +47,25 @@ export function ImposterRound({
   }
 }
 
-function Screen({ label, children }: { readonly label: string; readonly children: ReactNode }) {
-  const focus = useFocusOnShow<HTMLElement>();
+/** One screen of the game; at the PC the names of the players stand in a side panel (names only, nothing secret). */
+function Screen({
+  label,
+  children,
+  view,
+}: {
+  readonly label: string;
+  readonly children: ReactNode;
+  readonly view: ImposterView;
+}) {
+  const active = view.status === "roles" ? view.player : view.status === "vote" ? view.voter : null;
   return (
-    <section
-      aria-label={label}
-      className="im-round kit-onepage focus-target"
-      ref={focus}
-      tabIndex={-1}
+    <TurnScreen
+      className="im-round"
+      label={label}
+      sidebar={<PlayersSidebar active={active} players={view.players} />}
     >
       {children}
-    </section>
+    </TurnScreen>
   );
 }
 
@@ -73,7 +82,7 @@ function Roles({
   const { player, reveal } = view;
   const lang = view.settings.language;
   return (
-    <Screen label={t("imposterGame.phase.roles")}>
+    <Screen label={t("imposterGame.phase.roles")} view={view}>
       <RevealCard
         after={
           reveal === null && (
@@ -153,7 +162,7 @@ function Hints({
   const { t } = useTranslation();
   const { round, speakingOrder } = view;
   return (
-    <Screen label={t("imposterGame.phase.hints")}>
+    <Screen label={t("imposterGame.phase.hints")} view={view}>
       {/* Round and starter in one box, like the box above the turns of Taboo. */}
       <TurnBox
         label={t("imposterGame.hints.round", { round, total: 3 })}
@@ -210,7 +219,7 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
 
   if (mode === null) {
     return (
-      <Screen label={t("imposterGame.phase.vote")}>
+      <Screen label={t("imposterGame.phase.vote")} view={view}>
         <TurnBox label={t("imposterGame.phase.vote")} name={t("imposterGame.vote.how")} />
         <div className="im-modes">
           {(["table", "secret"] as const).map((option) => (
@@ -239,7 +248,7 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
   }
 
   return (
-    <Screen label={t("imposterGame.phase.vote")}>
+    <Screen label={t("imposterGame.phase.vote")} view={view}>
       <TurnBox
         label={t(secret ? "imposterGame.vote.secret" : "imposterGame.vote.table")}
         name={voter ?? t("imposterGame.vote.agree")}
@@ -281,7 +290,7 @@ function Guess({
 }) {
   const { t } = useTranslation();
   return (
-    <Screen label={t("imposterGame.phase.guess")}>
+    <Screen label={t("imposterGame.phase.guess")} view={view}>
       <TurnBox label={t("imposterGame.guess.who")} name={view.imposter} />
       <div className="im-box im-box--center">
         <p>{t("imposterGame.guess.task")}</p>

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, expect, it, vi } from "vitest";
 import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
@@ -126,4 +126,30 @@ it("collects secret votes and shows who chose whom", async () => {
   expect(screen.getByRole("status")).toHaveTextContent("The others");
   expect(screen.getByRole("list", { name: "Who chose whom" })).toHaveTextContent(`→ ${imposter}`);
   expect(screen.getAllByRole("img", { name: "right" })).toHaveLength(2);
+});
+
+it("names the players in a side panel and marks the one whose card is next", async () => {
+  await renderGame("en");
+  fireEvent.click(screen.getByRole("button", { name: texts.en.start }));
+  const panel = screen.getByRole("complementary", { name: "Players" });
+  const rows = within(panel).getAllByRole("listitem");
+  expect(rows.map((row) => row.textContent)).toEqual(names);
+  expect(rows[0]).toHaveAttribute("data-active", "true");
+  expect(rows[1]).toHaveAttribute("data-active", "false");
+});
+
+it("shows the settings next to the line-up at the PC", async () => {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: true,
+    media: query,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+  try {
+    await renderGame("de");
+    expect(screen.getByRole("button", { name: "Spiel starten" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Kartensprache" })).toBeInTheDocument();
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

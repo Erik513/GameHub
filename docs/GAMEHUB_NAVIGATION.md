@@ -161,3 +161,10 @@ Umbau der Darstellung, Spielverhalten gleich. Neu: `game-kit/TurnSidebar.tsx` (+
 
 - Geprüft: Tests, tsc, ESLint, Prettier, Schichtenprüfung; Browser bei 1024 px (Tabu Menü und laufende Runde).
 - Offen: Stechen-Runde von Tabu ohne Seitenleiste (kein Hinweis auf P); Rundenübersicht und Ergebnis von Tabu am PC nicht angesehen; Imposter, Wortbombe, Werwolf noch ohne die Bausteine. Gleiches Wort nutzt TurnSidebar und .kit-menu-split auf `game/same-word`.
+
+## Imposter, Wortbombe, Werwolf auf die PC-Bausteine (Al-08-07, Branch `gamehub/pc-bausteine`)
+
+Umbau der Darstellung, Spielverhalten gleich. Neu im game-kit: `GameMenu` (Hauptmenü: entscheidet selbst PC/Handy über `useIsDesktop`, hält den Ansichtswechsel und die Zurück-Taste; PC = `MenuSplit`; optionales `view` nur für Imposter, dessen Kartenverwaltung das Menü überdeckt), `MenuSplit`, `TurnScreen` (Seite eines laufenden Spiels mit `kit-onepage kit-turn-layout`, Fokus und Seitenleiste) und `PlayersSidebar` (Schlüssel `kitPlayers.sidebar`). `ImposterGame`, `WordBombGame`, `WerewolfGame` übergeben nur `lineup`/`settings` an `GameMenu`; ihre eigenen Menu-/SettingsScreen-/configuring-Zustände entfallen (Werwolf: `useGameScreen` kennt „setup“ nicht mehr, das macht `GameMenu`). `WordBombRound` und Imposter-`Screen` nutzen `TurnScreen`. `TurnSidebarRow.value` ist optional.
+
+- Geprüft: Tests, tsc, ESLint, Prettier, Schichtenprüfung; Browser bei 1024 px.
+- Offen: Werwolf-Erzähleransicht am PC (braucht Entwurf); Gleiches Wort (SplitMenu in SameWordGame, Runde; Branch game/same-word) ist noch nicht auf GameMenu/TurnScreen umgestellt. Tabu: `TabooRound`/`TabooCountdownRun`/`TabooRaceRun` nutzen `TurnScreen` mit `onePage={false}` (eigenes Gitter in taboo.css bleibt), `TabooSetup` nutzt `useMenuLayout` (neu in game-kit; `GameMenu` nutzt denselben Hook), weil sein Einstellungsformular eingehängt bleiben muss; kein `GameMenu`. `TurnScreen`: `sidebar` optional, `onePage` neu; Imposter-Ergebnis und Wortbombe-Explosion/Ende am PC nicht angesehen.

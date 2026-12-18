@@ -12,7 +12,7 @@ import type { ImposterCardRepository } from "../../business/games/imposter/custo
 import { parsePlayers } from "../../business/shared/players";
 import { useGameBack, useGameRulesButton, useGameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
-import { usePersistentState } from "../game-kit";
+import { GameMenu, usePersistentState } from "../game-kit";
 import { ImposterCards } from "./ImposterCards";
 import { ImposterConfiguration } from "./ImposterConfiguration";
 import { ImposterGiver, type GiverDraft } from "./ImposterGiver";
@@ -63,8 +63,9 @@ export function ImposterGame({
   const [giverCensored, setGiverCensored] = useState(false);
   const own = useImposterCards(repository);
   const [managing, setManaging] = useState(false);
-  useGameBack(managing, () => setManaging(false));
+  // The settings stay open while the own cards are managed, so "Done" there leads back to them.
   const [configuring, setConfiguring] = useState(false);
+  useGameBack(managing, () => setManaging(false));
   const [game, setGame] = useState<Controller | null>(null);
   useEffect(() => () => game?.dispose(), [game]);
   const [rulesOpen, setRulesOpen] = useState(false);
@@ -135,36 +136,37 @@ export function ImposterGame({
           }}
           players={players}
         />
-      ) : configuring ? (
-        <SettingsScreen
-          onChange={(next) => {
-            setMode(next.mode ?? "normal");
-            setHint(next.hint);
-            setCardSource(next.cardSource ?? "standard");
-          }}
-          onDone={() => setConfiguring(false)}
-          onLanguageChange={onCardLanguageChange}
-          onOpenCards={() => setManaging(true)}
-          ownCardCount={own.cards.filter((card) => card.language === cardLanguage).length}
-          playerCount={players.length}
-          settings={settings}
-        />
       ) : (
-        <Menu
-          onChange={setPlayersText}
-          onOpenSettings={() => setConfiguring(true)}
-          onStart={start}
-          playersText={playersText}
+        <GameMenu
+          view={{ open: configuring, onChange: setConfiguring }}
+          lineup={(openSettings) => (
+            <ImposterLineup
+              onChange={setPlayersText}
+              onOpenSettings={openSettings}
+              onStart={start}
+              playersText={playersText}
+            />
+          )}
+          settings={(done) => (
+            <ImposterConfiguration
+              onChange={(next) => {
+                setMode(next.mode ?? "normal");
+                setHint(next.hint);
+                setCardSource(next.cardSource ?? "standard");
+              }}
+              onDone={done}
+              onLanguageChange={onCardLanguageChange}
+              onOpenCards={() => setManaging(true)}
+              ownCardCount={own.cards.filter((card) => card.language === cardLanguage).length}
+              playerCount={players.length}
+              settings={settings}
+            />
+          )}
         />
       )}
       <ImposterRules onClose={() => setRulesOpen(false)} open={rulesOpen} />
     </>
   );
-}
-
-function Menu(props: Parameters<typeof ImposterLineup>[0]) {
-  useGameScreen("menu", () => undefined);
-  return <ImposterLineup {...props} />;
 }
 
 function GiverScreen(props: Parameters<typeof ImposterGiver>[0] & { readonly onBack: () => void }) {
@@ -173,11 +175,6 @@ function GiverScreen(props: Parameters<typeof ImposterGiver>[0] & { readonly onB
   // The step belongs to the game already: the bar of the game, not the header of the menu.
   useGameScreen("game", onBack, { status: t("imposterGame.giver.title") });
   return <ImposterGiver {...rest} />;
-}
-
-function SettingsScreen(props: Parameters<typeof ImposterConfiguration>[0]) {
-  useGameScreen("setup", props.onDone);
-  return <ImposterConfiguration {...props} />;
 }
 
 function RunningImposter({

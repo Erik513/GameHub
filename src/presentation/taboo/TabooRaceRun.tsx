@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { EndGameButton, TurnSidebar, type TurnSidebarRow } from "../game-kit";
+import { EndGameButton, TurnScreen, TurnSidebar, type TurnSidebarRow } from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { TabooCard } from "../../business/games/taboo/model";
 import { raceActionId, type RaceActive, type RaceEvent } from "../../business/games/taboo/race";
@@ -9,7 +9,6 @@ import { TimerHud, useStopwatch } from "../game-kit";
 import { TabooCardWords } from "./TabooCardWords";
 import { formatSeconds } from "./formatTime";
 import { monotonicNow } from "../monotonicClock";
-import { useFocusOnShow } from "../game-kit/useFocusOnShow";
 import { TabooTurnActions } from "./TabooTurnActions";
 import { useTabooKeyLines } from "./useTabooKeyLines";
 
@@ -49,7 +48,6 @@ export function TabooRaceRun({
   teamName,
 }: TabooRaceRunProps) {
   const { t, i18n } = useTranslation();
-  const focus = useFocusOnShow<HTMLElement>();
   const keyLines = useTabooKeyLines(pausedAt !== undefined);
   const paused = pausedAt !== undefined;
   const card = active.cards[active.solved];
@@ -73,11 +71,10 @@ export function TabooRaceRun({
   const time = formatSeconds(totalMs, i18n.language);
 
   return (
-    <section
-      className="taboo-round taboo-round--running taboo-round--with-sidebar focus-target"
-      aria-label={t("tabooRace.run")}
-      ref={focus}
-      tabIndex={-1}
+    <TurnScreen
+      className="taboo-round taboo-round--running taboo-round--with-sidebar"
+      label={t("tabooRace.run")}
+      onePage={false}
     >
       <TimerHud
         fraction={active.solved / target}
@@ -125,6 +122,6 @@ export function TabooRaceRun({
         paused={paused}
         skipHidden={active.skipUsed}
       />
-    </section>
+    </TurnScreen>
   );
 }

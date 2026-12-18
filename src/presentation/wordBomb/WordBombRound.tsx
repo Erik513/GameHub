@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { WordBombAction, WordBombView } from "../../app/wordBombGame";
 import { Button } from "../components";
-import { ActionRow, Burst, StartBar, TurnBox, useFocusOnShow } from "../game-kit";
+import { ActionRow, Burst, PlayersSidebar, StartBar, TurnBox, TurnScreen } from "../game-kit";
 import { TaskCard } from "./TaskCard";
 
 /** After the explosion the buttons wait this long, so a tap on "Next" that came too late decides nothing. */
@@ -20,16 +20,14 @@ interface WordBombRoundProps {
  */
 export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
   const { t } = useTranslation();
-  const focus = useFocusOnShow<HTMLElement>();
   const { round } = view;
 
   return (
-    <section
-      aria-label={t("wordBombGame.round.status", { round })}
-      className="wb-round kit-onepage focus-target"
+    <TurnScreen
+      className="wb-round"
       data-status={view.status}
-      ref={focus}
-      tabIndex={-1}
+      label={t("wordBombGame.round.status", { round })}
+      sidebar={<PlayersSidebar active={view.activePlayer} players={view.players} />}
     >
       {view.status === "ready" && (
         <>
@@ -79,7 +77,7 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
         </>
       )}
       {view.status === "exploded" && <Explosion dispatch={dispatch} view={view} />}
-    </section>
+    </TurnScreen>
   );
 }
 

@@ -45,6 +45,7 @@ export const kitTexts = {
     removePlayer: "Spieler entfernen",
     noTeam: "Ohne Team",
     count: "Spieler: {{count}}",
+    sidebar: "Spieler",
   },
   kitLineup: {
     too_few_players: "Es braucht mindestens {{count}} Spieler.",
