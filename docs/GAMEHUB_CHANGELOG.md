@@ -1,5 +1,17 @@
 # GameHub Changelog
 
+## 2026-12-18 (Erfahrener Erzähler)
+
+### Ta-11-05: Pantomime in Tabu (Auftraggeber)
+
+- Neue Einstellung „Erklärart“: Sprechen (Tabu) oder Pantomime. Bei Pantomime gibt es eigene Karten ohne verbotene Wörter (sechs Kategorien, 108 Begriffe in Deutsch und Englisch); alle Spielarten funktionieren damit.
+
+### We-01-255: Abstimmung ohne Stimmenzahl (Auftraggeber)
+
+- Im Niveau „Erfahren“ tippt der Erzähler nur das Ergebnis der Abstimmung: eine nominierte Person scheidet aus, bleibt oder Gleichstand; bei mehreren die Person mit den meisten Stimmen (mehrere angetippt = Gleichstand). Anfänger tragen weiter Stimmenzahlen ein.
+- Neues Ereignis `voteOutcome`; alle weiteren Regeln (Stichwahl, Ausscheiden, Amulett, Jäger, Liebespaar) bleiben gleich.
+- Geplant, noch nicht umgesetzt: Pantomime in Tabu und das Spiel VS (`docs/GAMEHUB_VS_PLAN.md`).
+
 ## 2026-12-12 (Aufgeräumt)
 
 ### Al-12-15: Ungenutzten Code entfernt (Auftraggeber)

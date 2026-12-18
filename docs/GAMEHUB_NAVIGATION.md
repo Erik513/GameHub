@@ -129,3 +129,23 @@ Reiner Umbau, das Verhalten bleibt gleich.
 - Tabu: Ereignis `addCards` (Zustandsmaschine, Tests) entfernt.
 - Werwolf: `createBalancedWerewolf` und `createRandomWerewolf` standen nur in Tests; sie liegen jetzt in `src/test/werewolfSetup.ts`. `balancedSetup.ts` enthält nur noch `createCheckedWerewolf`, das Festlegen und Variablen Start nutzen.
 - Geprüft: tsc, ESLint, Prettier, Schichtprüfung, 1953 Tests mit Coverage.
+
+## Erfahrener Erzähler ohne Stimmenzahl (We-01-255, Branch `main`)
+
+Fachliche Änderung: Im Niveau „Erfahren“ wird bei der Abstimmung nur das Ergebnis getippt. Anfänger-Niveau und alle anderen Regeln bleiben gleich.
+
+- Spiellogik: Ereignis `voteOutcome { leaders, rejected?, tie? }` in `stateTypes.ts`; `outcomeVote` in `stateVoting.ts` prüft es (nominierte Personen, keine Doppelten, bei einer Person ausscheiden/bleiben/Gleichstand, Gleichstand nur wo `voteTieAt` es zulässt); `stateMachine.ts` nutzt dasselbe Ergebnis wie bei `vote` und `voteCount`. `eventLog.ts` und `votedToday` kennen das Ereignis.
+- Erzählerführung: `GuideSelection.outcome`, `setVoteResult`, `toggleVoteLeader` (`guideVote.ts`), `GuideView.voteOutcome`.
+- Oberfläche: `VoteInput` zeigt bei `votes.result` Ergebnis-Knöpfe statt Zeilen mit Zahlen; `NarratorView` baut sie nur für `experienced`. Neue Texte `werewolfNarrator.guide.vote.result*` (de, en).
+- Geprüft: tsc, ESLint, Werwolf- und i18n-Tests (inkl. voteOutcome.test.ts, NarratorVoteResult.test.tsx).
+- Offen: Bürgermeister-Gleichstand ohne Zählung (Vorschlag im Plan: der Erzähler wählt den Sieger); Simulation/Choices (`eventChoices.ts`) nutzen weiter `voteCount`.
+
+## Pantomime in Tabu (Ta-11-05, Branch `main`)
+
+Fachliche Änderung: Tabu hat die Einstellung „Erklärart“ (`taboo.explain`, Sprechen oder Pantomime). Bei Pantomime werden nur die eigenen Pantomime-Karten genutzt; die Tabu-Karten werden dann nicht angeboten (und umgekehrt).
+
+- Modell: `TabooCard.mime?: true`; `validateCard` verlangt bei Pantomime-Karten leere verbotene Wörter, sonst unverändert vier.
+- Daten: `src/data/tabooPantomimeCards.ts` (`pantomimeCards`, `pantomimeCategories`, Ids `mime-<kategorie>-<stufe>-<nr>-<sprache>`).
+- Oberfläche: `TabooSetup` wählt Karten und Kategorien nach der Erklärart; `TabooSetupForm` hat die Auswahl über dem Spielmodus; `TabooCardWords` zeigt in Klassisch, Auf Zeit, Gegen die Zeit und Stechen die verbotenen Wörter oder den Pantomime-Hinweis. Texte `tabooExplain.*`, `tabooRound.mimeLabel` (de, en).
+- Geprüft: tsc, ESLint, Tabu-, Daten- und i18n-Tests.
+- Offen: eigene Pantomime-Karten anlegen (Kartenliste), Regeltext, mehr Begriffe; als Baustein für das Spiel VS gedacht.

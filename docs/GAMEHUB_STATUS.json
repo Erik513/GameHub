@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 516,
-      "totalTasks": 526,
+      "completedTasks": 518,
+      "totalTasks": 528,
       "percent": 98.1
     }
   },
@@ -2810,6 +2810,12 @@
           "title": "Legende merkt sich, ob sie aufgeklappt ist",
           "status": "done",
           "validation": "Wunsch des Auftraggebers: In „Alle Spieler und Rollen“ musste die Legende jedes Mal neu aufgeklappt werden. Der Zustand wird jetzt wie die übrigen Spieleinstellungen gespeichert (usePersistentState, werewolf.legendOpen) und gilt auch am Spielende. Test in PlayerRows.test.tsx; alle 1872 Tests, tsc, eslint und prettier grün; nicht im Browser angesehen."
+        },
+        {
+          "id": "We-01-255",
+          "title": "Erfahrener Erzähler: Ergebnis der Abstimmung ohne Stimmenzahl",
+          "status": "done",
+          "validation": "Wunsch des Auftraggebers: Im Erzählerniveau „Erfahren“ trägt der Erzähler keine Stimmenzahlen mehr ein, sondern tippt nur das Ergebnis. Eine nominierte Person: Knöpfe „Scheidet aus“, „Bleibt im Spiel“ und (nur wo möglich) „Gleichstand“. Mehrere Nominierte: die Person mit den meisten Stimmen antippen, mehrere Personen sind ein Gleichstand (Stichwahl, danach bleiben alle). Neues Ereignis voteOutcome in der Spiellogik (stateTypes, stateMachine, stateVoting.outcomeVote); Erzählerführung: setVoteResult, toggleVoteLeader, Auswahl outcome, voteOutcome in der Ansicht; Protokoll und Tagesabschluss erkennen das neue Ereignis. Anfänger-Niveau unverändert (Stimmenzahlen, doppelte Stimme, Tabelle). Bestätigen erst nach einem Tipp. Texte in de und en. Tests voteOutcome.test.ts und NarratorVoteResult.test.tsx; Werwolf-Tests und Typprüfung grün; nicht im Browser angesehen."
         }
       ]
     },
@@ -3259,6 +3265,12 @@
           "title": "Stechen gegen doppelte oder verspätete Antworten absichern",
           "status": "done",
           "validation": "tsc, ESLint, Prettier, Schichtprüfung und die vollständige Testsuite grün."
+        },
+        {
+          "id": "Ta-11-05",
+          "title": "Pantomime in Tabu: Erklärart mit eigenen Pantomime-Karten",
+          "status": "done",
+          "validation": "Wunsch des Auftraggebers (Weg A, eigene Karten): Neue Einstellung „Erklärart: Sprechen (Tabu) | Pantomime“, gemerkt (taboo.explain). Bei Pantomime nutzen alle Modi (Klassisch, Auf Zeit, Gegen die Zeit, Stechen) eigene Karten ohne verbotene Wörter, die Karte zeigt nur den Begriff und den Hinweis „nicht sprechen, keine Geräusche“. Kartenmodell: TabooCard.mime, validateCard verlangt bei Pantomime-Karten leere verbotene Wörter. Daten: data/tabooPantomimeCards.ts mit sechs Kategorien (Tätigkeiten, Berufe, Tiere, Filme und Figuren, Gefühle und Situationen, Sport und Hobbys), je drei Schwierigkeiten, 108 Begriffe in Deutsch und Englisch. Gemeinsamer Baustein TabooCardWords in allen vier Kartenansichten. Tests tabooPantomimeCards.test.ts, TabooPantomime.test.tsx (de und en); nicht im Browser angesehen. Offen: eigene Pantomime-Karten des Spielers anlegen, Regeltext zur Pantomime, mehr Begriffe."
         }
       ],
       "name": "Tabu – Logikprüfung und Sonderfälle",
