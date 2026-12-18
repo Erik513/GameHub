@@ -1695,3 +1695,40 @@
   background: rgb(12 12 17) url("../../../werewolf/cards/pattern.png") repeat;
   background-size: auto;
 }
+
+/*
+ * The narrator view at the PC (from 64 rem): the card and the script on the left, all players with their roles in the
+ * side panel on the right (`TurnSidebar` from the game kit, filled by NarratorView), "Back" and "Next" as the bottom
+ * row. The panel is wider than in other games, because a row names the role and shows the states.
+ */
+@media (min-width: 64rem) {
+  .ww-night.kit-turn-layout.kit-onepage {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: min(100%, 72rem);
+  }
+
+  /* The bar of the narrator stands above the script, the panel reaches from the top to the bottom row. */
+  .ww-night.kit-turn-layout > .kit-game-bar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ww-night.kit-turn-layout > .ww-night__stage {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .ww-night.kit-turn-layout > .kit-turn-sidebar {
+    grid-row: 1 / span 2;
+  }
+
+  .ww-night .kit-turn-sidebar .ww-players {
+    margin-top: var(--space-2);
+  }
+
+  /* Two columns, so the name of a role (Dorfbewohner) is not cut off. */
+  .ww-night .kit-turn-sidebar .ww-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

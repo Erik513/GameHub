@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 521,
-      "totalTasks": 531,
+      "completedTasks": 522,
+      "totalTasks": 532,
       "percent": 98.1
     }
   },
@@ -480,7 +480,13 @@
           "id": "Al-08-07",
           "title": "Imposter, Wortbombe und Werwolf auf die PC-Bausteine umgestellt",
           "status": "done",
-          "validation": "Neue Bausteine im game-kit: GameMenu (Hauptmenü eines Spiels: Wahl PC/Handy, Ansichtswechsel Aufstellung/Einstellungen, Zurück-Taste; PC = MenuSplit mit .kit-menu-split) und TurnScreen mit PlayersSidebar (Seite eines laufenden Spiels mit kit-onepage, Fokus, Seitenleiste ab 64 rem). Imposter, Wortbombe und Werwolf liefern nur noch Aufstellung und Einstellungen bzw. ihre Inhalte; eigene SplitMenu-/Settings-Hüllen entfallen, eine Änderung am Baustein wirkt in allen dreien. Seitenleiste „Spieler“ in Imposter und Wortbombe (nur Namen, wer dran ist markiert, nichts Geheimes); neuer Schlüssel kitPlayers.sidebar in beiden Sprachen; TurnSidebarRow.value ist optional. Tests: je ein PC-Test für alle drei Menüs, Seitenleisten-Tests (en/de). Im Browser bei 1024 px geprüft (Wortbombe Menü + Runde, Imposter Menü + Karte, Werwolf Menü). Tabu: die Runden (klassisch, Gegen die Zeit, Auf Zeit) nutzen TurnScreen (onePage=false, weil Tabu ein eigenes Gitter hat), das Menü nutzt useMenuLayout (die Regel, was wann sichtbar ist, steht nur im Baustein; das Einstellungsformular bleibt wegen des DOM-Lesens eingehängt, daher kein GameMenu); die doppelten Breitenregeln in taboo.css entfallen. Offen: Werwolf-Erzähleransicht am PC (eigener Entwurf nötig); Gleiches Wort (liegt auf game/same-word) muss noch auf GameMenu/TurnScreen umgestellt werden; Tabus Gitter (grid-template-columns/-rows) steht noch in taboo.css."
+          "validation": "Neue Bausteine im game-kit: GameMenu (Hauptmenü eines Spiels: Wahl PC/Handy, Ansichtswechsel Aufstellung/Einstellungen, Zurück-Taste; PC = MenuSplit mit .kit-menu-split) und TurnScreen mit PlayersSidebar (Seite eines laufenden Spiels mit kit-onepage, Fokus, Seitenleiste ab 64 rem). Imposter, Wortbombe und Werwolf liefern nur noch Aufstellung und Einstellungen bzw. ihre Inhalte; eigene SplitMenu-/Settings-Hüllen entfallen, eine Änderung am Baustein wirkt in allen dreien. Seitenleiste „Spieler“ in Imposter und Wortbombe (nur Namen, wer dran ist markiert, nichts Geheimes); neuer Schlüssel kitPlayers.sidebar in beiden Sprachen; TurnSidebarRow.value ist optional. Tests: je ein PC-Test für alle drei Menüs, Seitenleisten-Tests (en/de). Im Browser bei 1024 px geprüft (Wortbombe Menü + Runde, Imposter Menü + Karte, Werwolf Menü). Tabu: die Runden (klassisch, Gegen die Zeit, Auf Zeit) nutzen TurnScreen (onePage=false, weil Tabu ein eigenes Gitter hat), das Menü nutzt useMenuLayout (die Regel, was wann sichtbar ist, steht nur im Baustein; das Einstellungsformular bleibt wegen des DOM-Lesens eingehängt, daher kein GameMenu); die doppelten Breitenregeln in taboo.css entfallen. Offen: Gleiches Wort (liegt auf game/same-word) muss noch auf GameMenu/TurnScreen umgestellt werden; Tabus Gitter (grid-template-columns/-rows) steht noch in taboo.css."
+        },
+        {
+          "id": "Al-08-08",
+          "title": "Werwolf-Erzähleransicht am PC (Variante A)",
+          "status": "done",
+          "validation": "Entwurf A vom Auftraggeber bestätigt: Karte und Ablauf links, alle Spieler mit Rolle in der Seitenleiste rechts (TurnSidebar mit PlayerRows und Legende), Zurück/Weiter als unterste Zeile; der Übersichtsknopf und sein Fenster entfallen am PC, auf dem Handy bleibt alles wie vorher. Die Leiste erscheint nicht, solange die Rollen verteilt werden. NarratorView nutzt TurnScreen; TurnSidebar nimmt eigene Kinder an (rows optional). Neuer Test NarratorPcPanel.test.tsx. Im Browser bei 1024 px geprüft (Nacht mit Werwölfen). Offen: Tag, Morgen, Abstimmung und Ende am PC nicht einzeln angesehen."
         }
       ]
     },

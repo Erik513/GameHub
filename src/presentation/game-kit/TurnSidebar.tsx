@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /** One team in the side panel. */
 export interface TurnSidebarRow {
   /** True for a team that is marked, for example the one that is ticked in this round. */
@@ -17,7 +19,9 @@ interface TurnSidebarProps {
   readonly keys?: readonly string[];
   /** A line under the standing, for example the target score. */
   readonly note?: string;
-  readonly rows: readonly TurnSidebarRow[];
+  readonly rows?: readonly TurnSidebarRow[];
+  /** Own content under the rows, for example a list of players with more than a name (Werewolf). */
+  readonly children?: ReactNode;
   readonly title: string;
 }
 
@@ -26,7 +30,7 @@ interface TurnSidebarProps {
  * of the screen. It is not shown on a phone. A game puts it in a `kit-turn-layout` screen, so the
  * panel stands right of the content and the navigation (`StartBar`) stays the bottom row over the whole width.
  */
-export function TurnSidebar({ keys = [], note, rows, title }: TurnSidebarProps) {
+export function TurnSidebar({ children, keys = [], note, rows = [], title }: TurnSidebarProps) {
   return (
     <aside aria-label={title} className="kit-turn-sidebar">
       <p className="kit-turn-sidebar__title">{title}</p>
@@ -43,6 +47,7 @@ export function TurnSidebar({ keys = [], note, rows, title }: TurnSidebarProps) 
           </li>
         ))}
       </ol>
+      {children}
       {note && <p className="kit-turn-sidebar__note">{note}</p>}
       {keys.length > 0 && (
         <ul aria-hidden="true" className="kit-turn-sidebar__keys">

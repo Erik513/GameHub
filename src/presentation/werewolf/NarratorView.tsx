@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
 import type { WerewolfSession } from "../../business/games/werewolf/session";
-import { StartBar, StepNav } from "../game-kit";
+import { StartBar, StepNav, TurnScreen, TurnSidebar, useIsDesktop } from "../game-kit";
 import { isDayStep, type GuideView } from "../../business/games/werewolf/narratorGuide";
 import { describeRoleStep } from "../../business/games/werewolf/roleStep";
 import { werewolfDrunkReveal } from "../../business/games/werewolf/stateMachine";
@@ -11,6 +11,7 @@ import { GuideBox } from "./GuideBox";
 import { WerewolfEndScreen } from "./WerewolfEndScreen";
 import { NarratorBar } from "./NarratorBar";
 import { NarratorCard, type VoteProps } from "./NarratorCard";
+import { PlayerRows } from "./PlayerRows";
 import { variantOfRole } from "./roleAbilities";
 import { TrueRoleWindow } from "./TrueRoleWindow";
 import { useNarratorGuide } from "./useNarratorGuide";
@@ -200,6 +201,7 @@ export function NarratorView({
   experienced = false,
 }: NarratorViewProps) {
   const { t } = useTranslation();
+  const desktop = useIsDesktop();
   const guide = useNarratorGuide(session, onSession, trail, experienced);
   const { view } = guide;
   // The drunk: the window with the card of his true role (the narrator shows it to him).
@@ -310,10 +312,22 @@ export function NarratorView({
       />
     );
   return (
-    <section
-      aria-label={t("werewolfNarrator.view")}
-      className="ww-night kit-onepage"
+    <TurnScreen
+      className="ww-night"
       data-time={isDayStep(view.state) ? "day" : "night"}
+      label={t("werewolfNarrator.view")}
+      sidebar={
+        // At the PC all players with their roles stand beside the script (private to the narrator, so not while the
+        // roles are dealt); on a phone the overview is the window behind the button in the bar.
+        desktop && view.phase !== "ready" && view.state.status !== "roles" ? (
+          <TurnSidebar title={t("werewolfNarrator.bar.overview")}>
+            <PlayerRows
+              announce={view.overviewState === undefined || view.overviewState === view.state}
+              state={view.overviewState ?? view.state}
+            />
+          </TurnSidebar>
+        ) : undefined
+      }
     >
       <NarratorBar
         day={isDayStep(view.state)}
@@ -494,6 +508,6 @@ export function NarratorView({
           }}
         />
       </StartBar>
-    </section>
+    </TurnScreen>
   );
 }

@@ -2,6 +2,10 @@
 
 ## 2026-12-18 (Erfahrener Erzähler)
 
+### Al-08-08: Werwolf-Erzähleransicht am PC (Auftraggeber)
+
+- Am PC stehen alle Spieler mit ihren Rollen in einer Seitenleiste rechts neben Karte und Ablauf; der Übersichtsknopf entfällt dort. Auf dem Handy bleibt alles wie bisher.
+
 ### Al-08-07: Imposter, Wortbombe, Werwolf auf die PC-Bausteine (Auftraggeber)
 
 - Menü am PC zweispaltig (Baustein GameMenu, im Spiel nur noch Aufstellung und Einstellungen); in Imposter und Wortbombe zeigt das laufende Spiel die Seitenleiste „Spieler“. Werwolf: nur das Menü, die Erzähleransicht folgt.

@@ -168,3 +168,10 @@ Umbau der Darstellung, Spielverhalten gleich. Neu im game-kit: `GameMenu` (Haupt
 
 - Geprüft: Tests, tsc, ESLint, Prettier, Schichtenprüfung; Browser bei 1024 px.
 - Offen: Werwolf-Erzähleransicht am PC (braucht Entwurf); Gleiches Wort (SplitMenu in SameWordGame, Runde; Branch game/same-word) ist noch nicht auf GameMenu/TurnScreen umgestellt. Tabu: `TabooRound`/`TabooCountdownRun`/`TabooRaceRun` nutzen `TurnScreen` mit `onePage={false}` (eigenes Gitter in taboo.css bleibt), `TabooSetup` nutzt `useMenuLayout` (neu in game-kit; `GameMenu` nutzt denselben Hook), weil sein Einstellungsformular eingehängt bleiben muss; kein `GameMenu`. `TurnScreen`: `sidebar` optional, `onePage` neu; Imposter-Ergebnis und Wortbombe-Explosion/Ende am PC nicht angesehen.
+
+## Werwolf-Erzähleransicht am PC (Al-08-08, Branch `gamehub/pc-bausteine`)
+
+Umbau der Darstellung, Spielverhalten gleich. `NarratorView` nutzt `TurnScreen` (game-kit); bei `useIsDesktop` und nach der Rollenverteilung (nicht bei `phase === "ready"` oder Status `roles`) steht in `sidebar` eine `TurnSidebar` mit `PlayerRows` (gleicher Inhalt wie das Fenster der Übersicht, inkl. Legende). `NarratorBar` blendet am PC den Übersichtsknopf und das Fenster aus. `TurnSidebar`: `rows` optional, `children` neu. CSS: Block am Ende von `werewolf-narrator.css` (Seitenleiste 24 rem, Leiste und Ablauf links, Leiste über zwei Zeilen, zwei Spalten der Spielerkarten).
+
+- Geprüft: Tests (neu: NarratorPcPanel.test.tsx), tsc, ESLint, Prettier, Schichtenprüfung; Browser bei 1024 px.
+- Offen: Tag, Morgen, Abstimmung, Hexe/Seherin-Schritte und Ende am PC nicht einzeln angesehen; Tastenkürzel gibt es im Erzähler nicht.

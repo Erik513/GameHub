@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { WerewolfState } from "../../business/games/werewolf/stateMachine";
 import { Button, Dialog, Icon } from "../components";
-import { GameBar } from "../game-kit";
+import { GameBar, useIsDesktop } from "../game-kit";
 import { PlayerRows } from "./PlayerRows";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
 
@@ -34,6 +34,8 @@ export function NarratorBar({
 }: NarratorBarProps) {
   const { t } = useTranslation();
   const [overview, setOverview] = useState(false);
+  // At the PC the players stand in the side panel all the time (NarratorView), so no button and no window.
+  const desktop = useIsDesktop();
   // While the players look at their roles nobody may see all the roles: the overview only appears when the real game
   // begins. The rules are always there.
   const dealing = forceDealing || state.status === "roles";
@@ -53,7 +55,7 @@ export function NarratorBar({
       status={dealing ? t("werewolfNarrator.bar.dealing") : label}
     >
       {/* While the players look at their roles nobody may see all the roles: the button only appears afterwards. */}
-      {!dealing && (
+      {!dealing && !desktop && (
         <Button
           aria-label={overviewLabel}
           className="ww-bar__overview"
@@ -74,7 +76,7 @@ export function NarratorBar({
       <Dialog
         closeLabel={t("werewolfConfig.infoClose")}
         onClose={() => setOverview(false)}
-        open={overview && !dealing}
+        open={overview && !dealing && !desktop}
         size="large"
         subtitle={t("werewolfNarrator.bar.overviewHint")}
         title={t("werewolfNarrator.bar.overview")}
