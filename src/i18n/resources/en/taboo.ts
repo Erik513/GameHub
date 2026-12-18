@@ -63,6 +63,9 @@ export const tabooTexts = {
     category: "Category",
     newCategory: "New category …",
     newCategoryName: "Name of the new category",
+    kind: "Card type",
+    kindTaboo: "Taboo",
+    kindMime: "Pantomime",
     difficulty: "Difficulty",
     term: "Term",
     termPlaceholder: "Goal",
@@ -77,6 +80,7 @@ export const tabooTexts = {
     storage: "The card could not be saved.",
   },
   tabooList: {
+    mimeCard: "Pantomime",
     renameCategory: "Rename",
     renameCategoryLabel: "Rename category {{category}}",
     renameName: "New name of the category",

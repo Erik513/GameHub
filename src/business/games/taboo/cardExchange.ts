@@ -16,7 +16,7 @@ export function parseTabooCardFile(text: string): readonly TabooCard[] {
   }
   return file.cards.map((item: unknown) => {
     if (!isRecord(item)) throw new TypeError("Invalid Taboo card.");
-    const { id, language, term, forbiddenWords, categoryId, difficulty } = item;
+    const { id, language, term, forbiddenWords, categoryId, difficulty, mime } = item;
     if (
       typeof id !== "string" ||
       (language !== "de" && language !== "en") ||
@@ -27,7 +27,15 @@ export function parseTabooCardFile(text: string): readonly TabooCard[] {
       (difficulty !== "easy" && difficulty !== "medium" && difficulty !== "hard")
     )
       throw new TypeError("Invalid Taboo card.");
-    const result = validateCard({ id, language, term, forbiddenWords, categoryId, difficulty });
+    const result = validateCard({
+      id,
+      language,
+      term,
+      forbiddenWords,
+      categoryId,
+      difficulty,
+      ...(mime === true ? { mime: true as const } : {}),
+    });
     if (!result.valid) throw new TypeError("Invalid Taboo card.");
     return result.value;
   });
@@ -37,6 +45,11 @@ export function serializeTabooCards(cards: readonly TabooCard[]): string {
   return JSON.stringify({ format: "gamehub-taboo-cards", version: 1, cards }, null, 2);
 }
 
+/** A term counts once per language and kind: a pantomime card may have the same term as a Taboo card. */
+function termKey(card: TabooCard): string {
+  return `${card.mime ? "mime:" : ""}${card.language}:${normalizeText(card.term).toLowerCase()}`;
+}
+
 export function selectNewTabooCards(
   incoming: readonly TabooCard[],
   existing: readonly TabooCard[],
@@ -44,7 +57,7 @@ export function selectNewTabooCards(
   const ids = new Set<string>();
   const terms = new Set<string>();
   function remember(card: TabooCard): boolean {
-    const term = `${card.language}:${normalizeText(card.term).toLowerCase()}`;
+    const term = termKey(card);
     if (ids.has(card.id) || terms.has(term)) return false;
     ids.add(card.id);
     terms.add(term);
@@ -52,7 +65,7 @@ export function selectNewTabooCards(
   }
   for (const card of existing) {
     ids.add(card.id);
-    terms.add(`${card.language}:${normalizeText(card.term).toLowerCase()}`);
+    terms.add(termKey(card));
   }
   return incoming.filter(remember);
 }

@@ -70,7 +70,11 @@ export function TabooSetup({
     () => "speak",
     parseExplain,
   );
-  const cards = explain === "mime" ? pantomimeCards : standardCards.filter((card) => !card.mime);
+  // Pantomime: the cards of the app and the player's own pantomime cards; otherwise only cards with forbidden words.
+  const cards =
+    explain === "mime"
+      ? [...pantomimeCards, ...standardCards.filter((card) => card.mime)]
+      : standardCards.filter((card) => !card.mime);
   const categoryInfos = explain === "mime" ? pantomimeCategories : standardInfos;
   const categoryIds = [
     ...availableCategories(categoryInfos, cards, cardLanguage).map((info) => info.id),

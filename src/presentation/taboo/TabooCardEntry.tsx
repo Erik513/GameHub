@@ -46,13 +46,15 @@ export function TabooCardEntry({
   const [picked, setPicked] = useState<string>();
   const [name, setName] = useState("");
   const [newLanguage, setNewLanguage] = useState<SupportedLanguage>("en");
+  const [kind, setKind] = useState<"taboo" | "mime">("taboo");
   const [difficulty, setDifficulty] = useState<(typeof difficulties)[number]>("easy");
   const termInput = useRef<HTMLInputElement>(null);
   const formId = useId();
   const title = t("tabooEntry.title");
 
+  // The own categories of a kind: Taboo cards and pantomime cards do not share their categories.
   const own = ownCategories(
-    cards,
+    cards.filter((card) => Boolean(card.mime) === (kind === "mime")),
     categoryInfos.map((info) => info.id),
     locale,
   );
@@ -80,11 +82,15 @@ export function TabooCardEntry({
       id: `own-${crypto.randomUUID()}`,
       language: category.language,
       term: capitalizeFirst(term.replace(/[:\r\n]/gu, " "), category.language),
-      forbiddenWords: splitWords(words.replace(/[\r\n]/gu, " ")).map((word) =>
-        capitalizeFirst(word, category.language),
-      ),
+      forbiddenWords:
+        kind === "mime"
+          ? ["", "", "", ""]
+          : splitWords(words.replace(/[\r\n]/gu, " ")).map((word) =>
+              capitalizeFirst(word, category.language),
+            ),
       categoryId: category.categoryId,
       difficulty,
+      ...(kind === "mime" ? { mime: true as const } : {}),
     });
     if (!checked.valid) {
       notify(cardProblem(checked.issues) ?? "invalid");
@@ -123,6 +129,20 @@ export function TabooCardEntry({
         noValidate
         onSubmit={(event) => void submit(event)}
       >
+        <ChoiceGroup
+          initial={kind}
+          legend={t("tabooEntry.kind")}
+          name="kind"
+          onChange={(value) => {
+            setKind(value === "mime" ? "mime" : "taboo");
+            setPicked(undefined);
+          }}
+          options={[
+            { value: "taboo", label: t("tabooEntry.kindTaboo") },
+            { value: "mime", label: t("tabooEntry.kindMime") },
+          ]}
+          value={kind}
+        />
         <div className="taboo-card-entry__pair">
           <TabooCategoryField
             choice={choice}
@@ -160,16 +180,18 @@ export function TabooCardEntry({
             value={term}
           />
         </label>
-        <label className="field">
-          <span>{t("tabooEntry.words")}</span>
-          <input
-            autoComplete="off"
-            className="field__input"
-            onChange={(event) => setWords(event.target.value)}
-            placeholder={example("tabooEntry.wordsPlaceholder")}
-            value={words}
-          />
-        </label>
+        {kind === "taboo" && (
+          <label className="field">
+            <span>{t("tabooEntry.words")}</span>
+            <input
+              autoComplete="off"
+              className="field__input"
+              onChange={(event) => setWords(event.target.value)}
+              placeholder={example("tabooEntry.wordsPlaceholder")}
+              value={words}
+            />
+          </label>
+        )}
       </form>
       {notice && (
         <Toast key={notice.id} tone={notice.value === "added" ? "success" : "error"}>

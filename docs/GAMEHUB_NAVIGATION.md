@@ -149,3 +149,8 @@ Fachliche Änderung: Tabu hat die Einstellung „Erklärart“ (`taboo.explain`,
 - Oberfläche: `TabooSetup` wählt Karten und Kategorien nach der Erklärart; `TabooSetupForm` hat die Auswahl über dem Spielmodus; `TabooCardWords` zeigt in Klassisch, Auf Zeit, Gegen die Zeit und Stechen die verbotenen Wörter oder den Pantomime-Hinweis. Texte `tabooExplain.*`, `tabooRound.mimeLabel` (de, en).
 - Geprüft: tsc, ESLint, Tabu-, Daten- und i18n-Tests.
 - Offen: eigene Pantomime-Karten anlegen (Kartenliste), Regeltext, mehr Begriffe; als Baustein für das Spiel VS gedacht.
+
+## Eigene Pantomime-Karten (Ta-11-06, Branch `main`)
+
+- `TabooCardEntry`: Auswahl Kartenart; eigene Kategorien je Kartenart getrennt. `TabooCardList`: Pantomime-Karten ohne Wörterfeld. `cardExchange`: `mime` wird gelesen und geschrieben, `termKey` trennt Duplikate nach Kartenart. `TabooSetup` nimmt bei „Pantomime“ die Karten der App plus eigene Pantomime-Karten.
+- Geprüft: tsc, ESLint, Prettier, 1971 Tests.

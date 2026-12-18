@@ -6,6 +6,10 @@
 
 - Neue Einstellung „Erklärart“: Sprechen (Tabu) oder Pantomime. Bei Pantomime gibt es eigene Karten ohne verbotene Wörter (sechs Kategorien, 108 Begriffe in Deutsch und Englisch); alle Spielarten funktionieren damit.
 
+### Ta-11-06: Eigene Pantomime-Karten (Auftraggeber)
+
+- Beim Anlegen einer Karte wählt man die Kartenart Tabu oder Pantomime; Pantomime-Karten haben nur einen Begriff. Eigene Pantomime-Karten erscheinen im Spiel nur bei der Erklärart Pantomime und bleiben beim Export und Import erhalten.
+
 ### We-01-255: Abstimmung ohne Stimmenzahl (Auftraggeber)
 
 - Im Niveau „Erfahren“ tippt der Erzähler nur das Ergebnis der Abstimmung: eine nominierte Person scheidet aus, bleibt oder Gleichstand; bei mehreren die Person mit den meisten Stimmen (mehrere angetippt = Gleichstand). Anfänger tragen weiter Stimmenzahlen ein.

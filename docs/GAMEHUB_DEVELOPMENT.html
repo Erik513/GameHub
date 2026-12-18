@@ -246,8 +246,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 518,
-      "totalTasks": 528,
+      "completedTasks": 519,
+      "totalTasks": 529,
       "percent": 98.1
     }
   },
@@ -3504,6 +3504,12 @@
           "title": "Pantomime in Tabu: Erklärart mit eigenen Pantomime-Karten",
           "status": "done",
           "validation": "Wunsch des Auftraggebers (Weg A, eigene Karten): Neue Einstellung „Erklärart: Sprechen (Tabu) | Pantomime“, gemerkt (taboo.explain). Bei Pantomime nutzen alle Modi (Klassisch, Auf Zeit, Gegen die Zeit, Stechen) eigene Karten ohne verbotene Wörter, die Karte zeigt nur den Begriff und den Hinweis „nicht sprechen, keine Geräusche“. Kartenmodell: TabooCard.mime, validateCard verlangt bei Pantomime-Karten leere verbotene Wörter. Daten: data/tabooPantomimeCards.ts mit sechs Kategorien (Tätigkeiten, Berufe, Tiere, Filme und Figuren, Gefühle und Situationen, Sport und Hobbys), je drei Schwierigkeiten, 108 Begriffe in Deutsch und Englisch. Gemeinsamer Baustein TabooCardWords in allen vier Kartenansichten. Tests tabooPantomimeCards.test.ts, TabooPantomime.test.tsx (de und en); nicht im Browser angesehen. Offen: eigene Pantomime-Karten des Spielers anlegen, Regeltext zur Pantomime, mehr Begriffe."
+        },
+        {
+          "id": "Ta-11-06",
+          "title": "Pantomime in Tabu: eigene Karten des Spielers anlegen",
+          "status": "done",
+          "validation": "Das Formular „Karte hinzufügen“ hat die Kartenart Tabu | Pantomime; bei Pantomime entfällt das Feld der verbotenen Wörter, eigene Kategorien sind je Kartenart getrennt. Kartenliste: Pantomime-Karten zeigen keinen Wörterbereich und lassen sich bearbeiten. Export und Import behalten die Kartenart (mime); gleicher Begriff als Tabu- und Pantomime-Karte zählt nicht als Duplikat. Im Spiel erscheinen eigene Pantomime-Karten nur bei der Erklärart Pantomime. Test TabooOwnPantomime.test.tsx; 1971 Tests, tsc, ESLint, Prettier grün; nicht im Browser angesehen."
         }
       ],
       "name": "Tabu – Logikprüfung und Sonderfälle",

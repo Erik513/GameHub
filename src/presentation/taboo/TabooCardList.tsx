@@ -139,9 +139,11 @@ export function TabooCardList({
       ...editing,
       categoryId,
       difficulty: difficulty ?? editing.difficulty,
-      forbiddenWords: splitWords(teamNameFrom(data.get("words"))).map((word) =>
-        capitalizeFirst(word, editing.language),
-      ),
+      forbiddenWords: editing.mime
+        ? ["", "", "", ""]
+        : splitWords(teamNameFrom(data.get("words"))).map((word) =>
+            capitalizeFirst(word, editing.language),
+          ),
       term: capitalizeFirst(teamNameFrom(data.get("term")), editing.language),
     });
     if (!result.valid) {
@@ -234,15 +236,17 @@ export function TabooCardList({
               name="term"
             />
           </label>
-          <label className="field">
-            <span>{t("tabooList.words")}</span>
-            <input
-              autoComplete="off"
-              className="field__input"
-              defaultValue={card.forbiddenWords.join(", ")}
-              name="words"
-            />
-          </label>
+          {!card.mime && (
+            <label className="field">
+              <span>{t("tabooList.words")}</span>
+              <input
+                autoComplete="off"
+                className="field__input"
+                defaultValue={card.forbiddenWords.join(", ")}
+                name="words"
+              />
+            </label>
+          )}
           <div className="taboo-card-entry__pair">
             <TabooCategoryField
               choice={choice}
@@ -301,7 +305,9 @@ export function TabooCardList({
         <span className="taboo-card-row__level" data-difficulty={card.difficulty}>
           {t(`tabooSetup.difficulties.${card.difficulty}`)}
         </span>
-        <span className="taboo-card-row__words">{card.forbiddenWords.join(" · ")}</span>
+        <span className="taboo-card-row__words">
+          {card.mime ? t("tabooList.mimeCard") : card.forbiddenWords.join(" · ")}
+        </span>
         {own && (
           <Button
             aria-label={t("tabooList.editLabel", { term: card.term })}

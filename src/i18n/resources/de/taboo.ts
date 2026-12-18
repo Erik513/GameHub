@@ -64,6 +64,9 @@ export const tabooTexts = {
     category: "Kategorie",
     newCategory: "Neue Kategorie …",
     newCategoryName: "Name der neuen Kategorie",
+    kind: "Kartenart",
+    kindTaboo: "Tabu",
+    kindMime: "Pantomime",
     difficulty: "Schwierigkeit",
     term: "Begriff",
     termPlaceholder: "Tor",
@@ -78,6 +81,7 @@ export const tabooTexts = {
     storage: "Die Karte konnte nicht gespeichert werden.",
   },
   tabooList: {
+    mimeCard: "Pantomime",
     renameCategory: "Umbenennen",
     renameCategoryLabel: "Kategorie {{category}} umbenennen",
     renameName: "Neuer Name der Kategorie",
