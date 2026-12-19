@@ -199,6 +199,12 @@
     grid-row: var(--turn-bar-row, 4);
   }
 
+  /* A screen with only one block of content (a card, a heading) lets it use the whole height. */
+  .kit-turn-layout.kit-onepage:not(:has(> :nth-child(4)))
+    > :first-child:not(.kit-turn-sidebar):not(.kit-start-bar) {
+    grid-row: 1 / span 2;
+  }
+
   .kit-turn-sidebar {
     display: flex;
     flex-direction: column;
