@@ -57,9 +57,16 @@
  * (standings above, actions pinned at the bottom), centered and not wider than 64 rem.
  */
 @media (min-width: 64rem) {
+  /* Like the turn screens: the frame is as wide as the app, the screen 64 rem in the middle, so its boxes end
+     exactly under the buttons of the bar. */
   .app-shell:has(.kit-score-screen) .site-header,
   .app-shell:has(.kit-score-screen) .main-content {
+    width: min(100%, var(--desktop-width));
+  }
+
+  .kit-score-screen {
     width: min(100%, 64rem);
+    margin-inline: auto;
   }
 
   .app-shell:has(.kit-score-screen) .game-preview--playable {
