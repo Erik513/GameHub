@@ -43,18 +43,12 @@ export function TabooTurnOverview({
           total: overview.configuration.roundsPerTeam,
         }));
 
-  // The turns that are played of all turns; there is no bar when the game has no fixed length.
-  const teamCount = overview.configuration.teams.length;
+  // The round of all rounds, one step per round (not per team); there is no bar when the game has no fixed length.
   const rounds = overview.configuration.roundsPerTeam;
   const progress =
     rounds === "unlimited"
       ? undefined
-      : {
-          max: rounds * teamCount,
-          value: overview.turn
-            ? (overview.turn.round - 1) * teamCount + overview.turn.teamIndex
-            : rounds * teamCount,
-        };
+      : { max: rounds, value: overview.turn ? overview.turn.round : rounds };
 
   // The points the team got in the turn that just ended (a corrected result counts).
   const gains = ended
@@ -100,6 +94,7 @@ export function TabooTurnOverview({
         </>
       }
       {...(progress ? { progress } : {})}
+      {...(roundText ? { round: roundText } : {})}
       stackedActions={canFinishEarly}
       standings={{
         ...(gains ? { gains } : {}),
@@ -123,7 +118,6 @@ export function TabooTurnOverview({
             },
           }
         : {})}
-      {...(roundText ? { eyebrow: roundText } : {})}
     >
       {deckEmpty && (
         <>

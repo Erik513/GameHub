@@ -1,21 +1,30 @@
+import type { ReactNode } from "react";
+
 interface TurnBoxProps {
-  /** The small line above, for example "Your turn". */
-  readonly label: string;
-  /** Large: usually the player whose turn it is. */
-  readonly name: string;
+  /** At the right: a value that belongs to the turn, for example the points or the time. */
+  readonly aside?: ReactNode;
+  /** The small line above the name, for example "Your turn". */
+  readonly label?: string;
+  /** Large, in the middle: usually the player or team whose turn it is. */
+  readonly name?: string;
   /** A small line below the name, for example the task of the round. */
   readonly note?: string;
-  /** A thin bar at the top that shows how far the game is, like the bar of the screens between two turns. */
+  /** A thin bar at the top that shows how far the game is (the round of all rounds, one step per round). */
   readonly progress?: { readonly max: number; readonly value: number };
+  /** At the left: the round, for example "Round 2 of 3". */
+  readonly round?: string;
 }
 
-/** The box above a running game that says whose turn it is, the same in every game that passes the phone. */
-export function TurnBox({ label, name, note, progress }: TurnBoxProps) {
+/**
+ * The box above a running game, the same in every game and with fixed places: the progress bar on top, below it the
+ * round at the left, the turn (label, name, note) in the middle and a value at the right.
+ */
+export function TurnBox({ aside, label, name, note, progress, round }: TurnBoxProps) {
   return (
     <div className="kit-turn">
       {progress && (
         <div
-          aria-label={label}
+          aria-label={round ?? label ?? name}
           aria-valuemax={progress.max}
           aria-valuemin={0}
           aria-valuenow={progress.value}
@@ -25,9 +34,15 @@ export function TurnBox({ label, name, note, progress }: TurnBoxProps) {
           <span style={{ width: `${Math.min(100, (progress.value / progress.max) * 100)}%` }} />
         </div>
       )}
-      <span>{label}</span>
-      <h2>{name}</h2>
-      {note && <p className="kit-turn__note">{note}</p>}
+      <div className="kit-turn__row">
+        <span className="kit-turn__round">{round}</span>
+        <div className="kit-turn__main">
+          {label && <span>{label}</span>}
+          {name && <h2>{name}</h2>}
+          {note && <p className="kit-turn__note">{note}</p>}
+        </div>
+        <span className="kit-turn__aside">{aside}</span>
+      </div>
     </div>
   );
 }

@@ -31,6 +31,7 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
     >
       {view.status === "ready" && (
         <>
+          <TurnBox round={t("wordBombGame.round.status", { round })} />
           <div className="wb-stage">
             {view.lastElimination && (
               <p className="wb-muted">
@@ -51,7 +52,11 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
       )}
       {view.status === "running" && (
         <>
-          <TurnBox label={t("wordBombGame.round.turnOf")} name={view.activePlayer} />
+          <TurnBox
+            label={t("wordBombGame.round.turnOf")}
+            name={view.activePlayer}
+            round={t("wordBombGame.round.status", { round: view.round })}
+          />
           <TaskCard prompt={view.prompt} />
           <StartBar>
             <ActionRow>

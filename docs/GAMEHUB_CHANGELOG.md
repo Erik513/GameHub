@@ -4,7 +4,7 @@
 
 ### Al-08-09: PC-Ansichten geprüft und angepasst (Auftraggeber)
 
-- Die obere Spielleiste nutzt am PC die Breite der Bildschirme, alle Spiele nutzen die ganze Höhe bis zur unteren Leiste, die Werwolf-Rollenverteilung zeigt rechts die Namensliste, und Bildschirme mit nur einem Inhaltsblock (Imposter-Karte, Wortbombe „Bereit“) füllen die ganze Höhe; Spielleiste bündig mit dem Inhalt, Karte und Seitenleiste enden unten gleich.
+- Die obere Spielleiste nutzt am PC die Breite der Bildschirme, alle Spiele nutzen die ganze Höhe bis zur unteren Leiste, die Werwolf-Rollenverteilung zeigt rechts die Namensliste, und Bildschirme mit nur einem Inhaltsblock (Imposter-Karte, Wortbombe „Bereit“) füllen die ganze Höhe; Spielleiste bündig mit dem Inhalt, Karte und Seitenleiste enden unten gleich; einheitliche Kopfbox (TurnBox) in Imposter, Wortbombe und Tabu: Fortschrittsbalken oben (eine Stufe je Runde), Runde links, Name in der Mitte, Wert rechts.
 
 ## 2026-12-18 (Erfahrener Erzähler)
 

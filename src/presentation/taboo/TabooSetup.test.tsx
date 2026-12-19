@@ -100,7 +100,7 @@ it("keeps the changed settings when the line-up is shown again and uses them in 
   ).toBeChecked();
   closeGameSettings();
   await user.click(screen.getByRole("button", { name: "Start game" }));
-  expect(screen.getByText("Round 1/1")).toBeVisible();
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "1");
 });
 
 it("starts although players that were added have no team, because Taboo does not need names", async () => {
@@ -192,7 +192,7 @@ it("plays the teams in the order that was set for the whole game", async () => {
   screen.getByRole("button", { name: "Move Team 3, place 3" }).focus();
   await user.keyboard("{ArrowUp}{ArrowUp}");
   await user.click(screen.getByRole("button", { name: "Start game" }));
-  expect(screen.getByText("Round 1/3")).toBeVisible();
+  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
   expect(document.querySelector(".kit-turn-strip strong")).toHaveTextContent("Team 3");
   expect(
     within(screen.getByRole("list", { name: "Total scores" }))
@@ -303,7 +303,6 @@ it("lets the group finish an unlimited game after every completed round", async 
     );
     closeGameSettings();
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
-    expect(screen.getByText("Round 1")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Start round" }));
     act(() => void vi.advanceTimersByTime(60000));
     // In the middle of a round only the next turn can be started.
@@ -311,7 +310,6 @@ it("lets the group finish an unlimited game after every completed round", async 
     fireEvent.click(screen.getByRole("button", { name: "Start round" }));
     act(() => void vi.advanceTimersByTime(60000));
     // After the last team of the round the group may stop or continue with round 2.
-    expect(screen.getByText("Round 2")).toBeVisible();
     // Both teams are still at zero, so finishing early leads into the tiebreak: the button says so.
     expect(screen.queryByRole("button", { name: "Show final results" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start tiebreak" }));

@@ -3,6 +3,7 @@ import { Confetti } from "./Confetti";
 import { Scoreboard } from "./Scoreboard";
 import { SetupTabs } from "./SetupTabs";
 import { StartBar } from "./StartBar";
+import { TurnBox } from "./TurnBox";
 import { useFocusOnShow } from "./useFocusOnShow";
 
 interface ScoreScreenProps {
@@ -27,8 +28,10 @@ interface ScoreScreenProps {
   readonly tabLabel?: string;
   /** Text or messages between the eyebrow and the standings. */
   readonly intro?: ReactNode;
-  /** A thin progress bar above the eyebrow, for example the turns played of all turns. */
+  /** A thin progress bar at the top of the box above the standings (the round of all rounds). */
   readonly progress?: { readonly max: number; readonly value: number };
+  /** The round at the left of the box above the standings, for example "Round 2/3" (the box of every running game). */
+  readonly round?: string;
   /** Stacks several actions below each other. */
   readonly stackedActions?: boolean;
   readonly standings?: {
@@ -60,6 +63,7 @@ export function ScoreScreen({
   extraTabFirst = false,
   intro,
   progress,
+  round,
   stackedActions = false,
   standings,
   tabLabel,
@@ -85,18 +89,9 @@ export function ScoreScreen({
     >
       {celebrate && <Confetti />}
       <div className="kit-score-screen__main">
-        {progress && (
-          <div
-            aria-label={eyebrow ?? ariaLabel}
-            aria-valuemax={progress.max}
-            aria-valuemin={0}
-            aria-valuenow={progress.value}
-            className="kit-progress"
-            role="progressbar"
-          >
-            <span style={{ width: `${Math.min(100, (progress.value / progress.max) * 100)}%` }} />
-          </div>
-        )}
+        {round !== undefined || progress ? (
+          <TurnBox {...(progress ? { progress } : {})} {...(round ? { round } : {})} />
+        ) : null}
         {eyebrow && <p className="kit-score-screen__eyebrow">{eyebrow}</p>}
         {winner && (
           <div className="kit-winner" role="status">

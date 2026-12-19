@@ -231,11 +231,10 @@ it.each(["en", "de"] as const)(
     const runTimes = [5, 3, 1, 6, 2, 4];
     for (const [index, seconds] of runTimes.entries()) {
       const overview = await screen.findByRole("region", { name: text.overview });
-      // The overview says which round is next and shows the total times so far.
-      expect(overview).toHaveTextContent(
-        language === "en"
-          ? `Round ${Math.floor(index / 2) + 1}/3`
-          : `Runde ${Math.floor(index / 2) + 1}/3`,
+      // The overview shows the round of all rounds, one step per round (the round text is in the bar of the game).
+      expect(within(overview).getByRole("progressbar")).toHaveAttribute(
+        "aria-valuenow",
+        String(Math.floor(index / 2) + 1),
       );
       await user.click(screen.getByRole("button", { name: text.startRun }));
       for (let card = 0; card < 5; card += 1) {

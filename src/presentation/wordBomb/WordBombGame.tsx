@@ -1,5 +1,4 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { useTranslation } from "react-i18next";
 import {
   createWordBombGame,
   rememberWordBombPrompt,
@@ -95,12 +94,9 @@ function RunningWordBomb({
   readonly game: Controller;
   readonly onLeave: () => void;
 }) {
-  const { t } = useTranslation();
   const view = useSyncExternalStore(game.subscribe, game.getSnapshot);
   const screen: GameScreen = view.status === "finished" ? "end" : "game";
-  useGameScreen(screen, onLeave, {
-    status: t("wordBombGame.round.status", { round: view.round }),
-  });
+  useGameScreen(screen, onLeave);
 
   if (view.status === "finished") {
     return <WordBombEnd eliminated={view.eliminated} onLeave={onLeave} winner={view.winner} />;

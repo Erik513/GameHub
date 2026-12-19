@@ -165,7 +165,7 @@ function Hints({
     <Screen label={t("imposterGame.phase.hints")} view={view}>
       {/* Round and starter in one box, like the box above the turns of Taboo. */}
       <TurnBox
-        label={t("imposterGame.hints.round", { round, total: 3 })}
+        round={t("imposterGame.hints.round", { round, total: 3 })}
         name={t("imposterGame.hints.starts", { name: speakingOrder[0] ?? "" })}
         note={t(round === 3 ? "imposterGame.hints.last" : "imposterGame.hints.task")}
         progress={{ max: 3, value: round }}

@@ -94,17 +94,11 @@ export function TabooRaceGame({
   // A run and a tiebreak attempt are timed, so both can be paused.
   const attemptGoing =
     running !== undefined || (state.status === "tiebreak" && state.tiebreak.active);
-  // The bar of the running game names the run; after the last run (the tiebreak, the end) the name of the game.
-  const barTurn = getRaceTurn(state);
   useGameScreen(state.status === "finished" && resultShown ? "end" : "game", onExit, {
     pause:
       attemptGoing && clock
         ? { paused: clock.pausedAt !== undefined, onToggle: togglePause }
         : undefined,
-    status:
-      barTurn === undefined
-        ? undefined
-        : t("tabooRound.roundOf", { round: barTurn.round, total: raceRounds(configuration) }),
   });
 
   function beginRun() {
@@ -319,15 +313,13 @@ export function TabooRaceGame({
         </>
       }
       ariaLabel={t("tabooRace.overview")}
-      // Like the round overview of the classic mode: a thin progress bar (runs played of all runs)
-      // and "Run n/m" above the box.
-      eyebrow={
-        turn === undefined
-          ? t("tabooRound.allRoundsPlayed")
-          : t("tabooRound.roundOf", { round: turn.round, total: rounds })
-      }
+      // Like the round overview of the classic mode: the box above the standings has the progress bar (the round of
+      // all rounds) and the round at the left; after the last run the text says so.
+      {...(turn === undefined
+        ? { eyebrow: t("tabooRound.allRoundsPlayed") }
+        : { round: t("tabooRound.roundOf", { round: turn.round, total: rounds }) })}
       intro={toTiebreak ? <p>{t("tabooRound.tieNext")}</p> : undefined}
-      progress={{ max: configuration.teams.length * rounds, value: state.attempts.length }}
+      progress={{ max: rounds, value: turn === undefined ? rounds : turn.round }}
       {...(reviewTab ? { extraTab: reviewTab, tabLabel: timesLabel } : {})}
     >
       {!reviewTab && <h2>{timesLabel}</h2>}

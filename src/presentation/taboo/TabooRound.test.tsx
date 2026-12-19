@@ -152,7 +152,8 @@ it("plays cards without resetting the countdown and ends the round on time", asy
     expect(rowText(standingsRow(0))).toBe("Team 1: 1");
     expect(rowText(standingsRow(1))).toBe("Team 2: 0");
     expect(upNext()).toHaveTextContent("Team 2");
-    expect(screen.getByText("Round 1/3")).toBeVisible();
+    // The round stands in the bar of the game; the box shows the round of all rounds, one step per round.
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
     expect(screen.queryByRole("timer")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start round" }));
     const nextRound = screen.getByRole("region", { name: "Active round" });
@@ -165,7 +166,7 @@ it("plays cards without resetting the countdown and ends the round on time", asy
     expect(screen.getByText("No card was played in this round.")).toBeVisible();
     expect(rowText(standingsRow(0))).toBe("Team 1: 1");
     expect(upNext()).toHaveTextContent("Team 1");
-    expect(screen.getByText("Round 2/3")).toBeVisible();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
   } finally {
     vi.useRealTimers();
   }

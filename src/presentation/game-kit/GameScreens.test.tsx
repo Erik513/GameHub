@@ -175,21 +175,24 @@ it("is one page: standings and review are tabs when there is a review, otherwise
   expect(within(overview).getByRole("button", { name: "Start round" })).toBeVisible();
 });
 
-it("shows a progress bar above the heading of the overview when there is a progress", () => {
+it("shows the box of the running game with the progress bar on top and the round at the left", () => {
   render(
     <ScoreScreen
       actions={<button type="button">Start round</button>}
       ariaLabel="Overview"
-      eyebrow="Round 2 of 3"
-      progress={{ max: 6, value: 3 }}
+      progress={{ max: 3, value: 2 }}
+      round="Round 2 of 3"
     />,
   );
   const bar = screen.getByRole("progressbar", { name: "Round 2 of 3" });
-  expect(bar).toHaveAttribute("aria-valuenow", "3");
-  expect(bar).toHaveAttribute("aria-valuemax", "6");
-  expect(bar.firstElementChild).toHaveStyle({ width: "50%" });
-  // The bar comes first, the round text right below it.
-  expect(bar.nextElementSibling).toHaveTextContent("Round 2 of 3");
+  expect(bar).toHaveAttribute("aria-valuenow", "2");
+  expect(bar).toHaveAttribute("aria-valuemax", "3");
+  expect(bar.firstElementChild).toHaveStyle({ width: "66.66666666666666%" });
+  // The bar is the first line of its own box, the round stands at the left below it.
+  const box = bar.parentElement!;
+  expect(box).toHaveClass("kit-turn");
+  expect(box.firstElementChild).toBe(bar);
+  expect(box.querySelector(".kit-turn__round")).toHaveTextContent("Round 2 of 3");
 });
 
 it("can open the second tab first, for example the tiebreak that decided the game", () => {

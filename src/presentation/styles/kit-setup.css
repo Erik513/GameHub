@@ -1566,6 +1566,27 @@ body:has(.kit-onepage) {
   text-align: center;
 }
 
+/* Fixed places: the round at the left, the turn in the middle, a value at the right. */
+.kit-turn__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.kit-turn__round,
+.kit-turn__aside {
+  min-width: 0;
+}
+
+.kit-turn__round {
+  text-align: start;
+}
+
+.kit-turn__aside {
+  text-align: end;
+}
+
 .kit-turn span {
   color: var(--color-ink-muted);
   font-size: var(--text-xs);
@@ -1643,6 +1664,7 @@ body:has(.kit-onepage) {
 
 /* The extras of the box (TurnBox): the progress bar on top and a small line below the name. */
 .kit-turn > .kit-progress {
+  flex-shrink: 0;
   margin-bottom: var(--space-2);
 }
 
