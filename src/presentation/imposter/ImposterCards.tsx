@@ -114,6 +114,7 @@ export function ImposterCards({
         {
           content: (
             <TabPane
+              wholeRows
               header={
                 <ChoiceGroup
                   hideLegend

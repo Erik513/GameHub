@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 524,
-      "totalTasks": 534,
+      "completedTasks": 525,
+      "totalTasks": 535,
       "percent": 98.1
     }
   },
@@ -499,6 +499,12 @@
           "title": "Am Computer per Knopf als App installieren",
           "status": "done",
           "validation": "Alle Tests grün; Chrome meldet für die Live-Seite keine Installationshindernisse."
+        },
+        {
+          "id": "Al-08-11",
+          "title": "Editor am PC: runde Kästen und Kartenlisten scrollen auf ganze Zeilen",
+          "status": "done",
+          "validation": "Alle Tests, ESLint und Prettier grün; Imposter-Karteneditor bei 1145 x 673 per Screenshot geprüft. Außerdem steht „Fertig“ im Editor jetzt genau auf der Höhe von „Spiel starten“ (12 px zusätzlicher Innenabstand entfernt; bei 1145 x 673 nachgemessen)."
         }
       ]
     },

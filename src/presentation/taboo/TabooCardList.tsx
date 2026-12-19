@@ -516,7 +516,7 @@ export function TabooCardList({
   return (
     // Import and export belong to the own categories: they are only offered in the list of the own
     // categories, not in the standard view and not while a category or a card is open.
-    <TabPane footer={view === "own" && !current ? footer : undefined} header={header}>
+    <TabPane footer={view === "own" && !current ? footer : undefined} header={header} wholeRows>
       {toast}
       {body}
     </TabPane>

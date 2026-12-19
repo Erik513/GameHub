@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-19 (Karteneditor)
+
+- Al-08-11: Die Kästen im Editor sind am PC an allen Ecken rund; die Kartenlisten (Imposter, Tabu) scrollen auf ganze Zeilen; „Fertig“ steht genau wie „Spiel starten“.
+
 ## 2026-12-19 (App installieren)
 
 - Al-08-10: Am Computer lässt sich GameHub in der Installationsanleitung per Knopf „Automatisch installieren“ als App installieren.

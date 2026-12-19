@@ -192,3 +192,8 @@ Seitenleiste: `.kit-turn-layout.kit-onepage > .kit-turn-sidebar` belegt `1 / spa
 ## Al-08-10 Installation am Computer (gamehub/pc-bausteine)
 
 `InstallGuide`: Der Knopf „Automatisch installieren“ steht jetzt im Android- und im Computer-Reiter (ein gemeinsames Element). Manifest, Service Worker und `installPrompt` unverändert. Geprüft: alle Tests, tsc, ESLint, Prettier; Chrome `Page.getInstallabilityErrors` auf der Live-Seite ohne Fehler.
+
+## Al-08-11 Editor am PC (gamehub/pc-bausteine)
+
+`TabPane` mit `wholeRows` rechnet die Höhe jetzt aus den Unterkanten der Zeilen (auch zwei Spalten, ungleiche Zeilen); `ImposterCards` und `TabooCardList` nutzen es. `.kit-manage .kit-tabpanel` ist am PC rundum abgerundet. Geprüft: alle Tests, tsc, ESLint, Prettier, Screenshot Imposter-Editor (Tabu-Editor nicht angesehen).
+Die Regel `.kit-manage.kit-onepage { padding-bottom }` ist entfernt: „Fertig“ und „Spiel starten“ liegen auf derselben Position (auch am Handy).

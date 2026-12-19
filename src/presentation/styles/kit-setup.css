@@ -967,10 +967,6 @@ body:has(.kit-onepage) {
   line-height: 1.5;
 }
 
-.kit-manage.kit-onepage {
-  padding-bottom: calc(var(--space-3) + var(--safe-bottom));
-}
-
 /*
  * The scrollbar sits close to the frame, not next to the content: the scrolling box reaches over the
  * padding of its frame (all but a small gap) and keeps the content where it was with its own padding.

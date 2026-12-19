@@ -96,6 +96,11 @@
     margin-inline: auto;
   }
 
+  /* Without the tab buttons the two columns are boxes of their own, rounded on every side. */
+  .kit-manage .kit-tabpanel {
+    border-radius: var(--radius-md);
+  }
+
   .kit-manage .kit-tabs {
     display: grid;
     flex: 1;

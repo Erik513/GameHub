@@ -8,7 +8,7 @@ interface TabPaneProps {
   /** Controls above the content that never scroll away, for example a switch or a back button. */
   readonly header?: ReactNode;
   /**
-   * The content is a list of equal rows (`li`): the scrolling part is as high as a whole number of rows, so
+   * The content is a list of rows (`li`, also in two columns): the scrolling part is as high as a whole number of rows, so
    * no row is ever cut off at the bottom edge, and scrolling stops at whole rows. The room that is left
    * stays empty below the list.
    */
@@ -84,16 +84,18 @@ function useWholeRowsBody(enabled: boolean) {
       if (!element) return;
       element.style.maxHeight = "";
       const list = element.querySelector("ul, ol");
-      const first = list?.querySelector("li");
+      const items = [...(list?.children ?? [])].map((item) => item.getBoundingClientRect());
       const room = element.clientHeight;
-      const row = first?.getBoundingClientRect().height ?? 0;
       // No layout, no list or no room: nothing to calculate.
-      if (!list || row <= 0 || room <= 0) return;
-      const gap = Number.parseFloat(getComputedStyle(list).rowGap) || 0;
-      const pitch = row + gap;
-      const rows = Math.max(1, Math.floor((room + gap) / pitch));
+      if (!list || !items[0] || items[0].height <= 0 || room <= 0) return;
+      // Where the rows end, counted from the top of the scrolled content; also right for a list in two
+      // columns and for rows of different heights.
+      const top = element.getBoundingClientRect().top - element.scrollTop;
+      const ends = items.map((item) => item.bottom - top);
       // A short list needs no limit; a long one is cut at whole rows.
-      if (list.children.length > rows) element.style.maxHeight = `${rows * pitch - gap}px`;
+      if (Math.max(...ends) <= room) return;
+      const whole = ends.filter((end) => end <= room);
+      element.style.maxHeight = `${whole.length > 0 ? Math.max(...whole) : ends[0]}px`;
     }
 
     fit();
