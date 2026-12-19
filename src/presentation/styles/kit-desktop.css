@@ -42,6 +42,13 @@
   }
 }
 
+/* The bar of a running game spans the width of the screens below it (64 rem), not the phone column. */
+@media (min-width: 64rem) {
+  .app-shell > .kit-game-bar {
+    width: min(100%, 64rem);
+  }
+}
+
 /*
  * The screens between and after the turns at the PC (`ScoreScreen`): the same order as on the phone
  * (standings above, actions pinned at the bottom), centered and not wider than 64 rem.
@@ -172,6 +179,9 @@
   .kit-turn-layout.kit-onepage {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 16rem;
+    /* The content rows share the whole height: the second one grows, the navigation stays at the bottom. A game
+       with other rows sets them itself and the row of the navigation in --turn-bar-row. */
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
     column-gap: var(--space-5);
     width: min(100%, 64rem);
     margin-inline: auto;
@@ -183,6 +193,10 @@
 
   .kit-turn-layout > .kit-start-bar {
     grid-column: 1 / -1;
+  }
+
+  .kit-turn-layout.kit-onepage > .kit-start-bar {
+    grid-row: var(--turn-bar-row, 4);
   }
 
   .kit-turn-sidebar {

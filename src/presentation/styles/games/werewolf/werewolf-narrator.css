@@ -1705,6 +1705,7 @@
   .ww-night.kit-turn-layout.kit-onepage {
     grid-template-columns: minmax(0, 1fr) 24rem;
     grid-template-rows: auto minmax(0, 1fr) auto;
+    --turn-bar-row: 3;
     width: min(100%, 72rem);
   }
 

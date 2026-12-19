@@ -3,10 +3,20 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
 import type { WerewolfSession } from "../../business/games/werewolf/session";
-import { StartBar, StepNav, TurnScreen, TurnSidebar, useIsDesktop } from "../game-kit";
+import {
+  PlayersSidebar,
+  StartBar,
+  StepNav,
+  TurnScreen,
+  TurnSidebar,
+  useIsDesktop,
+} from "../game-kit";
 import { isDayStep, type GuideView } from "../../business/games/werewolf/narratorGuide";
 import { describeRoleStep } from "../../business/games/werewolf/roleStep";
-import { werewolfDrunkReveal } from "../../business/games/werewolf/stateMachine";
+import {
+  currentWerewolfRole,
+  werewolfDrunkReveal,
+} from "../../business/games/werewolf/stateMachine";
 import { GuideBox } from "./GuideBox";
 import { WerewolfEndScreen } from "./WerewolfEndScreen";
 import { NarratorBar } from "./NarratorBar";
@@ -317,16 +327,24 @@ export function NarratorView({
       data-time={isDayStep(view.state) ? "day" : "night"}
       label={t("werewolfNarrator.view")}
       sidebar={
-        // At the PC all players with their roles stand beside the script (private to the narrator, so not while the
-        // roles are dealt); on a phone the overview is the window behind the button in the bar.
-        desktop && view.phase !== "ready" && view.state.status !== "roles" ? (
+        // At the PC all players with their roles stand beside the script (private to the narrator); while the roles
+        // are dealt only the names show, the person holding the device marked. On a phone the overview is the window
+        // behind the button in the bar.
+        !desktop ? undefined : view.state.status === "roles" || view.phase === "ready" ? (
+          <PlayersSidebar
+            active={
+              view.state.status === "roles" ? (currentWerewolfRole(view.state)?.name ?? null) : null
+            }
+            players={view.state.players.map((player) => player.name)}
+          />
+        ) : (
           <TurnSidebar title={t("werewolfNarrator.bar.overview")}>
             <PlayerRows
               announce={view.overviewState === undefined || view.overviewState === view.state}
               state={view.overviewState ?? view.state}
             />
           </TurnSidebar>
-        ) : undefined
+        )
       }
     >
       <NarratorBar

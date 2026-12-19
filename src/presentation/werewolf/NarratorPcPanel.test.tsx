@@ -68,8 +68,10 @@ it("keeps the overview button and shows no panel on a phone", async () => {
   expect(screen.getByRole("button", { name: /^All players and roles/ })).toBeInTheDocument();
 });
 
-it("shows no roles in the panel while the roles are dealt", async () => {
+it("shows only the names, no roles, in the panel while the roles are dealt", async () => {
   asDesktop(true);
   await renderAt(dealt);
-  expect(screen.queryByRole("complementary")).toBeNull();
+  const panel = screen.getByRole("complementary");
+  expect(panel.textContent).toContain("P0");
+  expect(panel.querySelector(".ww-overview")).toBeNull();
 });

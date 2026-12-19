@@ -175,3 +175,10 @@ Umbau der Darstellung, Spielverhalten gleich. `NarratorView` nutzt `TurnScreen` 
 
 - Geprüft: Tests (neu: NarratorPcPanel.test.tsx), tsc, ESLint, Prettier, Schichtenprüfung; Browser bei 1024 px.
 - Offen: Tag, Morgen, Abstimmung, Hexe/Seherin-Schritte und Ende am PC nicht einzeln angesehen; Tastenkürzel gibt es im Erzähler nicht.
+
+## PC-Ansichten geprüft (Al-08-09, Branch `gamehub/pc-bausteine`)
+
+Nur Darstellung, Spielverhalten gleich. `kit-desktop.css`: `.app-shell > .kit-game-bar` ab 64 rem `width: min(100%, 64rem)`; `.kit-turn-layout.kit-onepage` hat `grid-template-rows: auto minmax(0, 1fr) auto auto`, die `.kit-start-bar` sitzt in `grid-row: var(--turn-bar-row, 4)` (Werwolf setzt `--turn-bar-row: 3` in `werewolf-narrator.css`). `NarratorView`: während der Rollenverteilung (`status === "roles"` oder `phase === "ready"`) am PC `PlayersSidebar` (nur Namen, Person am Gerät markiert), danach wie bisher die Übersicht; `NarratorPcPanel.test.tsx` angepasst.
+
+- Geprüft: betroffene Tests, tsc, ESLint, Prettier; Screenshots bei 1024 und 1920 px.
+- Offen: Spielauswahl ohne PC-Layout (braucht Entwurf); kleiner Inhalt oben in Bereit-/Abstimmungs-/Ende-Bildschirmen; abgeschnittene Zeilen in Tabu-Kategorienliste; Dialoge schmal; Tabu-Stechen, Werwolf-Ende, 1280 px nicht aufgenommen.

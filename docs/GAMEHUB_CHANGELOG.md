@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-19 (PC-Ansichten)
+
+### Al-08-09: PC-Ansichten geprüft und angepasst (Auftraggeber)
+
+- Die obere Spielleiste nutzt am PC die Breite der Bildschirme, alle Spiele nutzen die ganze Höhe bis zur unteren Leiste, und die Werwolf-Rollenverteilung zeigt rechts die Namensliste.
+
 ## 2026-12-18 (Erfahrener Erzähler)
 
 ### Al-08-08: Werwolf-Erzähleransicht am PC (Auftraggeber)
