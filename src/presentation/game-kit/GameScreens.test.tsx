@@ -75,7 +75,7 @@ it("shows the standings between the turns with an extra text and the main action
     <ScoreScreen
       actions={<button type="button">Start round</button>}
       ariaLabel="Overview"
-      eyebrow="Round 1 of 3"
+      eyebrow="Round 1/3"
       intro={<p>Everyone is ready</p>}
       standings={{ scores: [1, 3], teams, title: "Standings" }}
     >
@@ -83,7 +83,7 @@ it("shows the standings between the turns with an extra text and the main action
     </ScoreScreen>,
   );
   const overview = screen.getByRole("region", { name: "Overview" });
-  expect(within(overview).getByText("Round 1 of 3")).toBeVisible();
+  expect(within(overview).getByText("Round 1/3")).toBeVisible();
   expect(within(overview).getByRole("heading", { name: "Standings" })).toBeVisible();
   // The team with more points comes first.
   expect(
@@ -181,10 +181,10 @@ it("shows the box of the running game with the progress bar on top and the round
       actions={<button type="button">Start round</button>}
       ariaLabel="Overview"
       progress={{ max: 3, value: 2 }}
-      round="Round 2 of 3"
+      round="Round 2/3"
     />,
   );
-  const bar = screen.getByRole("progressbar", { name: "Round 2 of 3" });
+  const bar = screen.getByRole("progressbar", { name: "Round 2/3" });
   expect(bar).toHaveAttribute("aria-valuenow", "2");
   expect(bar).toHaveAttribute("aria-valuemax", "3");
   expect(bar.firstElementChild).toHaveStyle({ width: "66.66666666666666%" });
@@ -192,7 +192,7 @@ it("shows the box of the running game with the progress bar on top and the round
   const box = bar.parentElement!;
   expect(box).toHaveClass("kit-turn");
   expect(box.firstElementChild).toBe(bar);
-  expect(box.querySelector(".kit-turn__round")).toHaveTextContent("Round 2 of 3");
+  expect(box.querySelector(".kit-turn__round")).toHaveTextContent("Round 2/3");
 });
 
 it("can open the second tab first, for example the tiebreak that decided the game", () => {

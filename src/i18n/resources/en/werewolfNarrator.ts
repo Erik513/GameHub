@@ -281,7 +281,7 @@ export const werewolfNarratorTexts = {
         noVotes: "No votes yet",
         leaves: "{{name}} leaves the game",
         stays: "{{name}} stays in the game",
-        sum: "Votes: {{sum}} of {{total}}",
+        sum: "Votes: {{sum}}/{{total}}",
         yes: "Yes votes: {{sum}} (more than half of the votes cast needed: {{needed}})",
         cancel: "Cancel the vote",
         bonus: "Second vote of {{name}}",

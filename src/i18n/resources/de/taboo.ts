@@ -251,7 +251,7 @@ export const tabooTexts = {
     forbiddenLabel: "Verbotene Wörter",
     mimeLabel: "Pantomime: nicht sprechen, keine Geräusche",
     skipOnce: "nur 1× pro Runde",
-    skipsLeft: "noch {{left}} von {{total}}",
+    skipsLeft: "noch {{left}}/{{total}}",
     skipped: "Überspringen",
     forbiddenWord: "Verbotenes Wort",
     empty: "Keine passenden Karten",

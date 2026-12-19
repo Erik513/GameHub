@@ -288,9 +288,7 @@ it("counts the people in the players tab: red until a match is possible, then gr
 
 it("names the count of the people in German", async () => {
   await renderGame("de");
-  expect(
-    screen.getByRole("status", { name: "0 von 21 Personen (mit Erzähler)" }),
-  ).toBeInTheDocument();
+  expect(screen.getByRole("status", { name: "0/21 Personen (mit Erzähler)" })).toBeInTheDocument();
 });
 
 it("keeps the fixed and the variable roles apart, and the kind of roles", async () => {

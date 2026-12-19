@@ -67,8 +67,8 @@ export const wordBombTexts = {
     },
     pool: {
       title: "Aufgabenpool",
-      open: "Aufgabenpool: {{open}} von {{total}} noch offen",
-      kindOpen: "{{open}} von {{total}} offen",
+      open: "Aufgabenpool: {{open}}/{{total}} offen",
+      kindOpen: "{{open}}/{{total}} offen",
       show: "Aufgaben ansehen",
       legend:
         "Durchgestrichene Aufgaben waren schon dran. Ist ein Typ ganz durch, beginnt er von vorn.",

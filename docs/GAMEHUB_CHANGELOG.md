@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-19 (Kopfbox schmal)
+
+- Al-08-13: Die Kopfbox schneidet auf schmalen Bildschirmen keine Wörter mehr um; Imposter zeigt „Runde 1/3“ wie Tabu; alle Zähler (Stimmen, Aufgabenpool, Personen, Überspringen) schreiben „x/y“.
+
 ## 2026-12-19 (Grundgerüst)
 
 - Al-08-12: Am PC sind Kopfleiste und untere Knöpfe in jeder Ansicht jedes Spiels gleich groß und an derselben Stelle (Werwolf-Leiste und Menü-Kopfzeile angeglichen); die Kästen enden überall im gleichen Abstand über den Knöpfen.

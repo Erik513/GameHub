@@ -172,7 +172,7 @@ it("remembers played tasks across matches, shows them in the pool and forgets th
     </I18nextProvider>,
   );
   press("Word bomb settings");
-  expect(screen.getByText("Task pool: 174 of 175 still open")).toBeInTheDocument();
+  expect(screen.getByText("Task pool: 174/175 open")).toBeInTheDocument();
   press("View tasks");
   expect(screen.getByRole("dialog").querySelectorAll("s")).toHaveLength(1);
   press("Close");
@@ -182,7 +182,7 @@ it("remembers played tasks across matches, shows them in the pool and forgets th
   });
   press("Tap again");
   expect(store.data.get("wordBomb.used")).toHaveLength(0);
-  expect(screen.getByText("Task pool: 175 of 175 still open")).toBeInTheDocument();
+  expect(screen.getByText("Task pool: 175/175 open")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Reset pool" })).toBeDisabled();
   expect(screen.getByText("Tasks reset.")).toBeInTheDocument();
 });

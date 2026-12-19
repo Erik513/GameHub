@@ -202,3 +202,8 @@ Die Regel `.kit-manage.kit-onepage { padding-bottom }` ist entfernt: „Fertig�
 
 Letzter Block in `kit-desktop.css`: `.site-header` der Spiele 64 rem ohne Seitenabstand; `.kit-turn-layout > .kit-game-bar` (Werwolf) wie die Leiste der anderen Spiele (61 hoch, Linie, Knöpfe 2.75 rem). Neue Ansichten sollen diese Maße nicht überschreiben.
 Die Kästen enden 12 px über den Knöpfen: negative `margin-top` der Startleiste im Turn-Gitter und im `ScoreScreen` nehmen die Gitter-/Spaltenabstände zurück.
+
+## Al-08-13 Kopfbox schmal (gamehub/pc-bausteine)
+
+`.kit-turn` ist ein Container: unter 34 rem ohne Wert rechts steht die Runde in eigener Zeile; die Runde bricht nie um. `imposterGame.hints.round` = „Runde {{round}}/{{total}}“ / „Round {{round}}/{{total}}“.
+Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von y“; nur ganze Sätze (z. B. „Nur 2 von 3 Namen hinzugefügt“) bleiben ausgeschrieben.

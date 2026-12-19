@@ -17,7 +17,7 @@ export const werewolfTexts = {
     narratorNone: "No narrator",
     narratorBadge: "Narrator",
     listLabel: "Participants ({{count}})",
-    countLabel: "{{count}} of {{maximum}} people (with the narrator)",
+    countLabel: "{{count}}/{{maximum}} people (with the narrator)",
     seatsHint:
       "Drag the names into the order the players really sit: seat 1 is right next to the narrator on the left, then clockwise.",
     seatsEmpty: "Add players first and choose a narrator.",

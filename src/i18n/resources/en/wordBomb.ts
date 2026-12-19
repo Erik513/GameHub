@@ -66,8 +66,8 @@ export const wordBombTexts = {
     },
     pool: {
       title: "Task pool",
-      open: "Task pool: {{open}} of {{total}} still open",
-      kindOpen: "{{open}} of {{total}} open",
+      open: "Task pool: {{open}}/{{total}} open",
+      kindOpen: "{{open}}/{{total}} open",
       show: "View tasks",
       legend: "Crossed out tasks have been played. When a type is through, it starts again.",
       reset: "Reset pool",

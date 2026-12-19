@@ -282,7 +282,7 @@ export const werewolfNarratorTexts = {
         noVotes: "Noch keine Stimmen",
         leaves: "{{name}} scheidet aus",
         stays: "{{name}} bleibt im Spiel",
-        sum: "Stimmen: {{sum}} von {{total}}",
+        sum: "Stimmen: {{sum}}/{{total}}",
         yes: "Ja-Stimmen: {{sum}} (mehr als die Hälfte der abgegebenen Stimmen nötig: {{needed}})",
         cancel: "Abstimmung abbrechen",
         bonus: "Zweite Stimme von {{name}}",

@@ -250,7 +250,7 @@ export const tabooTexts = {
     forbiddenLabel: "Forbidden words",
     mimeLabel: "Pantomime: no talking, no sounds",
     skipOnce: "once per round",
-    skipsLeft: "{{left}} of {{total}} left",
+    skipsLeft: "{{left}}/{{total}} left",
     skipped: "Skip",
     forbiddenWord: "Forbidden word",
     empty: "No matching cards",

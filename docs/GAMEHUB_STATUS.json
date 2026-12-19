@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 526,
-      "totalTasks": 536,
+      "completedTasks": 527,
+      "totalTasks": 537,
       "percent": 98.1
     }
   },
@@ -511,6 +511,12 @@
           "title": "Ein Grundgerüst am PC: Leiste und Knöpfe in jeder Ansicht an derselben Stelle",
           "status": "done",
           "validation": "Bei 1280 x 900 in allen aufgenommenen Ansichten gemessen: Leiste x 128, 1024 x 61; untere Knöpfe x 128 bis 1152, Unterkante 888, 64 hoch. Auch die Kästen enden überall bei 812 (12 px über den Knöpfen; fünf Tabu-Ansichten mit Team-Streifen über dem Knopf bei 772). Vorher wichen die Werwolf-Leiste (48 hoch, ohne Linie) und die Kopfzeile der Menüs (1056 breit) ab. Ausnahme: die Spielauswahl hat noch kein PC-Layout; Handybreite nicht gemessen. Alle Tests, ESLint, tsc grün."
+        },
+        {
+          "id": "Al-08-13",
+          "title": "Kopfbox bei schmaler Breite: kein Umbruch mitten im Wort",
+          "status": "done",
+          "validation": "Die Runde bricht nicht mehr um; auf schmalen Boxen ohne Wert rechts steht sie in eigener Zeile und der Name bleibt mittig. Imposter schreibt wie Tabu „Runde 1/3“. Bei 487 und 360 px per Screenshot (Imposter) geprüft. Alle Zähler schreiben jetzt „3/3“ statt „3 von 3“ (beide Sprachen; ganze Sätze bleiben ausgeschrieben). Alle Tests grün."
         }
       ]
     },

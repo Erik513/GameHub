@@ -1572,6 +1572,7 @@ body:has(.kit-onepage) {
 
 /* Whose turn it is (TurnBox). */
 .kit-turn {
+  container-type: inline-size;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -1582,7 +1583,8 @@ body:has(.kit-onepage) {
 /* Fixed places: the round at the left, the turn in the middle, a value at the right. */
 .kit-turn__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  /* The round and the value never break; on a narrow screen the text in the middle wraps instead. */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
   gap: var(--space-2);
 }
@@ -1594,10 +1596,25 @@ body:has(.kit-onepage) {
 
 .kit-turn__round {
   text-align: start;
+  white-space: nowrap;
 }
 
 .kit-turn__aside {
   text-align: end;
+}
+
+/* A narrow box without a value at the right: the round has a line of its own, so the name stays in the middle
+   and nothing is squeezed. */
+@container (max-width: 34rem) {
+  .kit-turn__row:has(> .kit-turn__aside:empty) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .kit-turn__row:has(> .kit-turn__aside:empty) > .kit-turn__round:empty,
+  .kit-turn__row > .kit-turn__aside:empty {
+    display: none;
+  }
 }
 
 .kit-turn span {

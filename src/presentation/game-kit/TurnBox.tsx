@@ -11,7 +11,7 @@ interface TurnBoxProps {
   readonly note?: string;
   /** A thin bar at the top that shows how far the game is (the round of all rounds, one step per round). */
   readonly progress?: { readonly max: number; readonly value: number };
-  /** At the left: the round, for example "Round 2 of 3". */
+  /** At the left: the round, for example "Round 2/3". */
   readonly round?: string;
 }
 

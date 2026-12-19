@@ -91,7 +91,7 @@ export const imposterTexts = {
       back: "Back",
     },
     hints: {
-      round: "Clue round {{round}} of {{total}}",
+      round: "Round {{round}}/{{total}}",
       starts: "{{name}} starts",
       last: "Last round: after it you vote",
       task: "Everyone: one word",
