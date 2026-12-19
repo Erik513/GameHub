@@ -15,7 +15,7 @@ import {
 import { pickRaceCards, pickRaceReplacement } from "../../business/games/taboo/raceCards";
 import { Button, Toast, useNotice } from "../components";
 import { useGameScreen } from "../GameChrome";
-import { ScoreScreen, TurnStrip } from "../game-kit";
+import { ActionRow, ScoreScreen, TurnStrip } from "../game-kit";
 import { TabooAttemptReviews } from "./TabooAttemptReviews";
 import { TabooRaceResults, type RaceRow } from "./TabooRaceResults";
 import { TabooRaceRun } from "./TabooRaceRun";
@@ -234,14 +234,14 @@ export function TabooRaceGame({
     return (
       <ScoreScreen
         actions={
-          <>
-            <Button variant="success" onClick={onSameSetup}>
-              {t("tabooResult.sameSetup")}
-            </Button>
+          <ActionRow>
             <Button variant="secondary" onClick={onNewSetup}>
               {t("tabooResult.newSetup")}
             </Button>
-          </>
+            <Button variant="success" onClick={onSameSetup}>
+              {t("tabooResult.sameSetup")}
+            </Button>
+          </ActionRow>
         }
         ariaLabel={t("tabooResult.title")}
         celebrate
@@ -269,7 +269,6 @@ export function TabooRaceGame({
               tabLabel: finalTitle,
             }
           : {})}
-        stackedActions
         winner={{
           label: t(winners.length === 1 ? "tabooResult.winner" : "tabooResult.tie"),
           names: configuration.teams

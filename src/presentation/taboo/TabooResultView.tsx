@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "../components";
-import { ScoreScreen } from "../game-kit";
+import { ActionRow, ScoreScreen } from "../game-kit";
 import type { FinishedState } from "./tabooSetupModel";
 import { TabooTiebreakResults } from "./TabooTiebreakResults";
 
@@ -17,14 +17,14 @@ export function TabooResultView({ finished, onNewSetup, onSameSetup }: TabooResu
   return (
     <ScoreScreen
       actions={
-        <>
-          <Button variant="success" onClick={() => onSameSetup()}>
-            {t("tabooResult.sameSetup")}
-          </Button>
+        <ActionRow>
           <Button variant="secondary" onClick={() => onNewSetup()}>
             {t("tabooResult.newSetup")}
           </Button>
-        </>
+          <Button variant="success" onClick={() => onSameSetup()}>
+            {t("tabooResult.sameSetup")}
+          </Button>
+        </ActionRow>
       }
       ariaLabel={t("tabooResult.title")}
       celebrate
@@ -51,7 +51,6 @@ export function TabooResultView({ finished, onNewSetup, onSameSetup }: TabooResu
             extraTabFirst: true,
           }
         : {})}
-      stackedActions
       standings={{
         scores: finished.scores,
         teams: finished.configuration.teams,

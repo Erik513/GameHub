@@ -31,7 +31,11 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
     >
       {view.status === "ready" && (
         <>
-          <TurnBox round={t("wordBombGame.round.status", { round })} />
+          <TurnBox
+            label={t("wordBombGame.round.turnOf")}
+            name={view.activePlayer}
+            round={t("wordBombGame.round.status", { round })}
+          />
           <div className="wb-stage">
             {view.lastElimination && (
               <p className="wb-muted">

@@ -82,7 +82,8 @@ describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
   it("plays a game of two to the winner and leads back to the line-up", async () => {
     await renderGame(language, "Lea\nBen");
     press(text.start);
-    expect(screen.getByRole("heading", { name: /Lea/ })).toBeInTheDocument();
+    // The name stands in the box above and in the heading of the start.
+    expect(screen.getAllByRole("heading", { name: /Lea/ })).not.toHaveLength(0);
     press(text.startRound);
     // Nothing to take back before the first hand-over, and no remaining time anywhere.
     expect(hand(text.back)).toBeDisabled();

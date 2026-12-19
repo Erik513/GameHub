@@ -15,7 +15,7 @@ interface ScoreScreenProps {
   readonly children?: ReactNode;
   /** A shower of confetti over the screen, for the final screen of a game that has a winner. */
   readonly celebrate?: boolean;
-  /** A small heading above everything, for example "Round 2 of 3". */
+  /** The small line in the box above everything (the same box as in the running game), for example "Game over". */
   readonly eyebrow?: string;
   /**
    * A second tab next to the standings or results, for example the cards of the turn that just ended.
@@ -89,10 +89,13 @@ export function ScoreScreen({
     >
       {celebrate && <Confetti />}
       <div className="kit-score-screen__main">
-        {round !== undefined || progress ? (
-          <TurnBox {...(progress ? { progress } : {})} {...(round ? { round } : {})} />
+        {round !== undefined || progress || eyebrow ? (
+          <TurnBox
+            {...(eyebrow ? { label: eyebrow } : {})}
+            {...(progress ? { progress } : {})}
+            {...(round ? { round } : {})}
+          />
         ) : null}
-        {eyebrow && <p className="kit-score-screen__eyebrow">{eyebrow}</p>}
         {winner && (
           <div className="kit-winner" role="status">
             <span>{winner.label}</span>

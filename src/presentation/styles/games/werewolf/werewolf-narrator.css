@@ -1699,19 +1699,19 @@
 /*
  * The narrator view at the PC (from 64 rem): the card and the script on the left, all players with their roles in the
  * side panel on the right (`TurnSidebar` from the game kit, filled by NarratorView), "Back" and "Next" as the bottom
- * row. The panel is wider than in other games, because a row names the role and shows the states.
+ * row. The panel is wider than in other games (24 rem), because a row names the role and shows the states; the whole screen is 64 rem like every game.
  */
 @media (min-width: 64rem) {
   .ww-night.kit-turn-layout.kit-onepage {
     grid-template-columns: minmax(0, 1fr) 24rem;
     grid-template-rows: auto minmax(0, 1fr) auto;
     --turn-bar-row: 3;
-    width: min(100%, 72rem);
+    width: min(100%, 64rem);
   }
 
-  /* The bar of the narrator stands above the script, the panel reaches from the top to the bottom row. */
+  /* Like in every game: the bar over the whole width, the script on the left and the panel on the right below it. */
   .ww-night.kit-turn-layout > .kit-game-bar {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 1;
   }
 
@@ -1721,7 +1721,7 @@
   }
 
   .ww-night.kit-turn-layout > .kit-turn-sidebar {
-    grid-row: 1 / span 2;
+    grid-row: 2;
   }
 
   .ww-night .kit-turn-sidebar .ww-players {

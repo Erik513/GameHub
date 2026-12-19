@@ -12,7 +12,7 @@ import { countdownDifficultyForTurn } from "../../business/games/taboo/countdown
 import type { Difficulty, TabooCard } from "../../business/games/taboo/model";
 import { Button, Toast, useNotice } from "../components";
 import { useGameScreen } from "../GameChrome";
-import { ScoreScreen, TurnStrip } from "../game-kit";
+import { ActionRow, ScoreScreen, TurnStrip } from "../game-kit";
 import { TabooCountdownResults } from "./TabooCountdownResults";
 import { TabooCountdownRun } from "./TabooCountdownRun";
 import { monotonicNow } from "../monotonicClock";
@@ -183,19 +183,18 @@ export function TabooCountdownGame({
     return (
       <ScoreScreen
         actions={
-          <>
-            <Button variant="success" onClick={onSameSetup}>
-              {t("tabooResult.sameSetup")}
-            </Button>
+          <ActionRow>
             <Button variant="secondary" onClick={onNewSetup}>
               {t("tabooResult.newSetup")}
             </Button>
-          </>
+            <Button variant="success" onClick={onSameSetup}>
+              {t("tabooResult.sameSetup")}
+            </Button>
+          </ActionRow>
         }
         ariaLabel={t("tabooResult.title")}
         celebrate
         eyebrow={t("tabooResult.title")}
-        stackedActions
         winner={{
           label: t("tabooResult.winner"),
           names: configuration.teams
