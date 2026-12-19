@@ -317,3 +317,54 @@
     font-size: var(--text-xs);
   }
 }
+
+/*
+ * The top of every screen at the PC is the same: 64 rem wide, the same height and line, the content the same
+ * distance below. It holds for the header of the menus, the bar of a running game and a bar that stands inside
+ * the turn screen (Werewolf).
+ */
+@media (min-width: 64rem) {
+  .app-shell.app-shell:has(.kit-menu-split, .kit-manage, .kit-score-screen, .kit-turn-layout)
+    .site-header {
+    width: min(100%, 64rem);
+    padding-inline: 0;
+  }
+
+  .app-shell:has(.kit-turn-layout > .kit-game-bar) .main-content {
+    padding-top: 0;
+  }
+
+  .app-shell .kit-turn-layout > .kit-game-bar {
+    margin-bottom: var(--space-2);
+    padding: calc(var(--space-2) + var(--safe-top)) 0 var(--space-2);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .app-shell .kit-turn-layout > .kit-game-bar .kit-game-bar__status {
+    min-height: 2.75rem;
+  }
+
+  .app-shell .kit-turn-layout > .kit-game-bar .button {
+    width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+/*
+ * The boxes of every screen end the same distance above the buttons (the padding of the start bar), like in the
+ * menus: the gaps of the grid or column above the start bar are taken back.
+ */
+@media (min-width: 64rem) {
+  .kit-turn-layout.kit-onepage > .kit-start-bar {
+    margin-top: calc(-1 * var(--space-3));
+  }
+
+  /* Without a third block the third row is empty and would add a second gap. */
+  .kit-turn-layout.kit-onepage:not(.ww-night):not(:has(> :nth-child(5))) > .kit-start-bar {
+    margin-top: calc(-2 * var(--space-3));
+  }
+
+  .kit-score-screen > .kit-start-bar {
+    margin-top: calc(-1 * var(--space-2));
+  }
+}

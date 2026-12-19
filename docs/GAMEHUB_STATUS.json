@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 525,
-      "totalTasks": 535,
+      "completedTasks": 526,
+      "totalTasks": 536,
       "percent": 98.1
     }
   },
@@ -505,6 +505,12 @@
           "title": "Editor am PC: runde Kästen und Kartenlisten scrollen auf ganze Zeilen",
           "status": "done",
           "validation": "Alle Tests, ESLint und Prettier grün; Imposter-Karteneditor bei 1145 x 673 per Screenshot geprüft. Außerdem steht „Fertig“ im Editor jetzt genau auf der Höhe von „Spiel starten“ (12 px zusätzlicher Innenabstand entfernt; bei 1145 x 673 nachgemessen)."
+        },
+        {
+          "id": "Al-08-12",
+          "title": "Ein Grundgerüst am PC: Leiste und Knöpfe in jeder Ansicht an derselben Stelle",
+          "status": "done",
+          "validation": "Bei 1280 x 900 in allen aufgenommenen Ansichten gemessen: Leiste x 128, 1024 x 61; untere Knöpfe x 128 bis 1152, Unterkante 888, 64 hoch. Auch die Kästen enden überall bei 812 (12 px über den Knöpfen; fünf Tabu-Ansichten mit Team-Streifen über dem Knopf bei 772). Vorher wichen die Werwolf-Leiste (48 hoch, ohne Linie) und die Kopfzeile der Menüs (1056 breit) ab. Ausnahme: die Spielauswahl hat noch kein PC-Layout; Handybreite nicht gemessen. Alle Tests, ESLint, tsc grün."
         }
       ]
     },

@@ -197,3 +197,8 @@ Seitenleiste: `.kit-turn-layout.kit-onepage > .kit-turn-sidebar` belegt `1 / spa
 
 `TabPane` mit `wholeRows` rechnet die Höhe jetzt aus den Unterkanten der Zeilen (auch zwei Spalten, ungleiche Zeilen); `ImposterCards` und `TabooCardList` nutzen es. `.kit-manage .kit-tabpanel` ist am PC rundum abgerundet. Geprüft: alle Tests, tsc, ESLint, Prettier, Screenshot Imposter-Editor (Tabu-Editor nicht angesehen).
 Die Regel `.kit-manage.kit-onepage { padding-bottom }` ist entfernt: „Fertig“ und „Spiel starten“ liegen auf derselben Position (auch am Handy).
+
+## Al-08-12 Grundgerüst am PC (gamehub/pc-bausteine)
+
+Letzter Block in `kit-desktop.css`: `.site-header` der Spiele 64 rem ohne Seitenabstand; `.kit-turn-layout > .kit-game-bar` (Werwolf) wie die Leiste der anderen Spiele (61 hoch, Linie, Knöpfe 2.75 rem). Neue Ansichten sollen diese Maße nicht überschreiben.
+Die Kästen enden 12 px über den Knöpfen: negative `margin-top` der Startleiste im Turn-Gitter und im `ScoreScreen` nehmen die Gitter-/Spaltenabstände zurück.
