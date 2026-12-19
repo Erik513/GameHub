@@ -31,6 +31,11 @@
   user-select: none;
 }
 
+/* The focus ring lies inside the frame, so the card ends exactly where the side panel ends. */
+.im-deal__face:focus-visible {
+  outline-offset: -5px;
+}
+
 .im-deal__body {
   display: flex;
   flex: 1;

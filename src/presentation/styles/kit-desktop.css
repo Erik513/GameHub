@@ -46,6 +46,9 @@
 @media (min-width: 64rem) {
   .app-shell > .kit-game-bar {
     width: min(100%, 64rem);
+    /* The buttons end exactly where the content below ends (no inset), with room to the content. */
+    padding-inline: 0;
+    margin-bottom: var(--space-3);
   }
 }
 
@@ -193,6 +196,15 @@
 
   .kit-turn-layout > .kit-start-bar {
     grid-column: 1 / -1;
+  }
+
+  /* The side panel ends with the last content row: two rows, three when the screen has three blocks. */
+  .kit-turn-layout.kit-onepage > .kit-turn-sidebar {
+    grid-row: 1 / span 2;
+  }
+
+  .kit-turn-layout.kit-onepage:has(> :nth-child(5)) > .kit-turn-sidebar {
+    grid-row: 1 / span 3;
   }
 
   .kit-turn-layout.kit-onepage > .kit-start-bar {

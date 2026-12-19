@@ -182,5 +182,7 @@ Nur Darstellung, Spielverhalten gleich. `kit-desktop.css`: `.app-shell > .kit-ga
 
 Ein Bildschirm mit nur einem Inhaltsblock (`.kit-turn-layout.kit-onepage:not(:has(> :nth-child(4)))`, erstes Kind) belegt `grid-row: 1 / span 2` und nutzt so die ganze Höhe.
 
+Seitenleiste: `.kit-turn-layout.kit-onepage > .kit-turn-sidebar` belegt `1 / span 2`, bei fünf oder mehr Kindern `1 / span 3` (endet so mit der letzten Inhaltszeile). `.app-shell > .kit-game-bar` am PC `padding-inline: 0` und `margin-bottom: var(--space-3)`. `.im-deal__face:focus-visible` hat `outline-offset: -5px` (Ring innen).
+
 - Geprüft: betroffene Tests, tsc, ESLint, Prettier; Screenshots bei 1024 und 1920 px (alle Spiele, Dialoge, Werwolf-Ende).
 - Offen: Spielauswahl ohne PC-Layout (braucht Entwurf); kleiner Inhalt oben in Bereit-/Abstimmungs-/Ende-Bildschirmen; abgeschnittene Zeilen in Tabu-Kategorienliste; Dialoge schmal; Tabu-Stechen, Werwolf-Ende, 1280 px nicht aufgenommen.
