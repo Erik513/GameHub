@@ -3,7 +3,8 @@ import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button } from "../components";
 import { ActionRow, ShortcutHint, StartBar, useShortcuts, type Shortcut } from "../game-kit";
 
-const outcomes = ["correct", "skipped", "forbiddenWord"] as const;
+// Right (green) is always at the right, wrong (red) at the left, like in every game.
+const outcomes = ["forbiddenWord", "skipped", "correct"] as const;
 const outcomeVariants = {
   correct: "success",
   skipped: "secondary",

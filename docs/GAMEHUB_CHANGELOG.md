@@ -4,7 +4,7 @@
 
 ### Al-08-09: PC-Ansichten geprüft und angepasst (Auftraggeber)
 
-- Die obere Spielleiste nutzt am PC die Breite der Bildschirme, alle Spiele nutzen die ganze Höhe bis zur unteren Leiste, die Werwolf-Rollenverteilung zeigt rechts die Namensliste, und Bildschirme mit nur einem Inhaltsblock (Imposter-Karte, Wortbombe „Bereit“) füllen die ganze Höhe; Spielleiste bündig mit dem Inhalt, Karte und Seitenleiste enden unten gleich; Tabu-Zug auf StartBar/ActionRow/TurnScreen umgestellt (eigene CSS-Gitter entfernt); einheitliche Kopfbox (TurnBox, auch die Uhr TimerHud im Tabu-Zug) in Imposter, Wortbombe und Tabu: Fortschrittsbalken oben (eine Stufe je Runde), Runde links, Name in der Mitte, Wert rechts.
+- Die obere Spielleiste nutzt am PC die Breite der Bildschirme, alle Spiele nutzen die ganze Höhe bis zur unteren Leiste, die Werwolf-Rollenverteilung zeigt rechts die Namensliste, und Bildschirme mit nur einem Inhaltsblock (Imposter-Karte, Wortbombe „Bereit“) füllen die ganze Höhe; Spielleiste bündig mit dem Inhalt, Karte und Seitenleiste enden unten gleich; Richtig immer rechts, Falsch immer links; alle PC-Bildschirme 64 rem breit; Tabu-Zug auf StartBar/ActionRow/TurnScreen umgestellt (eigene CSS-Gitter entfernt); einheitliche Kopfbox (TurnBox, auch die Uhr TimerHud im Tabu-Zug) in Imposter, Wortbombe und Tabu: Fortschrittsbalken oben (eine Stufe je Runde), Runde links, Name in der Mitte, Wert rechts.
 
 ## 2026-12-18 (Erfahrener Erzähler)
 

@@ -61,7 +61,7 @@
      exactly under the buttons of the bar. */
   .app-shell:has(.kit-score-screen) .site-header,
   .app-shell:has(.kit-score-screen) .main-content {
-    width: min(100%, var(--desktop-width));
+    width: min(100%, calc(64rem + 2 * var(--space-4)));
   }
 
   .kit-score-screen {
@@ -83,11 +83,17 @@
 @media (min-width: 64rem) {
   .app-shell:has(.kit-manage) .site-header,
   .app-shell:has(.kit-manage) .main-content {
-    width: min(100%, var(--desktop-width));
+    width: min(100%, calc(64rem + 2 * var(--space-4)));
   }
 
   .app-shell:has(.kit-manage) .game-preview--playable {
     max-width: none;
+  }
+
+  /* Every screen of every game is 64 rem wide in the middle of the frame. */
+  .kit-manage {
+    width: min(100%, 64rem);
+    margin-inline: auto;
   }
 
   .kit-manage .kit-tabs {
@@ -126,7 +132,9 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     column-gap: var(--space-5);
+    width: min(100%, 64rem);
     min-height: 0;
+    margin-inline: auto;
   }
 
   .kit-menu-split[data-split="true"] > .kit-lineup {
@@ -159,7 +167,7 @@
 
   .app-shell:has(.kit-menu-split[data-split="true"]) .site-header,
   .app-shell:has(.kit-menu-split[data-split="true"]) .main-content {
-    width: min(100%, var(--desktop-width));
+    width: min(100%, calc(64rem + 2 * var(--space-4)));
   }
 
   .app-shell:has(.kit-menu-split[data-split="true"]) .game-preview--playable {
@@ -179,7 +187,7 @@
 @media (min-width: 64rem) {
   .app-shell:has(.kit-turn-layout) .site-header,
   .app-shell:has(.kit-turn-layout) .main-content {
-    width: min(100%, var(--desktop-width));
+    width: min(100%, calc(64rem + 2 * var(--space-4)));
   }
 
   .app-shell:has(.kit-turn-layout) .game-preview--playable {

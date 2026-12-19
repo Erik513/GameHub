@@ -249,11 +249,11 @@ export function AppShell({
         title={t("navigation.leaveGameTitle")}
       >
         <ActionRow>
-          <Button variant="success" onClick={keepPlaying}>
-            {t("navigation.keepPlaying")}
-          </Button>
           <Button variant="danger" onClick={endGameNow}>
             {t("navigation.exitGame")}
+          </Button>
+          <Button variant="success" onClick={keepPlaying}>
+            {t("navigation.keepPlaying")}
           </Button>
         </ActionRow>
       </Dialog>

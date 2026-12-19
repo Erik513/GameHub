@@ -217,14 +217,14 @@ function PickerBody({
           </p>
         )}
         <ActionRow>
+          <Button onClick={onCancel} variant="danger">
+            {t("kitRoster.pickCancel")}
+          </Button>
           <Button
             onClick={() => onApply(applyRosterSelection(value, players, selected))}
             variant="success"
           >
             {t("kitRoster.pickApply")}
-          </Button>
-          <Button onClick={onCancel} variant="danger">
-            {t("kitRoster.pickCancel")}
           </Button>
         </ActionRow>
       </div>

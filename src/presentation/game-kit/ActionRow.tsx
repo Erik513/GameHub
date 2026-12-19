@@ -7,8 +7,8 @@ interface ActionRowProps {
 }
 
 /**
- * A row of buttons that fills the width: every button is equally wide and equally high. Put them in
- * the fixed order confirm (green), remove (red), cancel (red); the row does not reorder them.
+ * A row of buttons that fills the width: every button is equally wide and equally high. Put them in the fixed order: wrong or
+ * back (red) at the left, right or next (green) at the right; the row does not reorder them.
  */
 export function ActionRow({ children, className = "" }: ActionRowProps) {
   return <div className={`kit-action-row ${className}`.trim()}>{children}</div>;
