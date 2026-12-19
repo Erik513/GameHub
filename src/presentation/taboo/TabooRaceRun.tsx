@@ -14,6 +14,8 @@ import { useTabooKeyLines } from "./useTabooKeyLines";
 
 interface TabooRaceRunProps {
   active: RaceActive;
+  /** The round shown at the left of the box, for example "Round 2/3". */
+  roundText: string;
   /** False when no card of the same difficulty is left; skipping and wrong cards are blocked then. */
   canReplace: boolean;
   dispatch: (event: RaceEvent) => void;
@@ -42,6 +44,7 @@ export function TabooRaceRun({
   pausedAt,
   pausedMs,
   pickReplacement,
+  roundText,
   standings,
   startedAt,
   target,
@@ -74,10 +77,10 @@ export function TabooRaceRun({
     <TurnScreen
       className="taboo-round taboo-round--running taboo-round--with-sidebar"
       label={t("tabooRace.run")}
-      onePage={false}
     >
       <TimerHud
         fraction={active.solved / target}
+        meta={roundText}
         remainingSeconds={Number.POSITIVE_INFINITY}
         time={time}
         timerLabel={t("tabooRace.timer", { time })}

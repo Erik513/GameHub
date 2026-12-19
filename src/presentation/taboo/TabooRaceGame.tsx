@@ -140,6 +140,10 @@ export function TabooRaceGame({
         pickReplacement={(card) =>
           pickRaceReplacement(pool, card, new Set(state.usedCardIds), racePlayedCardIds(state))
         }
+        roundText={t("tabooRound.roundOf", {
+          round: getRaceTurn(state)?.round ?? 1,
+          total: raceRounds(configuration),
+        })}
         startedAt={clock.startedAt}
         target={configuration.target}
         standings={raceTotals(configuration, state.attempts).map((total, index) => ({

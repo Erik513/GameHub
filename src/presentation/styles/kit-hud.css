@@ -17,34 +17,24 @@
 
 .kit-hud [role="timer"] {
   min-width: 2ch;
+  margin: 0;
   color: var(--color-ink);
   font-size: 3.5rem;
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-bold);
   line-height: 1;
-  text-align: right;
+  text-align: end;
 }
 
 /* Round header: a thin time bar on top, below it one block with team, round, points and seconds. */
 
+/* The box is `.kit-turn` (the same in every game); the time at the right is large. */
 .kit-hud-wrap {
-  display: grid;
-  gap: var(--space-2);
+  gap: 0;
 }
 
-.kit-hud {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-muted);
-}
-
-.kit-hud__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-3);
+.kit-hud-wrap > .kit-hud__bar {
+  margin-bottom: var(--space-2);
 }
 
 .kit-hud__bar {

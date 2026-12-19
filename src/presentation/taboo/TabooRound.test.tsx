@@ -126,8 +126,9 @@ it("plays cards without resetting the countdown and ends the round on time", asy
     // The single skip per round is used up, so the button disappears.
     expect(within(round).queryByRole("button", { name: "Skip" })).not.toBeInTheDocument();
     fireEvent.click(within(round).getByRole("button", { name: "Forbidden word" }));
-    // Round and points are not shown during the turn; the overview between the turns has them.
-    expect(round).not.toHaveTextContent(/Score|Round 1/);
+    // The box shows the round at the left; the points stay in the overview between the turns.
+    expect(round).toHaveTextContent("Round 1/3");
+    expect(round).not.toHaveTextContent(/Score/);
     expect(within(round).getByRole("timer")).toHaveTextContent(/^59$/);
     void act(() => {
       vi.advanceTimersByTime(59000);

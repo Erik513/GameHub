@@ -192,7 +192,7 @@
     /* The content rows share the whole height: the second one grows, the navigation stays at the bottom. A game
        with other rows sets them itself and the row of the navigation in --turn-bar-row. */
     grid-template-rows: auto minmax(0, 1fr) auto auto;
-    column-gap: var(--space-5);
+    gap: var(--space-3) var(--space-5);
     width: min(100%, 64rem);
     margin-inline: auto;
   }

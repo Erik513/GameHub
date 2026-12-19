@@ -6,7 +6,7 @@ interface TimerHudProps {
    * task like "solve three cards as fast as possible" shows its progress (the bar fills up).
    */
   readonly fraction: number;
-  /** Small second line, for example the card number; without it only the title is shown. */
+  /** At the left of the box: the round or the card number. */
   readonly meta?: ReactNode;
   /** Remaining time in seconds; the display turns amber at 20 and red at 10 seconds. */
   readonly remainingSeconds: number;
@@ -18,7 +18,7 @@ interface TimerHudProps {
   readonly title: string;
 }
 
-/** A thin time bar at the very top (like the progress bar of the overview), below it a block with title, meta line and time. */
+/** The box of every running game (like `TurnBox`): the bar on top, below it the round (meta) at the left, the name in the middle and the time at the right. */
 export function TimerHud({
   fraction,
   meta,
@@ -31,20 +31,24 @@ export function TimerHud({
   const warn = remainingSeconds > 10 && remainingSeconds <= 20;
 
   return (
-    <div className="kit-hud-wrap">
+    <div className="kit-hud-wrap kit-turn">
       <div className="kit-hud__bar" aria-hidden="true" data-low={low} data-warn={warn}>
         <span style={{ transform: `scaleX(${Math.max(0, fraction)})` }} />
       </div>
-      <div className="kit-hud">
-        <div className="kit-hud__row">
-          <div>
-            <p className="kit-hud__title">{title}</p>
-            {meta !== undefined && <p className="kit-hud__meta">{meta}</p>}
-          </div>
-          <p role="timer" data-low={low} data-warn={warn} aria-label={timerLabel}>
-            {time}
-          </p>
+      <div className="kit-turn__row kit-hud">
+        <span className="kit-turn__round">{meta}</span>
+        <div className="kit-turn__main">
+          <p className="kit-hud__title">{title}</p>
         </div>
+        <p
+          aria-label={timerLabel}
+          className="kit-turn__aside"
+          data-low={low}
+          data-warn={warn}
+          role="timer"
+        >
+          {time}
+        </p>
       </div>
     </div>
   );

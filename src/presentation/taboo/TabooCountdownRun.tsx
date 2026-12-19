@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { EndGameButton, TurnScreen, TurnSidebar } from "../game-kit";
+import { EndGameButton, TurnScreen, TurnSidebar, useIsDesktop } from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { CountdownActive, CountdownEvent } from "../../business/games/taboo/countdown";
 import type { TabooCard } from "../../business/games/taboo/model";
@@ -50,11 +50,14 @@ export function TabooCountdownRun({
   remainingAtStartMs,
   skipUsed,
   startedAt,
-  showRow,
+  showRow: showRowOnPhone,
   teamName,
   teams,
 }: TabooCountdownRunProps) {
   const { t } = useTranslation();
+  // At the PC the side panel shows the accounts of all teams, so the row above the card is not needed.
+  const desktop = useIsDesktop();
+  const showRow = showRowOnPhone && !desktop;
   const keyLines = useTabooKeyLines(pausedAt !== undefined);
   const paused = pausedAt !== undefined;
   const { card } = active;
@@ -89,7 +92,6 @@ export function TabooCountdownRun({
           : "taboo-round taboo-round--running taboo-round--with-sidebar"
       }
       label={t("tabooCountdown.run")}
-      onePage={false}
     >
       <TimerHud
         fraction={Math.min(1, (seconds * 1000) / budgetMs)}

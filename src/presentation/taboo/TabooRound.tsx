@@ -63,10 +63,14 @@ export function TabooRound({
     <TurnScreen
       className="taboo-round taboo-round--running taboo-round--with-sidebar"
       label={t("tabooRound.title")}
-      onePage={false}
     >
       <TimerHud
         fraction={fraction}
+        meta={
+          configuration.roundsPerTeam === "unlimited"
+            ? t("tabooRound.roundOfUnlimited", { round })
+            : t("tabooRound.roundOf", { round, total: configuration.roundsPerTeam })
+        }
         remainingSeconds={seconds}
         time={String(seconds)}
         timerLabel={t("tabooRound.seconds", { seconds })}

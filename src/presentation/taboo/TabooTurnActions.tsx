@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button } from "../components";
-import { ShortcutHint, useShortcuts, type Shortcut } from "../game-kit";
+import { ActionRow, ShortcutHint, StartBar, useShortcuts, type Shortcut } from "../game-kit";
 
 const outcomes = ["correct", "skipped", "forbiddenWord"] as const;
 const outcomeVariants = {
@@ -60,26 +60,28 @@ export function TabooTurnActions({
   useShortcuts(paused ? [pause] : [...answers, pause]);
 
   return (
-    <div className="taboo-round__actions" data-skip-hidden={skipHidden}>
-      {outcomes
-        .filter((outcome) => outcome !== "skipped" || !skipHidden)
-        .map((outcome) => (
-          <Button
-            aria-keyshortcuts={ariaKeys[outcome]}
-            key={outcome}
-            data-outcome={outcome}
-            disabled={isDisabled(outcome)}
-            title={outcome === "skipped" ? hints[outcome] : undefined}
-            variant={outcomeVariants[outcome]}
-            onClick={() => onPress(outcome)}
-          >
-            <span>
-              {t(`tabooRound.${outcome}`)}
-              <ShortcutHint label={t(`tabooShortcuts.${outcome}`)} />
-            </span>
-            {hints[outcome] && <small aria-hidden="true">{hints[outcome]}</small>}
-          </Button>
-        ))}
-    </div>
+    <StartBar>
+      <ActionRow>
+        {outcomes
+          .filter((outcome) => outcome !== "skipped" || !skipHidden)
+          .map((outcome) => (
+            <Button
+              aria-keyshortcuts={ariaKeys[outcome]}
+              key={outcome}
+              data-outcome={outcome}
+              disabled={isDisabled(outcome)}
+              title={outcome === "skipped" ? hints[outcome] : undefined}
+              variant={outcomeVariants[outcome]}
+              onClick={() => onPress(outcome)}
+            >
+              <span>
+                {t(`tabooRound.${outcome}`)}
+                <ShortcutHint label={t(`tabooShortcuts.${outcome}`)} />
+              </span>
+              {hints[outcome] && <small aria-hidden="true">{hints[outcome]}</small>}
+            </Button>
+          ))}
+      </ActionRow>
+    </StartBar>
   );
 }
