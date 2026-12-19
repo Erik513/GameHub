@@ -66,6 +66,10 @@ const texts = {
   },
 } as const;
 
+/** The open tab; the others are hidden by CSS, which the test environment does not apply. */
+const openTab = () =>
+  within(document.querySelector<HTMLElement>('[role="tabpanel"][data-active="true"]')!);
+
 const tabNames = { android: "Android", ios: "iPhone / iPad", desktop: "Computer" } as const;
 
 it.each([
@@ -97,7 +101,7 @@ it("shows the other devices on their tabs and installs with one tap where the br
   await user.click(within(dialog).getByRole("tab", { name: "iPhone / iPad" }));
   expect(within(dialog).getByRole("tab", { selected: true })).toHaveTextContent("iPhone / iPad");
   await user.click(within(dialog).getByRole("tab", { name: "Android" }));
-  await user.click(within(dialog).getByRole("button", { name: "Install automatically" }));
+  await user.click(openTab().getByRole("button", { name: "Install automatically" }));
   expect(prompt.calls).toBe(1);
   expect(within(dialog).queryByRole("alert")).not.toBeInTheDocument();
 });
@@ -108,8 +112,8 @@ it.each(["en", "de"] as const)(
     const t = texts[language];
     const user = await renderGuide(language, fakePrompt("android"));
     await user.click(screen.getByRole("button", { name: t.open }));
-    await user.click(screen.getByRole("button", { name: t.auto }));
-    expect(screen.getByRole("alert")).toHaveTextContent(t.unavailable);
+    await user.click(openTab().getByRole("button", { name: t.auto }));
+    expect(openTab().getByRole("alert")).toHaveTextContent(t.unavailable);
   },
 );
 
@@ -128,4 +132,12 @@ it("shows no button when the app runs installed or has no prompt, and hides it a
   expect(screen.getByRole("button", { name: "Install app" })).toBeInTheDocument();
   act(() => prompt.install());
   expect(screen.queryByRole("button", { name: "Install app" })).not.toBeInTheDocument();
+});
+
+it("offers the one-tap installation on the computer too", async () => {
+  const prompt = fakePrompt("desktop", { offer: true });
+  const user = await renderGuide("en", prompt);
+  await user.click(screen.getByRole("button", { name: "Install app" }));
+  await user.click(openTab().getByRole("button", { name: "Install automatically" }));
+  expect(prompt.calls).toBe(1);
 });

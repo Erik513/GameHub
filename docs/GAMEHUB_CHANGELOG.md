@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-19 (App installieren)
+
+- Al-08-10: Am Computer lässt sich GameHub in der Installationsanleitung per Knopf „Automatisch installieren“ als App installieren.
+
 ## 2026-12-19 (PC-Ansichten)
 
 ### Al-08-09: PC-Ansichten geprüft und angepasst (Auftraggeber)

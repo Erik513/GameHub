@@ -188,3 +188,7 @@ Seitenleiste: `.kit-turn-layout.kit-onepage > .kit-turn-sidebar` belegt `1 / spa
 
 - Geprüft: betroffene Tests, tsc, ESLint, Prettier; Screenshots bei 1024 und 1920 px (alle Spiele, Dialoge, Werwolf-Ende).
 - Offen: Spielauswahl ohne PC-Layout (braucht Entwurf); kleiner Inhalt oben in Bereit-/Abstimmungs-/Ende-Bildschirmen; abgeschnittene Zeilen in Tabu-Kategorienliste; Dialoge schmal; Tabu-Stechen, Werwolf-Ende, 1280 px nicht aufgenommen.
+
+## Al-08-10 Installation am Computer (gamehub/pc-bausteine)
+
+`InstallGuide`: Der Knopf „Automatisch installieren“ steht jetzt im Android- und im Computer-Reiter (ein gemeinsames Element). Manifest, Service Worker und `installPrompt` unverändert. Geprüft: alle Tests, tsc, ESLint, Prettier; Chrome `Page.getInstallabilityErrors` auf der Live-Seite ohne Fehler.

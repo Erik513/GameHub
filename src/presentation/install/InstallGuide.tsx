@@ -75,6 +75,17 @@ export function InstallGuide() {
     </ol>
   );
 
+  // The installation by one tap, on an Android phone and on a computer (Safari has no such window).
+  const oneTap = (
+    <>
+      <p className="install-guide__or">{t("install.or")}</p>
+      <Button onClick={() => void installNow()} variant="success">
+        {t("install.auto")}
+      </Button>
+      {unavailable && <p role="alert">{t("install.unavailable")}</p>}
+    </>
+  );
+
   return (
     <>
       <Button
@@ -111,11 +122,7 @@ export function InstallGuide() {
                     </>,
                     t("install.androidInstall"),
                   ])}
-                  <p className="install-guide__or">{t("install.or")}</p>
-                  <Button onClick={() => void installNow()} variant="success">
-                    {t("install.auto")}
-                  </Button>
-                  {unavailable && <p role="alert">{t("install.unavailable")}</p>}
+                  {oneTap}
                 </>
               ),
               id: "android",
@@ -138,7 +145,12 @@ export function InstallGuide() {
               label: t("install.tabIos"),
             },
             {
-              content: steps([t("install.desktopInstall")]),
+              content: (
+                <>
+                  {steps([t("install.desktopInstall")])}
+                  {oneTap}
+                </>
+              ),
               id: "desktop",
               label: t("install.tabDesktop"),
             },
