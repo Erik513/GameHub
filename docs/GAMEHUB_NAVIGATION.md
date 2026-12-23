@@ -226,3 +226,7 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 ## Al-08-18 (gamehub/card-slide)
 
 - `game-kit/TabPane` (`wholeRows`): Der Rest unter den ganzen Zeilen wird als Mindesthöhe auf die Zeilen verteilt. Kurze Listen bleiben unverändert.
+
+## Al-08-20 (gamehub/card-slide)
+
+- `game-kit/EndGameButton`: beim Warten auf das zweite Tippen gleicher Inhalt und gleiche Größe (nur rot und pulsierend); Übersetzung `exitGameAsk` entfernt.

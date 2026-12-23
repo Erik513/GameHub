@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 536,
-      "totalTasks": 547,
+      "completedTasks": 537,
+      "totalTasks": 548,
       "percent": 98
     }
   },
@@ -553,6 +553,12 @@
           "title": "Karten beim Öffnen und Schließen der Ansicht ein- und ausschieben",
           "status": "done",
           "validation": "Alle Tests, tsc, ESLint, Build und Browser-Tests; die Bewegung selbst nicht im Browser angesehen."
+        },
+        {
+          "id": "Al-08-20",
+          "title": "Beenden-Knopf bleibt beim ersten Tippen gleich groß",
+          "status": "done",
+          "validation": "Alle Oberflächen-Tests, tsc und ESLint; bei 320 px angesehen."
         }
       ]
     },

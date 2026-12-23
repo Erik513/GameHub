@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-23 (Beenden-Knopf)
+
+- Al-08-20: Der Beenden-Knopf behält beim ersten Tippen Größe und Inhalt und wird nur kräftig rot (ohne „Beenden?“); beendet wird weiter mit dem zweiten Tippen.
+
 ## 2026-12-23 (Karten ein- und ausblenden)
 
 - Al-08-19: Karten kommen beim Rundenstart von rechts herein und schieben sich am Ende nach links hinaus; bei der Wortbombe nur herein, dort ist die Explosion das Ende.
