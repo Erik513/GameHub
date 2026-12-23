@@ -56,6 +56,8 @@ function candidates(): { element: Element; weight: number }[] {
     for (const element of document.querySelectorAll(selector))
       if (isEnabled(element)) all.push({ element, weight });
   };
+  // The deal goes on only after the player has turned the card over.
+  add(".ww-deal:not([data-seen]) .ww-deal__face", 4);
   add(".ww-script__wake", 4);
   add(".ww-nav .button--success", 4);
   // Back is rare: it only takes a step back.

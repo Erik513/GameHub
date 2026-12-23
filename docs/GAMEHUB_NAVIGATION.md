@@ -218,3 +218,7 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 ## Al-08-16 (gamehub/card-slide)
 
 - Neuer Baustein `game-kit/CardSlide` (`cardKey`, Zahl = Richtung erkennbar) um die Karten bei Werwolf, Imposter und Tabu. Der E2E-Test von Tabu nutzt nach dem Spielende „Zurück zum Hauptmenü“ (Folge von Al-08-15).
+
+## Al-08-17 (gamehub/card-slide)
+
+- `werewolf/roleSeen.ts` (`RoleSeenContext`): `DealCard` meldet das Aufdecken, `NarratorView` sperrt „Weiter“, solange die aktuelle Person ihre Karte nicht gesehen hat.

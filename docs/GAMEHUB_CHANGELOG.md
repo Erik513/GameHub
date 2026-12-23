@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-23 (Rollenverteilung gesperrt)
+
+- Al-08-17: Bei der Rollenverteilung in Werwolf geht „Weiter“ erst, wenn die Person ihre Karte angesehen hat.
+
 ## 2026-12-23 (Kartenwechsel)
 
 - Al-08-16: Beim Kartenwechsel (Rollenverteilung, Tabu-Begriffe) schiebt sich die alte Karte nach links hinaus und die neue kommt von rechts; zurück läuft es andersherum.

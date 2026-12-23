@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
 import type { WerewolfSession } from "../../business/games/werewolf/session";
@@ -27,6 +27,7 @@ import { variantOfRole } from "./roleAbilities";
 import { TrueRoleWindow } from "./TrueRoleWindow";
 import { useNarratorGuide } from "./useNarratorGuide";
 import { useNarratorCues } from "./useNarratorCues";
+import { RoleSeenContext } from "./roleSeen";
 
 interface NarratorViewProps {
   /** Deals a new game with the same players and settings, from the final screen. */
@@ -225,6 +226,11 @@ export function NarratorView({
   });
   // The drunk: the window with the card of his true role (the narrator shows it to him).
   const [revealOpen, setRevealOpen] = useState(false);
+  // The players who have turned their card over: the deal goes on only for them, also after stepping back.
+  const [seenRoles, setSeenRoles] = useState<readonly string[]>([]);
+  const markSeen = useCallback((player: string) => {
+    setSeenRoles((seen) => (seen.includes(player) ? seen : [...seen, player]));
+  }, []);
   const drunk = view.state.status === "drunkReveal" ? werewolfDrunkReveal(view.state) : null;
   // The witch is asked only when the script has got there: first the victim is shown (the check of her first box).
   const witchWaiting =
@@ -321,6 +327,8 @@ export function NarratorView({
         }
       : undefined;
   // The end of the game is the result page of every game (no bar of the narrator any more).
+  const holder = view.state.status === "roles" ? currentWerewolfRole(view.state)?.name : undefined;
+  const unseen = holder !== undefined && !seenRoles.includes(holder);
   if (view.state.status === "finished")
     return (
       <WerewolfEndScreen
@@ -366,144 +374,146 @@ export function NarratorView({
         overviewState={view.overviewState}
         state={view.state}
       />
-      <div
-        className="ww-night__stage"
-        data-layout={view.card ? (view.phase === "intro" ? "intro" : "act") : "plain"}
-      >
-        {view.card &&
-          (view.phase === "intro" ? (
-            <div aria-hidden="true" className="ww-role-card ww-role-card--hidden">
-              <WerewolfSymbol id="asleep" size={56} />
-            </div>
-          ) : (
-            <NarratorCard
-              card={view.card}
-              pressed={[
-                ...(view.selection.ability ? [view.selection.ability] : []),
-                // Cupid: the ability stays marked once the lovers are confirmed.
-                ...(view.bondDone ? (["bond"] as const) : []),
-                // The ability that led to the result stays marked.
-                ...(describeRoleStep(view.state).result
-                  ? [describeRoleStep(view.state).result!.ability]
-                  : []),
-                ...(view.selection.heal ? (["heal"] as const) : []),
-                // A potion or spell whose people were chosen stays marked after its list was closed.
-                ...(view.selection.ability === null && view.selection.picks.length > 0
-                  ? view.potionRole === "magician"
-                    ? (["kill"] as const)
-                    : []
-                  : []),
-              ]}
-              next={
-                view.phase === "act" &&
-                // Only a step with a decision of the role frames its abilities (not the result of the seer or the
-                // investigator, where the ability is only shown as done).
-                (describeRoleStep(view.state).kind === "choose" ||
-                  describeRoleStep(view.state).kind === "day") &&
-                view.selection.ability === null &&
-                view.selection.picks.length === 0 &&
-                !view.selection.heal &&
-                // The day: nothing to frame once "no vote" is chosen (the next button is the next step).
-                !dayDecided
-              }
-              // The witch is asked one question at a time: all options stay in the box, only the ones of the question
-              // are framed and can be used.
-              asked={
-                view.question === null || view.phase !== "act"
-                  ? null
-                  : view.potionRole === "magician"
-                    ? // First question: the healing spell or a death spell; second question: a death spell.
-                      view.question === "heal"
-                      ? ["heal", "kill"]
-                      : ["kill"]
-                    : [view.question]
-              }
-              settled={view.phase === "outro"}
-              // The spells of the magician chosen in this step (the healing spell and every person to kill).
-              spellsUsed={view.spellsUsed}
-              // Once the narrator has decided (an ability or skip), everything is switched off; "back" opens it again.
-              // Cupid: once the lovers are chosen (confirmed) the ability is done; "undo" frees it again.
-              {...(votes ? { votes } : {})}
-              {...(drunk
-                ? {
-                    reveal: {
-                      label: t("werewolfNarrator.guide.trueRole.show"),
-                      onOpen: () => setRevealOpen(true),
-                      settled: view.phase === "outro",
-                      shown: view.progress >= 1,
-                    },
-                  }
-                : {})}
-              {...(view.state.status === "day"
-                ? { heading: dayHeading(view, t), notes: voteHints }
-                : {})}
-              locked={
-                view.phase === "outro" ||
-                view.bondDone ||
-                // The seer and the investigator have chosen: the result is shown, the ability is decided (the undo button of
-                // the first box of the script takes the choice back).
-                describeRoleStep(view.state).kind === "result" ||
-                // The day: "no vote" is chosen, the vote cannot be used until the reset takes it back.
-                dayDecided
-              }
-              // The witch: the abilities wait until the narrator has shown the victim (the check of the first box).
-              waiting={witchWaiting}
-              skip={
-                (view.phase === "act" || view.phase === "outro") &&
-                // The investigator may skip; after he used the ability (the result) the button stays where it was.
-                (describeRoleStep(view.state).skippable ||
-                  view.state.status === "investigation" ||
-                  view.state.status === "amuletPass")
+      <RoleSeenContext value={markSeen}>
+        <div
+          className="ww-night__stage"
+          data-layout={view.card ? (view.phase === "intro" ? "intro" : "act") : "plain"}
+        >
+          {view.card &&
+            (view.phase === "intro" ? (
+              <div aria-hidden="true" className="ww-role-card ww-role-card--hidden">
+                <WerewolfSymbol id="asleep" size={56} />
+              </div>
+            ) : (
+              <NarratorCard
+                card={view.card}
+                pressed={[
+                  ...(view.selection.ability ? [view.selection.ability] : []),
+                  // Cupid: the ability stays marked once the lovers are confirmed.
+                  ...(view.bondDone ? (["bond"] as const) : []),
+                  // The ability that led to the result stays marked.
+                  ...(describeRoleStep(view.state).result
+                    ? [describeRoleStep(view.state).result!.ability]
+                    : []),
+                  ...(view.selection.heal ? (["heal"] as const) : []),
+                  // A potion or spell whose people were chosen stays marked after its list was closed.
+                  ...(view.selection.ability === null && view.selection.picks.length > 0
+                    ? view.potionRole === "magician"
+                      ? (["kill"] as const)
+                      : []
+                    : []),
+                ]}
+                next={
+                  view.phase === "act" &&
+                  // Only a step with a decision of the role frames its abilities (not the result of the seer or the
+                  // investigator, where the ability is only shown as done).
+                  (describeRoleStep(view.state).kind === "choose" ||
+                    describeRoleStep(view.state).kind === "day") &&
+                  view.selection.ability === null &&
+                  view.selection.picks.length === 0 &&
+                  !view.selection.heal &&
+                  // The day: nothing to frame once "no vote" is chosen (the next button is the next step).
+                  !dayDecided
+                }
+                // The witch is asked one question at a time: all options stay in the box, only the ones of the question
+                // are framed and can be used.
+                asked={
+                  view.question === null || view.phase !== "act"
+                    ? null
+                    : view.potionRole === "magician"
+                      ? // First question: the healing spell or a death spell; second question: a death spell.
+                        view.question === "heal"
+                        ? ["heal", "kill"]
+                        : ["kill"]
+                      : [view.question]
+                }
+                settled={view.phase === "outro"}
+                // The spells of the magician chosen in this step (the healing spell and every person to kill).
+                spellsUsed={view.spellsUsed}
+                // Once the narrator has decided (an ability or skip), everything is switched off; "back" opens it again.
+                // Cupid: once the lovers are chosen (confirmed) the ability is done; "undo" frees it again.
+                {...(votes ? { votes } : {})}
+                {...(drunk
                   ? {
-                      // The holder of the amulet who has to pass it on: "keep" stands there, but cannot be chosen.
-                      disabled:
-                        skipDisabled ||
-                        (view.state.status === "amuletPass" && view.state.amulet.mustPass),
-                      framed:
-                        !skipDisabled &&
-                        (view.state.status === "day"
-                          ? // "No vote" is an option to choose: framed until it is chosen (or a list is open).
-                            view.phase === "act"
-                          : !witchWaiting &&
-                            view.phase === "act" &&
-                            (view.question !== null
-                              ? view.selection.ability === null
-                              : view.canContinue)),
-                      ...(describeRoleStep(view.state).skip.label === "skip"
-                        ? {}
-                        : {
-                            label: t(
-                              describeRoleStep(view.state).skip.label === "keep"
-                                ? "werewolfNarrator.guide.keep"
-                                : "werewolfNarrator.guide.noVote",
-                            ),
-                          }),
-                      onSkip:
-                        view.question !== null
-                          ? () => guide.answer("skip")
-                          : view.state.status === "day"
-                            ? guide.noVote
-                            : guide.continueGuide,
+                      reveal: {
+                        label: t("werewolfNarrator.guide.trueRole.show"),
+                        onOpen: () => setRevealOpen(true),
+                        settled: view.phase === "outro",
+                        shown: view.progress >= 1,
+                      },
                     }
-                  : undefined
-              }
-              onAbility={guide.ability}
-            />
-          ))}
-        <GuideBox
-          experienced={experienced}
-          votes={votes}
-          onChoose={guide.choose}
-          onCloseAbility={guide.closeAbility}
-          onContinue={guide.continueGuide}
-          onCheck={guide.check}
-          onReopen={guide.reopen}
-          onUndoQuestion={guide.undoQuestion}
-          onUndo={guide.undo}
-          onUnchoose={guide.unchoose}
-          view={view}
-        />
-      </div>
+                  : {})}
+                {...(view.state.status === "day"
+                  ? { heading: dayHeading(view, t), notes: voteHints }
+                  : {})}
+                locked={
+                  view.phase === "outro" ||
+                  view.bondDone ||
+                  // The seer and the investigator have chosen: the result is shown, the ability is decided (the undo button of
+                  // the first box of the script takes the choice back).
+                  describeRoleStep(view.state).kind === "result" ||
+                  // The day: "no vote" is chosen, the vote cannot be used until the reset takes it back.
+                  dayDecided
+                }
+                // The witch: the abilities wait until the narrator has shown the victim (the check of the first box).
+                waiting={witchWaiting}
+                skip={
+                  (view.phase === "act" || view.phase === "outro") &&
+                  // The investigator may skip; after he used the ability (the result) the button stays where it was.
+                  (describeRoleStep(view.state).skippable ||
+                    view.state.status === "investigation" ||
+                    view.state.status === "amuletPass")
+                    ? {
+                        // The holder of the amulet who has to pass it on: "keep" stands there, but cannot be chosen.
+                        disabled:
+                          skipDisabled ||
+                          (view.state.status === "amuletPass" && view.state.amulet.mustPass),
+                        framed:
+                          !skipDisabled &&
+                          (view.state.status === "day"
+                            ? // "No vote" is an option to choose: framed until it is chosen (or a list is open).
+                              view.phase === "act"
+                            : !witchWaiting &&
+                              view.phase === "act" &&
+                              (view.question !== null
+                                ? view.selection.ability === null
+                                : view.canContinue)),
+                        ...(describeRoleStep(view.state).skip.label === "skip"
+                          ? {}
+                          : {
+                              label: t(
+                                describeRoleStep(view.state).skip.label === "keep"
+                                  ? "werewolfNarrator.guide.keep"
+                                  : "werewolfNarrator.guide.noVote",
+                              ),
+                            }),
+                        onSkip:
+                          view.question !== null
+                            ? () => guide.answer("skip")
+                            : view.state.status === "day"
+                              ? guide.noVote
+                              : guide.continueGuide,
+                      }
+                    : undefined
+                }
+                onAbility={guide.ability}
+              />
+            ))}
+          <GuideBox
+            experienced={experienced}
+            votes={votes}
+            onChoose={guide.choose}
+            onCloseAbility={guide.closeAbility}
+            onContinue={guide.continueGuide}
+            onCheck={guide.check}
+            onReopen={guide.reopen}
+            onUndoQuestion={guide.undoQuestion}
+            onUndo={guide.undo}
+            onUnchoose={guide.unchoose}
+            view={view}
+          />
+        </div>
+      </RoleSeenContext>
       {revealOpen && drunk && (
         <TrueRoleWindow
           amulet={view.state.amulet?.holder === drunk.name}
@@ -526,14 +536,14 @@ export function NarratorView({
           }}
           className="ww-nav"
           next={{
-            disabled: !nextFree,
+            disabled: !nextFree || unseen,
             label:
               view.nextKind === "next"
                 ? t("werewolfNarrator.guide.next")
                 : t(`werewolfNarrator.guide.nextKind.${view.nextKind}`),
             onClick: view.nextKind === "finish" ? onEnd : guide.continueGuide,
             // The vote is confirmed with the check mark (like every list of people): the button "next" waits.
-            ready: nextFree && (view.phase !== "act" || view.sleeping),
+            ready: nextFree && !unseen && (view.phase !== "act" || view.sleeping),
           }}
         />
       </StartBar>

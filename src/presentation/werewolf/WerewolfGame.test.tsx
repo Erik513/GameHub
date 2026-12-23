@@ -369,8 +369,10 @@ it("starts a game of the variable roles from the line-up and leads through the r
   await user.click(screen.getByRole("button", { name: startName.en }));
   expect(await screen.findByText(/Hand the device to this person/)).toBeInTheDocument();
   // Every player looks at the role card once (eleven players), then the narrator begins the game.
-  for (let player = 0; player < 11; player += 1)
+  for (let player = 0; player < 11; player += 1) {
+    await user.click(document.querySelector(".ww-deal__face")!);
     await user.click(screen.getByRole("button", { name: "Next" }));
+  }
   await user.click(await screen.findByRole("button", { name: /^Begin$/ }));
   // The first call of the night is announced; the witch is among the roles of the game.
   expect(await screen.findByText(/wake up|wakes up|is up/)).toBeInTheDocument();

@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { RevealCard } from "../game-kit";
 import { cardImage } from "./cardImages";
 import { RoleCardInfo } from "./RoleCardInfo";
+import { RoleSeenContext } from "./roleSeen";
 import { abilitiesOfRole, type DealtRole, type RoleVariant } from "./roleAbilities";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
 
@@ -39,8 +40,9 @@ export function DealCard({
   open = false,
 }: DealCardProps) {
   const { t } = useTranslation();
+  const reportSeen = useContext(RoleSeenContext);
   const [shown, setShown] = useState(open);
-  // Whether the player has seen the role once: from then on the button "next" has the blue frame.
+  // Whether the player has seen the role once: only then the card carries no frame any more.
   const [seen, setSeen] = useState(open);
   useEffect(() => {
     const cover = () => {
@@ -80,6 +82,7 @@ export function DealCard({
         if (open) return;
         setShown((current) => !current);
         setSeen(true);
+        reportSeen(name);
       }}
       seen={seen}
       shown={shown}

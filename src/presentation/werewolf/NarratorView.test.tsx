@@ -33,6 +33,12 @@ function Harness({
 }
 
 /** After the role reveal the button below says "begin"; one tap starts the game. */
+/** Turns the covered role card over, as every player has to before the deal goes on. */
+async function lookAtCard(user: ReturnType<typeof userEvent.setup>) {
+  const card = document.querySelector(".ww-deal:not([data-seen]) .ww-deal__face");
+  if (card) await user.click(card);
+}
+
 async function beginGame(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole("button", { name: /^(Begin|Beginnen)$/ }));
 }
@@ -57,6 +63,7 @@ describe("NarratorView for an experienced narrator", () => {
       guard < 30 && !screen.queryByRole("button", { name: "Begin" });
       guard += 1
     ) {
+      await lookAtCard(user);
       const next = screen.queryByRole("button", { name: "Next" });
       const look = screen.queryByRole("button", { name: /Look: ready/ });
       if (look && !(look as HTMLButtonElement).disabled) await user.click(look);
@@ -98,8 +105,12 @@ describe.each([
     const user = await renderView(language);
     expect(screen.getByText(reveal)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: back })).toBeDisabled();
-    for (let player = 0; player < 12; player += 1)
+    // Nobody goes on without having seen their role.
+    expect(screen.getByRole("button", { name: next })).toBeDisabled();
+    for (let player = 0; player < 12; player += 1) {
+      await lookAtCard(user);
       await user.click(screen.getByRole("button", { name: next }));
+    }
     // The last player has looked: nothing of the game shows, the narrator begins it on purpose.
     expect(screen.getByText(/All roles are dealt|Alle Rollen sind verteilt/)).toBeInTheDocument();
     expect(screen.queryByText(wake)).toBeNull();
@@ -153,6 +164,7 @@ describe.each([
  */
 async function toSeer(user: ReturnType<typeof userEvent.setup>) {
   for (let guard = 0; guard < 60 && !screen.queryByText(/seer wakes up/); guard += 1) {
+    await lookAtCard(user);
     const next = screen.queryByRole("button", { name: "Next" });
     const done = screen.queryByRole("button", { name: "Task done" });
     const wake = document.querySelector(".ww-script__wake:not(:disabled)");
@@ -265,6 +277,7 @@ describe("NarratorView choices", () => {
   it("tells the narrator that the werewolves attack only from night 2 when the setting says so", async () => {
     const user = await renderView("en");
     for (let guard = 0; guard < 30 && !screen.queryByText(/werewolves wake up/); guard += 1) {
+      await lookAtCard(user);
       if (screen.queryByText("All roles are dealt")) await beginGame(user);
       else await user.click(screen.getByRole("button", { name: "Next" }));
     }
@@ -310,6 +323,7 @@ describe("NarratorView choices", () => {
       guard < 80 && !screen.queryByRole("button", { name: /^Nomination/ });
       guard += 1
     ) {
+      await lookAtCard(user);
       const lookReady = screen.queryByRole("button", { name: /Look: ready/ });
       const confirm = screen.queryByRole("button", { name: "Confirm the choice" });
       const next = screen.queryByRole("button", { name: /^(Next|End the night)$/ });
@@ -382,6 +396,7 @@ it("covers the card of a role that is not awake yet with the sign of sleep, not 
   const user = await renderView("en");
   // Through the role reveal to the first role of the night: its card is still covered.
   for (let guard = 0; guard < 30 && !screen.queryByText(/werewolves wake up/); guard += 1) {
+    await lookAtCard(user);
     if (screen.queryByText("All roles are dealt")) await beginGame(user);
     else await user.click(screen.getByRole("button", { name: "Next" }));
   }
