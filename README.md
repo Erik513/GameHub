@@ -79,3 +79,7 @@ pnpm preview
 ```
 
 Öffne die angezeigte Adresse einmal online. Sobald der Service Worker aktiv ist, kannst du die Seite offline neu laden und Tabu spielen. Unterstützte Browser bieten die Installation über ihr Menü an. Der Entwicklungsserver registriert keinen Service Worker.
+
+## Lizenz
+
+[MIT](LICENSE), Copyright (c) 2026 Erik Wink.
