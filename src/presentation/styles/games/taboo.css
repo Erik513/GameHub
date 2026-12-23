@@ -32,6 +32,8 @@
 
 .taboo-round__card {
   display: flex;
+  /* The card takes all the room between the clock and the buttons. */
+  flex: 1;
   flex-direction: column;
   min-height: 0;
   overflow-y: auto;
