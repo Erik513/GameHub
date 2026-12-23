@@ -2,11 +2,6 @@
 export const werewolfNarratorTexts = {
   werewolfNarrator: {
     view: "Narrator view",
-    crash: {
-      title: "The narrator view could not be drawn",
-      text: "The game is saved. Tell the developer this message:",
-      retry: "Try again",
-    },
     deal: {
       count: "Player: {{current}}/{{total}}",
       noAbility: "No special ability",

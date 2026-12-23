@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 527,
-      "totalTasks": 538,
+      "completedTasks": 528,
+      "totalTasks": 539,
       "percent": 98
     }
   },
@@ -706,6 +706,12 @@
           "title": "Spielsounds und Animationen für alle Spiele, abschaltbar",
           "status": "in_progress",
           "validation": "Vom Auftraggeber freigegebener Vorschlag (Ticken A) wird umgesetzt."
+        },
+        {
+          "id": "Al-12-17",
+          "title": "Fehler aus der Gesamtprüfung beheben: Browser-Tests, Tabu-Knöpfe am Handy, Absturzschutz, Bildschirm wach halten",
+          "status": "done",
+          "validation": "Punkte 1 bis 4 der Prüfung behoben. tsc, ESLint, Schichtprüfung, Build, 2007 Tests und Playwright (68 bestanden, 40 planmäßig übersprungen) erfolgreich. Wachhalten am echten Handy noch nicht geprüft."
         }
       ]
     },
@@ -4373,5 +4379,5 @@
     "open": "UI-Anbindung und Spielstart laut We-01-49 bleiben bei Claude. Fünf bestehende UI-Typfehler aus VariableRoles und WerewolfGame-Tests beheben; Fundstellen in der Nacht-Aufgabe und technischen Übergabe. Keine UI in We-03-68 geändert.",
     "document": "GAMEHUB_WERWOLF_VARIABLE_API.md"
   },
-  "updatedAt": "2026-12-23T12:00:00.000Z"
+  "updatedAt": "2026-12-23T16:16:32.618Z"
 }

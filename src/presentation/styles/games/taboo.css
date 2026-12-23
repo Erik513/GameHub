@@ -767,3 +767,36 @@
     font-size: var(--text-sm);
   }
 }
+
+/*
+ * Three answers do not fit side by side on a phone: the button to skip gets its own row above the two
+ * others. Red stays at the left and green at the right.
+ */
+@media (max-width: 29.99rem) {
+  .kit-action-row:has(> [data-outcome="skipped"]) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-preview .kit-start-bar .kit-action-row .button[data-outcome="skipped"] {
+    flex-direction: row;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+  }
+}
+
+/* On the lowest phones the second row costs the card its space: the two answers get a little flatter. */
+@media (max-width: 29.99rem) and (max-height: 37rem) {
+  .game-preview
+    .kit-start-bar
+    .kit-action-row:has(> [data-outcome="skipped"])
+    .button[data-outcome] {
+    min-height: 3.25rem;
+  }
+
+  .game-preview .kit-start-bar .kit-action-row .button[data-outcome="skipped"] {
+    min-height: var(--touch-target);
+  }
+}

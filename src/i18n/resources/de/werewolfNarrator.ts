@@ -2,11 +2,6 @@
 export const werewolfNarratorTexts = {
   werewolfNarrator: {
     view: "Erzählersicht",
-    crash: {
-      title: "Die Erzähleransicht konnte nicht angezeigt werden",
-      text: "Das Spiel ist gespeichert. Gib diese Meldung weiter:",
-      retry: "Erneut versuchen",
-    },
     deal: {
       count: "Spieler: {{current}}/{{total}}",
       noAbility: "Keine besondere Fähigkeit",

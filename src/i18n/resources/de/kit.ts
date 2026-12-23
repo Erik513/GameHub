@@ -12,6 +12,11 @@ export const kitTexts = {
     exampleNarrator: "Beispiel mit sechs Spielern; E ist der Erzähler.",
     examplePlain: "Beispiel mit sechs Spielern; Platz 1 beginnt.",
   },
+  kitCrash: {
+    title: "Diese Ansicht konnte nicht angezeigt werden",
+    text: "Gespeicherte Spieler und Einstellungen bleiben erhalten. Passiert es wieder, gib diese Meldung weiter:",
+    retry: "Erneut versuchen",
+  },
   kitSound: {
     level: "Lautstärke",
     vibration: "Vibration",

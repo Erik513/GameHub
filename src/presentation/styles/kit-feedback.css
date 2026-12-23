@@ -194,6 +194,11 @@
 }
 
 /* Taboo: the next word slides in, a forbidden word shakes the card. */
+/* The word starts beside its place: the card cuts it off, so the page never grows sideways. */
+.taboo-round__card {
+  overflow: clip;
+}
+
 .taboo-round__card h2 {
   animation: kit-slide-in 0.3s ease-out;
 }

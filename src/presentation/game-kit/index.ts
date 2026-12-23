@@ -1,3 +1,4 @@
+export { GameErrorBoundary } from "./GameErrorBoundary";
 export { Blast } from "./Blast";
 export { FeedbackProvider } from "./FeedbackProvider";
 export { maxVolume, useCueOnShow, useFeedback } from "./FeedbackContext";

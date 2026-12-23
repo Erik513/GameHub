@@ -1,5 +1,6 @@
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import type { ScreenWakeLock } from "../business/shared/screenWakeLock";
 import type { SupportedLanguage } from "../i18n";
 import { BrandMark, Button, Dialog, Icon } from "./components";
 import {
@@ -21,6 +22,8 @@ interface AppShellProps {
   onLanguageChange: (language: SupportedLanguage) => void;
   /** Looks for a new version and reloads; without it pulling down does nothing. */
   onRefresh?: (() => Promise<AppRefreshResult>) | undefined;
+  /** Keeps the screen on while a game is running. */
+  screenWakeLock?: ScreenWakeLock | undefined;
 }
 
 export function AppShell({
@@ -29,6 +32,7 @@ export function AppShell({
   onCloseGame,
   onLanguageChange,
   onRefresh,
+  screenWakeLock,
 }: AppShellProps) {
   const { t } = useTranslation();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -46,6 +50,11 @@ export function AppShell({
   // A running or just finished game: its bar takes the place of the header. Sub pages and windows only catch the
   // Back key and leave the header as it is.
   const runningGame = [...gameExits].reverse().find((exit) => !exit.back);
+  // Every running game keeps the screen on: nobody touches the phone while explaining or while the bomb ticks.
+  const playing = runningGame !== undefined && !runningGame.ended;
+  useEffect(() => {
+    if (playing) return screenWakeLock?.keepAwake();
+  }, [playing, screenWakeLock]);
   // The Back key of the system: it closes an open window first; in a sub page of a game it goes one
   // step back like the arrow in the header; in a running game it asks first, and a running round is
   // paused while the question is open. A second Back closes the question again.

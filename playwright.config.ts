@@ -15,6 +15,8 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4173",
     channel: "chrome",
+    // The layout checks measure the finished screen, not an element on its way in.
+    contextOptions: { reducedMotion: "reduce" },
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
   },

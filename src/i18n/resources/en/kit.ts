@@ -11,6 +11,11 @@ export const kitTexts = {
     exampleNarrator: "Example with six players; N is the narrator.",
     examplePlain: "Example with six players; seat 1 begins.",
   },
+  kitCrash: {
+    title: "This screen could not be shown",
+    text: "Saved players and settings are kept. If it happens again, tell the developer this message:",
+    retry: "Try again",
+  },
   kitSound: {
     level: "Volume",
     vibration: "Vibration",

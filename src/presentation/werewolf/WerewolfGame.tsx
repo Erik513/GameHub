@@ -20,7 +20,6 @@ import { GameMenu, usePersistentState } from "../game-kit";
 import { WerewolfConfiguration, type RolesMode } from "./WerewolfConfiguration";
 import { NarratorView } from "./NarratorView";
 import { parseNarratorLevel, type NarratorLevel } from "./experiencedFlow";
-import { NarratorErrorBoundary } from "./NarratorErrorBoundary";
 import { useWerewolfSession } from "./useWerewolfSession";
 import { WerewolfLineup } from "./WerewolfLineup";
 import { WerewolfRulesDialog } from "./WerewolfRules";
@@ -92,16 +91,14 @@ export function WerewolfGame() {
   );
 
   const view = game.session ? (
-    <NarratorErrorBoundary>
-      <NarratorView
-        experienced={narratorLevel === "experienced"}
-        onEnd={game.end}
-        onRules={() => setRulesOpen(true)}
-        onSession={game.replace}
-        session={game.session}
-        trail={game.trail}
-      />
-    </NarratorErrorBoundary>
+    <NarratorView
+      experienced={narratorLevel === "experienced"}
+      onEnd={game.end}
+      onRules={() => setRulesOpen(true)}
+      onSession={game.replace}
+      session={game.session}
+      trail={game.trail}
+    />
   ) : (
     <GameMenu
       lineup={(openConfiguration) => (

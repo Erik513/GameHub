@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { ScreenWakeLock } from "../business/shared/screenWakeLock";
 import {
   findGameByRoute,
   gameCatalog,
@@ -13,6 +14,7 @@ import { AppShell } from "./AppShell";
 import { GamePreviewPage } from "./GamePreviewPage";
 import { ensureHubBelow, pushGameEntry, returnToHub } from "./useSystemBack";
 import { GameSelectionPage } from "./GameSelectionPage";
+import { GameErrorBoundary } from "./game-kit";
 import type { GameModule } from "./gameModule";
 
 interface AppProps {
@@ -22,6 +24,7 @@ interface AppProps {
   onCardLanguageChange: (language: SupportedLanguage) => void;
   onLanguageChange?: (language: SupportedLanguage) => void;
   onRefresh?: () => Promise<AppRefreshResult>;
+  screenWakeLock?: ScreenWakeLock;
 }
 
 export function App({
@@ -29,6 +32,7 @@ export function App({
   onCardLanguageChange,
   onLanguageChange,
   onRefresh,
+  screenWakeLock,
   modules = [],
 }: AppProps) {
   const { t } = useTranslation();
@@ -75,16 +79,20 @@ export function App({
       }
       onLanguageChange={(language) => onLanguageChange?.(language)}
       onRefresh={onRefresh}
+      screenWakeLock={screenWakeLock}
     >
-      {selectedGame && isGameOpenable(selectedGame) ? (
-        <GamePreviewPage game={selectedGame}>
-          {GameScreen && (
-            <GameScreen cardLanguage={cardLanguage} onCardLanguageChange={onCardLanguageChange} />
-          )}
-        </GamePreviewPage>
-      ) : (
-        <GameSelectionPage games={gameCatalog} onSelect={handleGameSelection} />
-      )}
+      {/* A new route starts without the error of the old one. */}
+      <GameErrorBoundary key={currentRoute}>
+        {selectedGame && isGameOpenable(selectedGame) ? (
+          <GamePreviewPage game={selectedGame}>
+            {GameScreen && (
+              <GameScreen cardLanguage={cardLanguage} onCardLanguageChange={onCardLanguageChange} />
+            )}
+          </GamePreviewPage>
+        ) : (
+          <GameSelectionPage games={gameCatalog} onSelect={handleGameSelection} />
+        )}
+      </GameErrorBoundary>
     </AppShell>
   );
 }

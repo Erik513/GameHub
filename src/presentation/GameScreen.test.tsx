@@ -75,3 +75,24 @@ it("leaves the main menu alone: nothing of the game is registered", async () => 
   expect(screen.queryByText("Round 2/5")).not.toBeInTheDocument();
   expect(onBack).not.toHaveBeenCalled();
 });
+
+it.each([
+  ["game", 1],
+  ["end", 0],
+  ["setup", 0],
+  ["menu", 0],
+] as const)("keeps the screen on only while a game is running (%s)", async (shown, held) => {
+  const i18n = await createGameHubI18n("en");
+  const release = vi.fn();
+  const keepAwake = vi.fn(() => release);
+  const view = render(
+    <I18nextProvider i18n={i18n}>
+      <AppShell onLanguageChange={vi.fn()} screenWakeLock={{ keepAwake }}>
+        <Game onBack={vi.fn()} shown={shown} />
+      </AppShell>
+    </I18nextProvider>,
+  );
+  expect(keepAwake).toHaveBeenCalledTimes(held);
+  view.unmount();
+  expect(release).toHaveBeenCalledTimes(held);
+});

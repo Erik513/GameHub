@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { withTranslation, type WithTranslation } from "react-i18next";
+import { Button } from "../components";
 
 interface Props extends WithTranslation {
   readonly children: ReactNode;
@@ -10,8 +11,8 @@ interface State {
 }
 
 /**
- * Catches an error while the narrator view is drawn: instead of an empty (black) screen the narrator sees what went wrong
- * and can try again; the saved game stays untouched.
+ * Catches an error while a screen is drawn, the same for every game: instead of an empty (black) screen the players see
+ * what went wrong and can try again. Saved data stays untouched.
  */
 class Boundary extends Component<Props, State> {
   override state: State = { error: null };
@@ -21,7 +22,7 @@ class Boundary extends Component<Props, State> {
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error("Narrator view failed", error, info.componentStack);
+    console.error("A screen of GameHub failed", error, info.componentStack);
   }
 
   override render() {
@@ -29,16 +30,14 @@ class Boundary extends Component<Props, State> {
     const { t } = this.props;
     if (!error) return this.props.children;
     return (
-      <section className="ww-crash" role="alert">
-        <strong>{t("werewolfNarrator.crash.title")}</strong>
-        <p>{t("werewolfNarrator.crash.text")}</p>
+      <section className="kit-crash" role="alert">
+        <strong>{t("kitCrash.title")}</strong>
+        <p>{t("kitCrash.text")}</p>
         <pre>{error.message}</pre>
-        <button onClick={() => this.setState({ error: null })} type="button">
-          {t("werewolfNarrator.crash.retry")}
-        </button>
+        <Button onClick={() => this.setState({ error: null })}>{t("kitCrash.retry")}</Button>
       </section>
     );
   }
 }
 
-export const NarratorErrorBoundary = withTranslation()(Boundary);
+export const GameErrorBoundary = withTranslation()(Boundary);

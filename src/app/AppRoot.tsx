@@ -2,6 +2,7 @@ import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { gameHubI18n, type SupportedLanguage } from "../i18n";
 import type { FeedbackPlayer } from "../business/shared/feedback";
+import type { ScreenWakeLock } from "../business/shared/screenWakeLock";
 import type { PlayerGroupStore } from "../business/shared/playerGroups";
 import type { AppRefreshResult } from "../infrastructure/appUpdate";
 import type { InstallPrompt } from "../infrastructure/installPrompt";
@@ -31,6 +32,8 @@ interface AppRootProps {
   languagePreferenceStore?: LanguagePreferenceStore;
   /** Pulling down looks for a new version of the app and reloads it. */
   refreshApp?: () => Promise<AppRefreshResult>;
+  /** Keeps the screen on while a game is running. */
+  screenWakeLock?: ScreenWakeLock;
   /** Keeps the saved players of all games. */
   playerRosterStore?: PlayerRosterStore;
   /** Keeps the groups of the saved players. */
@@ -57,6 +60,7 @@ export function AppRoot({
   playerGroupStore,
   playerRosterStore,
   refreshApp,
+  screenWakeLock,
   storageProblems,
 }: AppRootProps) {
   const [cardLanguage, setCardLanguage] = useState(initialCardLanguage);
@@ -83,6 +87,7 @@ export function AppRoot({
                 cardLanguage={cardLanguage}
                 onCardLanguageChange={handleCardLanguageChange}
                 onLanguageChange={(language) => languagePreferenceStore?.write(language)}
+                {...(screenWakeLock ? { screenWakeLock } : {})}
                 {...(refreshApp ? { onRefresh: refreshApp } : {})}
               />
             </FeedbackProvider>

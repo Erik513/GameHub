@@ -17,6 +17,7 @@ import { createLocalStoragePlayerGroupStore } from "./infrastructure/localStorag
 import { createLocalStoragePlayerRosterStore } from "./infrastructure/localStoragePlayerRosterStore";
 import { createLocalStoragePlayedCardsStore } from "./infrastructure/localStoragePlayedCardsStore";
 import { createLocalStorageGameSettingsMemory } from "./infrastructure/localStorageGameSettingsMemory";
+import { createScreenWakeLock } from "./infrastructure/screenWakeLock";
 import { createStorageProblems } from "./infrastructure/storageProblems";
 import { createWebAudioFeedback } from "./infrastructure/webAudioFeedback";
 import { createTabooModule } from "./presentation/taboo/tabooModule";
@@ -61,6 +62,7 @@ document.addEventListener("touchstart", () => undefined, { passive: true });
 // The browser offers the installation once and early: it is caught here, before the first screen.
 const installPrompt = createInstallPrompt(window);
 const feedbackPlayer = createWebAudioFeedback(window);
+const screenWakeLock = createScreenWakeLock(window);
 const refreshApp = createAppRefresh({
   serviceWorker: "serviceWorker" in navigator ? navigator.serviceWorker : undefined,
   reload: () => window.location.reload(),
@@ -93,6 +95,7 @@ createRoot(rootElement).render(
       installPrompt={installPrompt}
       feedbackPlayer={feedbackPlayer}
       refreshApp={refreshApp}
+      screenWakeLock={screenWakeLock}
       languagePreferenceStore={languagePreferenceStore}
       playerGroupStore={createLocalStoragePlayerGroupStore(
         window.localStorage,

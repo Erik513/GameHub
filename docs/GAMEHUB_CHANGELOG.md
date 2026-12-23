@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-23 (Fehler aus der Gesamtprüfung)
+
+- Al-12-17: Am Handy steht „Überspringen“ bei Tabu in einer eigenen Zeile, die Knöpfe sind nicht mehr abgeschnitten. Alle Spiele zeigen bei einem Fehler eine Meldung mit „Erneut versuchen“ statt eines leeren Bildschirms. Während ein Spiel läuft, bleibt der Bildschirm an. Die Browser-Tests laufen wieder durch (die neuen Animationen hatten 16 davon fehlschlagen lassen).
+
 ## 2026-12-23 (Sounds und Animationen)
 
 - Al-12-16: Alle Spiele haben Töne und passende Animationen (Wortbombe tickt gleichmäßig und explodiert hörbar und sichtbar). Die Lautstärke (Regler 0 bis 10) und die Vibration stehen in den Einstellungen, in jeder Spielleiste schaltet ein Lautsprecher stumm; reduzierte Bewegung wird beachtet. Alle Töne werden per Web Audio erzeugt, es gibt keine Sounddateien. Abnahme am Gerät steht aus.

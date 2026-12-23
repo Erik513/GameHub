@@ -94,3 +94,21 @@
   min-height: 4rem;
   font-size: var(--text-lg);
 }
+
+/* An error while a screen is drawn (GameErrorBoundary): a message instead of an empty screen. */
+.kit-crash {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.kit-crash pre {
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}

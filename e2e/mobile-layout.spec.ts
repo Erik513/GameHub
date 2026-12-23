@@ -38,6 +38,20 @@ async function audit(page: Page, screen: string): Promise<string[]> {
       return style.visibility !== "hidden" && style.display !== "none";
     };
 
+    // A label wider than its button is cut off or runs into the neighbour.
+    for (const button of document.querySelectorAll(".kit-action-row > button")) {
+      if (!visible(button)) continue;
+      const box = button.getBoundingClientRect();
+      const range = document.createRange();
+      for (const label of button.querySelectorAll(":scope > span")) {
+        range.selectNodeContents(label);
+        const text = range.getBoundingClientRect();
+        if (text.left < box.left - 1 || text.right > box.right + 1) {
+          found.push({ kind: "label wider than its button", detail: describe(button) });
+        }
+      }
+    }
+
     if (document.documentElement.scrollWidth > window.innerWidth) {
       found.push({
         kind: "horizontal scroll",
