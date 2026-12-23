@@ -222,3 +222,7 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 ## Al-08-17 (gamehub/card-slide)
 
 - `werewolf/roleSeen.ts` (`RoleSeenContext`): `DealCard` meldet das Aufdecken, `NarratorView` sperrt „Weiter“, solange die aktuelle Person ihre Karte nicht gesehen hat.
+
+## Al-08-18 (gamehub/card-slide)
+
+- `game-kit/TabPane` (`wholeRows`): Der Rest unter den ganzen Zeilen wird als Mindesthöhe auf die Zeilen verteilt. Kurze Listen bleiben unverändert.

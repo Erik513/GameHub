@@ -8,9 +8,9 @@ interface TabPaneProps {
   /** Controls above the content that never scroll away, for example a switch or a back button. */
   readonly header?: ReactNode;
   /**
-   * The content is a list of rows (`li`, also in two columns): the scrolling part is as high as a whole number of rows, so
-   * no row is ever cut off at the bottom edge, and scrolling stops at whole rows. The room that is left
-   * stays empty below the list.
+   * The content is a list of rows (`li`, also in two columns). A list that is longer than its room shows a whole
+   * number of rows, so none is ever cut off at the bottom edge, and scrolling stops at whole rows. The room that
+   * would be left below them is shared among the rows.
    */
   readonly wholeRows?: boolean;
 }
@@ -68,9 +68,9 @@ function useNoScrollbarForRounding(body: { readonly current: HTMLElement | null 
 }
 
 /**
- * Makes the body as high as a whole number of rows of its list: it is measured without a limit (what the
- * pane leaves it), then limited to the rows that fit. It is calculated again when the pane is resized
- * and when the number of rows changes. Without a layout (tests) nothing is limited.
+ * Cuts a long list at whole rows and makes its rows a little higher, so that they fill the room exactly: it is
+ * measured as it is, then every row gets its share of what would be left. It is calculated again when the pane is
+ * resized and when the number of rows changes. Without a layout (tests) nothing is changed.
  */
 function useWholeRowsBody(enabled: boolean) {
   const pane = useRef<HTMLDivElement>(null);
@@ -84,7 +84,9 @@ function useWholeRowsBody(enabled: boolean) {
       if (!element) return;
       element.style.maxHeight = "";
       const list = element.querySelector("ul, ol");
-      const items = [...(list?.children ?? [])].map((item) => item.getBoundingClientRect());
+      const rows = [...(list?.children ?? [])] as HTMLElement[];
+      for (const row of rows) row.style.minHeight = "";
+      const items = rows.map((row) => row.getBoundingClientRect());
       const room = element.clientHeight;
       // No layout, no list or no room: nothing to calculate.
       if (!list || !items[0] || items[0].height <= 0 || room <= 0) return;
@@ -95,7 +97,16 @@ function useWholeRowsBody(enabled: boolean) {
       // A short list needs no limit; a long one is cut at whole rows.
       if (Math.max(...ends) <= room) return;
       const whole = ends.filter((end) => end <= room);
-      element.style.maxHeight = `${whole.length > 0 ? Math.max(...whole) : ends[0]}px`;
+      const last = whole.length > 0 ? Math.max(...whole) : ends[0]!;
+      // Items side by side end at the same place and are one row.
+      const visible = new Set(whole.map(Math.round)).size;
+      // Rounded down, so the last row never stands over by a fraction of a pixel.
+      const share = visible > 0 ? Math.floor(((room - last) / visible) * 100) / 100 : 0;
+      if (share > 0)
+        rows.forEach((row, index) => {
+          row.style.minHeight = `${items[index]!.height + share}px`;
+        });
+      element.style.maxHeight = `${last + share * visible}px`;
     }
 
     fit();

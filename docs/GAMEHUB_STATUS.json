@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 534,
-      "totalTasks": 545,
+      "completedTasks": 535,
+      "totalTasks": 546,
       "percent": 98
     }
   },
@@ -541,6 +541,12 @@
           "title": "Werwolf: Weiter erst nach dem Ansehen der Rollenkarte",
           "status": "done",
           "validation": "Alle Oberflächen-Tests, tsc und ESLint; nicht im Browser angesehen."
+        },
+        {
+          "id": "Al-08-18",
+          "title": "Lange Listen ohne freien Rest unter den Zeilen",
+          "status": "done",
+          "validation": "Alle Oberflächen-Tests, tsc und ESLint; Aufstellung bei Werwolf am Handy angesehen und am PC gemessen."
         }
       ]
     },

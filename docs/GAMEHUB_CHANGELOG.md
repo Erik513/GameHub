@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-23 (Listenzeilen)
+
+- Al-08-18: In langen Listen füllen die ganzen Zeilen den Platz genau aus; unten bleibt kein Rest mehr frei.
+
 ## 2026-12-23 (Rollenverteilung gesperrt)
 
 - Al-08-17: Bei der Rollenverteilung in Werwolf geht „Weiter“ erst, wenn die Person ihre Karte angesehen hat.
