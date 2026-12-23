@@ -18,6 +18,7 @@ import { createLocalStoragePlayerRosterStore } from "./infrastructure/localStora
 import { createLocalStoragePlayedCardsStore } from "./infrastructure/localStoragePlayedCardsStore";
 import { createLocalStorageGameSettingsMemory } from "./infrastructure/localStorageGameSettingsMemory";
 import { createStorageProblems } from "./infrastructure/storageProblems";
+import { createWebAudioFeedback } from "./infrastructure/webAudioFeedback";
 import { createTabooModule } from "./presentation/taboo/tabooModule";
 import { createWerewolfModule } from "./presentation/werewolf/werewolfModule";
 import { createWordBombModule } from "./presentation/wordBomb/wordBombModule";
@@ -30,6 +31,7 @@ import "./presentation/styles/kit-result.css";
 import "./presentation/styles/kit-info.css";
 import "./presentation/styles/kit-setup.css";
 import "./presentation/styles/kit-desktop.css";
+import "./presentation/styles/kit-feedback.css";
 import "./presentation/styles/games/taboo.css";
 import "./presentation/styles/games/werewolf.css";
 import "./presentation/styles/games/word-bomb.css";
@@ -58,6 +60,7 @@ document.addEventListener("touchstart", () => undefined, { passive: true });
 
 // The browser offers the installation once and early: it is caught here, before the first screen.
 const installPrompt = createInstallPrompt(window);
+const feedbackPlayer = createWebAudioFeedback(window);
 const refreshApp = createAppRefresh({
   serviceWorker: "serviceWorker" in navigator ? navigator.serviceWorker : undefined,
   reload: () => window.location.reload(),
@@ -88,6 +91,7 @@ createRoot(rootElement).render(
       cardLanguagePreferenceStore={cardLanguagePreferenceStore}
       initialCardLanguage={initialCardLanguage}
       installPrompt={installPrompt}
+      feedbackPlayer={feedbackPlayer}
       refreshApp={refreshApp}
       languagePreferenceStore={languagePreferenceStore}
       playerGroupStore={createLocalStoragePlayerGroupStore(

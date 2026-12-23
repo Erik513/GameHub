@@ -1,7 +1,15 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button } from "../components";
-import { ActionRow, ShortcutHint, StartBar, useShortcuts, type Shortcut } from "../game-kit";
+import {
+  ActionRow,
+  ShortcutHint,
+  StartBar,
+  useFeedback,
+  useShortcuts,
+  type Shortcut,
+} from "../game-kit";
 
 // Right (green) is always at the right, wrong (red) at the left, like in every game.
 const outcomes = ["forbiddenWord", "skipped", "correct"] as const;
@@ -10,6 +18,8 @@ const outcomeVariants = {
   skipped: "secondary",
   forbiddenWord: "danger",
 } as const;
+
+const outcomeCues = { correct: "correct", skipped: "skip", forbiddenWord: "buzz" } as const;
 
 /** The keys of the answers as `KeyboardEvent.key` says them. */
 const answerKeys = {
@@ -49,19 +59,28 @@ export function TabooTurnActions({
 }: TabooTurnActionsProps) {
   const { t } = useTranslation();
   const isDisabled = (outcome: TabooOutcome) => paused || disabled(outcome);
+  const { play } = useFeedback();
+  // Counts the forbidden words, so the card shakes again for each one.
+  const [wrong, setWrong] = useState(0);
+  const answer = (outcome: TabooOutcome) => {
+    play(outcomeCues[outcome]);
+    if (outcome === "forbiddenWord") setWrong((count) => count + 1);
+    onPress(outcome);
+  };
   const pause: Shortcut = { keys: ["p"], run: onTogglePause };
   const answers: Shortcut[] = outcomes
     .filter((outcome) => outcome !== "skipped" || !skipHidden)
     .map((outcome) => ({
       keys: answerKeys[outcome],
       run: () => {
-        if (!isDisabled(outcome)) onPress(outcome);
+        if (!isDisabled(outcome)) answer(outcome);
       },
     }));
   useShortcuts(paused ? [pause] : [...answers, pause]);
 
   return (
     <StartBar>
+      {wrong > 0 && <span data-wrong={wrong % 2 ? "a" : "b"} hidden />}
       <ActionRow>
         {outcomes
           .filter((outcome) => outcome !== "skipped" || !skipHidden)
@@ -73,7 +92,7 @@ export function TabooTurnActions({
               disabled={isDisabled(outcome)}
               title={outcome === "skipped" ? hints[outcome] : undefined}
               variant={outcomeVariants[outcome]}
-              onClick={() => onPress(outcome)}
+              onClick={() => answer(outcome)}
             >
               <span>
                 {t(`tabooRound.${outcome}`)}

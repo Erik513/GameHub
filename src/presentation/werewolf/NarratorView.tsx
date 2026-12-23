@@ -10,6 +10,7 @@ import {
   TurnScreen,
   TurnSidebar,
   useIsDesktop,
+  PhaseVeil,
 } from "../game-kit";
 import { isDayStep, type GuideView } from "../../business/games/werewolf/narratorGuide";
 import { describeRoleStep } from "../../business/games/werewolf/roleStep";
@@ -25,6 +26,7 @@ import { PlayerRows } from "./PlayerRows";
 import { variantOfRole } from "./roleAbilities";
 import { TrueRoleWindow } from "./TrueRoleWindow";
 import { useNarratorGuide } from "./useNarratorGuide";
+import { useNarratorCues } from "./useNarratorCues";
 
 interface NarratorViewProps {
   readonly session: WerewolfSession;
@@ -214,6 +216,7 @@ export function NarratorView({
   const desktop = useIsDesktop();
   const guide = useNarratorGuide(session, onSession, trail, experienced);
   const { view } = guide;
+  const veil = useNarratorCues(view.state);
   // The drunk: the window with the card of his true role (the narrator shows it to him).
   const [revealOpen, setRevealOpen] = useState(false);
   const drunk = view.state.status === "drunkReveal" ? werewolfDrunkReveal(view.state) : null;
@@ -347,6 +350,7 @@ export function NarratorView({
         )
       }
     >
+      {veil && <PhaseVeil key={veil.phase} time={veil.time} />}
       <NarratorBar
         day={isDayStep(view.state)}
         dealing={view.phase === "ready"}

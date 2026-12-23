@@ -42,3 +42,8 @@ The wolf head is "Wolf head" by Lorc, from https://game-icons.net/1x1/lorc/wolf-
 Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/). The path was taken over as it is, without the black
 background, and is drawn in the color of the surrounding text. The attribution is also shown in the legend of the
 rules of Werewolf.
+
+## Sounds
+
+All sounds of the app are generated at run time with the Web Audio API by the project's own code
+(`src/infrastructure/webAudioFeedback.ts`). No recordings, samples or sound libraries are used.

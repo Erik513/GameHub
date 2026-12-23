@@ -1,0 +1,31 @@
+/** Every moment of a game that can be heard. The sound of a cue belongs to the player that implements the port. */
+export type SoundCue =
+  | "buzz"
+  | "correct"
+  | "day"
+  | "death"
+  | "drums"
+  | "explosion"
+  | "flip"
+  | "fuse"
+  | "night"
+  | "open"
+  | "pass"
+  | "skip"
+  | "tick"
+  | "timeUp"
+  | "turn"
+  | "vote"
+  | "warning"
+  | "win";
+
+/** Sound and vibration of the device. Implementations live outside the business layer. */
+export interface FeedbackPlayer {
+  /** Plays a cue now or after a delay. Without sound support, or at volume 0, nothing happens. */
+  play(cue: SoundCue, delaySeconds?: number): void;
+  /** From 0 (silent) to 1. */
+  setVolume(volume: number): void;
+  /** Whether the device can vibrate at all. */
+  readonly canVibrate: boolean;
+  vibrate(pattern: readonly number[]): void;
+}

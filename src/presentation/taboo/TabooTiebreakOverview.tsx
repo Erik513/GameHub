@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button, Toast } from "../components";
-import { ScoreScreen, TurnStrip } from "../game-kit";
+import { ScoreScreen, TurnStrip, useCueOnShow } from "../game-kit";
 import { TabooAttemptReviews, type AttemptReview } from "./TabooAttemptReviews";
 import { TabooTiebreakResults } from "./TabooTiebreakResults";
 import {
@@ -33,6 +33,8 @@ export function TabooTiebreakOverview({
     state.attempts,
     state.configuration,
   ).at(-1);
+  // The drum roll announces the tiebreak, not every attempt of it.
+  useCueOnShow(lastReview ? null : "drums");
 
   return (
     <ScoreScreen

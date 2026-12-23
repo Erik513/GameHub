@@ -724,8 +724,8 @@ describe("App", () => {
   });
 
   it.each([
-    ["en", "Settings", "Settings", "Choose the language of the interface."],
-    ["de", "Einstellungen", "Einstellungen", "Wähle die Sprache der Oberfläche."],
+    ["en", "Settings", "Settings", "Language and sound of the app."],
+    ["de", "Einstellungen", "Einstellungen", "Sprache und Ton der App."],
   ] as const)("opens localized settings in %s", async (language, openLabel, title, description) => {
     const user = userEvent.setup();
     const i18n = await createGameHubI18n(language);

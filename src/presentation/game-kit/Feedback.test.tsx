@@ -1,0 +1,124 @@
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { I18nextProvider } from "react-i18next";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { FeedbackPlayer } from "../../business/shared/feedback";
+import { gameHubI18n } from "../../i18n";
+import { SettingsDialog } from "../SettingsDialog";
+import { Blast } from "./Blast";
+import { FeedbackProvider } from "./FeedbackProvider";
+import { GameBar } from "./GameBar";
+import { RevealCard } from "./RevealCard";
+import { ScoreScreen } from "./ScoreScreen";
+import { TimerHud } from "./TimerHud";
+import { useCountdown } from "./useCountdown";
+import { monotonicNow } from "../monotonicClock";
+
+function fakePlayer() {
+  return {
+    canVibrate: true,
+    play: vi.fn<FeedbackPlayer["play"]>(),
+    setVolume: vi.fn<FeedbackPlayer["setVolume"]>(),
+    vibrate: vi.fn<FeedbackPlayer["vibrate"]>(),
+  };
+}
+
+function show(player: FeedbackPlayer, children: React.ReactNode) {
+  return render(
+    <I18nextProvider i18n={gameHubI18n}>
+      <FeedbackProvider player={player}>{children}</FeedbackProvider>
+    </I18nextProvider>,
+  );
+}
+
+const cuesOf = (player: ReturnType<typeof fakePlayer>) => player.play.mock.calls.map(([c]) => c);
+
+afterEach(async () => {
+  vi.useRealTimers();
+  await gameHubI18n.changeLanguage("en");
+});
+
+describe("sound of the app", () => {
+  it.each([
+    ["en", "Mute sound", "Turn sound on"],
+    ["de", "Ton ausschalten", "Ton einschalten"],
+  ])("is muted and brought back in the game bar (%s)", async (language, mute, unmute) => {
+    await gameHubI18n.changeLanguage(language);
+    const player = fakePlayer();
+    show(player, <GameBar status="x" />);
+    await userEvent.click(screen.getByRole("button", { name: mute }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(0);
+    await userEvent.click(screen.getByRole("button", { name: unmute }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(0.65);
+  });
+
+  it("has no switch without a player", () => {
+    render(
+      <I18nextProvider i18n={gameHubI18n}>
+        <GameBar status="x" />
+      </I18nextProvider>,
+    );
+    expect(screen.queryByRole("button", { name: "Mute sound" })).not.toBeInTheDocument();
+  });
+
+  it("is set in the settings, with vibration", async () => {
+    const player = fakePlayer();
+    show(player, <SettingsDialog onClose={vi.fn()} onLanguageChange={vi.fn()} open />);
+    await userEvent.click(screen.getByRole("radio", { name: "Loud" }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(1);
+    expect(cuesOf(player)).toContain("correct");
+    expect(screen.getByRole("group", { name: "Vibration" })).toBeInTheDocument();
+  });
+
+  it("warns in the last seconds and tells when the time is up", () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "performance", "Date"] });
+    const player = fakePlayer();
+    function Clock() {
+      const [deadline] = useState(() => monotonicNow() + 7000);
+      useCountdown({ deadline, durationMs: 7000, onElapsed: () => undefined, paused: false });
+      return null;
+    }
+    show(player, <Clock />);
+    act(() => void vi.advanceTimersByTime(8000));
+    expect(cuesOf(player).filter((cue) => cue === "warning")).toHaveLength(5);
+    expect(cuesOf(player).at(-1)).toBe("timeUp");
+    expect(player.vibrate).toHaveBeenCalled();
+  });
+
+  it("sounds when a turn begins, a card turns and an explosion happens", async () => {
+    const player = fakePlayer();
+    const toggle = vi.fn();
+    show(
+      player,
+      <>
+        <TimerHud fraction={1} remainingSeconds={3} time="3" timerLabel="t" title="A" />
+        <RevealCard label="Ann" onToggle={toggle} shown={false}>
+          x
+        </RevealCard>
+        <Blast />
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "x" }));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 5)));
+    expect(cuesOf(player)).toEqual(expect.arrayContaining(["turn", "flip", "explosion"]));
+    expect(toggle).toHaveBeenCalled();
+  });
+
+  it("keeps the winner back behind a drum roll", async () => {
+    const player = fakePlayer();
+    show(
+      player,
+      <ScoreScreen
+        actions={null}
+        ariaLabel="end"
+        celebrate
+        suspense
+        winner={{ label: "W", names: "A" }}
+      />,
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 5)));
+    expect(player.play).toHaveBeenCalledWith("drums", 0);
+    expect(player.play).toHaveBeenCalledWith("win", 1.3);
+  });
+});

@@ -5,7 +5,14 @@ import { taskParts } from "./taskParts";
 type Prompt = Extract<WordBombView, { status: "running" }>["prompt"];
 
 /** The task as a card like in Taboo: its kind on top, what it asks for large in the middle. */
-export function TaskCard({ prompt }: { readonly prompt: Prompt }) {
+export function TaskCard({
+  prompt,
+  beat,
+}: {
+  readonly prompt: Prompt;
+  /** Changes with every tick, so the bomb beats again. */
+  readonly beat?: "a" | "b" | undefined;
+}) {
   const { t } = useTranslation();
   const { lead, value } = taskParts(prompt.text);
   return (
@@ -17,7 +24,7 @@ export function TaskCard({ prompt }: { readonly prompt: Prompt }) {
       <p className="wb-card__value" data-long={value.length > 10 || undefined}>
         {value}
       </p>
-      <span aria-hidden="true" className="wb-symbol">
+      <span aria-hidden="true" className="wb-symbol" data-beat={beat}>
         💣
       </span>
     </div>

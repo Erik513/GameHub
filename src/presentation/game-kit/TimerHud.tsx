@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useCueOnShow } from "./FeedbackContext";
 
 interface TimerHudProps {
   /**
@@ -29,6 +30,8 @@ export function TimerHud({
 }: TimerHudProps) {
   const low = remainingSeconds <= 10;
   const warn = remainingSeconds > 10 && remainingSeconds <= 20;
+  // A turn begins when its clock appears.
+  useCueOnShow("turn");
 
   return (
     <div className="kit-hud-wrap kit-turn">
@@ -41,6 +44,9 @@ export function TimerHud({
           <p className="kit-hud__title">{title}</p>
         </div>
         <p
+          // A new element for each of the last seconds, so it pulses again.
+          key={remainingSeconds <= 5 ? remainingSeconds : "clock"}
+          data-ending={remainingSeconds <= 5 || undefined}
           aria-label={timerLabel}
           className="kit-turn__aside"
           data-low={low}

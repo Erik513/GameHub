@@ -5,6 +5,7 @@ import {
   type GameModuleDescriptor,
 } from "../app/gameCatalog";
 import { Button, Card, EmptyState } from "./components";
+import { useFeedback } from "./game-kit/FeedbackContext";
 import { useFocusOnShow } from "./game-kit/useFocusOnShow";
 
 interface GameSelectionPageProps {
@@ -22,6 +23,7 @@ const availabilityOrder: Record<GameAvailability, number> = {
 export function GameSelectionPage({ games, onSelect }: GameSelectionPageProps) {
   const { i18n, t } = useTranslation();
   const focus = useFocusOnShow<HTMLElement>();
+  const { play } = useFeedback();
   // Within each group the games are sorted alphabetically by their title in the UI language.
   const sortedGames = [...games].sort(
     (a, b) =>
@@ -76,7 +78,10 @@ export function GameSelectionPage({ games, onSelect }: GameSelectionPageProps) {
                 <Button
                   disabled={!openable}
                   variant={openable ? "primary" : "secondary"}
-                  onClick={() => onSelect(game)}
+                  onClick={() => {
+                    play("open");
+                    onSelect(game);
+                  }}
                 >
                   {t("gameSelection.action.play")}
                 </Button>

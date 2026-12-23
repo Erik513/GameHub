@@ -14,8 +14,8 @@
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
       "completedTasks": 527,
-      "totalTasks": 537,
-      "percent": 98.1
+      "totalTasks": 538,
+      "percent": 98
     }
   },
   "environment": {
@@ -700,6 +700,12 @@
           "title": "Ungenutzten Code entfernen: addCards in Tabu, Werwolf-Starthelfer nur noch für Tests",
           "status": "done",
           "validation": "tsc, ESLint, Prettier, Schichtprüfung und 1953 Tests mit Coverage grün."
+        },
+        {
+          "id": "Al-12-16",
+          "title": "Spielsounds und Animationen für alle Spiele, abschaltbar",
+          "status": "in_progress",
+          "validation": "Vom Auftraggeber freigegebener Vorschlag (Ticken A) wird umgesetzt."
         }
       ]
     },
@@ -4367,5 +4373,5 @@
     "open": "UI-Anbindung und Spielstart laut We-01-49 bleiben bei Claude. Fünf bestehende UI-Typfehler aus VariableRoles und WerewolfGame-Tests beheben; Fundstellen in der Nacht-Aufgabe und technischen Übergabe. Keine UI in We-03-68 geändert.",
     "document": "GAMEHUB_WERWOLF_VARIABLE_API.md"
   },
-  "updatedAt": "2026-12-08T14:00:00.000Z"
+  "updatedAt": "2026-12-23T12:00:00.000Z"
 }

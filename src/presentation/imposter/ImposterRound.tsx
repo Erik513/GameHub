@@ -11,6 +11,8 @@ import {
   StepNav,
   TurnBox,
   TurnScreen,
+  useCueOnShow,
+  useFeedback,
 } from "../game-kit";
 import { ImposterEnd } from "./ImposterEnd";
 
@@ -161,6 +163,7 @@ function Hints({
 }) {
   const { t } = useTranslation();
   const { round, speakingOrder } = view;
+  useCueOnShow("turn");
   return (
     <Screen label={t("imposterGame.phase.hints")} view={view}>
       {/* Round and starter in one box, like the box above the turns of Taboo. */}
@@ -207,9 +210,11 @@ function Vote({ view, dispatch }: { readonly view: ViewOf<"vote">; readonly disp
   const [chosen, setChosen] = useState<string | null>(null);
   const { round, mode, voter, candidates } = view;
   const secret = mode === "secret";
+  const { play } = useFeedback();
 
   function confirm() {
     if (chosen === null) return;
+    play("vote");
     dispatch(
       voter !== null
         ? { type: "ballot", round, voter, candidate: chosen }

@@ -48,7 +48,7 @@ export const common = {
   settings: {
     open: "Einstellungen",
     title: "Einstellungen",
-    description: "Wähle die Sprache der Oberfläche.",
+    description: "Sprache und Ton der App.",
     close: "Schließen",
   },
   install: {

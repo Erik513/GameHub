@@ -1,3 +1,8 @@
+export { Blast } from "./Blast";
+export { FeedbackProvider } from "./FeedbackProvider";
+export { soundLevels, useCueOnShow, useFeedback, type SoundLevel } from "./FeedbackContext";
+export { PhaseVeil } from "./PhaseVeil";
+export { SoundButton } from "./SoundButton";
 export { StepNav } from "./StepNav";
 export { CircleLineup } from "./CircleLineup";
 export { RevealCard } from "./RevealCard";

@@ -2,11 +2,22 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { WordBombAction, WordBombView } from "../../app/wordBombGame";
 import { Button } from "../components";
-import { ActionRow, Burst, PlayersSidebar, StartBar, TurnBox, TurnScreen } from "../game-kit";
+import {
+  ActionRow,
+  Blast,
+  Burst,
+  PlayersSidebar,
+  StartBar,
+  TurnBox,
+  TurnScreen,
+  useFeedback,
+} from "../game-kit";
 import { TaskCard } from "./TaskCard";
 
 /** After the explosion the buttons wait this long, so a tap on "Next" that came too late decides nothing. */
 const explosionLockMs = 2500;
+/** The bomb ticks evenly: a faster tick at the end would tell the secret time. */
+const tickMs = 600;
 
 interface WordBombRoundProps {
   readonly view: Exclude<WordBombView, { status: "finished" }>;
@@ -21,6 +32,7 @@ interface WordBombRoundProps {
 export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
   const { t } = useTranslation();
   const { round } = view;
+  const { play } = useFeedback();
 
   return (
     <TurnScreen
@@ -48,7 +60,13 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
             <p className="wb-muted">{t("wordBombGame.round.hint")}</p>
           </div>
           <StartBar>
-            <Button onClick={() => dispatch({ type: "start", round })} variant="success">
+            <Button
+              onClick={() => {
+                play("fuse");
+                dispatch({ type: "start", round });
+              }}
+              variant="success"
+            >
               {t("wordBombGame.round.start")}
             </Button>
           </StartBar>
@@ -61,13 +79,16 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
             name={view.activePlayer}
             round={t("wordBombGame.round.status", { round: view.round })}
           />
-          <TaskCard prompt={view.prompt} />
+          <TickingTaskCard prompt={view.prompt} />
           <StartBar>
             <ActionRow>
               <Button
                 className="wb-hand"
                 disabled={!view.canUndo}
-                onClick={() => dispatch({ type: "undo", round, turn: view.turn })}
+                onClick={() => {
+                  play("pass");
+                  dispatch({ type: "undo", round, turn: view.turn });
+                }}
                 variant="secondary"
               >
                 {t("wordBombGame.round.undo")}
@@ -75,7 +96,10 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
               </Button>
               <Button
                 className="wb-hand"
-                onClick={() => dispatch({ type: "pass", round, turn: view.turn })}
+                onClick={() => {
+                  play("pass");
+                  dispatch({ type: "pass", round, turn: view.turn });
+                }}
                 variant="success"
               >
                 {t("wordBombGame.round.pass")}
@@ -88,6 +112,22 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
       {view.status === "exploded" && <Explosion dispatch={dispatch} view={view} />}
     </TurnScreen>
   );
+}
+
+/** The task while the fuse burns: it ticks, and the bomb on the card beats with every tick. */
+function TickingTaskCard(props: Parameters<typeof TaskCard>[0]) {
+  const { play } = useFeedback();
+  const [ticks, setTicks] = useState(0);
+  useEffect(() => {
+    const clock = window.setInterval(() => {
+      // Nothing ticks while the app is in the background.
+      if (document.hidden) return;
+      play("tick");
+      setTicks((count) => count + 1);
+    }, tickMs);
+    return () => window.clearInterval(clock);
+  }, [play]);
+  return <TaskCard {...props} beat={ticks % 2 ? "a" : "b"} />;
 }
 
 /** The explosion: small bombs fly from the middle to all sides and, after a short lock, the one who is out is chosen. */
@@ -108,6 +148,7 @@ function Explosion({
 
   return (
     <>
+      <Blast />
       <Burst symbol="💣" />
       <div className="wb-stage" role="alert">
         <span aria-hidden="true" className="wb-symbol wb-symbol--boom">

@@ -128,7 +128,7 @@ export function TabooTiebreakRound({
           <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
             {t(`tabooSetup.difficulties.${card.difficulty}`)}
           </p>
-          <h2>{card.term}</h2>
+          <h2 key={card.id}>{card.term}</h2>
           <TabooCardWords card={card} />
         </div>
       )}

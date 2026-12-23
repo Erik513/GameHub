@@ -1,0 +1,127 @@
+import { describe, expect, it, vi } from "vitest";
+import type { SoundCue } from "../business/shared/feedback";
+import { createWebAudioFeedback } from "./webAudioFeedback";
+
+const cues: readonly SoundCue[] = [
+  "buzz",
+  "correct",
+  "day",
+  "death",
+  "drums",
+  "explosion",
+  "flip",
+  "fuse",
+  "night",
+  "open",
+  "pass",
+  "skip",
+  "tick",
+  "timeUp",
+  "turn",
+  "vote",
+  "warning",
+  "win",
+];
+
+function fakeBrowser() {
+  const started: number[] = [];
+  const contexts: FakeContext[] = [];
+  const param = () => ({
+    value: 0,
+    setValueAtTime: vi.fn(),
+    exponentialRampToValueAtTime: vi.fn(),
+  });
+  const node = () => ({
+    gain: param(),
+    frequency: param(),
+    type: "",
+    buffer: null,
+    loop: false,
+    connect: <T>(next: T) => next,
+    start: (at: number) => started.push(at),
+    stop: vi.fn(),
+  });
+  class FakeContext {
+    state = "suspended";
+    currentTime = 10;
+    sampleRate = 100;
+    destination = node();
+    resume = vi.fn(() => Promise.resolve());
+    createGain = node;
+    createOscillator = node;
+    createBufferSource = node;
+    createBiquadFilter = node;
+    createDynamicsCompressor = node;
+    createBuffer = (_: number, length: number) => ({
+      getChannelData: () => new Float32Array(length),
+    });
+    constructor() {
+      contexts.push(this);
+    }
+  }
+  const listeners = new Map<string, () => void>();
+  const vibrate = vi.fn();
+  const target = {
+    AudioContext: FakeContext,
+    navigator: { vibrate },
+    addEventListener: (type: string, listener: () => void) => listeners.set(type, listener),
+  } as unknown as Window & typeof globalThis;
+  return { contexts, listeners, started, target, vibrate };
+}
+
+describe("createWebAudioFeedback", () => {
+  it("makes every cue audible with one shared context", () => {
+    const { contexts, started, target } = fakeBrowser();
+    const player = createWebAudioFeedback(target);
+    for (const cue of cues) {
+      const before = started.length;
+      player.play(cue);
+      expect(started.length, cue).toBeGreaterThan(before);
+    }
+    expect(contexts).toHaveLength(1);
+    expect(contexts[0]?.resume).toHaveBeenCalled();
+  });
+
+  it("starts a delayed cue later", () => {
+    const { started, target } = fakeBrowser();
+    createWebAudioFeedback(target).play("flip", 2);
+    expect(started).toEqual([12]);
+  });
+
+  it("stays silent at volume 0 and makes no audio context", () => {
+    const { contexts, listeners, target } = fakeBrowser();
+    const player = createWebAudioFeedback(target);
+    player.setVolume(0);
+    player.play("win");
+    listeners.get("pointerdown")?.();
+    expect(contexts).toHaveLength(0);
+  });
+
+  it("unlocks the audio with the first touch", () => {
+    const { contexts, listeners, target } = fakeBrowser();
+    createWebAudioFeedback(target);
+    listeners.get("pointerdown")?.();
+    expect(contexts).toHaveLength(1);
+  });
+
+  it("vibrates where the device can", () => {
+    const { target, vibrate } = fakeBrowser();
+    const player = createWebAudioFeedback(target);
+    player.vibrate([100]);
+    expect(player.canVibrate).toBe(true);
+    expect(vibrate).toHaveBeenCalledWith([100]);
+  });
+
+  it("does nothing without audio and vibration support", () => {
+    const target = {
+      navigator: {},
+      addEventListener: vi.fn(),
+    } as unknown as Window & typeof globalThis;
+    const player = createWebAudioFeedback(target);
+    expect(() => {
+      player.play("win");
+      player.vibrate([1]);
+    }).not.toThrow();
+    expect(player.canVibrate).toBe(false);
+  });
+});

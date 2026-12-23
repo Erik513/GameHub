@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Icon } from "../components";
 import { EndGameButton } from "./EndGameButton";
+import { SoundButton } from "./SoundButton";
 
 interface GameBarProps {
   /** Where the game stands, at the left (the night, the round …). */
@@ -55,6 +56,7 @@ export function GameBar({
         </Button>
       )}
       {children}
+      <SoundButton />
       {onEnd && <EndGameButton compact onConfirm={onEnd} />}
     </header>
   );

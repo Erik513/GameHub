@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useFeedback } from "./FeedbackContext";
 
 interface RevealCardProps {
   /** Accessible name of the card, usually the player who looks at it. */
@@ -35,6 +36,7 @@ export function RevealCard({
   base = "kit-reveal",
   seen = false,
 }: RevealCardProps) {
+  const { play } = useFeedback();
   return (
     <section aria-label={label} className={base} data-seen={seen || undefined} data-shown={shown}>
       <button
@@ -42,7 +44,12 @@ export function RevealCard({
         className={`${base}__face`}
         data-art={art?.side}
         {...(art ? { style: { backgroundImage: `url("${art.image}")` } } : {})}
-        onClick={() => onToggle?.()}
+        onClick={() => {
+          if (!onToggle) return;
+          // The same sound for every card: the table must not hear what it shows.
+          play("flip");
+          onToggle();
+        }}
         type="button"
       >
         <span className={`${base}__body`}>{children}</span>

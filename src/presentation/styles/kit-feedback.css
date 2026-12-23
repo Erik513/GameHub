@@ -1,0 +1,277 @@
+/* Animations that belong to the sounds. All of them are decoration and stop when the device asks for less motion. */
+.kit-blast,
+.kit-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kit-blast__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #fff 0, #ffb13d 30%, #ff3b20 55%, transparent 75%);
+  animation: kit-flash 0.8s ease-out both;
+}
+
+.kit-blast__ring {
+  position: absolute;
+  top: calc(50% - 2.5rem);
+  left: calc(50% - 2.5rem);
+  width: 5rem;
+  height: 5rem;
+  border: 6px solid var(--color-medium);
+  border-radius: 50%;
+  animation: kit-ring 0.7s ease-out both;
+}
+
+@keyframes kit-flash {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes kit-ring {
+  to {
+    opacity: 0;
+    transform: scale(9);
+  }
+}
+
+.kit-veil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  animation: kit-veil 2.2s ease both;
+}
+
+.kit-veil[data-time="night"] {
+  background: linear-gradient(#050a24, #1b2b63);
+}
+
+.kit-veil[data-time="day"] {
+  background: linear-gradient(#ffb347, #ffe29a);
+}
+
+@keyframes kit-veil {
+  0% {
+    opacity: 0;
+  }
+
+  20%,
+  60% {
+    opacity: 0.92;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-shake {
+  10%,
+  50% {
+    transform: translate(-14px, 6px) rotate(-1deg);
+  }
+
+  30%,
+  70% {
+    transform: translate(12px, -8px) rotate(1deg);
+  }
+
+  90% {
+    transform: translate(-4px, 2px);
+  }
+}
+
+@keyframes kit-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  70% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes kit-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(45%);
+  }
+}
+
+/* Two names for the same movement, so it starts again when the state changes back and forth. */
+@keyframes kit-beat-a {
+  40% {
+    transform: scale(1.25) rotate(-5deg);
+  }
+}
+
+@keyframes kit-beat-b {
+  40% {
+    transform: scale(1.25) rotate(-5deg);
+  }
+}
+
+@keyframes kit-wobble-a {
+  25%,
+  75% {
+    transform: translateX(-10px);
+  }
+
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes kit-wobble-b {
+  25%,
+  75% {
+    transform: translateX(-10px);
+  }
+
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes kit-flip-open {
+  50% {
+    transform: perspective(40rem) rotateY(90deg) scale(1.03);
+  }
+}
+
+@keyframes kit-flip-close {
+  50% {
+    transform: perspective(40rem) rotateY(-90deg) scale(1.03);
+  }
+}
+
+@keyframes kit-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.94);
+  }
+}
+
+/* The word bomb: it beats with every tick while the fuse burns, and the screen shakes when it bursts. */
+.wb-round[data-status="running"] .wb-symbol[data-beat="a"] {
+  animation: kit-beat-a 0.3s ease-out;
+}
+
+.wb-round[data-status="running"] .wb-symbol[data-beat="b"] {
+  animation: kit-beat-b 0.3s ease-out;
+}
+
+.wb-round[data-status="running"] .wb-symbol {
+  position: relative;
+}
+
+.wb-round[data-status="running"] .wb-symbol::after {
+  content: "✨";
+  position: absolute;
+  top: -0.3em;
+  right: -0.35em;
+  font-size: 0.45em;
+}
+
+.wb-round[data-status="exploded"] {
+  animation: kit-shake 0.7s;
+}
+
+.wb-round[data-status="exploded"] .wb-big {
+  animation: kit-pop 0.4s ease-out;
+}
+
+/* Taboo: the next word slides in, a forbidden word shakes the card. */
+.taboo-round__card h2 {
+  animation: kit-slide-in 0.3s ease-out;
+}
+
+.taboo-round:has([data-wrong="a"]) .taboo-round__card {
+  animation: kit-wobble-a 0.4s;
+}
+
+.taboo-round:has([data-wrong="b"]) .taboo-round__card {
+  animation: kit-wobble-b 0.4s;
+}
+
+/* Every running game: the name of the next one jumps into view, the last seconds pulse. */
+.kit-hud__title,
+.kit-turn__main > p {
+  animation: kit-pop 0.4s ease-out;
+}
+
+.kit-turn__aside[role="timer"][data-ending] {
+  animation: kit-pop 0.4s ease-out;
+}
+
+/* Secret cards turn around. */
+[data-shown="true"] > [aria-pressed] {
+  animation: kit-flip-open 0.45s;
+}
+
+[data-shown="false"][data-seen] > [aria-pressed] {
+  animation: kit-flip-close 0.45s;
+}
+
+/* A chosen player springs, the box of a dead person jumps into view. */
+.kit-player-tiles > :has(:checked),
+.ww-guide__dead li {
+  animation: kit-pop 0.3s ease-out;
+}
+
+/* A result that is kept back until the drum roll is over. */
+.kit-winner[data-suspense] {
+  animation: kit-pop 0.4s ease-out 1.3s both;
+}
+
+/* The GameHub: the games appear one after the other. */
+.game-grid > li {
+  animation: kit-enter 0.45s ease-out both;
+}
+
+.game-grid > li:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.game-grid > li:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.game-grid > li:nth-child(n + 4) {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kit-blast,
+  .kit-veil {
+    display: none;
+  }
+
+  .wb-round[data-status],
+  .wb-round[data-status] .wb-symbol,
+  .wb-round[data-status] .wb-big,
+  .taboo-round__card h2,
+  .taboo-round:has([data-wrong]) .taboo-round__card,
+  .kit-hud__title,
+  .kit-turn__main > p,
+  .kit-turn__aside[role="timer"][data-ending],
+  [data-shown] > [aria-pressed],
+  .kit-winner[data-suspense],
+  .kit-player-tiles > :has(:checked),
+  .ww-guide__dead li,
+  .game-grid > li {
+    animation: none !important;
+  }
+}

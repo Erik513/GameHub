@@ -11,6 +11,15 @@ export const kitTexts = {
     exampleNarrator: "Example with six players; N is the narrator.",
     examplePlain: "Example with six players; seat 1 begins.",
   },
+  kitSound: {
+    level: "Sound",
+    levels: { off: "Off", low: "Quiet", normal: "Normal", loud: "Loud" },
+    vibration: "Vibration",
+    on: "On",
+    off: "Off",
+    mute: "Mute sound",
+    unmute: "Turn sound on",
+  },
   kitSetup: {
     playersTab: "Players",
     playersTabRange: "Players ({{minimum}}-{{maximum}})",

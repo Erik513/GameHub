@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
 import { gameHubI18n, type SupportedLanguage } from "../i18n";
+import type { FeedbackPlayer } from "../business/shared/feedback";
 import type { PlayerGroupStore } from "../business/shared/playerGroups";
 import type { AppRefreshResult } from "../infrastructure/appUpdate";
 import type { InstallPrompt } from "../infrastructure/installPrompt";
@@ -11,7 +12,11 @@ import type { StorageProblems } from "../business/shared/storageProblems";
 import { App } from "../presentation/App";
 import { SaveFailedNotice } from "../presentation/SaveFailedNotice";
 import { InstallProvider } from "../presentation/install/InstallProvider";
-import { GameSettingsMemoryProvider, PlayerRosterProvider } from "../presentation/game-kit";
+import {
+  FeedbackProvider,
+  GameSettingsMemoryProvider,
+  PlayerRosterProvider,
+} from "../presentation/game-kit";
 import { useDocumentLanguage } from "./useDocumentLanguage";
 import type { GameModule } from "../presentation/gameModule";
 
@@ -19,6 +24,8 @@ interface AppRootProps {
   modules?: readonly GameModule[];
   cardLanguagePreferenceStore?: LanguagePreferenceStore;
   initialCardLanguage?: SupportedLanguage;
+  /** Plays the sounds of the games; without it the app is silent. */
+  feedbackPlayer?: FeedbackPlayer;
   /** Offers to install the web page as an app (caught from the start of the page). */
   installPrompt?: InstallPrompt;
   languagePreferenceStore?: LanguagePreferenceStore;
@@ -42,6 +49,7 @@ function DocumentLanguage() {
 export function AppRoot({
   modules = [],
   cardLanguagePreferenceStore,
+  feedbackPlayer,
   gameSettingsMemory,
   initialCardLanguage = "en",
   installPrompt,
@@ -69,13 +77,15 @@ export function AppRoot({
           store={playerRosterStore}
         >
           <GameSettingsMemoryProvider memory={gameSettingsMemory}>
-            <App
-              modules={modules}
-              cardLanguage={cardLanguage}
-              onCardLanguageChange={handleCardLanguageChange}
-              onLanguageChange={(language) => languagePreferenceStore?.write(language)}
-              {...(refreshApp ? { onRefresh: refreshApp } : {})}
-            />
+            <FeedbackProvider player={feedbackPlayer}>
+              <App
+                modules={modules}
+                cardLanguage={cardLanguage}
+                onCardLanguageChange={handleCardLanguageChange}
+                onLanguageChange={(language) => languagePreferenceStore?.write(language)}
+                {...(refreshApp ? { onRefresh: refreshApp } : {})}
+              />
+            </FeedbackProvider>
           </GameSettingsMemoryProvider>
         </PlayerRosterProvider>
       </InstallProvider>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameHub – Vorschlag Sounds und Animationen</title>
+<style>
+  :root { --bg:#101114; --surface:#181a1f; --muted:#23262d; --ink:#f2efe7; --dim:#aaadb5; --line:#363942;
+    --accent:#86a1ff; --ok:#5fd38d; --bad:#ff6f61; --mid:#f2cf4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 "Aptos","Segoe UI",system-ui,sans-serif; }
+  main { max-width:60rem; margin:0 auto; padding:1rem 1rem 6rem; }
+  h1 { margin:.5rem 0; } h2 { margin:2.5rem 0 .5rem; border-bottom:1px solid var(--line); padding-bottom:.3rem; }
+  p { color:var(--dim); margin:.4rem 0; }
+  button { font:inherit; font-weight:600; color:var(--ink); background:var(--muted); border:1px solid #5a5d66;
+    border-radius:.6rem; padding:.45rem .8rem; cursor:pointer; }
+  button.primary { background:var(--accent); color:#101114; } button.ok { background:var(--ok); color:#101114; }
+  .top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); display:flex;
+    flex-wrap:wrap; gap:1rem; align-items:center; padding:.6rem 1rem; }
+  .row { display:grid; grid-template-columns:2rem 1fr auto; gap:.6rem; align-items:center; background:var(--surface);
+    border:1px solid var(--line); border-radius:.8rem; padding:.6rem .8rem; margin:.4rem 0; }
+  .row b { display:block; } .row span { color:var(--dim); font-size:.875rem; }
+  .row input { width:1.3rem; height:1.3rem; }
+  .btns { display:flex; gap:.4rem; flex-wrap:wrap; justify-content:flex-end; }
+  .stage { position:relative; overflow:hidden; height:18rem; background:var(--surface); border:1px solid var(--line);
+    border-radius:1.2rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; margin:.6rem 0; }
+  .note { border-left:4px solid var(--mid); background:var(--surface); padding:.6rem .8rem; border-radius:.4rem; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; } td,th { border:1px solid var(--line); padding:.4rem .5rem; text-align:left; vertical-align:top; }
+  a { color:var(--accent); }
+
+  /* Word bomb */
+  #bomb { position:relative; font-size:6rem; line-height:1; }
+  #spark { position:absolute; right:-.2rem; top:-.4rem; font-size:2rem; opacity:0; }
+  .ticking #spark { opacity:1; animation:flicker .18s infinite alternate; }
+  #bomb.beat { animation:beat .22s ease-out; }
+  @keyframes beat { 40% { transform:scale(1.16) rotate(-4deg); } }
+  @keyframes flicker { to { transform:scale(1.5) rotate(30deg); opacity:.6; } }
+  .shake { animation:shake .7s; }
+  @keyframes shake { 10%,50% { transform:translate(-14px,6px) rotate(-1deg); } 30%,70% { transform:translate(12px,-8px) rotate(1deg); } 90% { transform:translate(-4px,2px); } }
+  .flash { position:absolute; inset:0; background:radial-gradient(circle,#fff 0,#ffb13d 35%,#ff3b20 65%,transparent 80%); animation:flash .8s ease-out forwards; pointer-events:none; }
+  @keyframes flash { from { opacity:1; transform:scale(.2); } to { opacity:0; transform:scale(2.2); } }
+  .ring { position:absolute; width:5rem; height:5rem; border:6px solid var(--mid); border-radius:50%; animation:ring .7s ease-out forwards; }
+  @keyframes ring { to { transform:scale(8); opacity:0; } }
+  .bit { position:absolute; left:50%; top:50%; animation:fly 1.3s cubic-bezier(.2,.6,.45,1) forwards; }
+  @keyframes fly { to { transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.4); opacity:0; } }
+
+  /* Generic demos */
+  .card { width:9rem; height:12rem; perspective:40rem; }
+  .card i { display:flex; width:100%; height:100%; align-items:center; justify-content:center; font:3.5rem/1 serif; font-style:normal;
+    background:var(--muted); border:2px solid var(--accent); border-radius:1rem; }
+  .flip i { animation:flip .5s; } @keyframes flip { 50% { transform:rotateY(90deg) scale(1.05); } }
+  .big { font-size:4rem; font-weight:750; }
+  .pop { animation:pop .4s ease-out; } @keyframes pop { 0% { transform:scale(.6); opacity:0; } 70% { transform:scale(1.12); } }
+  .wrong { animation:wrong .4s; } @keyframes wrong { 25%,75% { transform:translateX(-10px); } 50% { transform:translateX(10px); } }
+  .slide { animation:slide .35s ease-out; } @keyframes slide { from { transform:translateX(60%); opacity:0; } }
+  .urgent { animation:urgent 1s 3; color:var(--bad); } @keyframes urgent { 20% { transform:scale(1.25); } }
+  .veil { position:absolute; inset:0; pointer-events:none; animation:veil 2.6s ease forwards; display:flex; align-items:center; justify-content:center; font-size:5rem; }
+  .veil.night { background:linear-gradient(#050a24,#1b2b63); } .veil.day { background:linear-gradient(#ffb347,#ffe29a); }
+  @keyframes veil { 0% { opacity:0; } 25%,70% { opacity:1; } 100% { opacity:0; } }
+  .tiles { display:flex; gap:.6rem; } .tiles div { width:7rem; height:8rem; border-radius:1rem; background:var(--muted); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:2.5rem; }
+  .enter div { animation:enter .45s ease-out both; } .enter div:nth-child(2) { animation-delay:.08s; } .enter div:nth-child(3) { animation-delay:.16s; } .enter div:nth-child(4) { animation-delay:.24s; }
+  @keyframes enter { from { opacity:0; transform:translateY(1.5rem) scale(.94); } }
+
+  body.calm .shake, body.calm .beat, body.calm .ticking #spark, body.calm .flip i, body.calm .pop, body.calm .wrong,
+  body.calm .slide, body.calm .urgent, body.calm .enter div, body.calm #bomb.beat { animation:none !important; }
+  body.calm .ring, body.calm .bit, body.calm .flash { display:none; }
+  @media (max-width:36rem) { .row { grid-template-columns:2rem 1fr; } .btns { grid-column:2; justify-content:flex-start; } .tiles div { width:4.2rem; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <strong>Vorschlag: Sounds &amp; Animationen</strong>
+  <label>Lautstärke <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+  <label><input id="mute" type="checkbox"> Ton aus</label>
+  <label><input id="calm" type="checkbox"> Reduzierte Bewegung</label>
+</div>
+<main>
+<h1>Hör und sieh es dir an</h1>
+<p>Alle Töne werden live im Browser berechnet (Web Audio). Es gibt keine Sounddateien. Häkchen = soll gebaut werden. Unten kannst du deine Auswahl kopieren.</p>
+<p class="note">Das sind Entwürfe. Klang, Lautstärke und Länge lassen sich pro Ton ändern. Sag einfach z. B. „Explosion dumpfer“ oder „Richtig-Ton zu schrill“.</p>
+
+<h2>Wortbombe</h2>
+<p>Die Zündschnur läuft zufällig 15–45 Sekunden und die Restzeit ist geheim. Das Ticken darf sie deshalb nicht verraten.</p>
+<div class="stage" id="wbStage">
+  <div id="bomb">💣<span id="spark">✨</span></div>
+  <div id="wbText">Bereit</div>
+</div>
+<div class="btns" style="justify-content:flex-start">
+  <label><input type="radio" name="tick" value="steady" checked> <b>A – gleichmäßig</b> (empfohlen: verrät nichts)</label>
+  <label><input type="radio" name="tick" value="random"> B – wird zufällig schneller und langsamer (nervöser, verrät nichts)</label>
+  <label><input type="radio" name="tick" value="rise"> C – wird bis zum Knall schneller (spannend, verrät aber das Ende)</label>
+</div>
+<p><button class="ok" id="wbStart">Runde starten (8 s zum Testen)</button> <button id="wbNext">Weiter</button> <button id="wbBoom">Sofort explodieren</button></p>
+<div id="wb"></div>
+
+<h2>Tabu</h2>
+<div class="stage" id="tbStage"><div class="big" id="tbText">Kaktus</div></div>
+<div id="tb"></div>
+
+<h2>Imposter</h2>
+<p class="note">Geheimhaltung: Aufdecken klingt und bewegt sich für Imposter und Gruppe <b>genau gleich</b>. Sonst hört der Tisch, wer der Imposter ist.</p>
+<div class="stage" id="imStage"><div class="card" id="imCard"><i>🕵️</i></div></div>
+<div id="im"></div>
+
+<h2>Werwolf</h2>
+<p class="note">Das Gerät liegt beim Erzähler, die anderen haben die Augen zu. Deshalb gibt es Töne <b>nur für Phasen, die alle kennen dürfen</b>. Keine Töne pro Rolle, keine beim Antippen in der Nacht.</p>
+<div class="stage" id="wwStage"><div class="card" id="wwCard"><i>🐺</i></div></div>
+<div id="ww"></div>
+
+<h2>Spielauswahl und überall</h2>
+<div class="stage" id="hubStage"><div class="tiles" id="tiles"><div>🚫</div><div>💣</div><div>🕵️</div><div>🐺</div></div></div>
+<div id="hub"></div>
+
+<h2>Bedienung in der App</h2>
+<div id="ui"></div>
+
+<h2>Woher kommen die Sounds? (Stand 23.12.2026)</h2>
+<table>
+<tr><th>Quelle</th><th>Dateien ins öffentliche MIT-Repo?</th><th>Bemerkung</th></tr>
+<tr><td><b>Selbst erzeugt (Web Audio)</b><br>Empfehlung</td><td>Ja, es ist eigener Code</td><td>Keine Lizenzfragen, offline, keine Downloads, kostenlos. Klingt eher „Spiel“ als „echte Aufnahme“.</td></tr>
+<tr><td><a href="https://elevenlabs.io/sound-effects-terms">ElevenLabs</a></td><td><b>Nein</b></td><td>Die ElevenCreative-Bedingungen (18.12.2026) verbieten die Weitergabe als einzelne Audiodateien oder Sound-Sammlung, in jedem Tarif. Gratistarif zudem nur nicht-kommerziell.</td></tr>
+<tr><td><a href="https://freesound.org/help/faq/#licenses">Freesound</a>, nur CC0</td><td>Ja</td><td>Gute Reserve für eine „echte“ Explosion. Lizenz gilt je Datei. CC BY bräuchte Namensnennung, CC BY-NC scheidet aus.</td></tr>
+<tr><td><a href="https://pixabay.com/service/terms/">Pixabay</a></td><td>Nein (außer alte CC0-Stücke)</td><td>Keine eigenständige Weitergabe.</td></tr>
+<tr><td><a href="https://sonniss.com/gdc-bundle-license/">Sonniss GDC</a></td><td>Nein</td><td>Weitergabe als Sounds verboten.</td></tr>
+<tr><td><a href="https://stability.ai/community-license-agreement">Stability AI (Stable Audio)</a></td><td>Vermutlich ja</td><td>Ausgaben gehören dem Nutzer, Grenze 1 Mio. USD Umsatz. Für kurze Effekte unnötig.</td></tr>
+<tr><td>Kenney, Mixkit</td><td>Nicht geprüft</td><td>Kenney blockte den Abruf, bei Mixkit war die Sound-Lizenzseite nicht erreichbar.</td></tr>
+</table>
+<p>Ehrlich gesagt: Die Rechtseinschätzung ist meine Lesart der offiziellen Seiten, keine Rechtsberatung. Von den ElevenLabs-AGB wurde nur der erste Teil vollständig gelesen.</p>
+
+<h2>Deine Auswahl</h2>
+<p><button class="primary" id="copy">Auswahl kopieren</button></p>
+<textarea id="out" rows="8" style="width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.6rem"></textarea>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let ctx, master, noiseBuffer;
+function audio() {
+  if (!ctx) {
+    ctx = new AudioContext();
+    master = ctx.createGain();
+    const limiter = ctx.createDynamicsCompressor();
+    master.connect(limiter).connect(ctx.destination);
+    noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  ctx.resume();
+  master.gain.value = $("mute").checked ? 0 : Number($("vol").value);
+  return ctx;
+}
+function envelope(at, gain, length, attack = 0.005) {
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(gain, at + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  g.connect(master);
+  return g;
+}
+function tone(freq, length, { type = "sine", gain = 0.3, delay = 0, to, attack } = {}) {
+  const at = audio().currentTime + delay;
+  const osc = ctx.createOscillator();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, at);
+  if (to) osc.frequency.exponentialRampToValueAtTime(to, at + length);
+  osc.connect(envelope(at, gain, length, attack));
+  osc.start(at);
+  osc.stop(at + length + 0.05);
+}
+function noise(length, { gain = 0.4, delay = 0, type = "lowpass", freq = 1000, to, attack } = {}) {
+  const at = audio().currentTime + delay;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer;
+  src.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.setValueAtTime(freq, at);
+  if (to) filter.frequency.exponentialRampToValueAtTime(to, at + length);
+  src.connect(filter).connect(envelope(at, gain, length, attack));
+  src.start(at);
+  src.stop(at + length + 0.05);
+}
+const notes = (list, step, options) => list.forEach((f, i) => tone(f, step * 2.2, { ...options, delay: (options.delay || 0) + i * step }));
+
+let tock = false;
+const sounds = {
+  tick() { tock = !tock; noise(0.035, { type: "bandpass", freq: tock ? 3200 : 2300, gain: 0.9 }); tone(tock ? 1100 : 820, 0.05, { type: "square", gain: 0.12 }); },
+  light() { noise(0.6, { type: "highpass", freq: 2500, to: 6000, gain: 0.35, attack: 0.1 }); },
+  pass() { noise(0.18, { type: "bandpass", freq: 500, to: 2500, gain: 0.5, attack: 0.05 }); },
+  boom() { noise(1.8, { freq: 3500, to: 60, gain: 1.4 }); tone(150, 1.3, { to: 30, gain: 1 }); noise(0.12, { type: "highpass", freq: 1500, gain: 0.8 }); noise(1.1, { type: "bandpass", freq: 700, to: 150, gain: 0.5, delay: 0.25 }); },
+  correct() { notes([660, 988], 0.08, { type: "triangle", gain: 0.35 }); },
+  skip() { tone(500, 0.18, { to: 300, type: "triangle", gain: 0.3 }); },
+  buzz() { tone(140, 0.4, { type: "sawtooth", gain: 0.3 }); tone(147, 0.4, { type: "square", gain: 0.18 }); },
+  warn() { tone(880, 0.09, { type: "square", gain: 0.14 }); },
+  timeUp() { notes([784, 587, 392], 0.16, { type: "square", gain: 0.2 }); },
+  turn() { notes([392, 523, 659], 0.09, { gain: 0.3 }); },
+  win() { notes([523, 659, 784, 1047], 0.12, { type: "triangle", gain: 0.3 }); notes([523, 659, 784], 0, { type: "triangle", gain: 0.2, delay: 0.55 }); },
+  flip() { noise(0.14, { type: "bandpass", freq: 1800, to: 700, gain: 0.45, attack: 0.04 }); },
+  vote() { tone(220, 0.25, { to: 180, gain: 0.5 }); noise(0.08, { freq: 900, gain: 0.5 }); },
+  drums() { for (let i = 0; i < 14; i++) noise(0.09, { freq: 500, gain: 0.25 + i * 0.04, delay: i * 0.085 }); noise(0.9, { type: "highpass", freq: 4000, gain: 0.35, delay: 1.2 }); },
+  night() { tone(98, 2.6, { type: "triangle", gain: 0.3, attack: 0.8 }); tone(147, 2.6, { gain: 0.18, attack: 1 }); tone(330, 1.5, { to: 494, gain: 0.14, delay: 0.5, attack: 0.3 }); tone(494, 1, { to: 440, gain: 0.14, delay: 1.9, attack: 0.05 }); },
+  day() { notes([523, 659, 784, 1047], 0.22, { gain: 0.22 }); [0.9, 1.1, 1.45].forEach((d) => tone(2200, 0.1, { to: 3300, gain: 0.1, delay: d })); },
+  death() { tone(196, 1.8, { type: "triangle", gain: 0.45 }); tone(233, 1.8, { gain: 0.2 }); tone(98, 2.2, { gain: 0.4 }); },
+  open() { notes([440, 660], 0.06, { gain: 0.22 }); },
+  tap() { tone(900, 0.03, { type: "triangle", gain: 0.12 }); },
+};
+
+function play(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+const calm = () => document.body.classList.contains("calm");
+
+/* Word bomb demo */
+let fuse, ticker, running = false, startedAt = 0, delay = 700;
+const mode = () => document.querySelector("input[name=tick]:checked").value;
+function tickLoop() {
+  if (!running) return;
+  sounds.tick();
+  play($("bomb"), "beat");
+  if (mode() === "steady") delay = 600;
+  if (mode() === "random") delay = Math.min(850, Math.max(260, delay + (Math.random() - 0.5) * 320));
+  if (mode() === "rise") delay = 700 - 550 * Math.min(1, (performance.now() - startedAt) / 8000);
+  ticker = setTimeout(tickLoop, delay);
+}
+function stop() { running = false; clearTimeout(ticker); clearTimeout(fuse); $("wbStage").classList.remove("ticking"); }
+function start() {
+  stop(); audio(); running = true; startedAt = performance.now(); delay = 600;
+  $("bomb").style.visibility = "";
+  $("wbStage").classList.add("ticking"); $("wbText").textContent = "Die Zündschnur brennt …";
+  sounds.light(); tickLoop(); fuse = setTimeout(boom, 8000);
+}
+function boom() {
+  stop(); sounds.boom();
+  const stage = $("wbStage");
+  $("bomb").style.visibility = "hidden"; $("wbText").textContent = "💥 BUMM!"; play($("wbText"), "pop");
+  play(stage, "shake");
+  const add = (cls, text) => { const n = document.createElement("span"); n.className = cls; n.textContent = text || ""; stage.append(n); setTimeout(() => n.remove(), 1500); return n; };
+  add("flash"); add("ring");
+  for (let i = 0; i < 26; i++) {
+    const n = add("bit", ["💥", "🔥", "💣", "✨"][i % 4]);
+    const a = (i / 26) * Math.PI * 2, d = 120 + Math.random() * 220;
+    n.style.setProperty("--x", Math.cos(a) * d + "px"); n.style.setProperty("--y", Math.sin(a) * d + "px");
+    n.style.setProperty("--r", (Math.random() - 0.5) * 900 + "deg"); n.style.fontSize = 1 + Math.random() * 1.6 + "rem";
+  }
+  if (navigator.vibrate && !calm()) navigator.vibrate([200, 60, 400]);
+}
+$("wbStart").onclick = start;
+$("wbNext").onclick = () => sounds.pass();
+$("wbBoom").onclick = boom;
+
+/* Animation demos */
+function text(value, cls, color) { const n = $("tbText"); n.textContent = value; n.style.color = color || ""; play(n, cls); n.classList.remove(...["pop","wrong","slide","urgent"].filter((c) => c !== cls)); }
+function veil(stage, cls, symbol) { const v = document.createElement("div"); v.className = "veil " + cls; v.textContent = symbol; $(stage).append(v); setTimeout(() => v.remove(), 2600); }
+const flip = (card, face) => { play($(card), "flip"); setTimeout(() => ($(card).firstElementChild.textContent = face), 250); };
+
+function rows(target, items) {
+  for (const [name, hint, buttons, checked = true] of items) {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} aria-label="${name} bauen"><div><b>${name}</b><span>${hint}</span></div><div class="btns"></div>`;
+    row.dataset.name = name;
+    row.dataset.group = { wb: "Wortbombe", tb: "Tabu", im: "Imposter", ww: "Werwolf", hub: "Spielauswahl", ui: "Bedienung" }[target];
+    for (const [label, action] of buttons) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => { audio(); action(); };
+      row.lastElementChild.append(b);
+    }
+    $(target).append(row);
+  }
+}
+rows("wb", [
+  ["Ticken und pulsierende Bombe", "Während der ganzen Runde, Funke an der Lunte. Variante A, B oder C oben wählen.", [["▶ Ticken", () => { sounds.tick(); play($("bomb"), "beat"); }]]],
+  ["Zündschnur anzünden", "Beim Rundenstart: Zischen.", [["▶", sounds.light]]],
+  ["Bombe weitergeben", "Bei „Weiter“/„Zurück“: Wusch, neue Aufgabenkarte gleitet herein.", [["▶", sounds.pass]]],
+  ["Explosion", "Knall, Lichtblitz, Druckwelle, Bildschirm wackelt, Splitter fliegen, Vibration (nicht auf iPhones).", [["▶ Explosion", boom]]],
+  ["Sieg", "Fanfare zum vorhandenen Konfetti.", [["▶", sounds.win]]],
+]);
+rows("tb", [
+  ["Richtig", "Heller Zweiklang, Karte gleitet weiter.", [["▶", () => { sounds.correct(); text("✓ Richtig", "slide", "var(--ok)"); }]]],
+  ["Übersprungen", "Kurzer absteigender Ton.", [["▶", () => { sounds.skip(); text("Gießkanne", "slide"); }]]],
+  ["Verbotenes Wort", "Buzzer, Karte wackelt.", [["▶", () => { sounds.buzz(); text("✗ Tabu!", "wrong", "var(--bad)"); }]]],
+  ["Letzte Sekunden", "Ab 5 s ein Piep pro Sekunde, Zahl pulsiert. Gilt auch für „Auf Zeit“ und „Gegen die Zeit“.", [["▶", () => { [0, 1000, 2000].forEach((d, i) => setTimeout(() => { sounds.warn(); text(String(3 - i), "urgent"); }, d)); }]]],
+  ["Zeit abgelaufen", "Deutliches Signal, das alle am Tisch hören.", [["▶", () => { sounds.timeUp(); text("Zeit um!", "pop", "var(--mid)"); }]]],
+  ["Teamwechsel / Zug beginnt", "Kurzes Signal, Teamname springt ins Bild.", [["▶", () => { sounds.turn(); text("Team Blau", "pop", "var(--accent)"); }]]],
+  ["Sieg / Stechen", "Fanfare am Ende; vor dem Stechen ein Trommelwirbel.", [["▶ Sieg", () => { sounds.win(); text("🏆 Team Blau", "pop"); }], ["▶ Stechen", () => { sounds.drums(); text("Stechen!", "pop"); }]]],
+]);
+rows("im", [
+  ["Karte aufdecken und zudecken", "Karte dreht sich, Rascheln. Für alle Rollen identisch.", [["▶", () => { sounds.flip(); flip("imCard", $("imCard").textContent.includes("🕵") ? "Zelt" : "🕵️"); }]]],
+  ["Neue Hinweisrunde", "Kurzes Signal, Startspieler springt ins Bild.", [["▶", () => { sounds.turn(); play($("imCard"), "flip"); }]]],
+  ["Stimme abgeben", "Dumpfer „Stempel“, Kachel federt.", [["▶", sounds.vote]]],
+  ["Auflösung", "Trommelwirbel, dann wird aufgedeckt. Danach Sieg-Fanfare.", [["▶", () => { sounds.drums(); setTimeout(() => { flip("imCard", "😈"); sounds.win(); }, 1300); }]]],
+]);
+rows("ww", [
+  ["Rollenkarte aufdecken", "Karte dreht sich. Gleicher Ton für jede Rolle.", [["▶", () => { sounds.flip(); flip("wwCard", $("wwCard").textContent.includes("🐺") ? "🧙" : "🐺"); }]]],
+  ["Nacht bricht an", "Dunkler Klang mit Wolfsruf, Bildschirm blendet ins Nachtblau.", [["▶", () => { sounds.night(); veil("wwStage", "night", "🌙"); }]]],
+  ["Morgen", "Warmer Klang mit Vogelzwitschern, Sonnenaufgang-Blende.", [["▶", () => { sounds.day(); veil("wwStage", "day", "☀️"); }]]],
+  ["Tod verkünden", "Tiefer Glockenschlag, Karte verdunkelt sich. Nur am Morgen und nach der Abstimmung.", [["▶", () => { sounds.death(); flip("wwCard", "💀"); }]]],
+  ["Abstimmungsergebnis", "Trommelwirbel.", [["▶", sounds.drums]]],
+  ["Spielende", "Fanfare zum vorhandenen Konfetti.", [["▶", sounds.win]]],
+]);
+rows("hub", [
+  ["Spielkacheln erscheinen nacheinander", "Nur Animation, beim Öffnen der Startseite.", [["▶", () => play($("tiles"), "enter")]]],
+  ["Spiel öffnen", "Kurzer Ton beim Auswählen.", [["▶", sounds.open]]],
+  ["Klick-Ton auf jedem Knopf", "Kann schnell nerven, deshalb abgewählt.", [["▶", sounds.tap]], false],
+]);
+rows("ui", [
+  ["Einstellungen: Ton an/aus und Lautstärke", "Im vorhandenen Einstellungsdialog, als verbundene Knopfleiste, Deutsch und Englisch. Wird gemerkt.", []],
+  ["Lautsprecher-Symbol in der Spielleiste", "Weil die App-Kopfzeile im Spiel ausgeblendet ist: ein Tipp schaltet stumm. Gleich in allen Spielen.", []],
+  ["Vibration (Android)", "Bei Explosion und Zeit abgelaufen, eigener Schalter. iPhones können das im Browser nicht.", []],
+  ["Reduzierte Bewegung", "Folgt automatisch der Geräteeinstellung: kein Wackeln, Fliegen, Drehen. Ton bleibt.", []],
+]);
+
+$("calm").checked = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const applyCalm = () => document.body.classList.toggle("calm", $("calm").checked);
+$("calm").onchange = applyCalm; applyCalm();
+$("vol").oninput = $("mute").onchange = () => { if (ctx) audio(); };
+$("copy").onclick = () => {
+  const all = [...document.querySelectorAll(".row")];
+  const yes = all.filter((r) => r.querySelector("input").checked).map((r) => "+ " + r.dataset.group + ": " + r.dataset.name);
+  const no = all.filter((r) => !r.querySelector("input").checked).map((r) => "- " + r.dataset.group + ": " + r.dataset.name);
+  $("out").value = ["Ticken: " + mode(), ...yes, ...no].join("\n");
+  $("out").select();
+  navigator.clipboard?.writeText($("out").value).catch(() => {});
+};
+</script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-23 (Sounds und Animationen)
+
+- Al-12-16: Alle Spiele haben Töne und passende Animationen (Wortbombe tickt gleichmäßig und explodiert hörbar und sichtbar). Ton (Aus, Leise, Normal, Laut) und Vibration stehen in den Einstellungen, in jeder Spielleiste schaltet ein Lautsprecher stumm; reduzierte Bewegung wird beachtet. Alle Töne werden per Web Audio erzeugt, es gibt keine Sounddateien. Abnahme am Gerät steht aus.
+
 ## 2026-12-19 (Kopfbox schmal)
 
 - Al-08-13: Die Kopfbox schneidet auf schmalen Bildschirmen keine Wörter mehr um; Imposter zeigt „Runde 1/3“ wie Tabu; alle Zähler (Stimmen, Aufgabenpool, Personen, Überspringen) schreiben „x/y“.

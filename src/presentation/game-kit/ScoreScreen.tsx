@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Confetti } from "./Confetti";
+import { useCueOnShow } from "./FeedbackContext";
 import { Scoreboard } from "./Scoreboard";
 import { SetupTabs } from "./SetupTabs";
 import { StartBar } from "./StartBar";
@@ -34,6 +35,8 @@ interface ScoreScreenProps {
   readonly round?: string;
   /** Stacks several actions below each other. */
   readonly stackedActions?: boolean;
+  /** A drum roll before the winner shows (something is resolved, for example who the imposter was). */
+  readonly suspense?: boolean;
   readonly standings?: {
     /** The points of the turn that just ended, by team (see `Scoreboard`). */
     readonly gains?: readonly (number | undefined)[];
@@ -66,10 +69,13 @@ export function ScoreScreen({
   round,
   stackedActions = false,
   standings,
+  suspense = false,
   tabLabel,
   winner,
 }: ScoreScreenProps) {
   const focus = useFocusOnShow<HTMLElement>();
+  useCueOnShow(suspense ? "drums" : null);
+  useCueOnShow(celebrate ? "win" : null, suspense ? 1.3 : 0);
   const board = standings && (
     <Scoreboard
       label={standings.title}
@@ -97,7 +103,7 @@ export function ScoreScreen({
           />
         ) : null}
         {winner && (
-          <div className="kit-winner" role="status">
+          <div className="kit-winner" data-suspense={suspense || undefined} role="status">
             <span>{winner.label}</span>
             <span className="visually-hidden">: </span>
             <strong>{winner.names}</strong>

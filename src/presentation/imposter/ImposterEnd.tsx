@@ -25,6 +25,7 @@ export function ImposterEnd({
       }
       ariaLabel={t("imposterGame.phase.finished")}
       celebrate
+      suspense
       eyebrow={t("imposterGame.phase.finished")}
       winner={{
         label: t("imposterGame.end.winner"),
