@@ -36,3 +36,11 @@ Nur `infrastructure/webAudioFeedback.ts` (und sein Test): angeschlagene Klänge,
 **Prüfungen:** `tsc`, ESLint, Schichtprüfung, Build, Prettier, 2011 Tests, Playwright 68 bestanden und 40 planmäßig übersprungen.
 
 **Offen:** Klang am Handy abnehmen; die Explosion gefällt dem Auftraggeber noch nicht.
+
+## 2026-12-23, Al-12-16: Wolfsgeheul und Jägerschuss
+
+Zwei neue `SoundCue`: `howl` und `shot`. Der Adapter lädt dafür die Aufnahmen aus `src/assets/sounds` mit der ersten Berührung; alle anderen Töne bleiben berechnet. `useNarratorCues(state, { wolves, shot })` spielt das Geheul einmal pro Nacht beim Aufruf der Werwölfe (nach dem Nachtton) und den Schuss, wenn das Ziel des Jägers bestätigt ist. Entscheidung: Nachtrag zu ADR-027; Quellen in `THIRD_PARTY_NOTICES.md`.
+
+**Prüfungen:** `tsc`, ESLint, Schichtprüfung, Build, 2021 Tests, Playwright, Prettier; beide Dateien sind in der gebauten App ohne Netz abspielbar.
+
+**Offen:** Klang und Zeitpunkt in einer echten Runde abnehmen; Explosion der Wortbombe.

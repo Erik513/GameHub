@@ -214,3 +214,7 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 - `RevealCard` dreht per Web Animations und ruft `onToggle` erst auf der Kante auf.
 - CSS: blauer Rahmen für grüne/rote Knöpfe in `.kit-start-bar`; `.kit-onepage > .kit-start-bar` ohne Verlauf; `.taboo-round__card` wächst.
 - `RevealCard` dreht und drückt die ganze Karte (das `section`), nicht nur die Fläche.
+
+## Al-08-16 (gamehub/card-slide)
+
+- Neuer Baustein `game-kit/CardSlide` (`cardKey`, Zahl = Richtung erkennbar) um die Karten bei Werwolf, Imposter und Tabu. Der E2E-Test von Tabu nutzt nach dem Spielende „Zurück zum Hauptmenü“ (Folge von Al-08-15).

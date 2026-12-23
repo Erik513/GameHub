@@ -11,6 +11,7 @@ import {
   werewolfAnnouncement,
   type WerewolfState,
 } from "../../business/games/werewolf/stateMachine";
+import { CardSlide } from "../game-kit";
 import { DealCard } from "./DealCard";
 import { describePlayers } from "../../business/games/werewolf/selectors";
 import { PlayerLegend, PlayerList } from "./PlayerRows";
@@ -61,16 +62,18 @@ export function PlainBox({ view }: { readonly view: GuideView }) {
     const dealt = currentWerewolfRole(state);
     if (!dealt) return null;
     return (
-      <DealCard
-        amulet={state.amulet?.holder === dealt.name}
-        key={dealt.name}
-        mayor={state.settings.mayor}
-        name={dealt.name}
-        position={state.index + 1}
-        role={dealt.role}
-        total={state.players.length}
-        variant={variantOfRole(dealt.role, state.settings)}
-      />
+      <CardSlide cardKey={state.index}>
+        <DealCard
+          amulet={state.amulet?.holder === dealt.name}
+          key={dealt.name}
+          mayor={state.settings.mayor}
+          name={dealt.name}
+          position={state.index + 1}
+          role={dealt.role}
+          total={state.players.length}
+          variant={variantOfRole(dealt.role, state.settings)}
+        />
+      </CardSlide>
     );
   }
   if (state.status === "morning") {

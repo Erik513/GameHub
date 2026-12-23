@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-23 (Kartenwechsel)
+
+- Al-08-16: Beim Kartenwechsel (Rollenverteilung, Tabu-Begriffe) schiebt sich die alte Karte nach links hinaus und die neue kommt von rechts; zurück läuft es andersherum.
+
 ## 2026-12-23 (Endbildschirm, Rahmen, Kartendrehung)
 
 - Al-08-15: Jeder Endbildschirm hat „Zurück zum Hauptmenü“ und „Erneut spielen“ (startet direkt mit denselben Einstellungen). Grüne und rote Knöpfe der unteren Leisten haben den blauen Rahmen. Geheime Karten drehen sich wie echte (mitsamt Zähler und Info-Knopf, ohne aus ihrem Feld zu ragen), wechseln das Bild erst auf der Kante und geben gedrückt als Ganzes nach; keine Scrollleiste und kein Verlauf mehr bei der Rollenverteilung. Tabus Ende heißt „Spielende“.
@@ -7,6 +11,7 @@
 
 ## 2026-12-23 (neue Sounds)
 
+- Al-12-16: In Werwolf heult ein Wolf, wenn die Werwölfe erwachen, und beim Jäger fällt ein Schuss (zwei CC0-Aufnahmen); der Hall der übrigen Töne ist stark verringert.
 - Al-12-16: Alle Töne sind weicher und in der Lautstärke aneinander angeglichen; die Nacht klingt als Gegenstück zum Tag (dunklerer Akkord, Töne abwärts, Grillen) statt mit Wolfsruf.
 
 ## 2026-12-23 (ohne Trommelwirbel)

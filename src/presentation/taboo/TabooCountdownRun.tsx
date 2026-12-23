@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { EndGameButton, TurnScreen, TurnSidebar, useIsDesktop } from "../game-kit";
+import { CardSlide, EndGameButton, TurnScreen, TurnSidebar, useIsDesktop } from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { CountdownActive, CountdownEvent } from "../../business/games/taboo/countdown";
 import type { TabooCard } from "../../business/games/taboo/model";
@@ -109,29 +109,31 @@ export function TabooCountdownRun({
           )}
         />
       )}
-      {paused ? (
-        <div className="taboo-round__card taboo-round__card--paused">
-          <h2>{t("tabooRound.paused")}</h2>
-          <p>{t("tabooRound.pausedHint")}</p>
-          <Button variant="success" onClick={onResume}>
-            {t("navigation.resume")}
-          </Button>
-          <EndGameButton onConfirm={onEndGame} />
-        </div>
-      ) : (
-        <div
-          className="taboo-round__card"
-          aria-live="polite"
-          aria-atomic="true"
-          lang={card.language}
-        >
-          <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
-            {t(`tabooSetup.difficulties.${card.difficulty}`)}
-          </p>
-          <h2 key={card.id}>{card.term}</h2>
-          <TabooCardWords card={card} />
-        </div>
-      )}
+      <CardSlide cardKey={card.id}>
+        {paused ? (
+          <div className="taboo-round__card taboo-round__card--paused">
+            <h2>{t("tabooRound.paused")}</h2>
+            <p>{t("tabooRound.pausedHint")}</p>
+            <Button variant="success" onClick={onResume}>
+              {t("navigation.resume")}
+            </Button>
+            <EndGameButton onConfirm={onEndGame} />
+          </div>
+        ) : (
+          <div
+            className="taboo-round__card"
+            aria-live="polite"
+            aria-atomic="true"
+            lang={card.language}
+          >
+            <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
+              {t(`tabooSetup.difficulties.${card.difficulty}`)}
+            </p>
+            <h2 key={card.id}>{card.term}</h2>
+            <TabooCardWords card={card} />
+          </div>
+        )}
+      </CardSlide>
       <TurnSidebar
         keys={keyLines}
         rows={teams.map((team, index) => ({

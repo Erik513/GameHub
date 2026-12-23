@@ -219,7 +219,10 @@ export function NarratorView({
   const desktop = useIsDesktop();
   const guide = useNarratorGuide(session, onSession, trail, experienced);
   const { view } = guide;
-  const veil = useNarratorCues(view.state);
+  const veil = useNarratorCues(view.state, {
+    wolves: view.card?.role === "wolf",
+    shot: view.card?.role === "hunter" && view.phase === "outro" && view.selection.picks.length > 0,
+  });
   // The drunk: the window with the card of his true role (the narrator shows it to him).
   const [revealOpen, setRevealOpen] = useState(false);
   const drunk = view.state.status === "drunkReveal" ? werewolfDrunkReveal(view.state) : null;

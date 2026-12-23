@@ -1,5 +1,11 @@
 import { useRef } from "react";
-import { EndGameButton, TurnScreen, TurnSidebar, type TurnSidebarRow } from "../game-kit";
+import {
+  CardSlide,
+  EndGameButton,
+  TurnScreen,
+  TurnSidebar,
+  type TurnSidebarRow,
+} from "../game-kit";
 import { useTranslation } from "react-i18next";
 import type { TabooCard } from "../../business/games/taboo/model";
 import { raceActionId, type RaceActive, type RaceEvent } from "../../business/games/taboo/race";
@@ -86,36 +92,38 @@ export function TabooRaceRun({
         timerLabel={t("tabooRace.timer", { time })}
         title={teamName}
       />
-      {paused ? (
-        <div className="taboo-round__card taboo-round__card--paused">
-          <h2>{t("tabooRound.paused")}</h2>
-          <p>{t("tabooRound.pausedHint")}</p>
-          <Button variant="success" onClick={onResume}>
-            {t("navigation.resume")}
-          </Button>
-          <ConfirmButton
-            armedLabel={t("tabooRace.restartRunConfirm")}
-            idleLabel={t("tabooRace.restartRun")}
-            onConfirm={() => dispatch({ type: "restartRun", actionId })}
+      <CardSlide cardKey={card.id}>
+        {paused ? (
+          <div className="taboo-round__card taboo-round__card--paused">
+            <h2>{t("tabooRound.paused")}</h2>
+            <p>{t("tabooRound.pausedHint")}</p>
+            <Button variant="success" onClick={onResume}>
+              {t("navigation.resume")}
+            </Button>
+            <ConfirmButton
+              armedLabel={t("tabooRace.restartRunConfirm")}
+              idleLabel={t("tabooRace.restartRun")}
+              onConfirm={() => dispatch({ type: "restartRun", actionId })}
+            >
+              {t("tabooRace.restartRun")}
+            </ConfirmButton>
+            <EndGameButton onConfirm={onEndGame} />
+          </div>
+        ) : (
+          <div
+            className="taboo-round__card"
+            aria-live="polite"
+            aria-atomic="true"
+            lang={card.language}
           >
-            {t("tabooRace.restartRun")}
-          </ConfirmButton>
-          <EndGameButton onConfirm={onEndGame} />
-        </div>
-      ) : (
-        <div
-          className="taboo-round__card"
-          aria-live="polite"
-          aria-atomic="true"
-          lang={card.language}
-        >
-          <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
-            {t(`tabooSetup.difficulties.${card.difficulty}`)}
-          </p>
-          <h2 key={card.id}>{card.term}</h2>
-          <TabooCardWords card={card} />
-        </div>
-      )}
+            <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
+              {t(`tabooSetup.difficulties.${card.difficulty}`)}
+            </p>
+            <h2 key={card.id}>{card.term}</h2>
+            <TabooCardWords card={card} />
+          </div>
+        )}
+      </CardSlide>
       <TurnSidebar keys={keyLines} rows={standings} title={t("tabooSidebar.times")} />
       <TabooTurnActions
         disabled={(outcome) => outcome !== "correct" && !canReplace}

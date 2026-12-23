@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { ImposterAction, ImposterView } from "../../app/imposterGame";
 import { Button } from "../components";
 import {
+  CardSlide,
   ActionRow,
   PlayerTiles,
   PlayersSidebar,
@@ -87,55 +88,57 @@ function Roles({
   const lang = view.settings.language;
   return (
     <Screen label={t("imposterGame.phase.roles")} view={view}>
-      <RevealCard
-        after={
-          reveal === null && (
-            <small className="im-deal__count">
-              {t("imposterGame.roles.position", {
-                current: view.position,
-                total: view.players.length,
-              })}
-            </small>
-          )
-        }
-        base="im-deal"
-        label={player}
-        onToggle={() => dispatch({ type: reveal ? "hideRole" : "revealRole", player })}
-        seen={view.canContinue}
-        shown={reveal !== null}
-        tapLabel={t(reveal ? "imposterGame.roles.hide" : "imposterGame.roles.show")}
-      >
-        {reveal === null ? (
-          <>
-            <span aria-hidden="true" className="im-symbol">
-              🕵️
-            </span>
-            <strong className="im-word">{player}</strong>
-            <span>{t("imposterGame.roles.hint")}</span>
-          </>
-        ) : reveal.role === "group" ? (
-          <>
-            <span className="im-label">{t("imposterGame.roles.word")}</span>
-            <strong className="im-word" lang={lang}>
-              {reveal.word}
-            </strong>
-          </>
-        ) : (
-          <>
-            <strong className="im-word im-word--imposter">
-              {t("imposterGame.roles.imposter")}
-            </strong>
-            {reveal.clue !== null && (
-              <>
-                <span className="im-label">{t("imposterGame.roles.clue")}</span>
-                <strong className="im-word" lang={lang}>
-                  {reveal.clue}
-                </strong>
-              </>
-            )}
-          </>
-        )}
-      </RevealCard>
+      <CardSlide cardKey={view.position}>
+        <RevealCard
+          after={
+            reveal === null && (
+              <small className="im-deal__count">
+                {t("imposterGame.roles.position", {
+                  current: view.position,
+                  total: view.players.length,
+                })}
+              </small>
+            )
+          }
+          base="im-deal"
+          label={player}
+          onToggle={() => dispatch({ type: reveal ? "hideRole" : "revealRole", player })}
+          seen={view.canContinue}
+          shown={reveal !== null}
+          tapLabel={t(reveal ? "imposterGame.roles.hide" : "imposterGame.roles.show")}
+        >
+          {reveal === null ? (
+            <>
+              <span aria-hidden="true" className="im-symbol">
+                🕵️
+              </span>
+              <strong className="im-word">{player}</strong>
+              <span>{t("imposterGame.roles.hint")}</span>
+            </>
+          ) : reveal.role === "group" ? (
+            <>
+              <span className="im-label">{t("imposterGame.roles.word")}</span>
+              <strong className="im-word" lang={lang}>
+                {reveal.word}
+              </strong>
+            </>
+          ) : (
+            <>
+              <strong className="im-word im-word--imposter">
+                {t("imposterGame.roles.imposter")}
+              </strong>
+              {reveal.clue !== null && (
+                <>
+                  <span className="im-label">{t("imposterGame.roles.clue")}</span>
+                  <strong className="im-word" lang={lang}>
+                    {reveal.clue}
+                  </strong>
+                </>
+              )}
+            </>
+          )}
+        </RevealCard>
+      </CardSlide>
       <StartBar>
         <StepNav
           back={{

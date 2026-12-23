@@ -52,6 +52,7 @@ function fakeBrowser() {
     createBiquadFilter = node;
     createDynamicsCompressor = node;
     createConvolver = node;
+    decodeAudioData = () => Promise.resolve({});
     createBuffer = (_: number, length: number) => ({
       getChannelData: () => new Float32Array(length),
     });
@@ -61,12 +62,14 @@ function fakeBrowser() {
   }
   const listeners = new Map<string, () => void>();
   const vibrate = vi.fn();
+  const fetch = vi.fn(() => Promise.resolve({ arrayBuffer: () => new ArrayBuffer(0) }));
   const target = {
     AudioContext: FakeContext,
+    fetch,
     navigator: { vibrate },
     addEventListener: (type: string, listener: () => void) => listeners.set(type, listener),
   } as unknown as Window & typeof globalThis;
-  return { contexts, listeners, started, target, vibrate };
+  return { contexts, fetch, listeners, started, target, vibrate };
 }
 
 describe("createWebAudioFeedback", () => {
@@ -80,6 +83,25 @@ describe("createWebAudioFeedback", () => {
     }
     expect(contexts).toHaveLength(1);
     expect(contexts[0]?.resume).toHaveBeenCalled();
+  });
+
+  it("plays the recordings after loading each file once", async () => {
+    const { fetch, started, target } = fakeBrowser();
+    const player = createWebAudioFeedback(target);
+    player.play("howl", 3);
+    player.play("shot");
+    await vi.waitFor(() => expect(started).toEqual([13, 10]));
+    player.play("howl");
+    await vi.waitFor(() => expect(started).toHaveLength(3));
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("stays silent when a recording cannot be loaded", async () => {
+    const { fetch, started, target } = fakeBrowser();
+    fetch.mockRejectedValue(new Error("offline"));
+    createWebAudioFeedback(target).play("howl");
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(started).toEqual([]);
   });
 
   it("starts a delayed cue later", () => {

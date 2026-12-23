@@ -309,3 +309,8 @@ section[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
   scale: 0.96;
   opacity: 0.7;
 }
+
+/* The holder of a sliding card takes no place of its own: the card lies in the screen as before. */
+.kit-card-slide {
+  display: contents;
+}

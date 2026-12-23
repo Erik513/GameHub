@@ -1,4 +1,15 @@
+import rifleShotUrl from "../assets/sounds/rifle-shot.mp3";
+import wolfHowlUrl from "../assets/sounds/wolf-howl.mp3";
 import type { FeedbackPlayer, SoundCue } from "../business/shared/feedback";
+
+/** The cues that are recordings (cut and levelled in the file, see THIRD_PARTY_NOTICES.md); all others are calculated. */
+const recordings = { howl: wolfHowlUrl, shot: rifleShotUrl };
+type RecordedCue = keyof typeof recordings;
+type CalculatedCue = Exclude<SoundCue, RecordedCue>;
+
+function isRecorded(cue: SoundCue): cue is RecordedCue {
+  return cue in recordings;
+}
 
 interface ToneOptions {
   readonly type?: OscillatorType;
@@ -20,6 +31,8 @@ interface Stage {
   readonly master: GainNode;
   readonly room: ConvolverNode;
   readonly noise: AudioBuffer;
+  /** The decoded recordings; undefined when one could not be loaded. */
+  readonly samples: Readonly<Record<RecordedCue, Promise<AudioBuffer | undefined>>>;
 }
 
 interface Synth {
@@ -28,7 +41,7 @@ interface Synth {
 }
 
 /** Makes every cue evenly loud; calibrated by measuring the rendered sounds. The explosion stays the loudest. */
-const levels: Record<SoundCue, number> = {
+const levels: Record<CalculatedCue, number> = {
   buzz: 0.41,
   correct: 0.32,
   day: 0.3,
@@ -57,7 +70,11 @@ function randomSeries(): () => number {
   };
 }
 
-function createStage(context: AudioContext, volume: number): Stage {
+function createStage(
+  context: AudioContext,
+  volume: number,
+  load: (url: string) => Promise<Response>,
+): Stage {
   const master = context.createGain();
   master.gain.value = volume;
   // Takes the sharp edge off every sound.
@@ -79,7 +96,28 @@ function createStage(context: AudioContext, volume: number): Stage {
   const noise = context.createBuffer(1, context.sampleRate * 2, context.sampleRate);
   const data = noise.getChannelData(0);
   for (let index = 0; index < data.length; index += 1) data[index] = random();
-  return { context, master, room, noise };
+  const decode = async (url: string) => {
+    try {
+      return await context.decodeAudioData(await (await load(url)).arrayBuffer());
+    } catch {
+      return undefined;
+    }
+  };
+  const samples = { howl: decode(recordings.howl), shot: decode(recordings.shot) };
+  return { context, master, room, noise, samples };
+}
+
+/** Plays a recording at its time, or as soon as it is loaded. */
+function playRecording(stage: Stage, cue: RecordedCue, delaySeconds: number): void {
+  const { context } = stage;
+  const at = context.currentTime + delaySeconds;
+  void stage.samples[cue].then((buffer) => {
+    if (!buffer) return;
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(stage.master);
+    source.start(Math.max(at, context.currentTime));
+  });
 }
 
 function createSynth(stage: Stage, level: number, offset: number): Synth {
@@ -152,8 +190,8 @@ function chord(
   }
 }
 
-/** How each cue sounds. Everything is calculated, so the app needs no sound files and works offline. */
-function sound(synth: Synth, cue: SoundCue, tock: boolean): void {
+/** How each calculated cue sounds. */
+function sound(synth: Synth, cue: CalculatedCue, tock: boolean): void {
   const { tone, noise } = synth;
   switch (cue) {
     case "tick": {
@@ -315,7 +353,7 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
   function ready(): Stage | undefined {
     if (typeof target.AudioContext !== "function") return undefined;
     try {
-      stage ??= createStage(new target.AudioContext(), volume);
+      stage ??= createStage(new target.AudioContext(), volume, (url) => target.fetch(url));
       const { context } = stage;
       if (context.state !== "running") void context.resume().catch(() => undefined);
       return stage;
@@ -337,6 +375,10 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       if (volume <= 0) return;
       const audio = ready();
       if (!audio) return;
+      if (isRecorded(cue)) {
+        playRecording(audio, cue, delaySeconds);
+        return;
+      }
       if (cue === "tick") tock = !tock;
       sound(createSynth(audio, levels[cue], delaySeconds), cue, tock);
     },

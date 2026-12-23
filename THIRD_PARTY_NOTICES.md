@@ -45,5 +45,10 @@ rules of Werewolf.
 
 ## Sounds
 
-All sounds of the app are generated at run time with the Web Audio API by the project's own code
-(`src/infrastructure/webAudioFeedback.ts`). No recordings, samples or sound libraries are used.
+The sounds of the app are generated at run time with the Web Audio API by the project's own code
+(`src/infrastructure/webAudioFeedback.ts`), except for two recordings in `src/assets/sounds`. Both are released into the
+public domain with Creative Commons 0 (https://creativecommons.org/publicdomain/zero/1.0/) and were taken from the MP3
+preview on Freesound on 2026-12-23, then cut, faded, mixed to mono and levelled.
+
+- `wolf-howl.mp3` (6 seconds): "Howl_Echo" by taure, https://freesound.org/people/taure/sounds/380156/
+- `rifle-shot.mp3`: "gun lee enfield 303 rifle clean shot" by kyles, https://freesound.org/people/kyles/sounds/450853/

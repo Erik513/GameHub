@@ -17,7 +17,7 @@ const cases = [
     next: "Team 2",
     show: "Show final results",
     winner: "Winner: Team 1",
-    restart: "Play again",
+    mainMenu: "Back to the main menu",
   },
   {
     language: "de",
@@ -34,7 +34,7 @@ const cases = [
     next: "Team 2",
     show: "Endergebnis anzeigen",
     winner: "Gemeinsam gewonnen: Team 1, Team 2",
-    restart: "Erneut spielen",
+    mainMenu: "Zurück zum Hauptmenü",
   },
 ] as const;
 
@@ -109,7 +109,7 @@ for (const labels of cases) {
     await page.getByRole("button", { name: labels.show }).click();
     await expect(page.getByText(labels.winner)).toBeVisible();
     await expect(points("Team 2")).toHaveText(new RegExp(`${labels.language === "de" ? 1 : 0}$`));
-    await page.getByRole("button", { name: labels.restart }).click();
+    await page.getByRole("button", { name: labels.mainMenu }).click();
     // The same settings lead to the line-up, the game starts again from there.
     await page.getByRole("button", { name: labels.lineup, exact: true }).click();
     await page.getByRole("button", { name: labels.start, exact: true }).click();

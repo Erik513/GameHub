@@ -9,6 +9,11 @@ import { useNarratorCues } from "./useNarratorCues";
 const at = (status: string, night = 1) =>
   ({ status, night, announcement: [], log: [] }) as unknown as WerewolfState;
 
+interface Props {
+  readonly state: WerewolfState;
+  readonly step?: { readonly wolves?: boolean; readonly shot?: boolean };
+}
+
 function run() {
   const player = {
     canVibrate: false,
@@ -16,13 +21,14 @@ function run() {
     setVolume: vi.fn(),
     vibrate: vi.fn(),
   };
-  const hook = renderHook((state: WerewolfState) => useNarratorCues(state), {
-    initialProps: at("roles"),
+  const hook = renderHook(({ state, step }: Props) => useNarratorCues(state, step), {
+    initialProps: { state: at("roles"), step: {} },
     wrapper: ({ children }: { children: ReactNode }) => (
       <FeedbackProvider player={player}>{children}</FeedbackProvider>
     ),
   });
-  const go = (state: WerewolfState) => act(() => hook.rerender(state));
+  const go = (state: WerewolfState, step?: Props["step"]) =>
+    act(() => hook.rerender({ state, step: step ?? {} }));
   const cues = () => player.play.mock.calls.map(([cue]) => cue as string);
   return { cues, go, hook, player };
 }
@@ -39,6 +45,27 @@ describe("useNarratorCues", () => {
     go(at("attack"));
     expect(cues()).toEqual([]);
     expect(hook.result.current).toBeNull();
+  });
+
+  it("howls once a night when the werewolves are called, after the nightfall", () => {
+    const { cues, go, player } = run();
+    go(at("wolves"), { wolves: true });
+    expect(cues()).toEqual(["night", "howl"]);
+    const delay = player.play.mock.calls[1]![1] as number;
+    expect(delay).toBeGreaterThan(2);
+    go(at("witch"));
+    go(at("wolves"), { wolves: true });
+    expect(cues()).toEqual(["night", "howl"]);
+    go(at("wolves", 2), { wolves: true });
+    expect(cues().filter((cue) => cue === "howl")).toHaveLength(2);
+  });
+
+  it("fires the shot of the hunter once", () => {
+    const { cues, go } = run();
+    go(at("hunter"), { shot: true });
+    go(at("hunter"), { shot: false });
+    go(at("hunter"), { shot: true });
+    expect(cues().filter((cue) => cue === "shot")).toHaveLength(1);
   });
 
   it("stays silent between the steps of a night", () => {
