@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { SupportedLanguage } from "../i18n";
 import { Dialog } from "./components";
-import { ChoiceGroup, soundLevels, useFeedback } from "./game-kit";
+import { ChoiceGroup, useFeedback, VolumeSlider } from "./game-kit";
 import { InstallGuide } from "./install/InstallGuide";
 
 interface SettingsDialogProps {
@@ -44,24 +44,7 @@ export function SettingsDialog({ onClose, onLanguageChange, open }: SettingsDial
           options={languageOptions}
           value={selectedLanguage}
         />
-        {feedback.available && (
-          <ChoiceGroup
-            initial={feedback.level}
-            legend={t("kitSound.level")}
-            name="soundLevel"
-            onChange={(value) => {
-              const level = soundLevels.find((entry) => entry === value) ?? "normal";
-              feedback.setLevel(level);
-              // A sample of the new volume.
-              feedback.play("correct");
-            }}
-            options={soundLevels.map((level) => ({
-              value: level,
-              label: t(`kitSound.levels.${level}`),
-            }))}
-            value={feedback.level}
-          />
-        )}
+        {feedback.available && <VolumeSlider />}
         {feedback.canVibrate && (
           <ChoiceGroup
             initial={feedback.vibration ? "on" : "off"}

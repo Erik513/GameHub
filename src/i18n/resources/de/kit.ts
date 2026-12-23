@@ -13,8 +13,7 @@ export const kitTexts = {
     examplePlain: "Beispiel mit sechs Spielern; Platz 1 beginnt.",
   },
   kitSound: {
-    level: "Ton",
-    levels: { off: "Aus", low: "Leise", normal: "Normal", loud: "Laut" },
+    level: "Lautstärke",
     vibration: "Vibration",
     on: "An",
     off: "Aus",

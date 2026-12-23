@@ -1,19 +1,22 @@
 import { createContext, useContext, useEffect } from "react";
 import type { SoundCue } from "../../business/shared/feedback";
 
-export const soundLevels = ["off", "low", "normal", "loud"] as const;
-export type SoundLevel = (typeof soundLevels)[number];
+/** The volume is set in steps from 0 (silent) to this. */
+export const maxVolume = 10;
 
 export interface Feedback {
   /** Whether the app can make sound at all (without it the switches are not shown). */
   readonly available: boolean;
   readonly canVibrate: boolean;
-  readonly level: SoundLevel;
+  /** From 0 (silent) to `maxVolume`. */
+  readonly volume: number;
   readonly vibration: boolean;
   readonly play: (cue: SoundCue, delaySeconds?: number) => void;
   readonly vibrate: (pattern: readonly number[]) => void;
-  readonly setLevel: (level: SoundLevel) => void;
-  /** Switches the sound off, or back on at the level it had. */
+  readonly setVolume: (volume: number) => void;
+  /** The slider was let go: this is the volume to come back to after muting. */
+  readonly keepVolume: () => void;
+  /** Switches the sound off, or back on at the volume it had. */
   readonly toggleMute: () => void;
   readonly setVibration: (on: boolean) => void;
 }
@@ -23,11 +26,12 @@ const nothing = () => undefined;
 export const FeedbackContext = createContext<Feedback>({
   available: false,
   canVibrate: false,
-  level: "off",
+  volume: 0,
   vibration: false,
   play: nothing,
   vibrate: nothing,
-  setLevel: nothing,
+  setVolume: nothing,
+  keepVolume: nothing,
   toggleMute: nothing,
   setVibration: nothing,
 });

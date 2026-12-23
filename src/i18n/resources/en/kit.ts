@@ -12,8 +12,7 @@ export const kitTexts = {
     examplePlain: "Example with six players; seat 1 begins.",
   },
   kitSound: {
-    level: "Sound",
-    levels: { off: "Off", low: "Quiet", normal: "Normal", loud: "Loud" },
+    level: "Volume",
     vibration: "Vibration",
     on: "On",
     off: "Off",

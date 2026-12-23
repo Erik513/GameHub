@@ -17,7 +17,6 @@ const allowedIdenticalValues = [
   "install.tabDesktop",
   "install.tabIos",
   "kitSetup.teamsTab",
-  "kitSound.levels.normal",
   "kitSound.vibration",
   "kitTeams.defaultName",
   "kitTeams.legend",

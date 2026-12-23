@@ -2,7 +2,7 @@
 
 ## 2026-12-23 (Sounds und Animationen)
 
-- Al-12-16: Alle Spiele haben Töne und passende Animationen (Wortbombe tickt gleichmäßig und explodiert hörbar und sichtbar). Ton (Aus, Leise, Normal, Laut) und Vibration stehen in den Einstellungen, in jeder Spielleiste schaltet ein Lautsprecher stumm; reduzierte Bewegung wird beachtet. Alle Töne werden per Web Audio erzeugt, es gibt keine Sounddateien. Abnahme am Gerät steht aus.
+- Al-12-16: Alle Spiele haben Töne und passende Animationen (Wortbombe tickt gleichmäßig und explodiert hörbar und sichtbar). Die Lautstärke (Regler 0 bis 10) und die Vibration stehen in den Einstellungen, in jeder Spielleiste schaltet ein Lautsprecher stumm; reduzierte Bewegung wird beachtet. Alle Töne werden per Web Audio erzeugt, es gibt keine Sounddateien. Abnahme am Gerät steht aus.
 
 ## 2026-12-19 (Kopfbox schmal)
 

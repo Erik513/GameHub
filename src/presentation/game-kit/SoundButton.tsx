@@ -5,9 +5,9 @@ import { useFeedback } from "./FeedbackContext";
 /** Mutes the sound and brings it back; in the bar of every running game, where the app settings are not reachable. */
 export function SoundButton() {
   const { t } = useTranslation();
-  const { available, level, toggleMute } = useFeedback();
+  const { available, volume, toggleMute } = useFeedback();
   if (!available) return null;
-  const muted = level === "off";
+  const muted = volume === 0;
   const label = t(muted ? "kitSound.unmute" : "kitSound.mute");
   return (
     <Button aria-label={label} onClick={toggleMute} title={label} variant="secondary">

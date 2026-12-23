@@ -253,6 +253,45 @@
   animation-delay: 0.24s;
 }
 
+/* The volume in the settings: the heading of every setting, below it one box like the choice buttons with the
+   slider and its step. */
+.kit-volume label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.kit-volume__box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.kit-volume input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height);
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.kit-volume output {
+  min-width: 2ch;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kit-blast,
   .kit-veil {

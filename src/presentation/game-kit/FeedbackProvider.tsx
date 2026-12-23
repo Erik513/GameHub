@@ -1,29 +1,28 @@
 import { useCallback, useEffect, useMemo, type ReactNode } from "react";
 import type { FeedbackPlayer } from "../../business/shared/feedback";
-import { FeedbackContext, soundLevels, type Feedback, type SoundLevel } from "./FeedbackContext";
+import { FeedbackContext, maxVolume, type Feedback } from "./FeedbackContext";
 import { usePersistentState } from "./usePersistentState";
 
-const volumes: Record<SoundLevel, number> = { off: 0, low: 0.3, normal: 0.65, loud: 1 };
-
 interface Saved {
-  readonly level: SoundLevel;
-  /** The level before the sound was switched off. */
-  readonly lastLevel: SoundLevel;
+  readonly volume: number;
+  /** The volume before the sound was switched off. */
+  readonly lastVolume: number;
   readonly vibration: boolean;
 }
 
-const start: Saved = { level: "normal", lastLevel: "normal", vibration: true };
+const start: Saved = { volume: 7, lastVolume: 7, vibration: true };
 
-const isLevel = (value: unknown): value is SoundLevel => soundLevels.some((l) => l === value);
+const isStep = (value: unknown): value is number =>
+  typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= maxVolume;
+
+/** The ear hears loudness unevenly, so the lower steps are closer together. */
+const gainOf = (volume: number) => (volume / maxVolume) ** 1.5;
 
 function parseSaved(raw: unknown): Saved | undefined {
   if (typeof raw !== "object" || raw === null) return undefined;
-  const { level, lastLevel, vibration } = raw as Record<string, unknown>;
-  return isLevel(level) &&
-    isLevel(lastLevel) &&
-    lastLevel !== "off" &&
-    typeof vibration === "boolean"
-    ? { level, lastLevel, vibration }
+  const { volume, lastVolume, vibration } = raw as Record<string, unknown>;
+  return isStep(volume) && isStep(lastVolume) && lastVolume > 0 && typeof vibration === "boolean"
+    ? { volume, lastVolume, vibration }
     : undefined;
 }
 
@@ -36,9 +35,9 @@ export function FeedbackProvider({
   readonly children: ReactNode;
 }) {
   const [saved, setSaved] = usePersistentState("app.sound", () => start, parseSaved);
-  const { level, vibration } = saved;
+  const { volume, vibration } = saved;
 
-  useEffect(() => player?.setVolume(volumes[level]), [level, player]);
+  useEffect(() => player?.setVolume(gainOf(volume)), [volume, player]);
 
   const play = useCallback<Feedback["play"]>(
     (cue, delaySeconds) => player?.play(cue, delaySeconds),
@@ -52,27 +51,26 @@ export function FeedbackProvider({
   );
 
   const value = useMemo<Feedback>(() => {
-    const setLevel = (next: SoundLevel) => {
+    const setVolume = (next: number) => {
       // At once, so a sound in the same tap already has the new volume.
-      player?.setVolume(volumes[next]);
-      setSaved((now) => ({
-        ...now,
-        level: next,
-        lastLevel: next === "off" ? now.lastLevel : next,
-      }));
+      player?.setVolume(gainOf(next));
+      setSaved((now) => ({ ...now, volume: next }));
     };
+    const keepVolume = () =>
+      setSaved((now) => (now.volume > 0 ? { ...now, lastVolume: now.volume } : now));
     return {
       available: player !== undefined,
       canVibrate: player?.canVibrate ?? false,
-      level,
+      volume,
       vibration,
       play,
       vibrate,
-      setLevel,
-      toggleMute: () => setLevel(level === "off" ? saved.lastLevel : "off"),
+      setVolume,
+      keepVolume,
+      toggleMute: () => setVolume(volume === 0 ? saved.lastVolume : 0),
       setVibration: (on) => setSaved((now) => ({ ...now, vibration: on })),
     };
-  }, [level, play, player, saved.lastLevel, setSaved, vibrate, vibration]);
+  }, [volume, play, player, saved.lastVolume, setSaved, vibrate, vibration]);
 
   return <FeedbackContext.Provider value={value}>{children}</FeedbackContext.Provider>;
 }

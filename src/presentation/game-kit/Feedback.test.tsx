@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
@@ -50,7 +50,7 @@ describe("sound of the app", () => {
     await userEvent.click(screen.getByRole("button", { name: mute }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
     await userEvent.click(screen.getByRole("button", { name: unmute }));
-    expect(player.setVolume).toHaveBeenLastCalledWith(0.65);
+    expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
   });
 
   it("has no switch without a player", () => {
@@ -62,13 +62,29 @@ describe("sound of the app", () => {
     expect(screen.queryByRole("button", { name: "Mute sound" })).not.toBeInTheDocument();
   });
 
-  it("is set in the settings, with vibration", async () => {
+  it("is set with a slider in the settings, next to vibration", async () => {
     const player = fakePlayer();
-    show(player, <SettingsDialog onClose={vi.fn()} onLanguageChange={vi.fn()} open />);
-    await userEvent.click(screen.getByRole("radio", { name: "Loud" }));
+    show(
+      player,
+      <>
+        <SettingsDialog onClose={vi.fn()} onLanguageChange={vi.fn()} open />
+        <GameBar status="x" />
+      </>,
+    );
+    const slider = screen.getByRole("slider", { name: "Volume" });
+    fireEvent.change(slider, { target: { value: "10" } });
+    fireEvent.pointerUp(slider);
     expect(player.setVolume).toHaveBeenLastCalledWith(1);
     expect(cuesOf(player)).toContain("correct");
+    expect(screen.getByText("10")).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Vibration" })).toBeInTheDocument();
+
+    // Dragged down to nothing: the speaker brings back the last volume that was let go.
+    fireEvent.change(slider, { target: { value: "1" } });
+    fireEvent.change(slider, { target: { value: "0" } });
+    fireEvent.pointerUp(slider);
+    await userEvent.click(screen.getByRole("button", { name: "Turn sound on" }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(1);
   });
 
   it("warns in the last seconds and tells when the time is up", () => {

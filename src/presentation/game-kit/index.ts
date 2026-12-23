@@ -1,6 +1,7 @@
 export { Blast } from "./Blast";
 export { FeedbackProvider } from "./FeedbackProvider";
-export { soundLevels, useCueOnShow, useFeedback, type SoundLevel } from "./FeedbackContext";
+export { maxVolume, useCueOnShow, useFeedback } from "./FeedbackContext";
+export { VolumeSlider } from "./VolumeSlider";
 export { PhaseVeil } from "./PhaseVeil";
 export { SoundButton } from "./SoundButton";
 export { StepNav } from "./StepNav";
