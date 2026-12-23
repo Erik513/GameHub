@@ -2,7 +2,7 @@
 
 ## 2026-12-23 (Endbildschirm, Rahmen, Kartendrehung)
 
-- Al-08-15: Jeder Endbildschirm hat „Zurück zum Hauptmenü“ und „Erneut spielen“ (startet direkt mit denselben Einstellungen). Grüne und rote Knöpfe der unteren Leisten haben den blauen Rahmen. Geheime Karten drehen sich wie echte und wechseln das Bild erst auf der Kante; keine Scrollleiste und kein Verlauf mehr bei der Rollenverteilung. Tabus Ende heißt „Spielende“.
+- Al-08-15: Jeder Endbildschirm hat „Zurück zum Hauptmenü“ und „Erneut spielen“ (startet direkt mit denselben Einstellungen). Grüne und rote Knöpfe der unteren Leisten haben den blauen Rahmen. Geheime Karten drehen sich wie echte (mitsamt Zähler und Info-Knopf, ohne aus ihrem Feld zu ragen), wechseln das Bild erst auf der Kante und geben gedrückt als Ganzes nach; keine Scrollleiste und kein Verlauf mehr bei der Rollenverteilung. Tabus Ende heißt „Spielende“.
 - Al-08-14: Die Tabu-Karte füllt am Handy den Platz bis zu den Knöpfen.
 
 ## 2026-12-23 (neue Sounds)

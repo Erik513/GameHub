@@ -213,3 +213,4 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 - Endbildschirme nutzen `game-kit/EndActions` (`onMainMenu`, `onPlayAgain`; Texte `kitEnd`). `useTabooStart.begin()` startet ohne Aufstellung; jede Partie bekommt einen eigenen Schlüssel, ebenso die Werwolf-Erzählersicht. Werwolf: „Zurück“ steht unter den Ergebnissen.
 - `RevealCard` dreht per Web Animations und ruft `onToggle` erst auf der Kante auf.
 - CSS: blauer Rahmen für grüne/rote Knöpfe in `.kit-start-bar`; `.kit-onepage > .kit-start-bar` ohne Verlauf; `.taboo-round__card` wächst.
+- `RevealCard` dreht und drückt die ganze Karte (das `section`), nicht nur die Fläche.

@@ -291,3 +291,21 @@
     animation: none !important;
   }
 }
+
+/* A pressed secret card gives way as a whole: whatever a game puts next to the face (counter, info button) stays
+   on the card. */
+section[data-shown] > [aria-pressed]:active:not(:disabled) {
+  scale: none;
+  opacity: 1;
+}
+
+section[data-shown] {
+  transition:
+    scale var(--motion-fast, 120ms),
+    opacity var(--motion-fast, 120ms);
+}
+
+section[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
+  scale: 0.96;
+  opacity: 0.7;
+}

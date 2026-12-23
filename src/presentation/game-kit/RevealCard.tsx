@@ -49,20 +49,28 @@ export function RevealCard({
   }, [label, shown]);
 
   /**
-   * Turns the card like a real one: the old side until it stands on edge, then the new side. Without animations (or
-   * with reduced motion) the sides change at once.
+   * Turns the card like a real one: the old side until it stands on edge, then the new side. Everything on the card
+   * (also what a game puts next to the face) turns with it. Without animations (or with reduced motion) the sides
+   * change at once.
    */
-  function turn(face: HTMLElement, toggle: () => void) {
+  function turn(card: HTMLElement, toggle: () => void) {
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (still || typeof face.animate !== "function") {
+    if (still || typeof card.animate !== "function") {
       toggle();
       return;
     }
     turning.current = true;
-    const edge = shown ? 90 : -90;
-    const at = (degrees: number) => ({ transform: `perspective(40rem) rotateY(${degrees}deg)` });
+    const side = shown ? 1 : -1;
+    // The near edge of a turning card looks larger. It shrinks just as much, so it never leaves its place and passes
+    // neither over the bar above nor under the buttons below.
+    const depth = Math.max(card.offsetWidth, 1) * 4;
+    const nearness = card.offsetWidth / 2 / depth;
+    const at = (degrees: number) => {
+      const scale = 1 / (1 + nearness * Math.abs(Math.sin((degrees * Math.PI) / 180)));
+      return { transform: `perspective(${depth}px) rotateY(${degrees}deg) scale(${scale})` };
+    };
     const timing = { duration: halfTurnMs };
-    const away = face.animate([at(0), at(edge)], {
+    const away = card.animate([at(0), at(side * 45), at(side * 90)], {
       ...timing,
       easing: "ease-in",
       fill: "forwards",
@@ -70,7 +78,7 @@ export function RevealCard({
     void away.finished.then(() => {
       const now = current.current;
       if (now.label === label && now.shown === shown) flushSync(toggle);
-      face.animate([at(-edge), at(0)], { ...timing, easing: "ease-out" });
+      card.animate([at(-side * 90), at(-side * 45), at(0)], { ...timing, easing: "ease-out" });
       away.cancel();
       turning.current = false;
     });
@@ -86,7 +94,7 @@ export function RevealCard({
           if (!onToggle || turning.current) return;
           // The same sound for every card: the table must not hear what it shows.
           play("flip");
-          turn(event.currentTarget, onToggle);
+          turn(event.currentTarget.parentElement ?? event.currentTarget, onToggle);
         }}
         type="button"
       >
