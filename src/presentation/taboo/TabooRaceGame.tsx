@@ -15,7 +15,7 @@ import {
 import { pickRaceCards, pickRaceReplacement } from "../../business/games/taboo/raceCards";
 import { Button, Toast, useNotice } from "../components";
 import { useGameScreen } from "../GameChrome";
-import { ActionRow, ScoreScreen, TurnStrip } from "../game-kit";
+import { EndActions, ScoreScreen, TurnStrip } from "../game-kit";
 import { TabooAttemptReviews } from "./TabooAttemptReviews";
 import { TabooRaceResults, type RaceRow } from "./TabooRaceResults";
 import { TabooRaceRun } from "./TabooRaceRun";
@@ -42,7 +42,8 @@ interface TabooRaceGameProps {
   /** Leaves the game and returns to the main menu with the setup still filled in. */
   onExit: () => void;
   onNewSetup: () => void;
-  onSameSetup: () => void;
+  onMainMenu: () => void;
+  onPlayAgain: () => void;
   /** All cards the runs can take; a card is never used twice in a game. */
   pool: readonly TabooCard[];
 }
@@ -59,7 +60,8 @@ export function TabooRaceGame({
   onCardsPlayed,
   onExit,
   onNewSetup,
-  onSameSetup,
+  onMainMenu,
+  onPlayAgain,
   pool,
 }: TabooRaceGameProps) {
   const { t, i18n } = useTranslation();
@@ -233,16 +235,7 @@ export function TabooRaceGame({
     const finalTitle = t(rounds > 1 ? "tabooRace.finalTotalTimes" : "tabooRace.finalTimes");
     return (
       <ScoreScreen
-        actions={
-          <ActionRow>
-            <Button variant="secondary" onClick={onNewSetup}>
-              {t("tabooResult.newSetup")}
-            </Button>
-            <Button variant="success" onClick={onSameSetup}>
-              {t("tabooResult.sameSetup")}
-            </Button>
-          </ActionRow>
-        }
+        actions={<EndActions onMainMenu={onMainMenu} onPlayAgain={onPlayAgain} />}
         ariaLabel={t("tabooResult.title")}
         celebrate
         eyebrow={t("tabooResult.title")}

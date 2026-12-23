@@ -1,3 +1,6 @@
+export { EndActions } from "./EndActions";
+export { PlayedPool } from "./PlayedPool";
+export { parsePlayedIds } from "./parsePlayedIds";
 export { GameErrorBoundary } from "./GameErrorBoundary";
 export { Blast } from "./Blast";
 export { FeedbackProvider } from "./FeedbackProvider";

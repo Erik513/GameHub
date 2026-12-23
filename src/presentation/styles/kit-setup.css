@@ -1239,6 +1239,11 @@ body:has(.kit-onepage) {
   content: "";
 }
 
+.kit-order__actions .button.kit-heading-button {
+  min-width: 3.5rem;
+  height: 2.75rem;
+}
+
 /* The two icon buttons (default order, random order) stand at the right end of the heading line. */
 .kit-order__actions {
   display: flex;
@@ -1685,6 +1690,12 @@ body:has(.kit-onepage) {
   font-size: var(--text-lg);
 }
 
+/* In the bottom bar of every game the frame also stands around every green and red button that can be pressed.
+   Back and skip stay without it; a StepNav decides itself when its step is next. */
+.kit-start-bar > .button--success:not(:disabled),
+.kit-start-bar > .button--danger:not(:disabled),
+.kit-start-bar > .kit-action-row > .button--success:not(:disabled),
+.kit-start-bar > .kit-action-row > .button--danger:not(:disabled),
 .kit-step-nav .button[data-next],
 .kit-action-row .button[data-next],
 .kit-start-bar > .button[data-next] {
@@ -1702,4 +1713,88 @@ body:has(.kit-onepage) {
   margin: 0;
   color: var(--color-ink-muted);
   font-size: var(--text-sm);
+}
+
+/*
+ * On narrow phones the status of a running game stays on one line: the card symbol, which only decorates, makes room
+ * for it (sun, moon and trophy say something and stay).
+ */
+@media (max-width: 29.99rem) {
+  .kit-game-bar__status[data-icon="cards"] > .icon {
+    display: none;
+  }
+
+  .kit-game-bar__status strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* The pool a game draws from (PlayedPool): the buttons in the settings and the window with all entries. */
+.kit-pool {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.kit-pool__group {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.kit-pool__group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.kit-pool__group small {
+  color: var(--color-ink-muted);
+  font-weight: var(--weight-medium);
+}
+
+.kit-pool__group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  list-style: none;
+}
+
+.kit-pool__group li {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.kit-pool__group s {
+  color: var(--color-ink-muted);
+}
+
+/*
+ * A large window does not scroll by itself: the list of entries does, the hint above it stays. The list reaches over the
+ * padding of the window, so its scrollbar sits close to the frame while the entries keep their place.
+ */
+.kit-pool__list {
+  margin-right: calc(var(--scroll-edge-gap) - var(--space-4) - var(--safe-right));
+  padding-right: calc(var(--space-4) + var(--safe-right) - var(--scroll-edge-gap));
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kit-pool__group ul:first-child {
+  padding-top: var(--space-1);
+}
+
+.kit-pool__hint {
+  margin: 0;
+  color: var(--color-ink-muted);
+  text-align: center;
 }

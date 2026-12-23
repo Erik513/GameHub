@@ -427,6 +427,9 @@
 
 /* The role reveal uses the whole area between the top bar and the buttons at the bottom. */
 .ww-night__stage:has(.ww-deal) {
+  /* The turning card reaches over its place for a moment: that must not bring up a scrollbar. */
+  overflow: clip;
+  overflow-clip-margin: 2rem;
   grid-template-rows: minmax(0, 1fr);
   align-content: stretch;
 }

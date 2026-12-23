@@ -37,6 +37,7 @@ function Harness({
     <NarratorView
       experienced={experienced}
       onEnd={() => undefined}
+      onPlayAgain={() => undefined}
       onRules={() => undefined}
       onSession={setSession}
       session={session}

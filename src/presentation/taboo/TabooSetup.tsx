@@ -160,13 +160,8 @@ export function TabooSetup({
     setRaceSession(undefined);
   }
 
-  function restartCountdown(keepConfiguration: boolean) {
+  function restartCountdown() {
     if (!countdownSession) return;
-    if (!keepConfiguration) {
-      setCountdownSession(undefined);
-      startOver();
-      return;
-    }
     // Same settings: back to the line-up, the cards of the game are reused.
     start.rememberDeck(countdownSession.pool);
     setCountdownSession(undefined);
@@ -262,7 +257,11 @@ export function TabooSetup({
         game={game}
         onEndGame={leaveClassicGame}
         onNewSetup={() => restart(false)}
-        onSameSetup={() => restart(true)}
+        onMainMenu={() => restart(true)}
+        onPlayAgain={() => {
+          restart(true);
+          start.begin();
+        }}
       />
       {lineupVisible && (
         <TabooLineup
@@ -292,8 +291,11 @@ export function TabooSetup({
           onCardsPlayed={played.remember}
           key={`countdown-${countdownSession.key}`}
           onExit={() => setCountdownSession(undefined)}
-          onNewSetup={() => restartCountdown(false)}
-          onSameSetup={() => restartCountdown(true)}
+          onMainMenu={restartCountdown}
+          onPlayAgain={() => {
+            restartCountdown();
+            start.begin();
+          }}
           pool={countdownSession.pool}
         />
       )}
@@ -306,7 +308,11 @@ export function TabooSetup({
           key={`race-${raceSession.key}`}
           onExit={() => setRaceSession(undefined)}
           onNewSetup={() => restartRace(false)}
-          onSameSetup={() => restartRace(true)}
+          onMainMenu={() => restartRace(true)}
+          onPlayAgain={() => {
+            restartRace(true);
+            start.begin();
+          }}
           pool={raceSession.pool}
         />
       )}

@@ -62,9 +62,17 @@ export function useTabooStart({
   // The cards of the game that was just played; a replay with the same settings reuses them.
   const replayDeck = useRef<readonly TabooCard[] | undefined>(undefined);
 
+  // Every game gets its own key, so the next one never takes over the state of the one before.
+  const matches = useRef(0);
+
   function startGame(event: FormEvent<HTMLFormElement>) {
-    countAttempt();
     event.preventDefault();
+    begin();
+  }
+
+  /** Starts a game with the line-up and the settings as they are. */
+  function begin() {
+    countAttempt();
     const settings = readSettings();
     if (!settings) return;
     // The game's own rules for the line-up (Taboo leaves players without a team out).
@@ -110,7 +118,7 @@ export function useTabooStart({
     if (plan.countdown) {
       setCountdownSession({
         difficulties: plan.chosenDifficulties,
-        key: 0,
+        key: ++matches.current,
         pool: deck,
         state: plan.countdown,
       });
@@ -119,7 +127,7 @@ export function useTabooStart({
     if (plan.race) {
       setRaceSession({
         difficulties: plan.chosenDifficulties,
-        key: 0,
+        key: ++matches.current,
         pool: deck,
         state: plan.race,
       });
@@ -136,5 +144,6 @@ export function useTabooStart({
     setShortage,
     shortage,
     startGame,
+    begin,
   };
 }

@@ -12,7 +12,7 @@ import { countdownDifficultyForTurn } from "../../business/games/taboo/countdown
 import type { Difficulty, TabooCard } from "../../business/games/taboo/model";
 import { Button, Toast, useNotice } from "../components";
 import { useGameScreen } from "../GameChrome";
-import { ActionRow, ScoreScreen, TurnStrip } from "../game-kit";
+import { EndActions, ScoreScreen, TurnStrip } from "../game-kit";
 import { TabooCountdownResults } from "./TabooCountdownResults";
 import { TabooCountdownRun } from "./TabooCountdownRun";
 import { monotonicNow } from "../monotonicClock";
@@ -32,8 +32,8 @@ interface TabooCountdownGameProps {
   onCardsPlayed?: (ids: readonly string[]) => void;
   /** Leaves the game and returns to the main menu with the setup still filled in. */
   onExit: () => void;
-  onNewSetup: () => void;
-  onSameSetup: () => void;
+  onMainMenu: () => void;
+  onPlayAgain: () => void;
   /** All cards the turns can take; a card may come back when the game lasts longer than the cards. */
   pool: readonly TabooCard[];
 }
@@ -48,8 +48,8 @@ export function TabooCountdownGame({
   initial,
   onCardsPlayed,
   onExit,
-  onNewSetup,
-  onSameSetup,
+  onMainMenu,
+  onPlayAgain,
   pool,
 }: TabooCountdownGameProps) {
   const { t } = useTranslation();
@@ -182,16 +182,7 @@ export function TabooCountdownGame({
     const winners = state.winnerIds;
     return (
       <ScoreScreen
-        actions={
-          <ActionRow>
-            <Button variant="secondary" onClick={onNewSetup}>
-              {t("tabooResult.newSetup")}
-            </Button>
-            <Button variant="success" onClick={onSameSetup}>
-              {t("tabooResult.sameSetup")}
-            </Button>
-          </ActionRow>
-        }
+        actions={<EndActions onMainMenu={onMainMenu} onPlayAgain={onPlayAgain} />}
         ariaLabel={t("tabooResult.title")}
         celebrate
         eyebrow={t("tabooResult.title")}

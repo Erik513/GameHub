@@ -42,12 +42,12 @@ export function useFeedback(): Feedback {
 }
 
 /** Plays a cue once when the screen appears. */
-export function useCueOnShow(cue: SoundCue | null, delaySeconds = 0): void {
+export function useCueOnShow(cue: SoundCue | null): void {
   const { play } = useFeedback();
   useEffect(() => {
     if (cue === null) return;
     // As a task of its own: the double mount of the strict mode cancels the first one.
-    const timer = window.setTimeout(() => play(cue, delaySeconds), 0);
+    const timer = window.setTimeout(() => play(cue), 0);
     return () => window.clearTimeout(timer);
-  }, [cue, delaySeconds, play]);
+  }, [cue, play]);
 }

@@ -1,5 +1,13 @@
 export const imposterTexts = {
   imposterGame: {
+    pool: {
+      title: "Wortpool",
+      open: "Wortpool: {{open}}/{{total}} offen",
+      show: "Wörter ansehen",
+      legend:
+        "Durchgestrichene Wörter waren schon dran. Sind alle durch, beginnt der Pool von vorn.",
+      resetDone: "Wörter zurückgesetzt.",
+    },
     lineup: {
       label: "Aufstellung",
       playersTab: "Spieler ({{minimum}}–{{maximum}})",
@@ -129,7 +137,6 @@ export const imposterTexts = {
       was: "Der Imposter war",
       votes: "Wer wen gewählt hat",
       right: "richtig",
-      again: "Erneut spielen",
     },
     rules: {
       title: "Spielregeln",

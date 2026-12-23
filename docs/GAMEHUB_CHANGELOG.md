@@ -1,5 +1,26 @@
 # GameHub Changelog
 
+## 2026-12-23 (Endbildschirm, Rahmen, Kartendrehung)
+
+- Al-08-15: Jeder Endbildschirm hat „Zurück zum Hauptmenü“ und „Erneut spielen“ (startet direkt mit denselben Einstellungen). Grüne und rote Knöpfe der unteren Leisten haben den blauen Rahmen. Geheime Karten drehen sich wie echte und wechseln das Bild erst auf der Kante; keine Scrollleiste und kein Verlauf mehr bei der Rollenverteilung. Tabus Ende heißt „Spielende“.
+- Al-08-14: Die Tabu-Karte füllt am Handy den Platz bis zu den Knöpfen.
+
+## 2026-12-23 (neue Sounds)
+
+- Al-12-16: Alle Töne sind weicher und in der Lautstärke aneinander angeglichen; die Nacht klingt als Gegenstück zum Tag (dunklerer Akkord, Töne abwärts, Grillen) statt mit Wolfsruf.
+
+## 2026-12-23 (ohne Trommelwirbel)
+
+- Al-12-16: Der Trommelwirbel ist auf Wunsch des Auftraggebers entfernt. Ergebnisse und die Siegesfanfare kommen sofort.
+
+## 2026-12-23 (Imposter merkt sich Wörter)
+
+- Al-12-19: Imposter zieht gespielte Wörter erst wieder, wenn der Pool durch ist. Die Einstellungen zeigen den Wortpool wie bei der Wortbombe: offene Wörter, Liste und Zurücksetzen.
+
+## 2026-12-23 (Optik aus der Gesamtprüfung)
+
+- Al-12-18: Am PC zeigt die Spielauswahl zwei Spalten. Auf schmalen Handys steht der Stand in der oberen Spielleiste in einer Zeile (ohne Kartensymbol). Die Rollen-Knöpfe bei Werwolf und die Knöpfe der Teamreihenfolge sind 44 Pixel hoch, die kleinen Info-Zeichen haben eine größere Tippfläche. Die Bombe der Wortbombe hat einen warmen Lichtschein.
+
 ## 2026-12-23 (Fehler aus der Gesamtprüfung)
 
 - Al-12-17: Am Handy steht „Überspringen“ bei Tabu in einer eigenen Zeile, die Knöpfe sind nicht mehr abgeschnitten. Alle Spiele zeigen bei einem Fehler eine Meldung mit „Erneut versuchen“ statt eines leeren Bildschirms. Während ein Spiel läuft, bleibt der Bildschirm an. Die Browser-Tests laufen wieder durch (die neuen Animationen hatten 16 davon fehlschlagen lassen).

@@ -34,7 +34,7 @@ const texts = {
     pending: "still to play",
     show: "Show final results",
     reviewTab: /^Last run/,
-    newSetup: "Back to the main menu",
+    mainMenu: "Back to the main menu",
   },
   de: {
     mode: "Spielmodus",
@@ -54,7 +54,7 @@ const texts = {
     correct: "Richtig",
     skip: "Überspringen",
     wrong: "Verbotenes Wort",
-    result: "Spiel beendet",
+    result: "Spielende",
     times: "Endzeiten",
     finalTimes: "Gesamtzeiten am Ende",
     totalTimes: "Gesamtzeiten",
@@ -62,7 +62,7 @@ const texts = {
     pending: "noch offen",
     show: "Endergebnis anzeigen",
     reviewTab: /^Letzter Lauf/,
-    newSetup: "Zurück zum Hauptmenü",
+    mainMenu: "Zurück zum Hauptmenü",
   },
 } as const;
 
@@ -184,7 +184,14 @@ it.each(["en", "de"] as const)(
     expect(rows[0]).toHaveAttribute("data-winner", "true");
     expect(rows[1]).not.toHaveAttribute("data-winner");
 
-    await user.click(screen.getByRole("button", { name: text.newSetup }));
+    if (language === "de") {
+      // The other button starts the next game at once, without a detour over the line-up.
+      await user.click(screen.getByRole("button", { name: "Erneut spielen" }));
+      expect(screen.getByRole("button", { name: text.startRun })).toBeEnabled();
+      expect(screen.queryByRole("region", { name: text.result })).not.toBeInTheDocument();
+      return;
+    }
+    await user.click(screen.getByRole("button", { name: text.mainMenu }));
     // The line-up comes first again; the settings are one tap away.
     openGameSettings();
     expect(screen.getByRole("group", { name: text.mode })).toBeVisible();

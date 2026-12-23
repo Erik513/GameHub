@@ -47,11 +47,4 @@ describe("useNarratorCues", () => {
     go(at("witch"));
     expect(cues()).toEqual(["night"]);
   });
-
-  it("rolls the drums when the vote is over", () => {
-    const { cues, go } = run();
-    go(at("vote"));
-    go(at("day"));
-    expect(cues()).toContain("drums");
-  });
 });

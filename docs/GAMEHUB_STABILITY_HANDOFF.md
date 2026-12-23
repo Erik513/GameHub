@@ -16,3 +16,11 @@
 **Prüfungen:** `tsc`, ESLint, Schichtprüfung, Produktions-Build, 206 Testdateien mit 2007 Tests (Coverage-Schwellen erfüllt), Playwright gegen den Build: 68 bestanden, 40 planmäßig übersprungen, darunter die Offline-Tests.
 
 **Offen:** Wachhalten am echten Handy prüfen (braucht HTTPS oder localhost, im lokalen Netz über HTTP greift es nicht).
+
+## 2026-12-23, Al-12-18, Branch `gamehub/pc-bausteine`
+
+**Fachliche Änderung:** nur Oberfläche, Verhalten gleich. `GameBar` setzt neu `data-icon` am Stand. Stile in `kit-desktop.css`, `kit-setup.css`, `games/werewolf/werewolf-config.css`, `games/word-bomb.css`.
+
+**Prüfungen:** `tsc`, ESLint, Build, Prettier, 2007 Tests, Playwright 68 bestanden und 40 planmäßig übersprungen.
+
+**Offen:** Abnahme am Gerät.

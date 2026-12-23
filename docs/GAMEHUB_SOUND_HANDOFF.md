@@ -22,3 +22,17 @@
 ## 2026-12-23, Al-12-16: Lautstärkeregler
 
 Statt der vier Knöpfe (Aus, Leise, Normal, Laut) gibt es einen Regler von 0 bis 10 (`game-kit/VolumeSlider.tsx`, Wunsch des Auftraggebers). Start ist 7. `Feedback` hat `volume`, `setVolume` und `keepVolume` statt `level` und `setLevel`.
+
+## 2026-12-23, Al-12-16: ohne Trommelwirbel
+
+Der Ton `drums` und die verzögerte Anzeige des Gewinners sind entfernt (Wunsch des Auftraggebers: kein Warten auf einen Ton). `ScoreScreen` hat kein `suspense` mehr. Nach der Werwolf-Abstimmung erklingt nur noch bei einer Verbannung der Todeston, sofort.
+
+**Prüfungen:** `tsc`, ESLint, Build, 207 Testdateien mit 2011 Tests.
+
+## 2026-12-23, Al-12-16: überarbeitete Töne
+
+Nur `infrastructure/webAudioFeedback.ts` (und sein Test): angeschlagene Klänge, weicher Tiefpass, nur ein Hauch berechneter Raumhall (der erste, längere Hall war dem Auftraggeber zu viel), feste Pegel je Ton (`levels`, per Messung kalibriert), Nacht als Gegenstück zum Tag mit Grillen (vom Auftraggeber gewählt) statt Wolfsruf. Schnittstellen und Verhalten sind gleich; die Töne werden weiterhin berechnet, es gibt keine Sounddateien. Neue Töne brauchen einen Eintrag in `levels`.
+
+**Prüfungen:** `tsc`, ESLint, Schichtprüfung, Build, Prettier, 2011 Tests, Playwright 68 bestanden und 40 planmäßig übersprungen.
+
+**Offen:** Klang am Handy abnehmen; die Explosion gefällt dem Auftraggeber noch nicht.

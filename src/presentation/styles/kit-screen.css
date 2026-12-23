@@ -11,6 +11,11 @@
   background: linear-gradient(to bottom, transparent, var(--color-canvas) 0.75rem);
 }
 
+/* A screen of one page never scrolls under the bar: no fade, which would stand out against a game's own background. */
+.kit-onepage > .kit-start-bar {
+  background: none;
+}
+
 .game-preview .kit-start-bar .button {
   width: 100%;
   margin-top: 0;

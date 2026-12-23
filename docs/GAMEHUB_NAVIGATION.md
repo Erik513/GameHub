@@ -207,3 +207,9 @@ Die Kästen enden 12 px über den Knöpfen: negative `margin-top` der Startleist
 
 `.kit-turn` ist ein Container: unter 34 rem ohne Wert rechts steht die Runde in eigener Zeile; die Runde bricht nie um. `imposterGame.hints.round` = „Runde {{round}}/{{total}}“ / „Round {{round}}/{{total}}“.
 Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von y“; nur ganze Sätze (z. B. „Nur 2 von 3 Namen hinzugefügt“) bleiben ausgeschrieben.
+
+## Al-08-14 und Al-08-15 (gamehub/pc-bausteine)
+
+- Endbildschirme nutzen `game-kit/EndActions` (`onMainMenu`, `onPlayAgain`; Texte `kitEnd`). `useTabooStart.begin()` startet ohne Aufstellung; jede Partie bekommt einen eigenen Schlüssel, ebenso die Werwolf-Erzählersicht. Werwolf: „Zurück“ steht unter den Ergebnissen.
+- `RevealCard` dreht per Web Animations und ruft `onToggle` erst auf der Kante auf.
+- CSS: blauer Rahmen für grüne/rote Knöpfe in `.kit-start-bar`; `.kit-onepage > .kit-start-bar` ohne Verlauf; `.taboo-round__card` wächst.

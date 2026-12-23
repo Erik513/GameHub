@@ -49,10 +49,7 @@ export function useNarratorCues(state: WerewolfState): Veil | null {
     // The end has its own fanfare.
     if (state.status === "finished") return;
     if (state.status === "morning" && werewolfAnnouncement(state).length > 0) play("death", 1.6);
-    if (last.status === "vote" && state.status !== "vote") {
-      play("drums");
-      if (state.status === "exile") play("death", 1.5);
-    }
+    if (last.status === "vote" && state.status === "exile") play("death");
   }, [phase, play, state]);
 
   return shown.veil;

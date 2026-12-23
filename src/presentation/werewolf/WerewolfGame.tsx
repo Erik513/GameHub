@@ -78,6 +78,18 @@ export function WerewolfGame() {
     [lineup.seats.length, variableDraft],
   );
   const game = useWerewolfSession();
+  // Counts the games, so the narrator view starts afresh when the same setup is played again.
+  const [match, setMatch] = useState(0);
+  const deal = () => {
+    setMatch((count) => count + 1);
+    return game.start({
+      fixedDraft: draft,
+      lineup,
+      mode,
+      random: Math.random,
+      variableDraft: normalizedVariable,
+    });
+  };
   // The rules stay reachable from the header in both views.
   const [rulesOpen, setRulesOpen] = useState(false);
   useGameRulesButton(true, () => setRulesOpen(true));
@@ -92,6 +104,8 @@ export function WerewolfGame() {
 
   const view = game.session ? (
     <NarratorView
+      key={match}
+      onPlayAgain={deal}
       experienced={narratorLevel === "experienced"}
       onEnd={game.end}
       onRules={() => setRulesOpen(true)}
@@ -110,15 +124,7 @@ export function WerewolfGame() {
             setDraft((current) => normalizeFixedDraft(next.seats.length, current));
           }}
           onOpenConfiguration={openConfiguration}
-          onStart={() =>
-            game.start({
-              fixedDraft: draft,
-              lineup,
-              mode,
-              random: Math.random,
-              variableDraft: normalizedVariable,
-            })
-          }
+          onStart={deal}
         />
       )}
       settings={(done) => (

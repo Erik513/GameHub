@@ -181,3 +181,15 @@ Entscheidung des Auftraggebers. Diese Regeln ersetzen alle älteren Angaben in d
 **Prüfungen:** 1984 Tests mit Abdeckung, ESLint, TypeScript, Schichtprüfung grün.
 
 **Offen:** Katalogstatus „spielbar“ und Zusammenführen mit `main` warten auf die Freigabe des Auftraggebers.
+
+## 2026-12-23, Al-12-19: gespielte Wörter (Branch `gamehub/pc-bausteine`)
+
+**Fachliche Änderung:** Gespielte Wörter bleiben über Spiele hinweg gesperrt, bis der Pool der gewählten Quelle und Sprache durch ist; danach beginnt er von vorn, ohne das zuletzt gespielte Wort sofort zu wiederholen. Ein Wort zählt, sobald das Spiel gestartet ist. Wörter des Wortgebers zählen nicht. Gespeichert wird unter `imposter.used` als `sprache:wort`.
+
+**Betroffene Dateien:** `business/games/imposter/playedWords.ts`, `app/imposterGame.ts`, `presentation/imposter/ImposterGame.tsx`, `ImposterConfiguration.tsx`, neuer gemeinsamer Baustein `game-kit/PlayedPool.tsx` (auch von der Wortbombe genutzt), Übersetzungen `imposterGame.pool` und `kitPool`.
+
+**Schnittstellen:** `createImposterGame` hat als letztes Argument optional `memory` (`used`, `remember`); neu ist `imposterPool`.
+
+**Prüfungen:** `tsc`, ESLint, Schichtprüfung, Build, Prettier, 207 Testdateien mit 2012 Tests, Playwright 68 bestanden und 40 planmäßig übersprungen.
+
+**Offen:** Abnahme am Gerät.

@@ -1,15 +1,16 @@
 import { useTranslation } from "react-i18next";
 import type { ImposterView } from "../../app/imposterGame";
-import { Button } from "../components";
-import { ScoreScreen } from "../game-kit";
+import { EndActions, ScoreScreen } from "../game-kit";
 
 /** The end of a game: who won, who the imposter was, the word and, after a secret vote, who chose whom. */
 export function ImposterEnd({
   view,
   onLeave,
+  onPlayAgain,
 }: {
   readonly view: Extract<ImposterView, { status: "finished" }>;
   readonly onLeave: () => void;
+  readonly onPlayAgain: () => void;
 }) {
   const { t } = useTranslation();
   const { imposter, vote, groupWinners } = view;
@@ -18,14 +19,9 @@ export function ImposterEnd({
     : [t("imposterGame.end.imposter"), ...groupWinners].join(", ");
   return (
     <ScoreScreen
-      actions={
-        <Button data-next onClick={onLeave} variant="success">
-          {t("imposterGame.end.again")}
-        </Button>
-      }
+      actions={<EndActions onMainMenu={onLeave} onPlayAgain={onPlayAgain} />}
       ariaLabel={t("imposterGame.phase.finished")}
       celebrate
-      suspense
       eyebrow={t("imposterGame.phase.finished")}
       winner={{
         label: t("imposterGame.end.winner"),

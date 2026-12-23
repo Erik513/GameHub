@@ -1,5 +1,6 @@
 /** Texts of the shared game building blocks (setup screen, teams, players). */
 export const kitTexts = {
+  kitEnd: { mainMenu: "Back to the main menu", playAgain: "Play again" },
   kitSeats: {
     move: "Move {{player}}",
     circleOpen: "Show seat circle",
@@ -15,6 +16,11 @@ export const kitTexts = {
     title: "This screen could not be shown",
     text: "Saved players and settings are kept. If it happens again, tell the developer this message:",
     retry: "Try again",
+  },
+  kitPool: {
+    open: "{{open}}/{{total}} open",
+    reset: "Reset pool",
+    resetConfirm: "Tap again",
   },
   kitSound: {
     level: "Volume",

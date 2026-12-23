@@ -121,10 +121,9 @@ export const tabooTexts = {
     },
   },
   tabooResult: {
-    title: "Spiel beendet",
+    title: "Spielende",
     winner: "Gewinner",
     tie: "Gemeinsam gewonnen",
-    sameSetup: "Erneut spielen",
     newSetup: "Zurück zum Hauptmenü",
     show: "Endergebnis anzeigen",
   },

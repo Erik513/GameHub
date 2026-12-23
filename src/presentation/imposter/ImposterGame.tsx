@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import {
   createImposterGame,
+  imposterPool,
   standardImposterCards,
   type ImposterGame as Controller,
   type ImposterCardSource,
@@ -12,7 +13,7 @@ import type { ImposterCardRepository } from "../../business/games/imposter/custo
 import { parsePlayers } from "../../business/shared/players";
 import { useGameBack, useGameRulesButton, useGameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
-import { GameMenu, usePersistentState } from "../game-kit";
+import { GameMenu, parsePlayedIds, usePersistentState } from "../game-kit";
 import { ImposterCards } from "./ImposterCards";
 import { ImposterConfiguration } from "./ImposterConfiguration";
 import { ImposterGiver, type GiverDraft } from "./ImposterGiver";
@@ -51,6 +52,12 @@ export function ImposterGame({
     () => "normal",
     (raw) => (raw === "normal" || raw === "giver" ? raw : undefined),
   );
+  // Played words stay played across matches, until all are through or the group forgets them.
+  const [used, setUsed] = usePersistentState<readonly string[]>(
+    "imposter.used",
+    () => [],
+    parsePlayedIds,
+  );
   const players = parsePlayers(playersText);
   // The word giver needs one more person than the game; with fewer the normal game is played.
   const giverMode = mode === "giver" && players.length >= imposterGiverMinimum;
@@ -76,9 +83,19 @@ export function ImposterGame({
       setGiving(true);
       return true;
     }
-    const next = createImposterGame(playersText, settings, Math.random, own.cards);
+    const next = createImposterGame(playersText, settings, Math.random, own.cards, undefined, {
+      used,
+      remember: setUsed,
+    });
     setGame(next);
     return next !== null;
+  }
+
+  function leave() {
+    setGame(null);
+    setFromGiver(false);
+    setGiverCensored(false);
+    setGiverDraft(emptyGiverDraft);
   }
 
   return (
@@ -106,11 +123,11 @@ export function ImposterGame({
                 }
               : undefined
           }
-          onLeave={() => {
-            setGame(null);
-            setFromGiver(false);
-            setGiverCensored(false);
-            setGiverDraft(emptyGiverDraft);
+          onLeave={leave}
+          onPlayAgain={() => {
+            leave();
+            // With a word giver this leads to that step again: the next word is theirs to choose.
+            start();
           }}
         />
       ) : giving ? (
@@ -160,6 +177,11 @@ export function ImposterGame({
               ownCardCount={own.cards.filter((card) => card.language === cardLanguage).length}
               playerCount={players.length}
               settings={settings}
+              pool={imposterPool(cardLanguage, cardSource, own.cards)}
+              used={used}
+              onForget={() =>
+                setUsed((current) => current.filter((id) => !id.startsWith(`${cardLanguage}:`)))
+              }
             />
           )}
         />
@@ -181,10 +203,12 @@ function RunningImposter({
   game,
   onBackToStart,
   onLeave,
+  onPlayAgain,
 }: {
   readonly game: Controller;
   readonly onBackToStart: (() => void) | undefined;
   readonly onLeave: () => void;
+  readonly onPlayAgain: () => void;
 }) {
   const { t } = useTranslation();
   const view = useSyncExternalStore(game.subscribe, game.getSnapshot);
@@ -196,6 +220,7 @@ function RunningImposter({
       dispatch={(action) => void game.dispatch(action)}
       onBackToStart={onBackToStart}
       onLeave={onLeave}
+      onPlayAgain={onPlayAgain}
       view={view}
     />
   );

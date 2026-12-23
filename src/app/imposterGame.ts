@@ -13,6 +13,7 @@ import {
   validateImposterCard,
   type ImposterCardDraft,
 } from "../business/games/imposter/customCards";
+import { openImposterWords, rememberImposterWord } from "../business/games/imposter/playedWords";
 import type { GameHubLanguage } from "../business/settings/languageSettings";
 import { parsePlayers } from "../business/shared/players";
 import { guardRandom, randomIndex } from "../business/shared/random";
@@ -39,6 +40,41 @@ export interface ImposterSettings {
 
 export function defaultImposterSettings(language: GameHubLanguage): ImposterSettings {
   return { language, hint: false, cardSource: "standard" };
+}
+
+/** One word the cards of a game can give, with the id it is remembered by. */
+export interface ImposterPoolWord {
+  readonly id: string;
+  readonly word: string;
+  readonly clue: string;
+}
+
+/** Everything a match can draw: the cards of the chosen source in the card language; an own card wins over a standard one. */
+export function imposterPool(
+  language: GameHubLanguage,
+  source: ImposterCardSource,
+  customCards: readonly ImposterCardDraft[],
+): ImposterPoolWord[] {
+  const words = new Map<string, ImposterPoolWord>();
+  const add = ({ word, clue }: { readonly word: string; readonly clue: string }) => {
+    const id = `${language}:${imposterWordKey(word, language)}`;
+    words.set(id, { id, word, clue });
+  };
+  if (source !== "custom") imposterWordsFor(language).forEach(add);
+  if (source !== "standard") {
+    for (const draft of customCards) {
+      if (draft.language !== language) continue;
+      const card = validateImposterCard(draft);
+      if (card) add(card);
+    }
+  }
+  return [...words.values()];
+}
+
+/** The words that were played before and where the new list goes. */
+export interface ImposterWordMemory {
+  readonly used: readonly string[];
+  readonly remember: (used: string[]) => void;
 }
 
 type RoleAction =
@@ -152,6 +188,8 @@ export function createImposterGame(
   customCards: readonly ImposterCardDraft[] = [],
   /** A word that was thought up for this round only; it replaces the cards and is never stored. */
   givenWords?: { readonly word: string; readonly clue: string },
+  /** Words stay played across matches; without it every word can come again. */
+  memory?: ImposterWordMemory,
 ): ImposterGame | null {
   if (
     parsePlayers(playersText).length < imposterPlayerLimits.minimum ||
@@ -164,6 +202,7 @@ export function createImposterGame(
   const configuration = { ...settings, cardSource: source };
   const { language } = configuration;
   let pair: { readonly word: string; readonly clue: string };
+  let played: string[] | undefined;
   if (givenWords) {
     const word = givenWords.word.trim().replace(/\s+/g, " ");
     const clue = givenWords.clue.trim().replace(/\s+/g, " ");
@@ -172,25 +211,17 @@ export function createImposterGame(
     if (!word || (configuration.hint && !clueFine)) return null;
     pair = { word, clue: configuration.hint ? clue : "" };
   } else {
-    const wordsByKey = new Map(
-      (source === "custom" ? [] : imposterWordsFor(language)).map((pair) => [
-        imposterWordKey(pair.word, language),
-        pair,
-      ]),
-    );
-    if (source !== "standard") {
-      for (const draft of customCards) {
-        if (draft.language !== language) continue;
-        const card = validateImposterCard(draft);
-        if (card) wordsByKey.set(imposterWordKey(card.word, language), card);
-      }
-    }
-    const words = [...wordsByKey.values()];
+    const words = imposterPool(language, source, customCards);
     if (!words.length) return null;
+    const ids = words.map((entry) => entry.id);
+    const open = new Set(memory ? openImposterWords(ids, memory.used) : ids);
+    const drawable = words.filter((entry) => open.has(entry.id));
     const guard = guardRandom(random);
-    const selected = randomIndex(words.length, guard.random);
+    const selected = randomIndex(drawable.length, guard.random);
     if (guard.broken()) return null;
-    pair = words[selected]!;
+    const drawn = drawable[selected]!;
+    pair = { word: drawn.word, clue: drawn.clue };
+    if (memory) played = rememberImposterWord(ids, memory.used, drawn.id);
   }
   const initial = createImposter(
     playersText,
@@ -201,6 +232,7 @@ export function createImposterGame(
     random,
   );
   if (!initial) return null;
+  if (played) memory?.remember(played);
 
   let state = initial;
   let visible = false;

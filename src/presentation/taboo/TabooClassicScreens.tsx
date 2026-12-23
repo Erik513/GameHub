@@ -12,8 +12,9 @@ interface TabooClassicScreensProps {
   readonly onEndGame: () => void;
   /** Back to the main menu with an empty setup. */
   readonly onNewSetup: () => void;
-  /** The same setup again: back to the line-up, the cards are reused. */
-  readonly onSameSetup: () => void;
+  /** From the final screen: back to the main menu with the same setup, or the next game at once. */
+  readonly onMainMenu: () => void;
+  readonly onPlayAgain: () => void;
 }
 
 /**
@@ -25,7 +26,8 @@ export function TabooClassicScreens({
   game,
   onEndGame,
   onNewSetup,
-  onSameSetup,
+  onMainMenu,
+  onPlayAgain,
 }: TabooClassicScreensProps) {
   const { dispatch, ended, finished, round, tiebreak, tiebreakState } = game;
   return (
@@ -60,7 +62,7 @@ export function TabooClassicScreens({
         />
       )}
       {finished && (!finished.tiebreak || game.wrapUpDone) && (
-        <TabooResultView finished={finished} onNewSetup={onNewSetup} onSameSetup={onSameSetup} />
+        <TabooResultView finished={finished} onMainMenu={onMainMenu} onPlayAgain={onPlayAgain} />
       )}
       {round?.state.status === "roundRunning" && (
         <TabooRound

@@ -7,7 +7,6 @@ const cues: readonly SoundCue[] = [
   "correct",
   "day",
   "death",
-  "drums",
   "explosion",
   "flip",
   "fuse",
@@ -52,6 +51,7 @@ function fakeBrowser() {
     createBufferSource = node;
     createBiquadFilter = node;
     createDynamicsCompressor = node;
+    createConvolver = node;
     createBuffer = (_: number, length: number) => ({
       getChannelData: () => new Float32Array(length),
     });
@@ -85,7 +85,8 @@ describe("createWebAudioFeedback", () => {
   it("starts a delayed cue later", () => {
     const { started, target } = fakeBrowser();
     createWebAudioFeedback(target).play("flip", 2);
-    expect(started).toEqual([12]);
+    // The two parts of the sound follow each other, both after the delay.
+    expect(started).toEqual([12, 12.06]);
   });
 
   it("stays silent at volume 0 and makes no audio context", () => {

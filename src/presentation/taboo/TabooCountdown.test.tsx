@@ -26,7 +26,7 @@ const texts = {
     out: "out",
     paused: "Paused",
     resume: "Resume",
-    newSetup: "Back to the main menu",
+    mainMenu: "Back to the main menu",
   },
   de: {
     mode: "Spielmodus",
@@ -39,14 +39,14 @@ const texts = {
     correct: "Richtig",
     skip: "Überspringen",
     wrong: "Verbotenes Wort",
-    result: "Spiel beendet",
+    result: "Spielende",
     accounts: "Verbleibende Zeit",
     ranking: "Endplatzierung",
     winner: /Gewinner: /,
     out: "ausgeschieden",
     paused: "Pausiert",
     resume: "Fortsetzen",
-    newSetup: "Zurück zum Hauptmenü",
+    mainMenu: "Zurück zum Hauptmenü",
   },
 } as const;
 
@@ -140,7 +140,14 @@ it.each(["en", "de"] as const)(
     expect(rows[1]).toHaveTextContent(text.out);
     expect(rows[1]).not.toHaveAttribute("data-winner");
 
-    await user.click(screen.getByRole("button", { name: text.newSetup }));
+    if (language === "de") {
+      // The other button starts the next game at once, without a detour over the line-up.
+      await user.click(screen.getByRole("button", { name: "Erneut spielen" }));
+      expect(screen.getByRole("button", { name: text.start })).toBeEnabled();
+      expect(screen.queryByRole("region", { name: text.result })).not.toBeInTheDocument();
+      return;
+    }
+    await user.click(screen.getByRole("button", { name: text.mainMenu }));
     openGameSettings();
     expect(screen.getByRole("group", { name: text.mode })).toBeVisible();
     expect(screen.queryByRole("region", { name: text.result })).not.toBeInTheDocument();

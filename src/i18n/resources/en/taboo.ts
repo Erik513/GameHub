@@ -123,7 +123,6 @@ export const tabooTexts = {
     title: "Game over",
     winner: "Winner",
     tie: "Shared win",
-    sameSetup: "Play again",
     newSetup: "Back to the main menu",
     show: "Show final results",
   },

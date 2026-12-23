@@ -121,20 +121,13 @@ describe("sound of the app", () => {
     expect(toggle).toHaveBeenCalled();
   });
 
-  it("keeps the winner back behind a drum roll", async () => {
+  it("plays the fanfare as soon as the winner shows", async () => {
     const player = fakePlayer();
     show(
       player,
-      <ScoreScreen
-        actions={null}
-        ariaLabel="end"
-        celebrate
-        suspense
-        winner={{ label: "W", names: "A" }}
-      />,
+      <ScoreScreen actions={null} ariaLabel="end" celebrate winner={{ label: "W", names: "A" }} />,
     );
     await act(() => new Promise((resolve) => setTimeout(resolve, 5)));
-    expect(player.play).toHaveBeenCalledWith("drums", 0);
-    expect(player.play).toHaveBeenCalledWith("win", 1.3);
+    expect(player.play).toHaveBeenCalledWith("win", undefined);
   });
 });

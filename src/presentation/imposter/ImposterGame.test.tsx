@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, expect, it, vi } from "vitest";
 import type { GameSettingsMemory } from "../../business/shared/gameSettingsMemory";
@@ -21,7 +21,7 @@ const texts = {
     cast: "Cast vote",
     wrong: "Wrong",
     others: "The others",
-    again: "Play again",
+    again: "Back to the main menu",
   },
   de: {
     start: "Spiel starten",
@@ -36,16 +36,23 @@ const texts = {
     cast: "Stimme abgeben",
     wrong: "Falsch",
     others: "Die anderen",
-    again: "Erneut spielen",
+    again: "Zurück zum Hauptmenü",
   },
 } as const;
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+/** What the last rendered game saved. */
+let remembered = new Map<string, unknown>();
 
 async function renderGame(language: "en" | "de", entries: Record<string, unknown> = {}) {
   const data = new Map(
     Object.entries<unknown>({ "imposter.players": names.join("\n"), ...entries }),
   );
+  remembered = data;
   const memory: GameSettingsMemory = {
     read: (key) => data.get(key),
     write: (key, value) => data.set(key, value),
@@ -153,3 +160,35 @@ it("shows the settings next to the line-up at the PC", async () => {
     vi.unstubAllGlobals();
   }
 });
+
+it.each([
+  ["en", "Imposter settings", /Word pool: (\d+)\/(\d+) open/, "Reset pool", "Tap again"],
+  [
+    "de",
+    "Einstellungen für Imposter",
+    /Wortpool: (\d+)\/(\d+) offen/,
+    "Pool zurücksetzen",
+    "Nochmal tippen",
+  ],
+] as const)(
+  "remembers the word of a match and forgets it again (%s)",
+  async (language, settings, summary, reset, confirm) => {
+    await renderGame(language);
+    press(texts[language].start);
+    cleanup();
+    const [word] = remembered.get("imposter.used") as string[];
+    expect(word?.startsWith(`${language}:`)).toBe(true);
+
+    await renderGame(language, { "imposter.used": [word] });
+    press(settings);
+    const [, open, total] = screen.getByText(summary).textContent.match(summary)!;
+    expect(Number(open)).toBe(Number(total) - 1);
+    vi.useFakeTimers();
+    press(reset);
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
+    press(confirm);
+    expect(remembered.get("imposter.used")).toEqual([]);
+  },
+);

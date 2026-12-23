@@ -71,28 +71,13 @@ it.each([
     fireEvent.click(screen.getByRole("button", { name: "Show final results" }));
     expect(screen.getByRole("status")).toHaveTextContent(result);
     expect(rowText(standingsRow(0))).toBe(correct ? "Team 1: 1" : "Team 1: 0");
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: correct ? "Play again" : "Back to the main menu",
-      }),
-    );
-    if (correct) {
-      // The same settings lead back to the line-up, where the game is started again.
-      expect(screen.getByRole("region", { name: "Line-up" })).toBeVisible();
-      fireEvent.click(screen.getByRole("button", { name: "Start game" }));
-      fireEvent.click(screen.getByRole("button", { name: "Start round" }));
-      expect(screen.getByRole("region", { name: "Active round" })).toHaveTextContent("Team 1");
-      expect(screen.getByRole("timer")).toHaveTextContent(/^90$/);
-    } else {
-      // Back to the main menu: the line-up comes first, the settings are one tap away.
-      openGameSettings();
-      expect(
-        within(screen.getByRole("group", { name: "Rounds per team" })).getByRole("radio", {
-          name: /3/,
-        }),
-      ).toBeChecked();
-      expect(screen.queryByRole("button", { name: "Start round" })).not.toBeInTheDocument();
-    }
+    fireEvent.click(screen.getByRole("button", { name: "Back to the main menu" }));
+    // The same settings lead back to the line-up, where the game is started again.
+    expect(screen.getByRole("region", { name: "Line-up" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Start game" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start round" }));
+    expect(screen.getByRole("region", { name: "Active round" })).toHaveTextContent("Team 1");
+    expect(screen.getByRole("timer")).toHaveTextContent(/^90$/);
   } finally {
     vi.useRealTimers();
   }

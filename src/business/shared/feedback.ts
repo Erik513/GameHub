@@ -4,7 +4,6 @@ export type SoundCue =
   | "correct"
   | "day"
   | "death"
-  | "drums"
   | "explosion"
   | "flip"
   | "fuse"

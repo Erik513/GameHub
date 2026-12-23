@@ -62,18 +62,14 @@ export const wordBombTexts = {
     end: {
       title: "Spielende",
       winner: "Gewinner",
-      again: "Erneut spielen",
       ranking: "Platzierungen",
     },
     pool: {
       title: "Aufgabenpool",
       open: "Aufgabenpool: {{open}}/{{total}} offen",
-      kindOpen: "{{open}}/{{total}} offen",
       show: "Aufgaben ansehen",
       legend:
         "Durchgestrichene Aufgaben waren schon dran. Ist ein Typ ganz durch, beginnt er von vorn.",
-      reset: "Pool zurücksetzen",
-      resetConfirm: "Nochmal tippen",
       resetDone: "Aufgaben zurückgesetzt.",
     },
     kindRules: {

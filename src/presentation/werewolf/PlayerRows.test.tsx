@@ -177,7 +177,8 @@ it("names the winners and the losers with their side in the headings of the end,
         <WerewolfEndScreen
           canGoBack
           onBack={() => undefined}
-          onNewGame={() => undefined}
+          onMainMenu={() => undefined}
+          onPlayAgain={() => undefined}
           state={state}
         />
       </I18nextProvider>,

@@ -39,6 +39,7 @@ function Harness({
   return (
     <NarratorView
       onEnd={() => undefined}
+      onPlayAgain={() => undefined}
       onRules={() => undefined}
       onSession={setSession}
       session={session}

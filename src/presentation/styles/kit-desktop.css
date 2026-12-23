@@ -368,3 +368,21 @@
     margin-top: calc(-1 * var(--space-2));
   }
 }
+
+/* The game selection uses the width of the games: two games side by side. */
+@media (min-width: 64rem) {
+  .app-shell:has(.game-library) .site-header,
+  .app-shell:has(.game-library) .main-content {
+    width: min(100%, calc(64rem + 2 * var(--space-4)));
+    max-width: none;
+  }
+
+  .game-library {
+    width: 100%;
+    max-width: none;
+  }
+
+  .game-library .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

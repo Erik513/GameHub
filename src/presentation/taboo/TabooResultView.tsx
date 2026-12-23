@@ -1,31 +1,21 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../components";
-import { ActionRow, ScoreScreen } from "../game-kit";
+import { EndActions, ScoreScreen } from "../game-kit";
 import type { FinishedState } from "./tabooSetupModel";
 import { TabooTiebreakResults } from "./TabooTiebreakResults";
 
 interface TabooResultViewProps {
   finished: FinishedState;
-  onNewSetup: () => void;
-  onSameSetup: () => void;
+  onMainMenu: () => void;
+  onPlayAgain: () => void;
 }
 
-/** The final screen: winner, scores, optional tiebreak results and the two follow-up actions. */
-export function TabooResultView({ finished, onNewSetup, onSameSetup }: TabooResultViewProps) {
+/** The final screen: winner, scores, optional tiebreak results and the two buttons of every final screen. */
+export function TabooResultView({ finished, onMainMenu, onPlayAgain }: TabooResultViewProps) {
   const { t } = useTranslation();
 
   return (
     <ScoreScreen
-      actions={
-        <ActionRow>
-          <Button variant="secondary" onClick={() => onNewSetup()}>
-            {t("tabooResult.newSetup")}
-          </Button>
-          <Button variant="success" onClick={() => onSameSetup()}>
-            {t("tabooResult.sameSetup")}
-          </Button>
-        </ActionRow>
-      }
+      actions={<EndActions onMainMenu={onMainMenu} onPlayAgain={onPlayAgain} />}
       ariaLabel={t("tabooResult.title")}
       celebrate
       eyebrow={t("tabooResult.title")}

@@ -80,6 +80,7 @@ it.each(["en", "de"] as const)(
       <I18nextProvider i18n={i18n}>
         <NarratorView
           onEnd={() => undefined}
+          onPlayAgain={() => undefined}
           onRules={() => undefined}
           onSession={() => undefined}
           session={guide.session}
@@ -109,6 +110,7 @@ it.each(["en", "de"] as const)(
         <I18nextProvider i18n={i18n}>
           <NarratorView
             onEnd={() => undefined}
+            onPlayAgain={() => undefined}
             onRules={() => undefined}
             onSession={() => undefined}
             session={session}
@@ -137,6 +139,7 @@ it.each(["en", "de"] as const)(
       <I18nextProvider i18n={i18n}>
         <NarratorView
           onEnd={() => undefined}
+          onPlayAgain={() => undefined}
           onRules={() => undefined}
           onSession={() => undefined}
           session={session}

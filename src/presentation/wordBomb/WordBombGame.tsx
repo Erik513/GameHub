@@ -8,13 +8,13 @@ import {
 } from "../../app/wordBombGame";
 import { useGameRulesButton, useGameScreen, type GameScreen } from "../GameChrome";
 import type { GameScreenProps } from "../gameModule";
-import { GameMenu, usePersistentState } from "../game-kit";
+import { GameMenu, usePersistentState, parsePlayedIds } from "../game-kit";
 import { WordBombConfiguration } from "./WordBombConfiguration";
 import { WordBombEnd } from "./WordBombEnd";
 import { WordBombLineup } from "./WordBombLineup";
 import { WordBombRound } from "./WordBombRound";
 import { WordBombRules } from "./WordBombRules";
-import { parseKinds, parseUsed } from "./wordBombSettings";
+import { parseKinds } from "./wordBombSettings";
 
 /**
  * The word bomb: main menu (line-up), settings, the running game and its end, on the shared frame of every game. The
@@ -35,7 +35,7 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
   const [used, setUsed] = usePersistentState<readonly string[]>(
     "wordBomb.used",
     () => [],
-    parseUsed,
+    parsePlayedIds,
   );
   // The logic knows two ways to use the phone; they differ in nothing on screen, so the app always passes it on.
   const settings: WordBombSettings = { phoneMode: "passPhone", kinds, language: cardLanguage };
@@ -57,7 +57,7 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
   return (
     <>
       {game ? (
-        <RunningWordBomb game={game} onLeave={() => setGame(null)} />
+        <RunningWordBomb game={game} onLeave={() => setGame(null)} onPlayAgain={start} />
       ) : (
         <GameMenu
           lineup={(openSettings) => (
@@ -90,16 +90,25 @@ export function WordBombGame({ cardLanguage, onCardLanguageChange }: GameScreenP
 function RunningWordBomb({
   game,
   onLeave,
+  onPlayAgain,
 }: {
   readonly game: Controller;
   readonly onLeave: () => void;
+  readonly onPlayAgain: () => void;
 }) {
   const view = useSyncExternalStore(game.subscribe, game.getSnapshot);
   const screen: GameScreen = view.status === "finished" ? "end" : "game";
   useGameScreen(screen, onLeave);
 
   if (view.status === "finished") {
-    return <WordBombEnd eliminated={view.eliminated} onLeave={onLeave} winner={view.winner} />;
+    return (
+      <WordBombEnd
+        eliminated={view.eliminated}
+        onLeave={onLeave}
+        onPlayAgain={onPlayAgain}
+        winner={view.winner}
+      />
+    );
   }
   return <WordBombRound dispatch={(action) => void game.dispatch(action)} view={view} />;
 }

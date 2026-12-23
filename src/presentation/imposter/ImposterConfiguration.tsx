@@ -1,9 +1,14 @@
 import type { FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import type { ImposterCardSource, ImposterMode, ImposterSettings } from "../../app/imposterGame";
+import type {
+  ImposterCardSource,
+  ImposterMode,
+  ImposterPoolWord,
+  ImposterSettings,
+} from "../../app/imposterGame";
 import type { SupportedLanguage } from "../../i18n";
 import { Button, Icon } from "../components";
-import { ChoiceGroup, SetupScreen, SetupSection } from "../game-kit";
+import { ChoiceGroup, PlayedPool, SetupScreen, SetupSection } from "../game-kit";
 import { imposterGiverMinimum } from "./imposterSettings";
 
 const sources: readonly ImposterCardSource[] = ["standard", "custom", "combined"];
@@ -19,6 +24,12 @@ interface ImposterConfigurationProps {
   /** Opens the own cards, like the button in the settings of Taboo. */
   readonly onOpenCards: () => void;
   readonly onDone: () => void;
+  /** The words a match can draw with these settings. */
+  readonly pool: readonly ImposterPoolWord[];
+  /** The ids of the played words. */
+  readonly used: readonly string[];
+  /** Forgets the played words of the card language. */
+  readonly onForget: () => void;
 }
 
 /** The settings of Imposter: the language and the source of the cards, and the clue for the imposter. */
@@ -30,11 +41,16 @@ export function ImposterConfiguration({
   onLanguageChange,
   onOpenCards,
   onDone,
+  pool,
+  used,
+  onForget,
 }: ImposterConfigurationProps) {
   const { t } = useTranslation();
   const source = settings.cardSource ?? "standard";
   const giverPossible = playerCount >= imposterGiverMinimum;
   const mode: ImposterMode = giverPossible ? (settings.mode ?? "normal") : "normal";
+
+  const played = new Set(used);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -122,6 +138,22 @@ export function ImposterConfiguration({
             { label: t("imposterGame.settings.on"), value: "on" },
           ]}
           value={settings.hint ? "on" : "off"}
+        />
+        <PlayedPool
+          groups={[
+            {
+              id: "words",
+              entries: pool.map(({ id, word }) => ({ id, text: word, played: played.has(id) })),
+            },
+          ]}
+          labels={{
+            summary: (open, total) => t("imposterGame.pool.open", { open, total }),
+            show: t("imposterGame.pool.show"),
+            title: t("imposterGame.pool.title"),
+            legend: t("imposterGame.pool.legend"),
+            resetDone: t("imposterGame.pool.resetDone"),
+          }}
+          onForget={onForget}
         />
       </SetupSection>
     </SetupScreen>

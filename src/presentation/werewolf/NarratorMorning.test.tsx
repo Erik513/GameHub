@@ -77,6 +77,7 @@ it("shows the role in brackets behind the name once the person is tapped, and ke
     <I18nextProvider i18n={i18n}>
       <NarratorView
         onEnd={() => undefined}
+        onPlayAgain={() => undefined}
         onRules={() => undefined}
         onSession={() => undefined}
         session={holding}

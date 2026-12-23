@@ -14,7 +14,8 @@ const names = {
     back: "Back",
     boom: "Boom!",
     over: "Game over",
-    again: "Play again",
+    again: "Back to the main menu",
+    playAgain: "Play again",
     ranking: "Ranking",
   },
   de: {
@@ -24,7 +25,8 @@ const names = {
     back: "Zurück",
     boom: "Bumm!",
     over: "Spielende",
-    again: "Erneut spielen",
+    again: "Zurück zum Hauptmenü",
+    playAgain: "Erneut spielen",
     ranking: "Platzierungen",
   },
 } as const;
@@ -109,10 +111,21 @@ describe.each(["en", "de"] as const)("word bomb (%s)", (language) => {
     unlock();
     fireEvent.click(out[1]!);
     expect(screen.getByRole("region", { name: text.over })).toHaveTextContent("Lea");
-    // The loser is second; "play again" leads to the line-up, where the names are still there.
+    // The loser is second; the main menu shows the line-up, where the names are still there.
     expect(screen.getByRole("list", { name: text.ranking })).toHaveTextContent("2Ben");
     press(text.again);
     expect(screen.getByRole("button", { name: text.start })).toBeInTheDocument();
+  });
+
+  it("starts the next game at once with the same players", async () => {
+    await renderGame(language, "Lea\nBen");
+    press(text.start);
+    press(text.startRound);
+    explode();
+    unlock();
+    fireEvent.click(screen.getAllByRole("button", { name: /Lea|Ben/ }).at(-1)!);
+    press(text.playAgain);
+    expect(screen.getByRole("button", { name: text.startRound })).toBeInTheDocument();
   });
 });
 

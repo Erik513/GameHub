@@ -61,17 +61,13 @@ export const wordBombTexts = {
     end: {
       title: "Game over",
       winner: "Winner",
-      again: "Play again",
       ranking: "Ranking",
     },
     pool: {
       title: "Task pool",
       open: "Task pool: {{open}}/{{total}} open",
-      kindOpen: "{{open}}/{{total}} open",
       show: "View tasks",
       legend: "Crossed out tasks have been played. When a type is through, it starts again.",
-      reset: "Reset pool",
-      resetConfirm: "Tap again",
       resetDone: "Tasks reset.",
     },
     kindRules: {

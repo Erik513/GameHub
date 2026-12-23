@@ -39,6 +39,7 @@ export function GameBar({
     <header className="kit-game-bar">
       <span
         className="kit-game-bar__status"
+        data-icon={icon}
         {...(tone === undefined ? {} : { "data-tone": tone })}
         {...(statusLabel === undefined ? {} : { "aria-label": statusLabel, role: "img" })}
       >

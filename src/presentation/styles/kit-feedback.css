@@ -145,18 +145,6 @@
   }
 }
 
-@keyframes kit-flip-open {
-  50% {
-    transform: perspective(40rem) rotateY(90deg) scale(1.03);
-  }
-}
-
-@keyframes kit-flip-close {
-  50% {
-    transform: perspective(40rem) rotateY(-90deg) scale(1.03);
-  }
-}
-
 @keyframes kit-enter {
   from {
     opacity: 0;
@@ -221,24 +209,10 @@
   animation: kit-pop 0.4s ease-out;
 }
 
-/* Secret cards turn around. */
-[data-shown="true"] > [aria-pressed] {
-  animation: kit-flip-open 0.45s;
-}
-
-[data-shown="false"][data-seen] > [aria-pressed] {
-  animation: kit-flip-close 0.45s;
-}
-
 /* A chosen player springs, the box of a dead person jumps into view. */
 .kit-player-tiles > :has(:checked),
 .ww-guide__dead li {
   animation: kit-pop 0.3s ease-out;
-}
-
-/* A result that is kept back until the drum roll is over. */
-.kit-winner[data-suspense] {
-  animation: kit-pop 0.4s ease-out 1.3s both;
 }
 
 /* The GameHub: the games appear one after the other. */
@@ -311,8 +285,6 @@
   .kit-hud__title,
   .kit-turn__main > p,
   .kit-turn__aside[role="timer"][data-ending],
-  [data-shown] > [aria-pressed],
-  .kit-winner[data-suspense],
   .kit-player-tiles > :has(:checked),
   .ww-guide__dead li,
   .game-grid > li {

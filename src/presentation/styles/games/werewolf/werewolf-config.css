@@ -944,3 +944,33 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-sm);
 }
+
+/* Below the PC layout the chips are tapped with a finger: the chip and its "i" are as high as a touch target. */
+@media (max-width: 63.99rem) {
+  .ww-vbox__chips .ww-chip {
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .ww-chip .ww-chip__info.kit-info-button,
+  .ww-chip__info-room {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+    margin: 0;
+  }
+}
+
+/* The small "i" beside a heading keeps its look; the area that takes the tap is as large as a finger. */
+.ww-card__head > button.kit-info-button.icon-button,
+.ww-vbox .ww-vbox__info.kit-info-button {
+  position: relative;
+}
+
+.ww-card__head > button.kit-info-button.icon-button::after,
+.ww-vbox .ww-vbox__info.kit-info-button::after {
+  position: absolute;
+  inset: -0.5rem;
+  content: "";
+}

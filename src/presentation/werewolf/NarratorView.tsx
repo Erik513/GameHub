@@ -29,6 +29,8 @@ import { useNarratorGuide } from "./useNarratorGuide";
 import { useNarratorCues } from "./useNarratorCues";
 
 interface NarratorViewProps {
+  /** Deals a new game with the same players and settings, from the final screen. */
+  readonly onPlayAgain: () => void;
   readonly session: WerewolfSession;
   /** Saves the game and the checkpoints of the narrator after every change. */
   readonly onSession: (next: WerewolfSession, trail: unknown) => void;
@@ -205,6 +207,7 @@ function voteLegend(view: GuideView, t: TFunction): VoteProps["legend"] {
 }
 
 export function NarratorView({
+  onPlayAgain,
   session,
   trail,
   onSession,
@@ -320,7 +323,8 @@ export function NarratorView({
       <WerewolfEndScreen
         canGoBack={view.canGoBack}
         onBack={guide.goBack}
-        onNewGame={onEnd}
+        onMainMenu={onEnd}
+        onPlayAgain={onPlayAgain}
         state={view.state}
       />
     );

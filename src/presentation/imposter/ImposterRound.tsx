@@ -25,12 +25,14 @@ export function ImposterRound({
   dispatch,
   onBackToStart,
   onLeave,
+  onPlayAgain,
 }: {
   readonly view: ImposterView;
   readonly dispatch: Dispatch;
   /** Where "Back" leads from the first card, when there is a step before the cards (the word giver). */
   readonly onBackToStart?: (() => void) | undefined;
   readonly onLeave: () => void;
+  readonly onPlayAgain: () => void;
 }) {
   switch (view.status) {
     case "roles":
@@ -45,7 +47,7 @@ export function ImposterRound({
     case "guess":
       return <Guess dispatch={dispatch} view={view} />;
     case "finished":
-      return <ImposterEnd onLeave={onLeave} view={view} />;
+      return <ImposterEnd onLeave={onLeave} onPlayAgain={onPlayAgain} view={view} />;
   }
 }
 
