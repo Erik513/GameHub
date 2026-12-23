@@ -17,18 +17,20 @@ async function renderButton(language: "en" | "de", compact: boolean) {
 }
 
 it.each([
-  { language: "en", idle: "End game", armed: "Tap again to end", ask: "End?" },
-  { language: "de", idle: "Spiel beenden", armed: "Nochmal tippen zum Beenden", ask: "Beenden?" },
+  { language: "en", idle: "End game", armed: "Tap again to end" },
+  { language: "de", idle: "Spiel beenden", armed: "Nochmal tippen zum Beenden" },
 ] as const)(
-  "asks with the same short word in every game and ends with the second tap, in $language",
-  async ({ language, idle, armed, ask }) => {
+  "looks the same while it asks and ends with the second tap, in $language",
+  async ({ language, idle, armed }) => {
     for (const compact of [true, false]) {
       document.body.innerHTML = "";
       const { onConfirm, user } = await renderButton(language, compact);
+      const content = screen.getByRole("button", { name: idle }).innerHTML;
       await user.click(screen.getByRole("button", { name: idle }));
       expect(onConfirm).not.toHaveBeenCalled();
       const button = screen.getByRole("button", { name: armed });
-      expect(button).toHaveTextContent(ask);
+      // Nothing in it changes, so it does not grow over its neighbours.
+      expect(button.innerHTML).toBe(content);
       // A tap right after the first one is ignored (double tap), the next one ends the game.
       await new Promise((resolve) => setTimeout(resolve, 450));
       await user.click(button);

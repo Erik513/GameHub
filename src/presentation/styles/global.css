@@ -854,10 +854,9 @@ button:active:not(:disabled),
   gap: var(--space-3);
 }
 
-.site-header .confirm-button[data-armed="true"] {
-  width: auto;
-  gap: var(--space-2);
-  padding-inline: var(--space-3);
+/* A button that waits for the second tap keeps its size: it only pulses. */
+.site-header .confirm-button[data-armed="true"],
+.kit-game-bar .confirm-button[data-armed="true"] {
   animation: confirm-pulse 1s ease-in-out infinite;
 }
 
