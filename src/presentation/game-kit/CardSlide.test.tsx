@@ -7,6 +7,8 @@ const moves: string[] = [];
 afterEach(() => {
   Reflect.deleteProperty(HTMLElement.prototype, "animate");
   moves.length = 0;
+  // A card that has left stays in the page as long as its movement runs, which never ends here.
+  document.body.replaceChildren();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
@@ -35,11 +37,35 @@ const card = (key: number) => (
 it("pushes the old card out to the left, and to the right when going back", () => {
   fakeAnimations();
   const { rerender } = render(card(1));
+  moves.length = 0;
   rerender(card(2));
   expect(moves).toEqual(["Card 1: 0px 0 > -374px 0", "Card 2: 374px 0 > 0px 0"]);
   moves.length = 0;
   rerender(card(1));
   expect(moves).toContain("Card 1: -374px 0 > 0px 0");
+});
+
+it("comes in when its view opens and leaves the screen when the view closes", async () => {
+  fakeAnimations();
+  const { unmount } = render(card(1));
+  expect(moves).toEqual(["Card 1: 374px 0 > 0px 0"]);
+  moves.length = 0;
+  unmount();
+  await Promise.resolve();
+  expect(moves).toEqual(["Card 1: 0px 0 > -374px 0"]);
+});
+
+it("stays put at the end where something else closes the view", async () => {
+  fakeAnimations();
+  const { unmount } = render(
+    <CardSlide cardKey={1} leaves={false}>
+      <p>Card 1</p>
+    </CardSlide>,
+  );
+  moves.length = 0;
+  unmount();
+  await Promise.resolve();
+  expect(moves).toEqual([]);
 });
 
 it("changes the card at once without animations", () => {

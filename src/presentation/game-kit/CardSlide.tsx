@@ -4,38 +4,73 @@ interface CardSlideProps {
   /** Which card this is. A new key pushes the old card out and lets the new one come in. */
   readonly cardKey: string | number;
   readonly children: ReactNode;
+  /** Whether the card leaves the screen when the whole view is closed; off where something else ends it. */
+  readonly leaves?: boolean;
 }
 
 const durationMs = 350;
+const timing = { duration: durationMs, easing: "ease-in-out" };
+
+function at(distance: number) {
+  return { translate: `${distance}px 0` };
+}
+
+function animates(card: Element | null | undefined): card is HTMLElement {
+  if (!(card instanceof HTMLElement) || typeof card.animate !== "function") return false;
+  return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+/** A picture of a card where it stands now: nobody can press or read it. */
+function pictureOf(card: HTMLElement): HTMLElement {
+  const { left, top, width, height } = card.getBoundingClientRect();
+  const copy = card.cloneNode(true) as HTMLElement;
+  copy.setAttribute("aria-hidden", "true");
+  copy.setAttribute("inert", "");
+  Object.assign(copy.style, {
+    position: "fixed",
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+    margin: "0",
+    pointerEvents: "none",
+  });
+  return copy;
+}
+
+/** Empty shells of the elements around a card, so its picture keeps the styles of a screen that is gone. */
+function shellAround(holder: HTMLElement, copy: HTMLElement): HTMLElement {
+  let shell = copy;
+  for (let node: HTMLElement | null = holder; node && node !== document.body;) {
+    const around = node.cloneNode(false) as HTMLElement;
+    around.removeAttribute("id");
+    around.style.display = "contents";
+    around.append(shell);
+    shell = around;
+    node = node.parentElement;
+  }
+  return shell;
+}
 
 /**
- * Cards of every game change by sliding: the old one leaves the screen to the left and the new one comes in from the
- * right edge of the screen. With numbers as keys, going back slides the other way. It is a class because the old card
- * has to be copied just before React replaces it. Without animations (or with reduced motion) they change at once.
+ * Cards of every game move by sliding: a card comes in from the right edge of the screen and leaves it to the left,
+ * when it changes and when its view opens or closes. With numbers as keys, going back slides the other way. It is a
+ * class because the old card has to be copied just before React replaces or removes it. Without animations (or with
+ * reduced motion) cards change at once.
  */
 export class CardSlide extends Component<CardSlideProps> {
   private readonly holder = createRef<HTMLDivElement>();
 
+  override componentDidMount() {
+    const card = this.holder.current?.firstElementChild;
+    if (!animates(card)) return;
+    card.animate([at(window.innerWidth - card.getBoundingClientRect().left), at(0)], timing);
+  }
+
   override getSnapshotBeforeUpdate(previous: CardSlideProps): HTMLElement | null {
     const card = this.holder.current?.firstElementChild;
-    if (previous.cardKey === this.props.cardKey || !(card instanceof HTMLElement)) return null;
-    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (still || typeof card.animate !== "function") return null;
-    const { left, top, width, height } = card.getBoundingClientRect();
-    const copy = card.cloneNode(true) as HTMLElement;
-    // Only a picture of the old card: nobody can press or read it.
-    copy.setAttribute("aria-hidden", "true");
-    copy.setAttribute("inert", "");
-    Object.assign(copy.style, {
-      position: "fixed",
-      left: `${left}px`,
-      top: `${top}px`,
-      width: `${width}px`,
-      height: `${height}px`,
-      margin: "0",
-      pointerEvents: "none",
-    });
-    return copy;
+    if (previous.cardKey === this.props.cardKey || !animates(card)) return null;
+    return pictureOf(card);
   }
 
   override componentDidUpdate(previous: CardSlideProps, _state: unknown, copy: HTMLElement | null) {
@@ -51,14 +86,28 @@ export class CardSlide extends Component<CardSlideProps> {
     const { left, right } = card.getBoundingClientRect();
     const toLeftEdge = -right;
     const toRightEdge = window.innerWidth - left;
-    const timing = { duration: durationMs, easing: "ease-in-out" };
-    const at = (distance: number) => ({ translate: `${distance}px 0` });
     // Inside the holder, so the copy keeps the styles of its screen.
     holder.append(copy);
     const remove = () => copy.remove();
     const out = copy.animate([at(0), at(back ? toRightEdge : toLeftEdge)], timing);
     void out.finished.then(remove, remove);
     card.animate([at(back ? toLeftEdge : toRightEdge), at(0)], timing);
+  }
+
+  override componentWillUnmount() {
+    const holder = this.holder.current;
+    const card = holder?.firstElementChild;
+    if (this.props.leaves === false || !holder || !animates(card)) return;
+    const distance = -card.getBoundingClientRect().right;
+    const copy = pictureOf(card);
+    const shell = shellAround(holder, copy);
+    // Only when the view is really gone (React also runs this once as a rehearsal in development).
+    queueMicrotask(() => {
+      if (holder.isConnected) return;
+      document.body.append(shell);
+      const remove = () => shell.remove();
+      void copy.animate([at(0), at(distance)], timing).finished.then(remove, remove);
+    });
   }
 
   override render() {

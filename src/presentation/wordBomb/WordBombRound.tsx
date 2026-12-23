@@ -6,6 +6,7 @@ import {
   ActionRow,
   Blast,
   Burst,
+  CardSlide,
   PlayersSidebar,
   StartBar,
   TurnBox,
@@ -79,7 +80,10 @@ export function WordBombRound({ view, dispatch }: WordBombRoundProps) {
             name={view.activePlayer}
             round={t("wordBombGame.round.status", { round: view.round })}
           />
-          <TickingTaskCard prompt={view.prompt} />
+          {/* The card comes in; at the end only the explosion is seen. */}
+          <CardSlide cardKey={view.round} leaves={false}>
+            <TickingTaskCard prompt={view.prompt} />
+          </CardSlide>
           <StartBar>
             <ActionRow>
               <Button

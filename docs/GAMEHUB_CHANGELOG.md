@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-23 (Karten ein- und ausblenden)
+
+- Al-08-19: Karten kommen beim Rundenstart von rechts herein und schieben sich am Ende nach links hinaus; bei der Wortbombe nur herein, dort ist die Explosion das Ende.
+
 ## 2026-12-23 (Listenzeilen)
 
 - Al-08-18: In langen Listen füllen die ganzen Zeilen den Platz genau aus; unten bleibt kein Rest mehr frei.
