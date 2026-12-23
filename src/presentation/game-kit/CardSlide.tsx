@@ -6,12 +6,12 @@ interface CardSlideProps {
   readonly children: ReactNode;
 }
 
-const durationMs = 280;
+const durationMs = 350;
 
 /**
- * Cards of every game change by sliding: the old one leaves to the left and the new one comes from the right. With
- * numbers as keys, going back slides the other way. It is a class because the old card has to be copied just before
- * React replaces it. Without animations (or with reduced motion) the cards change at once.
+ * Cards of every game change by sliding: the old one leaves the screen to the left and the new one comes in from the
+ * right edge of the screen. With numbers as keys, going back slides the other way. It is a class because the old card
+ * has to be copied just before React replaces it. Without animations (or with reduced motion) they change at once.
  */
 export class CardSlide extends Component<CardSlideProps> {
   private readonly holder = createRef<HTMLDivElement>();
@@ -47,14 +47,18 @@ export class CardSlide extends Component<CardSlideProps> {
       typeof cardKey === "number" &&
       typeof previous.cardKey === "number" &&
       cardKey < previous.cardKey;
-    const side = back ? 1 : -1;
+    // Both cards travel the same way, from one edge of the screen to the other, fully visible all the time.
+    const { left, right } = card.getBoundingClientRect();
+    const toLeftEdge = -right;
+    const toRightEdge = window.innerWidth - left;
     const timing = { duration: durationMs, easing: "ease-in-out" };
-    const at = (percent: number, opacity: number) => ({ translate: `${percent}% 0`, opacity });
+    const at = (distance: number) => ({ translate: `${distance}px 0` });
     // Inside the holder, so the copy keeps the styles of its screen.
     holder.append(copy);
     const remove = () => copy.remove();
-    void copy.animate([at(0, 1), at(side * 105, 0)], timing).finished.then(remove, remove);
-    card.animate([at(-side * 105, 0), at(0, 1)], timing);
+    const out = copy.animate([at(0), at(back ? toRightEdge : toLeftEdge)], timing);
+    void out.finished.then(remove, remove);
+    card.animate([at(back ? toLeftEdge : toRightEdge), at(0)], timing);
   }
 
   override render() {

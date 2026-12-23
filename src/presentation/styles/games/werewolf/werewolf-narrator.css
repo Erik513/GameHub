@@ -427,8 +427,8 @@
 
 /* The role reveal uses the whole area between the top bar and the buttons at the bottom. */
 .ww-night__stage:has(.ww-deal) {
-  /* The card is never higher than its place while it turns: no scrollbar for a rounding pixel. */
-  overflow: clip;
+  /* Nothing is cut off or scrolls here: a changing card slides in from the edge of the screen. */
+  overflow: visible;
   grid-template-rows: minmax(0, 1fr);
   align-content: stretch;
 }
