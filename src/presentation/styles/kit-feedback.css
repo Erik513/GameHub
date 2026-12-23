@@ -5,7 +5,6 @@
   inset: 0;
   z-index: 40;
   overflow: hidden;
-  pointer-events: none;
 }
 
 .kit-blast__flash {
@@ -47,18 +46,37 @@
 
 .kit-veil {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.5rem;
+  border: 2px solid rgb(255 255 255 / 40%);
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  animation: kit-veil 5s ease both;
+}
+
+.kit-veil__sign {
   font-size: 5rem;
-  animation: kit-veil 2.2s ease both;
+}
+
+.kit-veil__title {
+  font-size: 2rem;
 }
 
 .kit-veil[data-time="night"] {
   background: linear-gradient(#050a24, #1b2b63);
+  color: #fff;
 }
 
 .kit-veil[data-time="day"] {
+  border-color: rgb(0 0 0 / 30%);
   background: linear-gradient(#ffb347, #ffe29a);
+  color: #2b1a00;
 }
 
 @keyframes kit-veil {
@@ -66,9 +84,9 @@
     opacity: 0;
   }
 
-  20%,
-  60% {
-    opacity: 0.92;
+  8%,
+  90% {
+    opacity: 1;
   }
 
   100% {
@@ -272,9 +290,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kit-blast,
-  .kit-veil {
+  .kit-blast {
     display: none;
+  }
+
+  .kit-veil {
+    animation: none;
   }
 
   .wb-round[data-status],

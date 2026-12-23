@@ -220,7 +220,8 @@ export function NarratorView({
   const desktop = useIsDesktop();
   const guide = useNarratorGuide(session, onSession, trail, experienced);
   const { view } = guide;
-  const veil = useNarratorCues(view.state, {
+  const { veil, closeVeil } = useNarratorCues(view.state, {
+    waiting: view.phase === "ready",
     wolves: view.card?.role === "wolf",
     shot: view.card?.role === "hunter" && view.phase === "outro" && view.selection.picks.length > 0,
   });
@@ -365,7 +366,7 @@ export function NarratorView({
         )
       }
     >
-      {veil && <PhaseVeil key={veil.phase} time={veil.time} />}
+      {veil && <PhaseVeil key={veil.phase} onDone={closeVeil} time={veil.time} />}
       <NarratorBar
         day={isDayStep(view.state)}
         dealing={view.phase === "ready"}

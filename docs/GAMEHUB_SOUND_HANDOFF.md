@@ -44,3 +44,15 @@ Zwei neue `SoundCue`: `howl` und `shot`. Der Adapter lädt dafür die Aufnahmen 
 **Prüfungen:** `tsc`, ESLint, Schichtprüfung, Build, 2021 Tests, Playwright, Prettier; beide Dateien sind in der gebauten App ohne Netz abspielbar.
 
 **Offen:** Klang und Zeitpunkt in einer echten Runde abnehmen; Explosion der Wortbombe.
+
+## 2026-12-23, Al-12-16: Nacht erst nach „Beginnen“
+
+Nachtton und Nacht-Einblendung kamen schon auf dem Bildschirm „Alle Rollen sind verteilt“. `useNarratorCues` bekommt jetzt `waiting` (Schritt `ready`) und löst beides erst aus, wenn der Erzähler beginnt.
+
+## 2026-12-23, Al-12-16: Szene für Nacht und Tag
+
+`PhaseVeil` (game-kit) ist jetzt eine antippbare Szene mit Überschrift und Satz (Texte `kitVeil` in beiden Sprachen), die nach 5 Sekunden von selbst verschwindet, auch bei reduzierter Bewegung. `useNarratorCues` gibt `{ veil, closeVeil }` zurück: Das Geheul kommt nach der Nacht-Szene, der Todeston 1,5 Sekunden nach der Tag-Szene. Die Verzögerung ist fest, damit der Erzähler weiß, wann der Ton kommt.
+
+**Prüfungen:** `tsc`, ESLint, 2023 Tests, Build, Playwright 68 bestanden und 40 planmäßig übersprungen (mit den zeitgleich offenen Änderungen einer anderen Sitzung im selben Ordner).
+
+**Offen:** In einer echten Runde abnehmen; Explosion der Wortbombe.

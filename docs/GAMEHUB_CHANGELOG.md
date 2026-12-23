@@ -15,6 +15,8 @@
 
 ## 2026-12-23 (neue Sounds)
 
+- Al-12-16: In Werwolf zeigt jede Nacht und jeder Tag eine eigene Szene über den ganzen Bildschirm (etwa 5 Sekunden, antippbar); Wolfsgeheul und Todeston folgen erst danach.
+- Al-12-16: In Werwolf wird es erst Nacht, wenn der Erzähler auf „Beginnen“ tippt, nicht schon nach der Rollenverteilung.
 - Al-12-16: In Werwolf heult ein Wolf, wenn die Werwölfe erwachen, und beim Jäger fällt ein Schuss (zwei CC0-Aufnahmen); der Hall der übrigen Töne ist stark verringert.
 - Al-12-16: Alle Töne sind weicher und in der Lautstärke aneinander angeglichen; die Nacht klingt als Gegenstück zum Tag (dunklerer Akkord, Töne abwärts, Grillen) statt mit Wolfsruf.
 

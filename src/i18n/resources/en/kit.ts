@@ -12,6 +12,11 @@ export const kitTexts = {
     exampleNarrator: "Example with six players; N is the narrator.",
     examplePlain: "Example with six players; seat 1 begins.",
   },
+  kitVeil: {
+    night: { title: "Night falls", text: "Everybody close your eyes." },
+    day: { title: "The day breaks", text: "Everybody open your eyes." },
+    skip: "Tap to skip",
+  },
   kitCrash: {
     title: "This screen could not be shown",
     text: "Saved players and settings are kept. If it happens again, tell the developer this message:",

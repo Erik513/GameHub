@@ -13,6 +13,11 @@ export const kitTexts = {
     exampleNarrator: "Beispiel mit sechs Spielern; E ist der Erzähler.",
     examplePlain: "Beispiel mit sechs Spielern; Platz 1 beginnt.",
   },
+  kitVeil: {
+    night: { title: "Es wird Nacht", text: "Alle schließen die Augen." },
+    day: { title: "Es wird Tag", text: "Alle öffnen die Augen." },
+    skip: "Antippen zum Überspringen",
+  },
   kitCrash: {
     title: "Diese Ansicht konnte nicht angezeigt werden",
     text: "Gespeicherte Spieler und Einstellungen bleiben erhalten. Passiert es wieder, gib diese Meldung weiter:",
