@@ -19,7 +19,6 @@ export function EndGameButton({ onConfirm, compact = false, className }: EndGame
   const content = compact ? <Icon name="close" /> : t("navigation.exitGame");
   return (
     <ConfirmButton
-      armedContent={content}
       armedLabel={t("navigation.exitGameConfirm")}
       {...(className === undefined ? {} : { className })}
       idleLabel={t("navigation.exitGame")}

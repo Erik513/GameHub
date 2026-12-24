@@ -106,7 +106,6 @@ function EditRow({
           <Icon name="check" />
         </Button>
         <ConfirmButton
-          armedContent={<Icon name="trash" />}
           armedLabel={`${t("imposterGame.cards.removeAsk")}: ${card.word}`}
           className="icon-button--small"
           idleLabel={`${t("imposterGame.cards.remove")}: ${card.word}`}

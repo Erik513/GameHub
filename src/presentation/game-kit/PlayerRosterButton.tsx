@@ -151,7 +151,6 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
                 <span className="kit-roster__wide-text">{shownGroup.name}</span>
               </Button>
               <ConfirmButton
-                armedContent={<Icon name="trash" />}
                 armedLabel={t("kitRoster.groupRemoveConfirm", { name: shownGroup.name })}
                 className="kit-roster__plus"
                 idleLabel={t("kitRoster.groupRemove", { name: shownGroup.name })}
@@ -211,7 +210,6 @@ export function PlayerRosterDialog({ onClose, open }: { onClose: () => void; ope
                   <li key={player}>
                     <span className="kit-roster__name">{player}</span>
                     <ConfirmButton
-                      armedContent={<Icon name="trash" />}
                       armedLabel={t("kitRoster.removeConfirm", { name: player })}
                       className="icon-button--small"
                       idleLabel={t("kitRoster.remove", { name: player })}

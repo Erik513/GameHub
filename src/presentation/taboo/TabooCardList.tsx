@@ -283,7 +283,6 @@ export function TabooCardList({
               <Icon name="check" />
             </Button>
             <ConfirmButton
-              armedContent={<Icon name="trash" />}
               armedLabel={t("tabooList.deleteConfirm", { term: card.term })}
               className="icon-button--small"
               idleLabel={t("tabooList.deleteLabel", { term: card.term })}
@@ -450,13 +449,6 @@ export function TabooCardList({
                 {t("tabooList.renameCategory")}
               </Button>
               <ConfirmButton
-                // The text stays the same; the button only turns bright red after the first tap.
-                armedContent={
-                  <>
-                    <Icon name="trash" />
-                    {t("tabooList.deleteCategory")}
-                  </>
-                }
                 armedLabel={t("tabooList.deleteCategoryConfirm", {
                   category: title,
                   count: own.length,

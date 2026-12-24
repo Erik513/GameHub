@@ -5,8 +5,6 @@ import { monotonicNow } from "../monotonicClock";
 interface ConfirmButtonProps {
   /** Accessible name and announcement while the button waits for the second press. */
   armedLabel: string;
-  /** Visible content while armed; defaults to the armed label so users see what a second tap does. */
-  armedContent?: ReactNode;
   children: ReactNode;
   className?: string;
   disabled?: boolean;
@@ -21,10 +19,9 @@ interface ConfirmButtonProps {
 
 /**
  * Two-step confirmation without a dialog: the first press turns the button red for a few seconds,
- * a second press within that time confirms the action.
+ * a second press within that time confirms the action. What the button shows stays the same, so nothing moves.
  */
 export function ConfirmButton({
-  armedContent,
   armedLabel,
   children,
   className = "",
@@ -65,7 +62,7 @@ export function ConfirmButton({
         variant={armed && !disabled ? "danger" : idleVariant}
         onClick={handleClick}
       >
-        {armed && !disabled ? (armedContent ?? armedLabel) : children}
+        {children}
       </Button>
       <span className="visually-hidden" role="status">
         {armed ? armedLabel : ""}

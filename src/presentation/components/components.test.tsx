@@ -260,7 +260,7 @@ describe("ConfirmButton", () => {
 });
 
 describe("ConfirmButton armed content", () => {
-  it("explains the second tap by showing the armed label", () => {
+  it("keeps what it shows and only tells screen readers about the second tap", () => {
     render(
       <ConfirmButton armedLabel="Tap again to delete" idleLabel="Delete" onConfirm={vi.fn()}>
         x
@@ -268,9 +268,10 @@ describe("ConfirmButton armed content", () => {
     );
     expect(screen.queryByText("Tap again to delete")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
-    expect(screen.getByRole("button", { name: "Tap again to delete" })).toHaveTextContent(
-      "Tap again to delete",
-    );
+    const armed = screen.getByRole("button", { name: "Tap again to delete" });
+    expect(armed).toHaveTextContent("x");
+    expect(armed).not.toHaveTextContent("Tap again");
+    expect(armed).toHaveAttribute("data-armed", "true");
   });
 });
 

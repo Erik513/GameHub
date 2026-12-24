@@ -230,3 +230,9 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 ## Al-08-20 (gamehub/card-slide)
 
 - `game-kit/EndGameButton`: beim Warten auf das zweite Tippen gleicher Inhalt und gleiche Größe (nur rot und pulsierend); Übersetzung `exitGameAsk` entfernt.
+
+## Al-08-23, Al-08-24 (gamehub/word-lists)
+
+- `ConfirmButton` zeigt im Wartezustand denselben Inhalt wie vorher; die Eigenschaft `armedContent` entfällt. `armedLabel` bleibt als Name für Screenreader.
+- `PlayedPool`: Einträge als Raster (`kit-setup.css`).
+- Prüfungen: tsc, ESLint, 802 Oberflächentests, Build, Browser-Tests (68 grün, 40 übersprungen).

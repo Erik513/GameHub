@@ -1,5 +1,10 @@
 # GameHub Changelog
 
+## 2026-12-24 (Wortraster und Bestätigen-Knopf)
+
+- Al-08-23: Bestätigen-Knöpfe behalten beim ersten Tippen ihren Text und werden nur rot, zum Beispiel „Pool zurücksetzen“ (gemeinsamer Baustein `ConfirmButton`).
+- Al-08-24: In den Wörterfenstern von Imposter und Wortbombe stehen die Einträge in gleich breiten Spalten.
+
 ## 2026-12-24 (Zurück schiebt die Karte rückwärts)
 
 - Al-08-19: Nach „Zurück“ bewegen sich Karten in die Gegenrichtung, zum Beispiel kommt die letzte Rollenkarte wieder von links. Das gilt für alle Spiele (gemeinsame Bausteine `CardSlide` und `StepNav`); Prüfung: 765 Oberflächentests, Typen und Lint erfolgreich.
