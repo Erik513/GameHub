@@ -1,7 +1,9 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { CardSlide } from "./CardSlide";
 import { FeedbackProvider } from "./FeedbackProvider";
+import { StepNav } from "./StepNav";
 
 const moves: string[] = [];
 
@@ -90,6 +92,48 @@ it("swipes audibly only where asked to", () => {
   expect(player.play).not.toHaveBeenCalled();
   rerender(view(true, 3));
   expect(player.play.mock.calls.map(([cue]) => cue as string)).toEqual(["swipe"]);
+});
+
+it("moves the other way round after the back button", async () => {
+  fakeAnimations();
+  const nothing = () => undefined;
+  function Flow() {
+    const [card, setCard] = useState(true);
+    return (
+      <>
+        {card && (
+          <CardSlide cardKey="a">
+            <p>Card</p>
+          </CardSlide>
+        )}
+        <StepNav
+          back={{ label: "back", onClick: () => setCard(!card) }}
+          next={{ label: "next", onClick: nothing }}
+        />
+      </>
+    );
+  }
+  render(<Flow />);
+  // Where each movement starts and ends; positive is right of the card's place.
+  const travelled = () =>
+    moves.splice(0).map((move) => {
+      const [from = 0, to = 0] = (move.match(/-?\d+(?=px)/g) ?? []).map(Number);
+      return Math.sign(from - to);
+    });
+  travelled();
+
+  await act(() => {
+    fireEvent.click(screen.getByRole("button", { name: "back" }));
+    return Promise.resolve();
+  });
+  // The card leaves to the right.
+  expect(travelled()).toEqual([-1]);
+  await act(() => {
+    fireEvent.click(screen.getByRole("button", { name: "back" }));
+    return Promise.resolve();
+  });
+  // And comes back from the left.
+  expect(travelled()).toEqual([-1]);
 });
 
 it("changes the card at once without animations", () => {

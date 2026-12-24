@@ -1,4 +1,5 @@
 import { Button } from "../components";
+import { stepBack } from "./slideDirection";
 
 interface Step {
   readonly label: string;
@@ -18,7 +19,14 @@ interface StepNavProps {
 export function StepNav({ back, next, className = "" }: StepNavProps) {
   return (
     <div className={`kit-step-nav ${className}`.trim()}>
-      <Button disabled={back.disabled ?? false} onClick={back.onClick} variant="secondary">
+      <Button
+        disabled={back.disabled ?? false}
+        onClick={() => {
+          stepBack();
+          back.onClick();
+        }}
+        variant="secondary"
+      >
         {back.label}
       </Button>
       <Button

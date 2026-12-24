@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Zurück schiebt die Karte rückwärts)
+
+- Al-08-19: Nach „Zurück“ bewegen sich Karten in die Gegenrichtung, zum Beispiel kommt die letzte Rollenkarte wieder von links. Das gilt für alle Spiele (gemeinsame Bausteine `CardSlide` und `StepNav`); Prüfung: 765 Oberflächentests, Typen und Lint erfolgreich.
+
 ## 2026-12-24 (Lautstärken angeglichen)
 
 - Al-12-16: Alle Töne sind nachgemessen und ähnlich laut; Karte umdrehen und Überspringen sind deutlich leiser. Die Tondateien sind einheitlich benannt.

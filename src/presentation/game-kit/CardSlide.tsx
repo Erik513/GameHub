@@ -1,5 +1,6 @@
 import { Component, createRef, type ContextType, type ReactNode } from "react";
 import { FeedbackContext } from "./FeedbackContext";
+import { steppingBack } from "./slideDirection";
 
 interface CardSlideProps {
   /** Which card this is. A new key pushes the old card out and lets the new one come in. */
@@ -57,7 +58,8 @@ function shellAround(holder: HTMLElement, copy: HTMLElement): HTMLElement {
 
 /**
  * Cards of every game move by sliding: a card comes in from the right edge of the screen and leaves it to the left,
- * when it changes and when its view opens or closes. With numbers as keys, going back slides the other way. It is a
+ * when it changes and when its view opens or closes. Going back slides the other way: with numbers as keys, and after a
+ * back button (see `stepBack`). It is a
  * class because the old card has to be copied just before React replaces or removes it. Without animations (or with
  * reduced motion) cards change at once.
  */
@@ -75,7 +77,8 @@ export class CardSlide extends Component<CardSlideProps> {
     const card = this.holder.current?.firstElementChild;
     if (!animates(card)) return;
     this.swipe();
-    card.animate([at(window.innerWidth - card.getBoundingClientRect().left), at(0)], timing);
+    const { left, right } = card.getBoundingClientRect();
+    card.animate([at(steppingBack() ? -right : window.innerWidth - left), at(0)], timing);
   }
 
   override getSnapshotBeforeUpdate(previous: CardSlideProps): HTMLElement | null {
@@ -90,9 +93,10 @@ export class CardSlide extends Component<CardSlideProps> {
     if (!copy || !holder || !(card instanceof HTMLElement)) return;
     const { cardKey } = this.props;
     const back =
-      typeof cardKey === "number" &&
-      typeof previous.cardKey === "number" &&
-      cardKey < previous.cardKey;
+      steppingBack() ||
+      (typeof cardKey === "number" &&
+        typeof previous.cardKey === "number" &&
+        cardKey < previous.cardKey);
     // Both cards travel the same way, from one edge of the screen to the other, fully visible all the time.
     const { left, right } = card.getBoundingClientRect();
     const toLeftEdge = -right;
@@ -110,7 +114,8 @@ export class CardSlide extends Component<CardSlideProps> {
     const holder = this.holder.current;
     const card = holder?.firstElementChild;
     if (this.props.leaves === false || !holder || !animates(card)) return;
-    const distance = -card.getBoundingClientRect().right;
+    const { left, right } = card.getBoundingClientRect();
+    const distance = steppingBack() ? window.innerWidth - left : -right;
     const copy = pictureOf(card);
     const shell = shellAround(holder, copy);
     // Only when the view is really gone (React also runs this once as a rehearsal in development).
