@@ -1102,3 +1102,9 @@ body {
 html:has(.game-library) {
   scrollbar-width: none;
 }
+
+/* The bar of the selection stays at the top while the list of games scrolls under it. */
+.app-shell:has(.game-library) .site-header {
+  position: sticky;
+  top: 0;
+}

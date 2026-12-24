@@ -251,3 +251,7 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 - Rahmen in den unteren Leisten liegen innerhalb der Knopffläche; `.kit-choice input` hat keine Mindesthöhe.
 - Am PC liegt die Knopfzeile der Einstellungen über der Leiste der Aufstellung (`z-index: 3`).
 - Offen: `e2e/language-parity.spec.ts` meldet in der Spielerliste verschieden breite Gruppenzeilen.
+
+## 2026-12-24 Kopfleiste der Startseite (Al-08-28, Branch `gamehub/word-lists`)
+
+- `global.css`: Die Kopfleiste der Startseite ist `sticky` statt `relative`. Sonst bleibt alles gleich.

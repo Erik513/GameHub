@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 548,
-      "totalTasks": 559,
+      "completedTasks": 549,
+      "totalTasks": 560,
       "percent": 98
     }
   },
@@ -601,6 +601,12 @@
           "title": "Gleiche Breite und Kopfknöpfe in Startseite und Spielen",
           "status": "done",
           "validation": "Oberflächentests (815), Build, Browser-Tests 67 von 68; offen: Sprachvergleich der Spielerliste (Gruppenzeile wenige Pixel verschieden). Kanten und Knöpfe in mehreren Fenstergrößen gemessen."
+        },
+        {
+          "id": "Al-08-28",
+          "title": "Kopfleiste der Startseite bleibt oben",
+          "status": "done",
+          "validation": "In drei Fenstergrößen gescrollt und gemessen; Prettier."
         }
       ]
     },

@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Kopfleiste der Startseite)
+
+- Al-08-28: Die obere Leiste der Startseite bleibt beim Scrollen oben, auch am PC.
+
 ## 2026-12-24 (Gleiche Breite in Startseite und Spielen)
 
 - Al-08-27: Startseite und Spiele sind gleich breit, Zahnrad und Home-Knopf sitzen an derselben Stelle. Blaue Rahmen liegen in den unteren Leisten und auf der Imposter-Karte innen. Das Werwolf-Einstellungsfenster scrollt nicht mehr, und die blauen Knöpfe unten links sind am PC anklickbar.
