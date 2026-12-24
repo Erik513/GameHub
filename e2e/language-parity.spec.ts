@@ -12,6 +12,11 @@ type Sizes = Record<string, string>;
 
 /** The size of every visible control, by its place in the page (the names of the controls differ). */
 async function controlSizes(page: Page): Promise<Sizes> {
+  // Measure the finished screen. With reduced motion every change of a style is still a transition of 0.01 ms, so
+  // right after a window opened some of its values are the old ones until the next frame.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
   return page.evaluate(() => {
     const sizes: Record<string, string> = {};
     const pathOf = (element: Element): string => {

@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Sprachtest der Spielerliste)
+
+- Al-08-29: Der Browser-Test zum Sprachvergleich misst erst, wenn das Fenster fertig gezeichnet ist. Am Programm ändert sich nichts.
+
 ## 2026-12-24 (Kopfleiste der Startseite)
 
 - Al-08-28: Die obere Leiste der Startseite bleibt beim Scrollen oben, auch am PC.

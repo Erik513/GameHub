@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 549,
-      "totalTasks": 560,
+      "completedTasks": 550,
+      "totalTasks": 561,
       "percent": 98
     }
   },
@@ -607,6 +607,12 @@
           "title": "Kopfleiste der Startseite bleibt oben",
           "status": "done",
           "validation": "In drei Fenstergrößen gescrollt und gemessen; Prettier."
+        },
+        {
+          "id": "Al-08-29",
+          "title": "Roten Sprachtest der Spielerliste beheben",
+          "status": "done",
+          "validation": "language-parity fünfmal wiederholt (10/10); alle Browser-Tests 68 grün, 40 übersprungen; tsc, Prettier."
         }
       ]
     },
@@ -4505,5 +4511,5 @@
     "open": "UI-Anbindung und Spielstart laut We-01-49 bleiben bei Claude. Fünf bestehende UI-Typfehler aus VariableRoles und WerewolfGame-Tests beheben; Fundstellen in der Nacht-Aufgabe und technischen Übergabe. Keine UI in We-03-68 geändert.",
     "document": "GAMEHUB_WERWOLF_VARIABLE_API.md"
   },
-  "updatedAt": "2026-12-23"
+  "updatedAt": "2026-12-24"
 }

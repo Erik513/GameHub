@@ -250,8 +250,13 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 - Die Startseite zeigt keinen Scrollbalken mehr und ist unter 48 rem so breit wie die Spiele.
 - Rahmen in den unteren Leisten liegen innerhalb der Knopffläche; `.kit-choice input` hat keine Mindesthöhe.
 - Am PC liegt die Knopfzeile der Einstellungen über der Leiste der Aufstellung (`z-index: 3`).
-- Offen: `e2e/language-parity.spec.ts` meldet in der Spielerliste verschieden breite Gruppenzeilen.
+- Offen war: `e2e/language-parity.spec.ts` meldet in der Spielerliste verschieden breite Gruppenzeilen (behoben mit Al-08-29).
 
 ## 2026-12-24 Kopfleiste der Startseite (Al-08-28, Branch `gamehub/word-lists`)
 
 - `global.css`: Die Kopfleiste der Startseite ist `sticky` statt `relative`. Sonst bleibt alles gleich.
+
+## 2026-12-24 Sprachtest der Spielerliste (Al-08-29, Branch `gamehub/word-lists`)
+
+- Nur `e2e/language-parity.spec.ts`: `controlSizes` wartet zwei Bildaufbauten ab. Direkt nach dem Öffnen eines Fensters galten einzelne Werte noch nicht (Übergänge von 0,01 ms bei reduzierter Bewegung). Das Verhalten der App bleibt gleich.
+- Prüfungen: language-parity 10/10 (fünffach wiederholt), alle Browser-Tests 68 grün, 40 übersprungen, tsc, Prettier.
