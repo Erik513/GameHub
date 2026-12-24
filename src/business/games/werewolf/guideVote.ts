@@ -1,7 +1,7 @@
 import { current, withSelection } from "./guideFrames";
 import type { Guide, GuideSelection, GuideView } from "./guideTypes";
 import { votingPlayers } from "./selectors";
-import { voteMaximum, voteTieAt, voteTotal, type WerewolfState } from "./stateMachine";
+import { canLead, voteMaximum, voteTieAt, voteTotal, type WerewolfState } from "./stateMachine";
 
 /**
  * At the vote: the narrator enters how many votes a nominated person got. The number is a whole number between 0 and the
@@ -111,6 +111,8 @@ export function toggleVoteLeader(guide: Guide, name: string): Guide {
   const next = chosen.includes(name)
     ? chosen.filter((entry) => entry !== name)
     : state.candidates.filter((entry) => entry === name || chosen.includes(entry));
+  // A tie that the number of votes does not allow cannot be tapped.
+  if (!chosen.includes(name) && !canLead(state, state.candidates, next, "atLeast")) return guide;
   return withSelection(guide, next.length === 0 ? rest : { ...rest, outcome: next });
 }
 

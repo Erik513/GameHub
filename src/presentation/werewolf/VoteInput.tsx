@@ -60,6 +60,7 @@ export function VoteInput({ votes }: { readonly votes: VoteProps }) {
                 <button
                   aria-pressed={result.selected.includes(option.key)}
                   className="ww-nominee ww-voteresult__person"
+                  disabled={result.disabled?.includes(option.key)}
                   onClick={() => result.onChoose(option.key)}
                   type="button"
                 >

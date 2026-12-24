@@ -135,6 +135,8 @@ export interface GuideView {
   readonly voteNeeded: number;
   /** One nominated person: the yes votes that make a tie (the vote is held once more); null when there is none. */
   readonly voteTieAt: number | null;
+  /** Several nominated, without numbers: who can be tapped next (the chosen ones can always be tapped again). */
+  readonly voteLeaderChoices: readonly string[];
   /**
    * The mayor with the double vote at the vote: his second vote goes to one nominated person (or, with one nominated person,
    * is a yes vote or not). `required` is true when the vote cannot be confirmed before it is assigned. null without.

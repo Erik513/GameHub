@@ -9,6 +9,7 @@ import {
 } from "./narratorGuide";
 import { createWerewolfSession } from "./session";
 import {
+  canLead,
   createWerewolf,
   transitionWerewolf,
   voteTieAt,
@@ -142,5 +143,23 @@ describe("the vote result without numbers", () => {
     guide = setVoteCount(guide, one, 1);
     expect(describeGuide(guide).voteOutcome).toBeNull();
     expect(describeGuide(guide).voteCounts[one]).toBe(1);
+  });
+});
+
+describe("a tie has to fit the number of votes", () => {
+  it("does not let three people tie when the votes cannot be split in three", () => {
+    const vote = voteAbout(3);
+    if (vote.status !== "vote") throw new Error("vote expected");
+    const [one, two, three] = vote.candidates as [string, string, string];
+    // Four votes: two against two is possible, three equal numbers are not.
+    expect(canLead(vote, vote.candidates, [one, two], "exactly")).toBe(true);
+    expect(canLead(vote, vote.candidates, [one, two, three], "atLeast")).toBe(false);
+    expect(transitionWerewolf(vote, outcome([one, two, three]))).toBe(vote);
+    let guide = createGuide(createWerewolfSession(vote));
+    guide = toggleVoteLeader(toggleVoteLeader(guide, one), two);
+    expect(describeGuide(guide).voteLeaderChoices).toEqual([one, two]);
+    expect(toggleVoteLeader(guide, three)).toBe(guide);
+    // A chosen person can be taken back.
+    expect(describeGuide(toggleVoteLeader(guide, one)).voteLeaderChoices).toContain(three);
   });
 });

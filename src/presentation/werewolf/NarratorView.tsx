@@ -140,6 +140,7 @@ function voteResultOf(
     question: t("werewolfNarrator.guide.vote.resultQuestion"),
     options: candidates.map((name) => ({ key: name, label: name })),
     selected: Array.isArray(voteOutcome) ? (voteOutcome as readonly string[]) : [],
+    disabled: candidates.filter((name) => !view.voteLeaderChoices.includes(name)),
     onChoose: guide.leader,
   };
 }

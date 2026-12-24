@@ -1,5 +1,11 @@
 # GameHub Changelog
 
+## 2026-12-25 (Gleichstand, Legende, Zurück nach Abstimmungsabbruch)
+
+- We-01-265: Bei mehreren Nominierten lässt sich nur noch ein Gleichstand antippen, der mit der Stimmenzahl möglich ist (19 Stimmen: nie alle drei).
+- We-01-266: Nach dem Einklappen der Legende bekommt die Spielerliste in der Übersicht ihren Platz zurück.
+- We-01-267: Eine abgebrochene Abstimmung zählt nicht als „eine Seite zurück“; aus der Nominierung geht „Zurück“ wieder.
+
 ## 2026-12-25 (Leisere Nacht bei Kessel und Magie)
 
 - Al-12-16: Solange die Hexe oder der Magier dran ist, wird die Nachtkulisse weich auf ein Viertel heruntergefahren und kommt danach wieder.

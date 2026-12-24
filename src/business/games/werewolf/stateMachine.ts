@@ -29,7 +29,7 @@ import { delaysToughGuyAttack, type WoundCause } from "./wounds";
 
 export type { WerewolfSettings, WerewolfSpecialRole } from "./configuration";
 export type { WerewolfEvent, WerewolfState } from "./stateTypes";
-export { voteMaximum, voteNeeded, voteTieAt, voteTotal } from "./stateVoting";
+export { canLead, voteMaximum, voteNeeded, voteTieAt, voteTotal } from "./stateVoting";
 
 export function createWerewolf(
   text: string,

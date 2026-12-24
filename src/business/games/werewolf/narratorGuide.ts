@@ -47,6 +47,7 @@ import {
   voteMaximum,
   voteNeeded,
   voteTieAt,
+  canLead,
   voteTotal,
   type WerewolfEvent,
   type WerewolfState,
@@ -168,6 +169,15 @@ function investigatedOf(state: WerewolfState): readonly { name: string; wolf: bo
     const player = alive[(seat + offset + alive.length) % alive.length]!;
     return { name: player.name, wolf: player.role === "wolf" };
   });
+}
+
+function leaderChoicesOf(state: WerewolfState, selection: GuideSelection): readonly string[] {
+  if (state.status !== "vote" || state.candidates.length < 2) return [];
+  const chosen = Array.isArray(selection.outcome) ? (selection.outcome as readonly string[]) : [];
+  return state.candidates.filter(
+    (name) =>
+      chosen.includes(name) || canLead(state, state.candidates, [...chosen, name], "atLeast"),
+  );
 }
 
 /** True in the day after a vote (whoever left the game or not): the nomination is over, only the end of the day is left. */
@@ -379,6 +389,7 @@ export function describeGuide(guide: Guide): GuideView {
       (selection.bonus === undefined ? 0 : 1),
     voteNeeded: voteNeeded(state),
     voteTieAt: voteTieAt(state),
+    voteLeaderChoices: leaderChoicesOf(state, selection),
     voteTotal: voteTotal(state),
     voteMax:
       state.status === "vote"

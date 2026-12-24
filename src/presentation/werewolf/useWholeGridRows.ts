@@ -25,7 +25,7 @@ export function wholeRowsHeight({
  * fit, its height is cut down to the whole rows that fit into its room, so no row is cut off at the bottom edge. The
  * style lets the scrolling stop at whole rows. `list` is the element that scrolls and `rows` the number of its entries;
  * the list sets the returned height as its style (undefined: its own height). The height is calculated again when the
- * number of entries changes and when the screen is resized. Without a layout (tests) there is no height.
+ * number of entries changes, when the screen is resized and when what stands next to the list changes its height. Without a layout (tests) there is no height.
  */
 export function useWholeGridRows(
   list: RefObject<HTMLElement | null>,
@@ -42,6 +42,25 @@ export function useWholeGridRows(
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
+
+  // What stands next to the list takes its room away (the legend that opens and folds): measure again then.
+  useEffect(() => {
+    const element = list.current;
+    if (!element?.parentElement || typeof ResizeObserver === "undefined") return;
+    const heights = new Map<Element, number>();
+    const observer = new ResizeObserver((entries) => {
+      let changed = false;
+      for (const { target } of entries) {
+        const height = target.getBoundingClientRect().height;
+        if (heights.has(target) && heights.get(target) !== height) changed = true;
+        heights.set(target, height);
+      }
+      if (changed) setResized((count) => count + 1);
+    });
+    for (const sibling of element.parentElement.children)
+      if (sibling !== element) observer.observe(sibling);
+    return () => observer.disconnect();
+  }, [list, rows]);
 
   useLayoutEffect(() => {
     if (fit?.key === key) return;

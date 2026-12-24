@@ -311,3 +311,10 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - `backIsBlocked` in `guideBack.ts` gilt jetzt auch für die Rollenverteilung und den Startschritt (Vorgabe des Auftraggebers, ersetzt das freie Zurück aus der Verteilung). Die eben angesprungene Seite trägt `returned` und sperrt „Zurück“.
 - Ausnahme wie bisher: Eine laufende Abstimmung lässt sich immer abbrechen.
 - Keine Schnittstellenänderung; der Zurück-Knopf wird nur öfter ausgegraut.
+
+## 2026-12-25 Gleichstand, Legende, Abstimmungsabbruch (We-01-265 bis -267, Branch `gamehub/word-lists`)
+
+- `canLead` (stateVoting.ts) prüft, ob die genannten Personen mit allen Stimmen gemeinsam vorn liegen können; `outcomeVote` weist sonst ab, `GuideView.voteLeaderChoices` sperrt die Knöpfe (`VoteInput`, `result.disabled`).
+- `useWholeGridRows` misst neu, wenn ein Nachbarelement der Liste (Legende) seine Höhe ändert. Nicht im Browser angesehen.
+- `backGuide`: Der Abbruch einer Abstimmung setzt keine Marke `returned`.
+- Die Stumm-Anzeige war richtig: Sie erscheint nur bei lebenden Personen.

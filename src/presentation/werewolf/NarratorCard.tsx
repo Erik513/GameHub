@@ -106,6 +106,8 @@ interface NarratorCardProps {
       readonly question?: string;
       readonly options: readonly { readonly key: string; readonly label: string }[];
       readonly selected: readonly string[];
+      /** Options that cannot be tapped now (a tie the number of votes does not allow). */
+      readonly disabled?: readonly string[];
       readonly onChoose: (key: string) => void;
     };
     /** The most votes each nominated person can get (all votes minus his own). */

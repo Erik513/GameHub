@@ -935,3 +935,22 @@ describe("the holder of the amulet", () => {
     expect(checkScript(guide)).toBe(guide);
   });
 });
+
+describe("breaking off a vote", () => {
+  it("is a cancel: in the nomination one page back is still possible", () => {
+    let guide = game([], { attackOnFirstNight: true });
+    for (let step = 0; step < 300 && describeGuide(guide).state.status !== "day"; step += 1)
+      guide = forward(guide)!;
+    guide = chooseAbility(guide, "vote");
+    guide = choosePlayer(guide, describeGuide(guide).targets[0]!);
+    guide = continueGuide(guide);
+    expect(describeGuide(guide).state.status).toBe("vote");
+    const broken = backGuide(guide, true);
+    expect(broken.ok && describeGuide(broken.guide).state.status).toBe("day");
+    if (!broken.ok) return;
+    expect(describeGuide(broken.guide).canGoBack).toBe(true);
+    const morning = backGuide(broken.guide, true);
+    expect(morning.ok && describeGuide(morning.guide).state.status).toBe("morning");
+    expect(morning.ok && describeGuide(morning.guide).canGoBack).toBe(false);
+  });
+});

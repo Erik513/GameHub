@@ -19,7 +19,7 @@ function roleStart(guide: Guide): number {
 /**
  * Back goes one page at most, the same everywhere (role reveal and game): after going back the narrator goes forward
  * again (or decides again) before "back" works once more. In the game a page is the whole step of a role
- * (announcement, choice, falling asleep).
+ * (announcement, choice, falling asleep). Breaking off a vote is a cancel, not a page back: after it "back" still works.
  */
 export function backIsBlocked(guide: Guide): boolean {
   // The page the narrator has just come back to.
@@ -36,8 +36,8 @@ export function backIsBlocked(guide: Guide): boolean {
 /** "Back": to the previous page (a step that the game already took is undone in the game), but only one back. */
 export function backGuide(guide: Guide, confirmed = false): GuideBack {
   // The vote can always be broken off: back to the nomination, however often the narrator has come back to it.
-  if (guide.session.present.status !== "vote" && backIsBlocked(guide))
-    return { ok: false, reason: "limit" };
+  const cancel = guide.session.present.status === "vote";
+  if (!cancel && backIsBlocked(guide)) return { ok: false, reason: "limit" };
   if (guide.trail.length > 1) {
     // Back leaves the whole step of the current role (announcement, choice, falling asleep) at once: it only moves
     // between the roles. A decision is taken back with the button in the summary (see `reopenDecision`).
@@ -55,9 +55,11 @@ export function backGuide(guide: Guide, confirmed = false): GuideBack {
       guide: {
         session,
         // All steps of the page are marked, so the mark stays when a decision is taken back there.
-        trail: trail.map((frame) =>
-          frame.pastLength === previous.pastLength ? { ...frame, returned: true } : frame,
-        ),
+        trail: cancel
+          ? trail
+          : trail.map((frame) =>
+              frame.pastLength === previous.pastLength ? { ...frame, returned: true } : frame,
+            ),
       },
       ok: true,
     };
@@ -74,7 +76,7 @@ export function backGuide(guide: Guide, confirmed = false): GuideBack {
       trail: [
         {
           ...(frame.phase === "intro" ? { ...frame, phase: "act" as const } : frame),
-          returned: true,
+          ...(cancel ? {} : { returned: true }),
         },
       ],
     },

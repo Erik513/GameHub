@@ -27,12 +27,54 @@ export function outcomeVote(
     !leaders.every((name) => candidates.includes(name))
   )
     return null;
+  // Several people: the named ones must be able to have the most votes when all votes are added up.
   if (candidates.length > 1)
-    return outcome.rejected || outcome.tie || leaders.length === 0 ? null : { leaders };
+    return outcome.rejected || outcome.tie || !canLead(state, candidates, leaders, "exactly")
+      ? null
+      : { leaders };
   if (leaders.length === 1) return outcome.rejected || outcome.tie ? null : { leaders };
   if (!outcome.rejected) return null;
   if (!outcome.tie) return { leaders: [], rejected: true };
   return voteTieAt(state) === null ? null : { leaders: [], rejected: true, tie: true };
+}
+
+/**
+ * Whether these nominated people can be the ones with the most votes: there are numbers that add up to all votes (every
+ * vote cast, nobody for himself) with exactly them at the top (three people cannot tie with 19 votes). "atLeast" also
+ * accepts them together with further people, so they can be tapped one after the other.
+ */
+export function canLead(
+  state: WerewolfState,
+  candidates: readonly string[],
+  leaders: readonly string[],
+  match: "exactly" | "atLeast",
+): boolean {
+  if (state.status === "roles" || candidates.length < 2 || leaders.length === 0) return false;
+  const voters = dayVoters(state);
+  const mayor =
+    state.settings.mayor === "doubleVote" ? findActiveRole(state, "mayor", voters) : undefined;
+  const total = voters
+    .filter((voter) => candidates.some((name) => name !== voter.name))
+    .reduce((sum, voter) => sum + (voter.name === mayor?.name ? 2 : 1), 0);
+  const counts: Record<string, number> = {};
+  const fits = (index: number, left: number): boolean => {
+    const name = candidates[index]!;
+    if (index === candidates.length - 1) {
+      counts[name] = left;
+      const result = countVotes(state, candidates, counts);
+      return (
+        result !== null &&
+        leaders.every((leader) => result.leaders.includes(leader)) &&
+        (match === "atLeast" || result.leaders.length === leaders.length)
+      );
+    }
+    for (let votes = 0; votes <= left; votes += 1) {
+      counts[name] = votes;
+      if (fits(index + 1, left - votes)) return true;
+    }
+    return false;
+  };
+  return fits(0, total);
 }
 
 /** The people who vote at the day: the living, except the silenced person. */
