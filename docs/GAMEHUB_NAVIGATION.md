@@ -243,3 +243,11 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 - `PlayerAdder` und das Namensfeld der Spielerliste setzen `data-next` am Plus-Knopf; der Rahmen ist derselbe wie bei den anderen nächsten Schritten.
 - Offen: Auf sehr niedrigen Fenstern (640 px) ist in der Spielerliste das Feld für eine neue Gruppe unten abgeschnitten.
 - Prüfungen: tsc, ESLint, 805 Oberflächentests, Build, Browser-Tests (68 grün, 40 übersprungen).
+
+## 2026-12-24 Gleiche Breite in Startseite und Spielen (Al-08-27, Branch `gamehub/word-lists`)
+
+- Nur Stylesheets, keine Schnittstellen geändert: `global.css`, `kit-setup.css`, `kit-desktop.css`, `kit-choice.css`, `games/imposter.css`.
+- Die Startseite zeigt keinen Scrollbalken mehr und ist unter 48 rem so breit wie die Spiele.
+- Rahmen in den unteren Leisten liegen innerhalb der Knopffläche; `.kit-choice input` hat keine Mindesthöhe.
+- Am PC liegt die Knopfzeile der Einstellungen über der Leiste der Aufstellung (`z-index: 3`).
+- Offen: `e2e/language-parity.spec.ts` meldet in der Spielerliste verschieden breite Gruppenzeilen.

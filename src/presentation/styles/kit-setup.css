@@ -1805,3 +1805,16 @@ body:has(.kit-onepage) {
   color: var(--color-ink-muted);
   text-align: center;
 }
+
+/* In the bars at the bottom the frame stays inside the button: outside it the games looked wider than the hub.
+   The gap between frame and button is drawn in the colour of the page. */
+.kit-start-bar > .button--success:not(:disabled),
+.kit-start-bar > .button--danger:not(:disabled),
+.kit-start-bar > .kit-action-row > .button--success:not(:disabled),
+.kit-start-bar > .kit-action-row > .button--danger:not(:disabled),
+.kit-step-nav .button[data-next],
+.kit-action-row .button[data-next],
+.kit-start-bar > .button[data-next] {
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--color-canvas);
+}

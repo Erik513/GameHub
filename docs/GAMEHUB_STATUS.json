@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 547,
-      "totalTasks": 558,
+      "completedTasks": 548,
+      "totalTasks": 559,
       "percent": 98
     }
   },
@@ -595,6 +595,12 @@
           "title": "Blauer Rahmen am Plus-Knopf",
           "status": "done",
           "validation": "Oberflächentests (805), tsc, ESLint, Build und Browser-Tests; Spielerfeld und Spielerliste angesehen."
+        },
+        {
+          "id": "Al-08-27",
+          "title": "Gleiche Breite und Kopfknöpfe in Startseite und Spielen",
+          "status": "done",
+          "validation": "Oberflächentests (815), Build, Browser-Tests 67 von 68; offen: Sprachvergleich der Spielerliste (Gruppenzeile wenige Pixel verschieden). Kanten und Knöpfe in mehreren Fenstergrößen gemessen."
         }
       ]
     },

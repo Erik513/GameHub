@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Gleiche Breite in Startseite und Spielen)
+
+- Al-08-27: Startseite und Spiele sind gleich breit, Zahnrad und Home-Knopf sitzen an derselben Stelle. Blaue Rahmen liegen in den unteren Leisten und auf der Imposter-Karte innen. Das Werwolf-Einstellungsfenster scrollt nicht mehr, und die blauen Knöpfe unten links sind am PC anklickbar.
+
 ## 2026-12-24 (Werwolf-Konfiguration in Boxen)
 
 - We-01-259: Der Spielmodus (feste oder variable Rollen) ist die erste Zeile der oberen Box. Zusätze und Rollen stehen bei festen Rollen in je einer Box mit Überschrift, die Rollenbox reicht bis unten. Die Zeilenabstände sind überall 8 px.

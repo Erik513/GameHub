@@ -959,7 +959,8 @@ button:active:not(:disabled),
     display: flex;
     flex: 1;
     flex-direction: column;
-    width: 100%;
+    /* As wide as the games, also in a window wider than a phone. */
+    width: min(100%, var(--phone-width));
     min-height: 0;
     padding-bottom: calc(var(--space-3) + var(--safe-bottom));
   }
@@ -971,7 +972,7 @@ button:active:not(:disabled),
     min-height: 0;
   }
 
-  /* The scrollbar sits at the edge of the screen, in the margin beside the cards, not on top of them. */
+  /* No scrollbar: at a PC it takes room beside the cards, which made the list narrower than the games. */
   .game-library .game-grid {
     flex: 1;
     align-content: start;
@@ -980,6 +981,7 @@ button:active:not(:disabled),
     padding-inline-end: calc(var(--space-4) + var(--safe-right));
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: none;
   }
 }
 
@@ -1093,4 +1095,10 @@ body {
 /* A button on its own in a window is as wide as the window: its size does not follow the length of its words. */
 .dialog__content > .button {
   width: 100%;
+}
+
+/* The selection scrolls without a scrollbar: a scrollbar takes room, which moved the whole page and its settings
+   button a few pixels away from where the games have their home button. */
+html:has(.game-library) {
+  scrollbar-width: none;
 }
