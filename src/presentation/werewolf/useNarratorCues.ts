@@ -41,6 +41,8 @@ function deadNow(state: WerewolfState): number {
 
 /** The time from one toll to the next, so they can be counted. */
 const tollSeconds = 2.5;
+/** How long the nightfall and the sunrise are seen before they are heard. */
+const sceneSoundSeconds = 1.2;
 
 /**
  * Who has left the game by the votes of this day: everybody, and those the bell tolls for (not the hunter). The result
@@ -159,7 +161,8 @@ export function useNarratorCues(
   useEffect(() => {
     if (!time || veilPhase === undefined || heardScene.current >= veilPhase) return;
     heardScene.current = veilPhase;
-    signal(time);
+    // First the picture, then its sound.
+    signal(time, sceneSoundSeconds);
   }, [signal, time, veilPhase]);
 
   // The background of the night and of the day, from their scene on until the next one or the end of the game.

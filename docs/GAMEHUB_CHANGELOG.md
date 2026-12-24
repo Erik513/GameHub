@@ -1,10 +1,22 @@
 # GameHub Changelog
 
+## 2026-12-25 (Trunkenbold wacht von selbst auf)
+
+- We-01-268: Beim erfahrenen Erzähler wird auch der Trunkenbold von selbst geweckt. Nur das Zeigen der wahren Rolle bleibt eine Aufgabe.
+
+## 2026-12-25 (Hexe und Magie leiser)
+
+- Al-12-16: Hexenkichern, Kessel und Magie sind deutlich leiser, die zwei „Hm“ des Magiers gleich laut.
+
 ## 2026-12-25 (Gleichstand, Legende, Zurück nach Abstimmungsabbruch)
 
 - We-01-265: Bei mehreren Nominierten lässt sich nur noch ein Gleichstand antippen, der mit der Stimmenzahl möglich ist (19 Stimmen: nie alle drei).
 - We-01-266: Nach dem Einklappen der Legende bekommt die Spielerliste in der Übersicht ihren Platz zurück.
 - We-01-267: Eine abgebrochene Abstimmung zählt nicht als „eine Seite zurück“; aus der Nominierung geht „Zurück“ wieder.
+
+## 2026-12-25 (Erst das Bild, dann der Ton)
+
+- Al-12-16: Nacht- und Tagesfanfare beginnen erst gut eine Sekunde nach dem Erscheinen der Ansicht, wenn sie ganz zu sehen ist.
 
 ## 2026-12-25 (Leisere Nacht bei Kessel und Magie)
 

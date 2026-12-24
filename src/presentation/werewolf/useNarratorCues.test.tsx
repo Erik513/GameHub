@@ -66,6 +66,8 @@ describe("useNarratorCues", () => {
     const { cues, go, hook, player } = run();
     go(at("attack"));
     expect(cues()).toEqual(["night"]);
+    // A moment after the scene has appeared.
+    expect(player.play.mock.lastCall).toEqual(["night", 1.2]);
     expect(hook.result.current.veil?.time).toBe("night");
     go(at("day"));
     expect(cues()).toEqual(["night", "day"]);

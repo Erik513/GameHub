@@ -7,6 +7,7 @@ import {
   chooseNobody,
   continueGuide,
   createGuide,
+  markRoleShown,
   describeGuide,
   type Guide,
 } from "../../business/games/werewolf/narratorGuide";
@@ -92,6 +93,18 @@ describe("the experienced narrator", () => {
     // From the first decision of the night, the waking up (done by itself) is skipped: back leads to "begin".
     const first = backToDecision(decision);
     expect(first && describeGuide(first).phase).toBe("ready");
+  });
+
+  it("wakes the drunk by itself, but showing the true role stays a task", () => {
+    const dealt = createWerewolf(names, "Max", () => 0.3, ["witch"], { drunk: true })!;
+    // The night in which the drunk learns the true role (played through elsewhere).
+    const guide = createGuide(createWerewolfSession({ ...dealt, status: "drunkReveal", night: 3 }));
+    expect(describeGuide(guide).phase).toBe("intro");
+    const settled = settleGuide(guide);
+    expect(describeGuide(settled).phase).toBe("act");
+    expect(openBox(settled)?.id).toBe("decide");
+    // Once the role has been shown, only "next" is left.
+    expect(describeGuide(settleGuide(markRoleShown(settled))).canContinue).toBe(true);
   });
 
   it("reads the saved level and falls back for anything else", () => {

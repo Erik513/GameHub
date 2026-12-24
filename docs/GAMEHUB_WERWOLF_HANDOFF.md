@@ -318,3 +318,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - `useWholeGridRows` misst neu, wenn ein Nachbarelement der Liste (Legende) seine Höhe ändert. Nicht im Browser angesehen.
 - `backGuide`: Der Abbruch einer Abstimmung setzt keine Marke `returned`.
 - Die Stumm-Anzeige war richtig: Sie erscheint nur bei lebenden Personen.
+
+## 2026-12-25 Trunkenbold beim erfahrenen Erzähler (We-01-268, Branch `gamehub/word-lists`)
+
+- `isAutomaticBox` (experiencedFlow.ts) nahm beim `drunkReveal` alle Kästen aus. Jetzt bleibt nur „wahre Rolle zeigen“ eine Aufgabe; Wecken geschieht von selbst.

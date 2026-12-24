@@ -218,3 +218,11 @@ Der Ersatzauslöser „Scheinaufruf vorbei“ in `useNarratorCues` (samt `cover`
 ## 2026-12-25, Al-12-16: Kulisse unter den Schleifen
 
 `AmbiencePlayer.soften(quiet)` senkt in 1,2 s auf ein Viertel und hebt in 2,5 s wieder an; `createWebAudioFeedback.loop` ruft es für `brew` und `magic`. Test: `webAudioFeedbackSoften.test.ts`. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Beginn der Szenentöne
+
+`useNarratorCues` spielt `night` und `day` mit 1,2 s Verzögerung (`sceneSoundSeconds`), passend zum Einblenden der Szene. Die Glocken am Morgen bleiben, wo sie waren. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Lautstärken
+
+Gemessen im Player (K-gewichtet, lauteste 400 ms): Signale -22 bis -29 dB. Neu: `cackle` 0,065 (-33 dB), `brew` 0,055 (-40 dB), `magic` 0,06 und 0,095 (-37 dB), `hmm` 0,47 und 0,69 (-31 dB). Kulissen liegen bei etwa -55 dB und blieben. Spielregeln bleiben gleich.

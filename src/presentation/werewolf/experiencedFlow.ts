@@ -24,10 +24,12 @@ const scriptChecks: ReadonlySet<ScriptBox["id"]> = new Set(["asleep", "discuss",
 
 /**
  * Whether a box of the script is a task without a decision (wake up, show, fall asleep, touch): for an experienced
- * narrator it is done by itself. The true role of the drunk is shown on purpose, so its box stays a task to confirm.
+ * narrator it is done by itself. The true role of the drunk is shown on purpose, so that box stays a task to confirm
+ * (waking the drunk is done by itself like every other waking).
  */
 export function isAutomaticBox(box: ScriptBox, guide: Guide): boolean {
-  return box.button === "check" && guide.session.present.status !== "drunkReveal";
+  if (guide.session.present.status === "drunkReveal" && box.id !== "wake") return false;
+  return box.button === "check";
 }
 
 /**

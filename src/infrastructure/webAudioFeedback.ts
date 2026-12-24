@@ -43,12 +43,12 @@ interface Part {
 const recordings = {
   // The arrows of Cupid: a fairytale harp; the file is silent after two seconds.
   arrows: [[{ url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 }]],
-  cackle: [[{ url: witchUrl, level: 0.11, length: 6, fade: 1.2 }]],
+  cackle: [[{ url: witchUrl, level: 0.065, length: 6, fade: 1.2 }]],
   love: [[{ url: loversUrl, level: 0.2 }]],
   // The magician wakes: one of two short hums of a man; the second file begins with a moment of silence.
   hmm: [
-    [{ url: magicianHmmOneUrl, level: 0.59 }],
-    [{ url: magicianHmmTwoUrl, level: 0.55, from: 0.3 }],
+    [{ url: magicianHmmOneUrl, level: 0.47 }],
+    [{ url: magicianHmmTwoUrl, level: 0.69, from: 0.3 }],
   ],
   creak: [[{ url: chairUrl, level: 0.24 }]],
   hush: [[{ url: hushUrl, level: 0.51 }]],
@@ -120,7 +120,7 @@ interface Loop {
   readonly pieces?: readonly (readonly [from: number, to: number])[];
 }
 const loops: Record<LoopSound, readonly Loop[]> = {
-  brew: [{ url: cauldronUrl, level: 0.12 }],
+  brew: [{ url: cauldronUrl, level: 0.055 }],
   // Somebody fiddling with keys: a plain loop would be noticed, so quiet pieces follow each other with pauses.
   keys: [
     {
@@ -137,8 +137,8 @@ const loops: Record<LoopSound, readonly Loop[]> = {
     },
   ],
   magic: [
-    { url: magicOneUrl, level: 0.11 },
-    { url: magicTwoUrl, level: 0.18 },
+    { url: magicOneUrl, level: 0.06 },
+    { url: magicTwoUrl, level: 0.095 },
   ],
 };
 const loopFadeSeconds = 0.6;

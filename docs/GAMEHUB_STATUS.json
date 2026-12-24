@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 560,
-      "totalTasks": 571,
+      "completedTasks": 561,
+      "totalTasks": 572,
       "percent": 98.1
     }
   },
@@ -3068,6 +3068,12 @@
           "title": "Zurück in der Nominierung nach abgebrochener Abstimmung",
           "status": "done",
           "validation": "Werwolf- und Oberflächentests, tsc, ESLint, Prettier."
+        },
+        {
+          "id": "We-01-268",
+          "title": "Trunkenbold wird beim erfahrenen Erzähler von selbst geweckt",
+          "status": "done",
+          "validation": "Test für das Skript, Werwolf-Tests, tsc, ESLint, Prettier."
         }
       ]
     },
