@@ -1,9 +1,17 @@
 # GameHub Changelog
 
+## 2026-12-24 (Pause zwischen den Rollen)
+
+- Al-12-16: Zwischen zwei Rollen in der Nacht steht 4 Sekunden lang „Alle schlafen“, antippbar. Der Ton der nächsten Rolle kommt erst danach.
+
 ## 2026-12-24 (Zahnrad und Abstimmung)
 
 - Al-08-30: In der oberen Leiste laufender Spiele ersetzt ein Zahnrad den Regel- und den Ton-Knopf. Sein Fenster hat die Spielregeln, Ton an/aus und die Lautstärke.
 - We-01-260: Die Abstimmung des fortgeschrittenen Erzählers sieht aus wie beim Anfänger: die Person in ihrer Zeile, darunter die drei Ergebnisse, die Stimmentabelle und das Ergebnisfeld.
+
+## 2026-12-24 (Liebespaar)
+
+- Al-12-16: Wenn die beiden Verliebten aufwachen, erklingt ein aufsteigender Harfenlauf.
 
 ## 2026-12-24 (Amulettträger)
 

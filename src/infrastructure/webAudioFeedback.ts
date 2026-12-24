@@ -2,6 +2,7 @@ import arrowNockUrl from "../assets/sounds/effect-arrow-nock.mp3";
 import gavelUrl from "../assets/sounds/effect-gavel.wav";
 import witchUrl from "../assets/sounds/effect-witch-laugh.mp3";
 import keysUrl from "../assets/sounds/effect-keys.mp3";
+import loversUrl from "../assets/sounds/effect-lovers-harp.wav";
 import loveHarpUrl from "../assets/sounds/effect-love-harp.mp3";
 import chairUrl from "../assets/sounds/effect-chair-push.mp3";
 import hushUrl from "../assets/sounds/effect-hush.mp3";
@@ -41,6 +42,7 @@ const recordings = {
   // The arrows of Cupid: a fairytale harp; the file is silent after two seconds.
   arrows: [[{ url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 }]],
   cackle: [[{ url: witchUrl, level: 0.18, length: 6, fade: 1.2 }]],
+  love: [[{ url: loversUrl, level: 0.2 }]],
   creak: [[{ url: chairUrl, level: 0.24 }]],
   hush: [[{ url: hushUrl, level: 0.51 }]],
   ponder: [[{ url: thinkingUrl, level: 0.26 }]],

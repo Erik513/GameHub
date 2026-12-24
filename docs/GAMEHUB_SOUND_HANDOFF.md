@@ -162,3 +162,11 @@ Neuer Ton `cackle` beim Aufruf der Hexe, zusätzlich zur Kessel-Schleife, auch b
 ## 2026-12-24, Al-12-16: Amulettträger
 
 Neue Schleife `keys`: Stücke aus den ersten 5,7 s einer Aufnahme in zufälliger Folge mit Pausen und leicht anderer Tonhöhe, beim Schritt `amuletPass` bis zur Entscheidung. Gehört zu den Rollentönen.
+
+## 2026-12-24, Al-12-16: Liebespaar
+
+Neuer Ton `love` beim Aufwachen der Verliebten (Schritt `lovers`). Gehört zu den Rollentönen, Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Pause zwischen den Rollen
+
+`PhaseVeil` kennt zusätzlich `rest` (4 s). `useNarratorCues` zeigt es, wenn in einer Nacht eine neue Rolle aufgerufen wird: nicht vor der ersten und nicht auf dem Weg zurück. Ruftöne und Schleifen warten, bis es weg ist. Spielregeln bleiben gleich. Geänderte Dateien: PhaseVeil.tsx, useNarratorCues.ts, NarratorView.tsx (nur der key), kit-feedback.css, i18n kit.ts.

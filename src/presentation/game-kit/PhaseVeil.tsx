@@ -5,17 +5,18 @@ import { useTranslation } from "react-i18next";
  * How long a scene stays before it goes away on its own. The night is longer, so that not one thing follows the other
  * at once; longest when a sentence has to be read aloud in it.
  */
-const veilMilliseconds = { day: 6500, night: 9000, announced: 12000 };
+const veilMilliseconds = { day: 6500, night: 9000, rest: 4000, announced: 12000 };
 
 interface PhaseVeilProps {
-  readonly time: "day" | "night";
+  /** `rest` is the short pause in the night between two roles. */
+  readonly time: "day" | "night" | "rest";
   /** A sentence the narrator reads aloud, in place of the usual text; the scene then stays longer. */
   readonly announcement?: string | undefined;
   /** The scene is over: its time has passed, or it was tapped away. */
   readonly onDone: () => void;
 }
 
-/** The nightfall or the sunrise as a short scene of its own over the whole screen, for everybody at the table. */
+/** The nightfall, the sunrise or a rest in the night as a short scene of its own over the whole screen, for everybody at the table. */
 export function PhaseVeil({ time, announcement, onDone }: PhaseVeilProps) {
   const { t } = useTranslation();
   const milliseconds = announcement ? veilMilliseconds.announced : veilMilliseconds[time];

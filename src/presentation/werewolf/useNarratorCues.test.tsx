@@ -50,7 +50,8 @@ function run(sounds: WerewolfSounds = allWerewolfSounds) {
   const close = () => act(() => hook.result.current.closeVeil());
   const ambience = () => player.ambience.mock.lastCall?.[0] as string | null;
   const loop = () => player.loop.mock.lastCall?.[0] as string | null;
-  return { ambience, close, cues, go, hook, loop, player, unmount: () => hook.unmount() };
+  const view = () => hook.result.current.veil;
+  return { ambience, close, cues, go, hook, loop, player, unmount: () => hook.unmount(), view };
 }
 
 describe("useNarratorCues", () => {
@@ -86,18 +87,21 @@ describe("useNarratorCues", () => {
     go(at("cupid"), { called: "cupid" });
     close();
     go(at("seer"), { called: "seer" });
+    close();
     go(at("drunkReveal"), { called: "drunk" });
+    close();
     expect(cues()).toEqual(["night", "bow", "bottles"]);
   });
 
-  it("shoots Cupid's arrows once the lovers are chosen", () => {
+  it("shoots Cupid's arrows once the lovers are chosen and plays their harp when they wake", () => {
     const { close, cues, go } = run();
     go(at("cupid"), { called: "cupid" });
     close();
     expect(cues()).toEqual(["night", "bow"]);
     go(at("cupid"), { called: "cupid", decided: ["cupid"] });
     go(at("lovers"), { called: "lovers", decided: ["cupid"] });
-    expect(cues()).toEqual(["night", "bow", "arrows"]);
+    close();
+    expect(cues()).toEqual(["night", "bow", "arrows", "love"]);
   });
 
   it("growls once the wolves have chosen and gulps once the drunk has seen his role", () => {
@@ -106,6 +110,7 @@ describe("useNarratorCues", () => {
     close();
     go(at("attack"), { called: "wolf", decided: ["wolf"] });
     go(at("drunkReveal"), { called: "drunk" });
+    close();
     go(at("drunkReveal"), { called: "drunk", decided: ["drunk"] });
     expect(cues()).toEqual(["night", "howl", "attack", "bottles", "swallow"]);
   });
@@ -142,7 +147,8 @@ describe("useNarratorCues", () => {
     close();
     expect(cues()).toEqual(["night"]);
     go(at("wolves"), { called: "wolf" });
-    expect(cues()).toEqual(["night", "howl", "door"]);
+    close();
+    expect(cues()).toEqual(["night", "door", "howl"]);
   });
 
   it("tolls for the dead while the sunrise clears, once", () => {
@@ -202,6 +208,21 @@ describe("useNarratorCues", () => {
     go(at("exile"));
     expect(cues().slice(-2)).toEqual(["verdict", "death"]);
     expect(player.play.mock.lastCall).toEqual(["death", 1.3]);
+  });
+
+  it("rests between two roles of the night, not before the first one and not on the way back", () => {
+    const { close, cues, go, view } = run();
+    go(at("cupid"), { called: "cupid" });
+    close();
+    expect(view()).toBeNull();
+    go(at("attack"), { called: "wolf" });
+    expect(view()?.time).toBe("rest");
+    expect(cues()).toEqual(["night", "bow"]);
+    close();
+    expect(cues()).toEqual(["night", "bow", "howl"]);
+    go(at("cupid"), { called: "cupid" });
+    go(at("attack"), { called: "wolf" });
+    expect(view()).toBeNull();
   });
 
   it("fires the shot of the hunter once", () => {

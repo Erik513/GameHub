@@ -404,7 +404,7 @@ export function NarratorView({
               ? t("werewolfNarrator.guide.day.villageSleeps")
               : undefined
           }
-          key={veil.phase}
+          key={`${veil.phase} ${veil.role ?? ""}`}
           onDone={closeVeil}
           time={veil.time}
         />

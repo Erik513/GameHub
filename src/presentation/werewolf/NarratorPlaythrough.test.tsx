@@ -201,6 +201,7 @@ describe("NarratorView playthrough", () => {
       );
       expect(loops.at(-1)).toBeNull();
       expect(cues.includes("vision"), "the seer sees").toBe(true);
+      expect(cues.includes("love"), "the lovers wake to the harp").toBe(roles.includes("cupid"));
       expect(cues.includes("cackle"), "the witch cackles").toBe(roles.includes("witch"));
       expect(cues.includes("hush"), "somebody is silenced").toBe(roles.includes("spellcaster"));
       expect(cues.includes("creak"), "the mayor stands up").toBe(settings.mayor === "hammer");

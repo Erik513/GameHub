@@ -32,6 +32,7 @@ In der App liegt bisher die hochwertige MP3-Vorschau von Freesound oder eine dar
 | Abstimmung: Hammer | `effect-gavel.wav` | ein Schlag ausgeschnitten | [Freesound](https://freesound.org/people/Stefan021/sounds/798872/) |
 | Hexe: Kichern | `effect-witch-laugh.mp3` | die ersten 6 Sekunden, ausgeblendet | [Freesound](https://freesound.org/people/gadziller/sounds/322358/) |
 | Amulettträger | `effect-keys.mp3` | nur die ersten 5,7 Sekunden, in zufälligen Stücken | [Freesound](https://freesound.org/people/BanditXF/sounds/676839/) |
+| Liebespaar | `effect-lovers-harp.wav` | nur der Weg nach oben (3 Sekunden) | [Freesound](https://freesound.org/people/nomiqbomi/sounds/578782/) |
 | Alte Vettel | `effect-hush.mp3` | keine | [Freesound](https://freesound.org/people/connerdrake98/sounds/701175/) |
 
 ## Werwolf: Todesfall (zufällig eine Glocke)

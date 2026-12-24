@@ -73,7 +73,8 @@
   font-size: 2rem;
 }
 
-.kit-veil[data-time="night"] {
+.kit-veil[data-time="night"],
+.kit-veil[data-time="rest"] {
   background: linear-gradient(#050a24, #1b2b63);
   color: #fff;
 }

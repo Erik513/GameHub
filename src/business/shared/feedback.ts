@@ -15,6 +15,7 @@ export type SoundCue =
   | "flip"
   | "fuse"
   | "howl"
+  | "love"
   | "hush"
   | "night"
   | "open"

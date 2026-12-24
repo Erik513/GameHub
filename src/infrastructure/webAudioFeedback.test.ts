@@ -100,7 +100,7 @@ describe("createWebAudioFeedback", () => {
     player.play("howl");
     await vi.waitFor(() => expect(started).toHaveLength(3));
     // Every recording of the app, once.
-    expect(fetch).toHaveBeenCalledTimes(21);
+    expect(fetch).toHaveBeenCalledTimes(22);
   });
 
   it("plays one of the bells for a death, and the two parts of the bow one after the other", async () => {

@@ -11,7 +11,9 @@ import { WerewolfSoundsContext } from "./werewolfSounds";
 
 interface Veil {
   readonly phase: number;
-  readonly time: "day" | "night";
+  readonly time: "day" | "night" | "rest";
+  /** The role that follows the rest. */
+  readonly role?: string;
 }
 
 /** Grows with every night and every day of the game; going back makes it smaller. */
@@ -44,6 +46,7 @@ interface CalledStep {
 const callSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
   cupid: "bow",
   drunk: "bottles",
+  lovers: "love",
   mayor: "creak",
   paranormalInvestigator: "ponder",
   witch: "cackle",
@@ -77,14 +80,29 @@ export function useNarratorCues(
 ): { readonly veil: Veil | null; readonly closeVeil: () => void } {
   const { waiting = false, called, cover = false, decided, shot = false, loop = null } = step;
   const phase = waiting ? 0 : phaseOf(state);
-  const [shown, setShown] = useState<{ readonly phase: number; readonly veil: Veil | null }>({
-    phase,
-    veil: null,
-  });
+  // `calls` are the roles called in this phase: the last one is the one that is up.
+  const [shown, setShown] = useState<{
+    readonly phase: number;
+    readonly calls: readonly string[];
+    readonly up: string | undefined;
+    readonly veil: Veil | null;
+  }>({ phase, calls: called ? [called] : [], up: called, veil: null });
   if (shown.phase !== phase) {
     setShown({
       phase,
+      calls: called ? [called] : [],
+      up: called,
       veil: phase > shown.phase ? { phase, time: phase % 2 ? "day" : "night" } : null,
+    });
+  } else if (called && called !== shown.up) {
+    const fresh = !shown.calls.includes(called);
+    // A short rest between one role of the night and the next one; none before the first and none on the way back.
+    const rest = fresh && shown.calls.length > 0 && phase > 0 && phase % 2 === 0;
+    setShown({
+      phase,
+      calls: fresh ? [...shown.calls, called] : shown.calls,
+      up: called,
+      veil: rest ? { phase, time: "rest", role: called } : null,
     });
   }
 
@@ -103,7 +121,8 @@ export function useNarratorCues(
     },
     [play, wanted.roles],
   );
-  const time = shown.veil?.time;
+  // The scene of the nightfall or the sunrise; the rest between two roles is silent.
+  const time = shown.veil?.time === "rest" ? undefined : shown.veil?.time;
   const veilPhase = shown.veil?.phase;
   const covered = shown.veil !== null;
   const closeVeil = useCallback(() => setShown((current) => ({ ...current, veil: null })), []);
