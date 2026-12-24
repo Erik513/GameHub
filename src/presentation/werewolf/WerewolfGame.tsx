@@ -20,6 +20,12 @@ import { GameMenu, usePersistentState } from "../game-kit";
 import { WerewolfConfiguration, type RolesMode } from "./WerewolfConfiguration";
 import { NarratorView } from "./NarratorView";
 import { parseNarratorLevel, type NarratorLevel } from "./experiencedFlow";
+import {
+  allWerewolfSounds,
+  parseWerewolfSounds,
+  WerewolfSoundsContext,
+  type WerewolfSounds,
+} from "./werewolfSounds";
 import { useWerewolfSession } from "./useWerewolfSession";
 import { WerewolfLineup } from "./WerewolfLineup";
 import { WerewolfRulesDialog } from "./WerewolfRules";
@@ -73,6 +79,11 @@ export function WerewolfGame() {
     () => "beginner",
     parseNarratorLevel,
   );
+  const [sounds, setSounds] = usePersistentState<WerewolfSounds>(
+    "werewolf.sounds",
+    () => allWerewolfSounds,
+    parseWerewolfSounds,
+  );
   const normalizedVariable = useMemo(
     () => normalizeVariableDraft(lineup.seats.length, variableDraft),
     [lineup.seats.length, variableDraft],
@@ -103,16 +114,18 @@ export function WerewolfGame() {
   );
 
   const view = game.session ? (
-    <NarratorView
-      key={match}
-      onPlayAgain={deal}
-      experienced={narratorLevel === "experienced"}
-      onEnd={game.end}
-      onRules={() => setRulesOpen(true)}
-      onSession={game.replace}
-      session={game.session}
-      trail={game.trail}
-    />
+    <WerewolfSoundsContext.Provider value={sounds}>
+      <NarratorView
+        key={match}
+        onPlayAgain={deal}
+        experienced={narratorLevel === "experienced"}
+        onEnd={game.end}
+        onRules={() => setRulesOpen(true)}
+        onSession={game.replace}
+        session={game.session}
+        trail={game.trail}
+      />
+    </WerewolfSoundsContext.Provider>
   ) : (
     <GameMenu
       lineup={(openConfiguration) => (
@@ -136,6 +149,8 @@ export function WerewolfGame() {
           onDone={done}
           onModeChange={setMode}
           onNarratorLevelChange={setNarratorLevel}
+          onSoundsChange={setSounds}
+          sounds={sounds}
           onVariableChange={setVariableDraft}
           players={lineup.seats.length}
           variableDraft={normalizedVariable}

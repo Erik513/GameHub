@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { ConfigCardHead } from "./ConfigInfo";
+import { ConfigCardHead, ConfigInfo } from "./ConfigInfo";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
-import { GeneralSettings, type GeneralRules } from "./GeneralSettings";
-import type { NarratorLevel } from "./experiencedFlow";
+import { AttackChoice, type GeneralRules } from "./GeneralSettings";
 
 /** One wolf count the narrator can pick. */
 export interface WolfOption {
@@ -17,87 +16,92 @@ interface CoreBlockProps {
   /** True when there is nothing to choose (only one wolf count is possible). */
   readonly fixedWolves: boolean;
   readonly onPickWolves: (count: number) => void;
+  /** True when more than one wolf count can be chosen (the draw picks one of them). */
+  readonly severalWolves?: boolean;
   readonly onRule: (key: keyof GeneralRules, value: boolean) => void;
   readonly rules: GeneralRules;
-  /** The level of the narrator, chosen below the rules. */
-  readonly narrator?: {
-    readonly level: NarratorLevel;
-    readonly onChange: (level: NarratorLevel) => void;
-  };
   /** The number of villagers, or the range the draw can leave. */
   readonly villagers: string;
   readonly wolves: readonly WolfOption[];
 }
 
 /**
- * The top of the configuration, the same for fixed and variable roles, in two columns: the left, two thirds wide,
- * is one box with the werewolves and the rule when they attack first; the right has the villagers (the number the
- * line-up leaves) and the seer (always one) as two cards to read.
+ * The top of the configuration, the same for fixed and variable roles: one box with three rows, the werewolves, the
+ * first night they attack, and who is always in (the villagers, the number the line-up leaves, and the one seer).
  */
 export function CoreBlock({
   fixedWolves,
-  narrator,
   onPickWolves,
   onRule,
+  severalWolves = false,
   rules,
   villagers,
   wolves,
 }: CoreBlockProps) {
   const { t } = useTranslation();
+  const always = [
+    { id: "villagers", name: t("werewolfConfig.villagers"), symbol: "villager", value: villagers },
+    { id: "seer", name: t("werewolfConfig.seer"), symbol: "seer", value: "1" },
+  ] as const;
   return (
-    <div className="ww-core">
-      <section className="ww-core__wolves">
-        <section className="ww-card ww-card--wolves">
+    <section className="ww-core">
+      <div className="ww-core__row ww-card--wolves">
+        <div className="ww-core__label">
           <ConfigCardHead
             id="wolves"
             name={t("werewolfConfig.wolves")}
             title={t("werewolfConfig.wolves")}
           />
-          <div aria-label={t("werewolfConfig.wolves")} className="ww-wolves" role="group">
-            {wolves.map((option) => (
-              <div className="ww-wolves__option" key={option.count}>
-                <button
-                  aria-pressed={option.selected}
-                  className="ww-wolves__button"
-                  data-fixed={fixedWolves || undefined}
-                  data-recommended={option.recommended || undefined}
-                  disabled={option.disabled}
-                  onClick={() => {
-                    if (!fixedWolves) onPickWolves(option.count);
-                  }}
-                  type="button"
+        </div>
+        <div
+          aria-label={t("werewolfConfig.wolves")}
+          className="ww-wolves"
+          data-several={severalWolves || undefined}
+          role="group"
+        >
+          {wolves.map((option) => (
+            <div className="ww-wolves__option kit-press" key={option.count}>
+              <button
+                aria-pressed={option.selected}
+                className="ww-wolves__button"
+                data-fixed={fixedWolves || undefined}
+                data-recommended={option.recommended || undefined}
+                disabled={option.disabled}
+                onClick={() => {
+                  if (!fixedWolves) onPickWolves(option.count);
+                }}
+                type="button"
+              >
+                <WerewolfSymbol id="wolf" size={22} />
+                {option.count}
+              </button>
+              {option.recommended && <small>{t("werewolfConfig.recommended")}</small>}
+            </div>
+          ))}
+        </div>
+      </div>
+      <AttackChoice onChange={onRule} rules={rules} />
+      <div className="ww-core__row">
+        <div className="ww-core__label">
+          <h4>{t("werewolfConfig.alwaysIn")}</h4>
+        </div>
+        <div className="ww-core__always">
+          {always.map((entry) => (
+            <div aria-label={entry.name} className="ww-stat" key={entry.id} role="group">
+              <div className="ww-stat__text">
+                <strong
+                  className={`ww-stat__value${entry.id === "villagers" ? " ww-villagers__number" : ""}`}
                 >
-                  <WerewolfSymbol id="wolf" size={22} />
-                  {option.count}
-                </button>
-                <small>{option.recommended ? t("werewolfConfig.recommended") : " "}</small>
+                  <WerewolfSymbol id={entry.symbol} size={20} />
+                  {entry.value}
+                </strong>
+                <span className="ww-stat__name">{entry.name}</span>
               </div>
-            ))}
-          </div>
-        </section>
-        <GeneralSettings {...(narrator ? { narrator } : {})} onChange={onRule} rules={rules} />
-      </section>
-      <div aria-label={t("werewolfConfig.villagers")} className="ww-card ww-stat" role="group">
-        <ConfigCardHead
-          id="villagers"
-          name={t("werewolfConfig.villagers")}
-          title={t("werewolfConfig.villagersTitle")}
-        />
-        <strong className="ww-stat__value ww-villagers__number">
-          <WerewolfSymbol id="villager" size={24} />
-          {villagers}
-        </strong>
+              <ConfigInfo id={entry.id} name={entry.name} />
+            </div>
+          ))}
+        </div>
       </div>
-      <div aria-label={t("werewolfConfig.seer")} className="ww-card ww-stat" role="group">
-        <ConfigCardHead
-          id="seer"
-          name={t("werewolfConfig.seer")}
-          title={t("werewolfConfig.seer")}
-        />
-        <strong className="ww-stat__value">
-          <WerewolfSymbol id="seer" size={24} />1
-        </strong>
-      </div>
-    </div>
+    </section>
   );
 }

@@ -14,11 +14,13 @@ import {
   type VariableDraft,
 } from "../../business/games/werewolf/variableConfiguration";
 import { ChoiceGroup, SetupScreen, useFocusOnShow } from "../game-kit";
+import { ConfigSettings } from "./ConfigSettings";
 import { CoreBlock } from "./CoreBlock";
 import type { NarratorLevel } from "./experiencedFlow";
 import { FixedRoles } from "./FixedRoles";
 import { VariableRoles } from "./VariableRoles";
 import { WakeOrderButton } from "./WakeOrderButton";
+import type { WerewolfSounds } from "./werewolfSounds";
 
 /** The kind of roles: the narrator picks them (fixed) or the system draws among the allowed ones (variable). */
 export type RolesMode = "fixed" | "variable";
@@ -37,6 +39,9 @@ interface WerewolfConfigurationProps {
   /** How much the narrator taps during the game: every task or only the decisions. */
   readonly narratorLevel?: NarratorLevel;
   readonly onNarratorLevelChange?: (level: NarratorLevel) => void;
+  /** Which sounds are heard during the game. */
+  readonly sounds?: WerewolfSounds;
+  readonly onSoundsChange?: (sounds: WerewolfSounds) => void;
 }
 
 /**
@@ -52,6 +57,8 @@ export function WerewolfConfiguration({
   onChange,
   onDone,
   onNarratorLevelChange,
+  onSoundsChange,
+  sounds,
   onModeChange,
   onVariableChange,
   players,
@@ -109,10 +116,8 @@ export function WerewolfConfiguration({
           ? onVariableChange(toggleVariableWolfCount(variableDraft, players, count))
           : onChange(setFixedWolfCount(draft, count))
       }
-      {...(narratorLevel && onNarratorLevelChange
-        ? { narrator: { level: narratorLevel, onChange: onNarratorLevelChange } }
-        : {})}
       onRule={setRule}
+      severalWolves={variableView?.wolf.choice ?? false}
       rules={rules}
       villagers={
         variableView
@@ -168,7 +173,8 @@ export function WerewolfConfiguration({
     />
   ) : null;
 
-  // The settings frame of every game: the roles in the form, "Done" at the bottom, the wake-up order left of it.
+  // The settings frame of every game: the roles in the form, "Done" at the bottom, the settings and the wake-up
+  // order left of it.
   return (
     <SetupScreen
       className="ww-config focus-target"
@@ -191,7 +197,17 @@ export function WerewolfConfiguration({
         onDone();
       }}
       rootRef={focus}
-      sideAction={<WakeOrderButton draft={draft} mode={mode} variableDraft={variableDraft} />}
+      sideAction={
+        <>
+          <ConfigSettings
+            narratorLevel={narratorLevel}
+            onNarratorLevelChange={onNarratorLevelChange}
+            onSoundsChange={onSoundsChange}
+            sounds={sounds}
+          />
+          <WakeOrderButton draft={draft} mode={mode} variableDraft={variableDraft} />
+        </>
+      }
       startLabel={t("werewolfConfig.done")}
     >
       {supported ? rolesView : null}

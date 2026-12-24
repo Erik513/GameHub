@@ -389,12 +389,11 @@ it("cannot drag an entry that is locked, as another option of its role must be i
   expect(latest.variable.states).toEqual({ "hunter:required": "must" });
 });
 
-it("has the same top as the fixed roles: the wolves with the first attack in one box, the villagers and the seer", async () => {
+it("has the same top as the fixed roles: one box with the wolves, the first attack, the villagers and the seer", async () => {
   await renderVariable("en", 12);
   const core = document.querySelector(".ww-core");
-  const left = core?.querySelector(".ww-core__wolves");
-  expect(left?.querySelector(".ww-card--wolves")).not.toBeNull();
-  expect(within(left as HTMLElement).getByRole("radio", { name: "Night 2" })).toBeChecked();
+  expect(core?.querySelector(".ww-card--wolves")).not.toBeNull();
+  expect(within(core as HTMLElement).getByRole("radio", { name: "Night 2" })).toBeChecked();
   const seer = within(core as HTMLElement).getByRole("group", { name: "Seer" });
   expect(seer.querySelector(".ww-stat__value")).toHaveTextContent("1");
   // The number of villagers is the range the draw can leave: twelve players, wolves, seer and the roles.

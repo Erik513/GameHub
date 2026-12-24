@@ -135,7 +135,7 @@ export function VariableRoles({
   // moved: a tap shows why, it cannot be dragged.
   const chip = (id: string, label: string, lock: VariableEntryView["lock"]) => (
     <span
-      className="ww-chip"
+      className="ww-chip kit-press"
       data-dragged={dragging.drag?.player === id || undefined}
       data-kind={id.startsWith("item:") ? "item" : "role"}
       data-lock={lock ?? undefined}

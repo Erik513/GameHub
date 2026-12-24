@@ -246,8 +246,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 537,
-      "totalTasks": 548,
+      "completedTasks": 539,
+      "totalTasks": 550,
       "percent": 98
     }
   },
@@ -792,6 +792,12 @@
           "title": "Beenden-Knopf bleibt beim ersten Tippen gleich groß",
           "status": "done",
           "validation": "Alle Oberflächen-Tests, tsc und ESLint; bei 320 px angesehen."
+        },
+        {
+          "id": "Al-08-22",
+          "title": "Aufliegende Teile bewegen sich mit dem Knopf, Leiste über die ganze Breite",
+          "status": "done",
+          "validation": "Oberflächen-Tests und Browser-Tests; Druckwirkung im Browser gemessen."
         }
       ]
     },
@@ -3163,6 +3169,12 @@
           "title": "Erfahrener Erzähler: Ergebnis der Abstimmung ohne Stimmenzahl",
           "status": "done",
           "validation": "Wunsch des Auftraggebers: Im Erzählerniveau „Erfahren“ trägt der Erzähler keine Stimmenzahlen mehr ein, sondern tippt nur das Ergebnis. Eine nominierte Person: Knöpfe „Scheidet aus“, „Bleibt im Spiel“ und (nur wo möglich) „Gleichstand“. Mehrere Nominierte: die Person mit den meisten Stimmen antippen, mehrere Personen sind ein Gleichstand (Stichwahl, danach bleiben alle). Neues Ereignis voteOutcome in der Spiellogik (stateTypes, stateMachine, stateVoting.outcomeVote); Erzählerführung: setVoteResult, toggleVoteLeader, Auswahl outcome, voteOutcome in der Ansicht; Protokoll und Tagesabschluss erkennen das neue Ereignis. Anfänger-Niveau unverändert (Stimmenzahlen, doppelte Stimme, Tabelle). Bestätigen erst nach einem Tipp. Texte in de und en. Tests voteOutcome.test.ts und NarratorVoteResult.test.tsx; Werwolf-Tests und Typprüfung grün; nicht im Browser angesehen."
+        },
+        {
+          "id": "We-01-256",
+          "title": "Konfiguration kompakter, Ton-Auswahl und Raster der Rollen",
+          "status": "done",
+          "validation": "Oberflächen-Tests, tsc, ESLint, Build und Browser-Tests; am Handy und PC angesehen. Die Wirkung der Ton-Auswahl im Spiel ist nicht angehört."
         }
       ]
     },

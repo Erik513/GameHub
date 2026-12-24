@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ChoiceGroup } from "../game-kit";
+import { ChoiceGroup, InfoButton } from "../game-kit";
 import type { NarratorLevel } from "./experiencedFlow";
 
 /** The general rules that both kinds of roles share. */
@@ -7,62 +7,73 @@ export interface GeneralRules {
   readonly attackOnFirstNight: boolean;
 }
 
-interface GeneralSettingsProps {
+/** When the werewolves attack first, as one row: the name with its "i" on the left, the choice on the right. */
+export function AttackChoice({
+  onChange,
+  rules,
+}: {
   readonly onChange: (key: keyof GeneralRules, value: boolean) => void;
   readonly rules: GeneralRules;
-  /** How much the narrator taps (not a rule of the game, so it is kept apart from the drafts of the roles). */
-  readonly narrator?: {
-    readonly level: NarratorLevel;
-    readonly onChange: (level: NarratorLevel) => void;
-  };
-}
-
-/** The general rules, in the box with the werewolves: when the werewolves attack first, and the level of the narrator. */
-export function GeneralSettings({ narrator, onChange, rules }: GeneralSettingsProps) {
+}) {
   const { t } = useTranslation();
   const legend = t("werewolfConfig.attackLabel");
-  const narratorLegend = t("werewolfConfig.narratorLabel");
+  const value = rules.attackOnFirstNight ? "night1" : "night2";
 
   return (
-    <>
+    <div className="ww-core__row">
+      <div className="ww-core__label">
+        <h4>{t("werewolfConfig.attackShort")}</h4>
+        <InfoButton
+          closeLabel={t("werewolfConfig.infoClose")}
+          label={t("werewolfConfig.infoLabel", { name: legend })}
+          text={t("werewolfConfig.attackInfo")}
+          title={legend}
+        />
+      </div>
       <ChoiceGroup
-        info={{
-          closeLabel: t("werewolfConfig.infoClose"),
-          label: t("werewolfConfig.infoLabel", { name: legend }),
-          text: t("werewolfConfig.attackInfo"),
-          title: legend,
-        }}
-        initial={rules.attackOnFirstNight ? "night1" : "night2"}
+        hideLegend
+        initial={value}
         legend={legend}
         name="attack"
-        onChange={(value) => onChange("attackOnFirstNight", value === "night1")}
+        onChange={(next) => onChange("attackOnFirstNight", next === "night1")}
         options={[
           { label: t("werewolfConfig.attackNight1"), value: "night1" },
           { label: t("werewolfConfig.attackNight2"), value: "night2" },
         ]}
-        value={rules.attackOnFirstNight ? "night1" : "night2"}
+        value={value}
       />
-      {narrator && (
-        <ChoiceGroup
-          info={{
-            closeLabel: t("werewolfConfig.infoClose"),
-            label: t("werewolfConfig.infoLabel", { name: narratorLegend }),
-            text: t("werewolfConfig.narratorInfo"),
-            title: narratorLegend,
-          }}
-          initial={narrator.level}
-          legend={narratorLegend}
-          name="narrator"
-          onChange={(value) =>
-            narrator.onChange(value === "experienced" ? "experienced" : "beginner")
-          }
-          options={[
-            { label: t("werewolfConfig.narratorBeginner"), value: "beginner" },
-            { label: t("werewolfConfig.narratorExperienced"), value: "experienced" },
-          ]}
-          value={narrator.level}
-        />
-      )}
-    </>
+    </div>
+  );
+}
+
+/** How much the narrator taps (not a rule of the game, so it is kept apart from the drafts of the roles). */
+export function NarratorChoice({
+  level,
+  onChange,
+}: {
+  readonly level: NarratorLevel;
+  readonly onChange: (level: NarratorLevel) => void;
+}) {
+  const { t } = useTranslation();
+  const legend = t("werewolfConfig.narratorLabel");
+
+  return (
+    <ChoiceGroup
+      info={{
+        closeLabel: t("werewolfConfig.infoClose"),
+        label: t("werewolfConfig.infoLabel", { name: legend }),
+        text: t("werewolfConfig.narratorInfo"),
+        title: legend,
+      }}
+      initial={level}
+      legend={legend}
+      name="narrator"
+      onChange={(value) => onChange(value === "experienced" ? "experienced" : "beginner")}
+      options={[
+        { label: t("werewolfConfig.narratorBeginner"), value: "beginner" },
+        { label: t("werewolfConfig.narratorExperienced"), value: "experienced" },
+      ]}
+      value={level}
+    />
   );
 }

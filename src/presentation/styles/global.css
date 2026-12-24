@@ -81,7 +81,15 @@ textarea {
   min-height: 3.5rem;
   padding: calc(var(--space-2) + var(--safe-top)) calc(var(--space-4) + var(--safe-right))
     var(--space-2) calc(var(--space-4) + var(--safe-left));
+}
+
+/* The band behind the bar goes over the whole window; its controls stay as wide as the content below them. */
+.site-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
   border-bottom: 1px solid var(--color-line);
+  content: "";
   background: rgb(16 17 20 / 94%);
   backdrop-filter: blur(14px);
 }
@@ -386,6 +394,35 @@ button:active:not(:disabled),
 .kit-choice:active input:not(:disabled) + span {
   scale: 0.96;
   opacity: 0.7;
+}
+
+/*
+ * What lies on a button (its "i", a label) belongs to it: a group of the button and what lies on it (class
+ * `kit-press`, or the choice with an "i") gives way as one. A press on the "i" itself moves only the "i".
+ */
+.kit-choice-wrap,
+.kit-press {
+  transition:
+    scale 80ms ease-out,
+    opacity 80ms ease-out;
+}
+
+:is(.kit-choice-wrap, .kit-press):has(.kit-choice:active input:not(:disabled)),
+:is(.kit-choice-wrap, .kit-press):has(> button:not(.kit-info-button):active:not(:disabled)) {
+  scale: 0.96;
+  opacity: 0.7;
+}
+
+:is(.kit-choice-wrap, .kit-press) .kit-choice:active input:not(:disabled) + span,
+:is(.kit-choice-wrap, .kit-press) > button:not(.kit-info-button):active:not(:disabled) {
+  scale: none;
+  opacity: 1;
+}
+
+/* A group inside a group does not give way a second time. */
+.kit-press .kit-choice-wrap.kit-choice-wrap.kit-choice-wrap.kit-choice-wrap {
+  scale: none;
+  opacity: 1;
 }
 
 .button--primary {
@@ -717,7 +754,7 @@ button:active:not(:disabled),
 
 .app-shell:has(.game-library) .site-header,
 .app-shell:has(.game-preview--playable) .site-header {
-  position: static;
+  position: relative;
   grid-template-columns: minmax(0, 1fr) auto;
   min-height: 3.5rem;
   padding-inline: var(--space-4);

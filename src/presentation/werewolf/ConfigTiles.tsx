@@ -110,7 +110,7 @@ interface RoleRowProps {
  */
 export function RoleRow({ children, hammerOk, infoId, lock, minimum, name }: RoleRowProps) {
   return (
-    <div className="ww-role">
+    <div className="ww-role kit-press">
       <div className="ww-role__control">{children}</div>
       <ConfigInfo
         className="ww-role__info"

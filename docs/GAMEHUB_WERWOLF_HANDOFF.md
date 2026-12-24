@@ -267,3 +267,10 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - narratorGame.ts übernimmt ein vorhandenes wolfChoice, auch explizites null. Fehlt das Feld, stellt der Loader die ursprüngliche Wahl aus dem jüngsten protokollierten Wolfsangriff derselben Nacht wieder her. Ohne passenden Eintrag bleibt der Wert null. Das Heilziel wolfTarget kann bei der Dorfmatratze eine andere Person sein und wird nicht zur Ableitung verwendet. Die Wiederherstellung gilt auch für Rücksprungstände und Fortsetzungen von Tarnaufrufen. Speicherformat 2 bleibt gültig.
 - logicAudit.test.ts führt jetzt alle fünf Befunde als normale Regressionstests aus. Der Bürgermeister-Test deckt auch die gültige Gegenprobe, den letzten Stimmberechtigten und die falsche Zuordnung im Guide ab. narratorGame.test.ts prüft einen alten Spielstand beim umgeleiteten Wolfsangriff, Zurück und Nachtbeginn.
 - Breiter Abdeckungslauf mit 1.809 bestandenen Tests (97,46 % Zeilen und 92,68 % Zweige). Nach Umstellung der Protokollsuche auf die vom TypeScript-Projekt unterstützten Sprachmittel bestanden 33 gezielte Tests, Typprüfung, ESLint, Format- und Schichtprüfung. Oberfläche und Absicherungs-Snapshots waren kein Teil der Änderung.
+
+## 2026-12-24 Konfiguration kompakter (We-01-256, Al-08-22, Branch `gamehub/werewolf-settings`)
+
+- Oberfläche: `CoreBlock` sind drei Zeilen; feste Rollen als Raster (`ww-list`), Rollen mit Varianten über beide Spalten; `ConfigSettings` (neu) hält Erzähler und Töne, `GeneralSettings` liefert `AttackChoice` und `NarratorChoice`. Spielregeln bleiben gleich.
+- Schnittstelle: `werewolfSounds.ts` mit `WerewolfSoundsContext` (`ambience`, `roles`, `signals`), gespeichert unter `werewolf.sounds`. Ausgewertet wird er in `useNarratorCues`; diese Änderung liegt bei der Sound-Sitzung und ist in diesem Commit nicht enthalten.
+- Gemeinsam: Gruppen aus Knopf und Aufliegendem tragen `kit-press`.
+- Prüfungen: tsc, ESLint, Oberflächen- und i18n-Tests (801), Browser-Tests (68 grün, 40 übersprungen).

@@ -15,6 +15,16 @@ export const werewolfConfigTexts = {
     availableHeading: "Available roles",
     unavailableHeading: "Not available (more players needed)",
     row: "From {{count}} players",
+    attackShort: "Attack from",
+    alwaysIn: "Always in",
+    settings: {
+      open: "Settings",
+      title: "Settings",
+      sounds: "Sounds",
+      ambience: "Day and night scene",
+      roles: "Role sounds",
+      signals: "Signals (day, night, death)",
+    },
     extrasHeading: "Extras",
     attackLabel: "Wolf attack from",
     attackNight1: "Night 1",
@@ -108,8 +118,6 @@ export const werewolfConfigTexts = {
       voteOnly: "Win by vote only",
       wolfOnly: "Wolf attack only",
     },
-    variantHint:
-      "Tap a role to take it. A role with options has a half for every option; tap the chosen half again to leave the role out.",
     variable: {
       box: {
         must: "Must be in the game",

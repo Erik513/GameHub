@@ -182,27 +182,23 @@ it("locks a role that needs more players, says why, and keeps its info reachable
   expect(cupid).not.toBeChecked();
 });
 
-it("has three boxes with a main heading each, and sets the roles in rows by the unlocking", async () => {
+it("shows the extras, the roles and the locked roles as three groups", async () => {
   await renderConfiguration("en", 8);
-  const boxes = [...document.querySelectorAll(".ww-box")];
-  expect(boxes.map((box) => box.querySelector(".ww-box__title")?.textContent)).toEqual([
+  const groups = [...document.querySelectorAll(".ww-group")];
+  expect(groups.map((group) => group.querySelector("h3")?.textContent)).toEqual([
     "Extras",
     "Available roles",
     "Not available (more players needed)",
   ]);
-  const [core, available, locked] = boxes as [Element, Element, Element];
-  // The first box holds the two extras.
-  expect(core.querySelectorAll("input[type='checkbox']")).toHaveLength(2);
-  // Available roles: the rows of 6, 7 and 8 players, set apart by lines but without titles.
-  expect(available.querySelectorAll(".ww-row")).toHaveLength(3);
-  expect(available.querySelectorAll(".ww-row__title")).toHaveLength(0);
-  // Locked roles: the rows are set apart by lines only; every tile says in its second line from how
-  // many players it is available (a role with options has two halves).
-  expect(locked.querySelectorAll(".ww-row")).toHaveLength(3);
-  expect(locked.querySelectorAll(".ww-row__title")).toHaveLength(0);
-  // The buttons do not tell it any more (the window of the role does), and the text of the role stays.
+  const [extras, , locked] = groups as [Element, Element, Element];
+  expect(extras.querySelectorAll("input[type='checkbox']")).toHaveLength(2);
+  // Only the heading of the locked roles is visible; the buttons do not repeat why they are locked.
+  expect(groups.map((group) => group.querySelector("h3")?.className)).toEqual([
+    "visually-hidden",
+    "visually-hidden",
+    "ww-box__title",
+  ]);
   expect(locked.querySelectorAll(".ww-tile__lock")).toHaveLength(0);
-  expect(locked.querySelector(".ww-tile-wrap small")?.textContent).toBe("Self-pick allowed");
 });
 
 it("offers the wolf counts, keeps the pick, and marks the recommendation once", async () => {
@@ -279,15 +275,15 @@ it("locks the other roles when all places are used and frees them when one is dr
   expect(guard.getByRole("checkbox", { name: /Bodyguard$/ })).toBeEnabled();
 });
 
-it("gives every role one row with one info button outside of the button, also a role with options", async () => {
+it("gives every role one info button, outside of the joined button for a role with options", async () => {
   await renderConfiguration("en", 9);
   // A role with options has one "i" for both options, and it is outside of the joined button.
   const hunter = screen.getAllByRole("button", { name: "Info about Hunter" });
   expect(hunter).toHaveLength(1);
   expect(screen.getByRole("group", { name: "Hunter" })).not.toContainElement(hunter[0]!);
   expect(screen.getAllByRole("button", { name: /^Info about Bodyguard/ })).toHaveLength(1);
-  // Every role is one row of the list.
-  expect(document.querySelectorAll(".ww-list > .ww-role").length).toBeGreaterThan(8);
+  // Only a role with options takes a whole row.
+  expect(document.querySelectorAll(".ww-list > .ww-role").length).toBeGreaterThan(3);
 });
 
 it.each([
@@ -430,11 +426,13 @@ it.each([
   },
 );
 
-it("opens the window of a card with its name, like the button does", async () => {
+it("opens the window of a heading with its name, but not the one of a role that is always in", async () => {
   const { user } = await renderConfiguration("en", 12);
-  await user.click(screen.getByRole("button", { name: "Seer" }));
+  // The villagers and the seer are no buttons: only their "i" explains them.
+  expect(screen.queryByRole("button", { name: "Seer" })).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Werewolves" }));
   const dialog = await screen.findByRole("dialog");
-  expect(dialog).toHaveTextContent("Village role");
+  expect(dialog).toHaveTextContent("Enemy of the village");
 });
 
 const wakeSteps = (dialog: HTMLElement) =>
@@ -505,3 +503,40 @@ it("explains both options of the tough guy in its window", async () => {
   const names = [...dialog.querySelectorAll(".kit-info-list strong")].map((n) => n.textContent);
   expect(names).toEqual(["Wolf attack only", "Every attack"]);
 });
+
+it.each([
+  ["en", "Settings", "Role sounds", "Experienced"],
+  ["de", "Einstellungen", "Rollengeräusche", "Erfahren"],
+] as const)(
+  "keeps the narrator level and the sounds behind the settings button (%s)",
+  async (language, open, roleSounds, experienced) => {
+    const i18n = await createGameHubI18n(language);
+    const onLevel = vi.fn();
+    const onSounds = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <I18nextProvider i18n={i18n}>
+        <WerewolfConfiguration
+          draft={emptyFixedDraft}
+          mode="fixed"
+          narratorLevel="beginner"
+          onChange={() => undefined}
+          onDone={() => undefined}
+          onModeChange={() => undefined}
+          onNarratorLevelChange={onLevel}
+          onSoundsChange={onSounds}
+          onVariableChange={() => undefined}
+          players={9}
+          sounds={{ ambience: true, roles: true, signals: true }}
+          variableDraft={emptyVariableDraft}
+        />
+      </I18nextProvider>,
+    );
+    await user.click(screen.getByRole("button", { name: open }));
+    const dialog = within(await screen.findByRole("dialog", { name: open }));
+    await user.click(dialog.getByRole("radio", { name: experienced }));
+    expect(onLevel).toHaveBeenCalledWith("experienced");
+    await user.click(dialog.getByRole("checkbox", { name: roleSounds }));
+    expect(onSounds).toHaveBeenCalledWith({ ambience: true, roles: false, signals: true });
+  },
+);

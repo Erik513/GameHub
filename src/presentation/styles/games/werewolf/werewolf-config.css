@@ -213,12 +213,39 @@
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: var(--space-2);
+  min-width: 0;
 }
 
 .ww-wolves__option {
   display: grid;
-  gap: var(--space-1);
+  position: relative;
+}
+
+.ww-wolves__option:not(:first-child) {
+  margin-left: -1px;
+}
+
+/* Several counts can be chosen (variable roles): buttons of their own, like every choice of several. */
+.ww-wolves[data-several] {
+  gap: var(--space-2);
+}
+
+.ww-wolves[data-several] .ww-wolves__option {
+  margin-left: 0;
+}
+
+.ww-wolves[data-several] .ww-wolves__option .ww-wolves__button {
+  border-radius: var(--radius-md);
+}
+
+.ww-wolves__option:not(:first-child) .ww-wolves__button {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.ww-wolves__option:not(:last-child) .ww-wolves__button {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .ww-wolves__button {
@@ -258,30 +285,34 @@
   border: 2px solid var(--color-warning);
 }
 
+/* "recommended" stands as a small dark label inside the lower edge of the button: gold in every state, also on the
+   filled (chosen) button. */
 .ww-wolves__option small {
-  min-height: 1em;
+  position: absolute;
+  bottom: 0.25rem;
+  left: 50%;
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-sm, 0.25rem);
   color: var(--color-warning);
-  font-size: 0.65rem;
-  text-align: center;
+  background: rgb(16 17 20 / 88%);
+  font-size: 0.6rem;
+  line-height: 1.3;
   white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ww-wolves__button[data-recommended] {
+  padding-bottom: 1rem;
+}
+
+.ww-wolves__option .ww-wolves__button {
+  min-height: 2.75rem;
 }
 
 /* The "i" is dark on a filled (chosen) tile. */
 .ww-tile-wrap:has(input:checked) .kit-info-button {
   color: var(--color-accent-contrast);
-}
-
-/* A basic role is a card like the other roles: the name with its "i" on the first line, the value or the
-   choice on the second. */
-.ww-card {
-  display: grid;
-  align-content: start;
-  gap: var(--space-1);
-  min-width: 0;
-  padding: 0 var(--space-2) var(--space-2);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
 }
 
 .ww-card__head {
@@ -290,7 +321,8 @@
   min-height: 2rem;
 }
 
-.ww-card__head h4 {
+.ww-card__head h4,
+.ww-core__label h4 {
   margin: 0;
   font-size: var(--text-xs);
   hyphens: manual;
@@ -308,10 +340,6 @@
   cursor: pointer;
 }
 
-.ww-card--wolves .ww-card__head h4 {
-  font-size: var(--text-sm);
-}
-
 .ww-card__head > button.kit-info-button.icon-button {
   position: static;
   width: 1.75rem;
@@ -324,15 +352,6 @@
 .ww-card__head > button.kit-info-button svg {
   width: 1rem;
   height: 1rem;
-}
-
-/* The read-only cards are one low row: the name with its "i" on the left, the number on the right. */
-.ww-card.ww-stat {
-  padding-block: var(--space-1);
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  align-content: center;
-  gap: var(--space-2);
 }
 
 .ww-stat__value {
@@ -377,41 +396,91 @@
   z-index: 1;
 }
 
-/* The roles of the two boxes are a list: every role takes one row, the button over the width and the one "i" outside
-   of it on the right. */
+/* The extras and the roles are a grid of tiles. */
+.ww-group {
+  display: grid;
+  gap: var(--space-1);
+}
+
 .ww-list {
   display: grid;
-  gap: var(--space-1);
+  grid-auto-flow: row dense;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--space-2);
 }
 
-.ww-role {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: stretch;
-  gap: var(--space-1);
-}
-
-.ww-role__control {
+.ww-list > .ww-tile-wrap {
   min-width: 0;
 }
 
-.ww-role__control .kit-choice span {
+.ww-list > .ww-tile-wrap .kit-choice,
+.ww-list > .ww-tile-wrap .kit-choice span {
+  height: 100%;
+}
+
+.ww-list > .ww-tile-wrap .kit-choice span {
   min-height: 2.75rem;
-  padding: var(--space-1) var(--space-2);
+}
+
+/* A role with options takes the whole row: its two halves are as wide as two tiles of the grid, and its one "i"
+   stands inside the box on the right, like in the other tiles. */
+.ww-list > .ww-role {
+  grid-column: 1 / -1;
+}
+
+.ww-role {
+  position: relative;
+  display: grid;
+}
+
+.ww-role__control {
+  display: grid;
+  min-width: 0;
 }
 
 .ww-role__control .ww-split {
   grid-column: auto;
 }
 
-.ww-role > button.ww-role__info.kit-info-button.icon-button {
-  position: static;
-  width: 2.5rem;
-  min-width: 2.5rem;
-  height: auto;
+.ww-role__control .ww-split > .ww-tile-wrap,
+.ww-role__control .ww-split > .ww-tile-wrap .kit-choice,
+.ww-role__control .ww-split > .ww-tile-wrap .kit-choice span {
+  height: 100%;
+}
+
+.ww-role__control .ww-split > .ww-tile-wrap .kit-choice span {
   min-height: 2.75rem;
+  padding: var(--space-1) 2.25rem var(--space-1) var(--space-2);
+}
+
+.ww-role > button.ww-role__info.kit-info-button.icon-button {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 0 auto;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  height: auto;
+  min-height: 0;
   margin: 0;
-  align-self: center;
+}
+
+/* On the filled half the "i" takes the dark color of the fill. */
+.ww-role:has(.ww-split > .ww-tile-wrap:last-child input:checked) > button.ww-role__info {
+  color: var(--color-accent-contrast);
+}
+
+.ww-settings {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ww-settings__sounds {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ww-settings .kit-choice span {
+  padding-inline: var(--space-2);
 }
 
 /* The reason of a lock, in brackets next to the name. */
@@ -827,50 +896,87 @@
 }
 
 /*
- * The top of the configuration, the same for fixed and variable roles: two columns, the left two thirds wide. The left
- * is one box (the werewolves and the rule for the first attack), the right has two cards to read, the villagers and
- * the seer, each with the number below its name.
+ * The top of the configuration, the same for fixed and variable roles: one box with three rows, each with its name on
+ * the left.
  */
 .ww-core {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: var(--space-2);
-}
-
-.ww-core__wolves {
-  display: grid;
-  grid-row: 1 / span 2;
-  align-content: start;
-  gap: var(--space-2);
-  min-width: 0;
-  padding: var(--space-1) var(--space-2) var(--space-2);
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-surface);
 }
 
-/* The wolves are no box of their own inside the box. */
-.ww-core__wolves > .ww-card {
-  padding: 0;
-  border: 0;
-  background: none;
+.ww-core__row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.ww-core .ww-card.ww-stat {
-  grid-template-columns: minmax(0, 1fr);
-  /* The heading at the top, the symbol and the number in the middle of the room below it, however high the box is. */
-  grid-template-rows: auto minmax(0, 1fr);
-  align-content: stretch;
-  gap: 0;
-  padding: 0 var(--space-2) var(--space-1);
+.ww-core__label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ww-core__label button.kit-info-button.icon-button,
+.ww-stat button.kit-info-button.icon-button {
+  position: relative;
+  inset: auto;
+  flex: none;
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  margin: 0;
+}
+
+.ww-core__label button.kit-info-button svg,
+.ww-stat button.kit-info-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ww-core__always {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ww-core .ww-stat {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 0 0 var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-canvas, transparent);
+  border: 1px solid var(--color-line);
+}
+
+.ww-stat__text {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  min-width: 0;
 }
 
 .ww-core .ww-stat__value {
   display: flex;
   align-items: center;
-  justify-content: center;
-  align-self: stretch;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.ww-stat__name {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--color-ink-muted);
+  font-size: 0.65rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* A symbol is as high as the text it stands beside and takes the color of that text. */
@@ -945,19 +1051,19 @@
   border-radius: var(--radius-sm);
 }
 
-/* Below the PC layout the chips are tapped with a finger: the chip and its "i" are as high as a touch target. */
+/* Below the PC layout the chips are tapped with a finger: a little higher than at the PC, the "i" with a tap area
+   that reaches beyond its drawing. */
 @media (max-width: 63.99rem) {
   .ww-vbox__chips .ww-chip {
-    min-height: 2.75rem;
-    font-size: var(--text-sm);
+    min-height: 2.25rem;
   }
 
   .ww-chip .ww-chip__info.kit-info-button,
   .ww-chip__info-room {
-    width: 2.75rem;
-    min-width: 2.75rem;
-    height: 2.75rem;
-    min-height: 2.75rem;
+    width: 2rem;
+    min-width: 2rem;
+    height: 2.25rem;
+    min-height: 2.25rem;
     margin: 0;
   }
 }
@@ -966,6 +1072,8 @@
 .ww-card__head > button.kit-info-button.icon-button,
 .ww-vbox .ww-vbox__info.kit-info-button {
   position: relative;
+  /* Without this the offsets of the general info button would move it away from its heading. */
+  inset: auto;
 }
 
 .ww-card__head > button.kit-info-button.icon-button::after,
@@ -973,4 +1081,79 @@
   position: absolute;
   inset: -0.5rem;
   content: "";
+}
+
+/* A choice without an "i" button needs no room for one. */
+.ww-config .kit-choice-group .kit-choice span {
+  padding-inline: var(--space-2);
+}
+
+/* The fixed roles stand in the same two columns on the phone and at the PC; the rows are low, so that as little as
+   possible has to be scrolled. */
+.ww-config .ww-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.ww-config .ww-list > .ww-tile-wrap .kit-choice span,
+.ww-config .ww-role__control .ww-split > .ww-tile-wrap .kit-choice span {
+  min-height: 2.5rem;
+  padding-block: 0.125rem;
+}
+
+.ww-config .kit-pane__body {
+  gap: 0.375rem;
+}
+
+/* The three boxes of the variable roles share the height; a box with more names than its share grows. */
+.ww-config .kit-pane__body:has(> .ww-vboxes) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ww-config .ww-vboxes {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.ww-config .ww-vbox {
+  flex: 1 1 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: min-content;
+}
+
+.ww-config .ww-vbox__chips {
+  align-content: flex-start;
+}
+
+@media (min-width: 64rem) {
+  .ww-config .ww-vboxes {
+    gap: var(--space-1);
+  }
+}
+
+/* The rows of the box at the top are equally high: the wolves, the first attack and who is always in. */
+.ww-config .ww-core .kit-choice span,
+.ww-config .ww-core .ww-stat {
+  min-height: 2.75rem;
+}
+
+/* A PC window is low (800 px): a little less height, so that the fixed roles fit without scrolling. */
+@media (min-width: 64rem) and (max-height: 52rem) {
+  .ww-config .ww-list > .ww-tile-wrap .kit-choice span,
+  .ww-config .ww-role__control .ww-split > .ww-tile-wrap .kit-choice span {
+    min-height: 2.375rem;
+    padding-block: 0;
+  }
+
+  .ww-config .kit-pane {
+    gap: 0.25rem;
+  }
+
+  .ww-config .ww-core .kit-choice span,
+  .ww-config .ww-core .ww-stat,
+  .ww-config .ww-wolves__option .ww-wolves__button {
+    min-height: 2.625rem;
+  }
 }

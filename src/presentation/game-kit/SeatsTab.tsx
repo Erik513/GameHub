@@ -34,7 +34,7 @@ export function SeatsTab({ names, onMove, hint, emptyText, narrator }: SeatsTabP
       wholeRows
       header={
         // The "i" stands inside the button, at its right end: it opens the explanation, the button the circle.
-        <div className="kit-seats-open">
+        <div className="kit-seats-open kit-press">
           <Button onClick={() => setCircleOpen(true)} variant="secondary">
             {t("kitSeats.circleOpen")}
           </Button>

@@ -89,24 +89,16 @@ export function FixedRoles({ draft, modeSwitch, onChange, top, view }: FixedRole
     const name = t(`werewolfConfig.items.${entry.id}`);
     if (entry.kind === "toggle") {
       return (
-        <RoleRow
+        <RoleTile
           infoId={entry.id}
           key={entry.id}
           lock={entry.lock}
           minimum={entry.minimum}
           name={name}
-        >
-          <RoleTile
-            infoId={entry.id}
-            lock={entry.lock}
-            minimum={entry.minimum}
-            name={name}
-            note={exclusiveNote(entry)}
-            onToggle={() => onChange(toggleFixedRole(draft, entry.roles[0]!))}
-            selected={entry.selected}
-            showInfo={false}
-          />
-        </RoleRow>
+          note={exclusiveNote(entry)}
+          onToggle={() => onChange(toggleFixedRole(draft, entry.roles[0]!))}
+          selected={entry.selected}
+        />
       );
     }
     const chosen = entry.kind === "alternative" ? entry.chosenRole : entry.variant;
@@ -168,31 +160,13 @@ export function FixedRoles({ draft, modeSwitch, onChange, top, view }: FixedRole
     );
   }
 
-  /**
-   * One box with all the roles, in rows by the number of players that unlocks them; the rows are set
-   * apart by lines, and with `titles` every row also says from how many players it is available.
-   */
-  function renderBox(
-    heading: string,
-    entries: readonly FixedItemView[],
-    titles: boolean,
-    hint?: string,
-  ) {
-    const minimums = [...new Set(entries.map((entry) => entry.minimum))].sort((a, b) => a - b);
+  /** One group of roles as a grid, in the order of the players that unlock them. */
+  function renderBox(heading: string, entries: readonly FixedItemView[], hidden: boolean) {
+    const sorted = [...entries].sort((x, y) => x.minimum - y.minimum);
     return (
-      <section className="ww-box">
-        <h3 className="ww-box__title">{heading}</h3>
-        {hint && <p className="ww-hint">{hint}</p>}
-        {minimums.map((minimum) => (
-          <div className="ww-row" key={minimum}>
-            {titles && (
-              <h4 className="ww-row__title">{t("werewolfConfig.row", { count: minimum })}</h4>
-            )}
-            <div className="ww-list">
-              {entries.filter((entry) => entry.minimum === minimum).map(renderItem)}
-            </div>
-          </div>
-        ))}
+      <section className="ww-group">
+        <h3 className={hidden ? "visually-hidden" : "ww-box__title"}>{heading}</h3>
+        <div className="ww-list">{sorted.map(renderItem)}</div>
       </section>
     );
   }
@@ -214,33 +188,20 @@ export function FixedRoles({ draft, modeSwitch, onChange, top, view }: FixedRole
     >
       {
         <>
-          <section className="ww-box">
-            <h3 className="ww-box__title">{t("werewolfConfig.extrasHeading")}</h3>
-            <div className="ww-row">
-              <div className="ww-list">
-                {view.addons.map((addon) => {
-                  const name = t(`werewolfConfig.addons.${addon.id}`);
-                  return (
-                    <RoleRow
-                      infoId={addon.id}
-                      key={addon.id}
-                      lock={addon.lock}
-                      minimum={addon.minimum}
-                      name={name}
-                    >
-                      <RoleTile
-                        infoId={addon.id}
-                        lock={addon.lock}
-                        minimum={addon.minimum}
-                        name={name}
-                        onToggle={() => onChange(setFixedSetting(draft, addon.id, !addon.selected))}
-                        selected={addon.selected}
-                        showInfo={false}
-                      />
-                    </RoleRow>
-                  );
-                })}
-              </div>
+          <section className="ww-group">
+            <h3 className="visually-hidden">{t("werewolfConfig.extrasHeading")}</h3>
+            <div className="ww-list">
+              {view.addons.map((addon) => (
+                <RoleTile
+                  infoId={addon.id}
+                  key={addon.id}
+                  lock={addon.lock}
+                  minimum={addon.minimum}
+                  name={t(`werewolfConfig.addons.${addon.id}`)}
+                  onToggle={() => onChange(setFixedSetting(draft, addon.id, !addon.selected))}
+                  selected={addon.selected}
+                />
+              ))}
             </div>
           </section>
 
@@ -267,12 +228,7 @@ export function FixedRoles({ draft, modeSwitch, onChange, top, view }: FixedRole
             </section>
           )}
 
-          {renderBox(
-            t("werewolfConfig.availableHeading"),
-            available,
-            false,
-            t("werewolfConfig.variantHint"),
-          )}
+          {renderBox(t("werewolfConfig.availableHeading"), available, true)}
           {locked.length > 0 && renderBox(t("werewolfConfig.unavailableHeading"), locked, false)}
         </>
       }

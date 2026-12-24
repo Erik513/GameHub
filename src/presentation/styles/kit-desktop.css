@@ -165,9 +165,34 @@
     min-height: 0;
   }
 
-  .kit-menu-split[data-split="true"] > .kit-menu-split__screen .kit-start-bar,
-  .kit-menu-split[data-split="true"] .kit-start-bar__side {
+  /* The settings have no "Done" here, and the line-up needs no button that opens them. */
+  .kit-menu-split[data-split="true"]
+    > .kit-menu-split__screen
+    .kit-start-bar:not(.kit-start-bar--row),
+  .kit-menu-split[data-split="true"] > .kit-menu-split__screen .kit-start-bar > .button,
+  .kit-menu-split[data-split="true"] > .kit-lineup .kit-start-bar__side {
     display: none;
+  }
+
+  /* The two blue buttons of the settings (settings and sounds, wake-up order) stand in the bottom row, left of
+     "Start", as on the phone. */
+  .kit-menu-split[data-split="true"] {
+    position: relative;
+  }
+
+  .kit-menu-split[data-split="true"] > .kit-menu-split__screen .kit-start-bar--row {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  .kit-menu-split[data-split="true"]:has(> .kit-menu-split__screen .kit-start-bar__side)
+    > .kit-lineup
+    > .kit-start-bar {
+    padding-left: calc(8rem + 2 * var(--space-2));
   }
 
   .app-shell:has(.kit-menu-split[data-split="true"]) .site-header,
