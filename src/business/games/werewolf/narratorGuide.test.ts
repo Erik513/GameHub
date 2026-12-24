@@ -93,9 +93,25 @@ describe("narrator guide", () => {
     // Back from the first role goes back to the waiting step, then to the last player.
     const back = backGuide(begun);
     expect(back.ok && describeGuide(back.guide).phase).toBe("ready");
-    const backAgain = back.ok ? backGuide(back.guide) : back;
-    expect(backAgain.ok && describeGuide(backAgain.guide).state.status).toBe("roles");
-    expect(backAgain.ok && backAgain.guide.session.past.length).toBe(count - 1);
+    // Not further: one page only.
+    expect(back.ok && describeGuide(back.guide).canGoBack).toBe(false);
+    expect(back.ok && backGuide(back.guide)).toEqual({ ok: false, reason: "limit" });
+    // Back from the waiting step goes back to the last player.
+    const last = backGuide(guide);
+    expect(last.ok && describeGuide(last.guide).state.status).toBe("roles");
+    expect(last.ok && last.guide.session.past.length).toBe(count - 1);
+  });
+
+  it("goes back one player at most while the roles are handed out", () => {
+    let guide = continueGuide(continueGuide(continueGuide(game())));
+    const first = backGuide(guide);
+    expect(first.ok && first.guide.session.past.length).toBe(2);
+    if (!first.ok) return;
+    expect(describeGuide(first.guide).canGoBack).toBe(false);
+    expect(backGuide(first.guide)).toEqual({ ok: false, reason: "limit" });
+    // After going forward again, one back is possible again.
+    guide = continueGuide(first.guide);
+    expect(describeGuide(guide).canGoBack).toBe(true);
   });
 
   it("waits for the narrator also after the game was loaded right after the role reveal", () => {
@@ -654,7 +670,7 @@ describe("narrator guide", () => {
     expect(createGuide(guide.session, [{ phase: "x" }]).trail).toEqual(guide.trail);
   });
 
-  it("goes back from a role to the previous role at once, then to the waiting step", () => {
+  it("goes back from a role to the previous role at once, and not further", () => {
     let guide = game([], { attackOnFirstNight: true });
     const roles: string[] = [];
     for (let step = 0; step < 200 && roles.length < 2; step += 1) {
@@ -670,11 +686,7 @@ describe("narrator guide", () => {
     if (!first.ok) return;
     expect(describeGuide(first.guide).card?.role).toBe(roles[0]);
     expect(describeGuide(first.guide).phase).toBe("outro");
-    // The next back leaves role 1 as a whole: the waiting step before the first role.
-    const second = backGuide(first.guide, true);
-    expect(second.ok).toBe(true);
-    if (!second.ok) return;
-    expect(describeGuide(second.guide).phase).toBe("ready");
+    expect(backGuide(first.guide, true)).toEqual({ ok: false, reason: "limit" });
   });
 
   it("lets the narrator tap the ability again after the choice was confirmed and replaces the choice", () => {

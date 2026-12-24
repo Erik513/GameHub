@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-25 (Zurück überall eine Seite)
+
+- We-01-264: „Zurück“ geht bei Werwolf überall nur eine Seite zurück, jetzt auch bei der Rollenverteilung. Danach muss erst wieder weitergegangen werden.
+
 ## 2026-12-25 (Zurück nur eine Rolle)
 
 - We-01-263: Wurde nach „Zurück“ eine Entscheidung zurückgenommen (Ergebnis der Seherin oder des Ermittlers, Abstimmung), ging die Sperre verloren und man konnte weiter zurück. Jetzt bleibt es bei einer Rolle.

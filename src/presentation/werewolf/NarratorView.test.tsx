@@ -125,11 +125,14 @@ describe.each([
     expect(screen.queryByRole("region", { name: /Werewolf|Werwolf/ })).toBeNull();
     await user.click(document.querySelector(".ww-script__wake")!);
     expect(screen.getByRole("region", { name: /Werewolf|Werwolf/ })).toBeInTheDocument();
-    // Back leaves the whole step of the role: from the first role to the waiting box, then to the last player.
+    // Back leaves the whole step of the role, one page only: from the first role to the waiting box.
     await user.click(screen.getByRole("button", { name: back }));
     expect(screen.getByText(/All roles are dealt|Alle Rollen sind verteilt/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: back })).toBeDisabled();
+    // Forward and back again, the same one page.
+    await beginGame(user);
     await user.click(screen.getByRole("button", { name: back }));
-    expect(screen.getByText(reveal)).toBeInTheDocument();
+    expect(screen.queryByText(reveal)).toBeNull();
   });
 
   it("shows the role on a tap, covers it on the next tap and explains it", async () => {

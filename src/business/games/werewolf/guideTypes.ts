@@ -57,7 +57,7 @@ export interface GuideFrame {
   readonly selection: GuideSelection;
   /** The event that the outro hands to the game. */
   readonly event: WerewolfEvent | null;
-  /** The narrator came back to this step from the next role: from here the way back stops (one role at most). */
+  /** The narrator came back to this step: from here the way back stops (one page at most). */
   readonly returned?: boolean;
 }
 

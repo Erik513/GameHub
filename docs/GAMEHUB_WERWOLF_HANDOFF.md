@@ -305,3 +305,9 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - `takeBackResult` und `undoDayVote` in `narratorGuide.ts` entfernten beziehungsweise verschoben die Schritte mit der Marke `returned`. Beide nutzen jetzt `rewound`: unbekannt gewordene Schritte fallen weg, die Marke bleibt am wieder offenen Schritt.
 - Keine Schnittstellen- oder Oberflächenänderung. Während einer laufenden Abstimmung ist „Zurück“ weiterhin immer möglich (Abbruch).
 - Ein bereits gespeichertes Spiel, das die Marke verloren hat, bekommt sie beim nächsten Zurücksprung neu.
+
+## 2026-12-25 Zurück überall eine Seite (We-01-264, Branch `gamehub/word-lists`)
+
+- `backIsBlocked` in `guideBack.ts` gilt jetzt auch für die Rollenverteilung und den Startschritt (Vorgabe des Auftraggebers, ersetzt das freie Zurück aus der Verteilung). Die eben angesprungene Seite trägt `returned` und sperrt „Zurück“.
+- Ausnahme wie bisher: Eine laufende Abstimmung lässt sich immer abbrechen.
+- Keine Schnittstellenänderung; der Zurück-Knopf wird nur öfter ausgegraut.
