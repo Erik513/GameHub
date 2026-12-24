@@ -21,8 +21,6 @@ import { ConfigInfo, type ConfigInfoId } from "./ConfigInfo";
 
 interface VariableRolesProps {
   readonly draft: VariableDraft;
-  /** The switch between fixed and variable roles; it stays in place above the boxes. */
-  readonly modeSwitch: ReactNode;
   /** The top of the configuration (wolves, villagers, seer, the first attack): the same in both kinds of roles. */
   readonly top: ReactNode;
   /** What the screen shows for this draft (the frame holds it, as the top needs it, too). */
@@ -52,14 +50,7 @@ const lockText = {
  * extras in three boxes of another color, at the bottom (it stays in place, too) the number of "may" roles
  * that is drawn. Only the roles that exist for this number of players are shown.
  */
-export function VariableRoles({
-  draft,
-  modeSwitch,
-  onChange,
-  players,
-  top,
-  view,
-}: VariableRolesProps) {
+export function VariableRoles({ draft, onChange, players, top, view }: VariableRolesProps) {
   const { t } = useTranslation();
   // The entry whose box is being chosen after a tap (an extra is "item:" and its name).
   const [picking, setPicking] = useState<string>();
@@ -186,7 +177,6 @@ export function VariableRoles({
 
   const header = (
     <div className="ww-players-head">
-      {modeSwitch}
       {top}
       {/* The heading of the boxes stays in place: only the boxes below it scroll. */}
       <h3 className="ww-vheading">{t("werewolfConfig.variable.rolesHeading")}</h3>

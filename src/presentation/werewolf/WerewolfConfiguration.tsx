@@ -78,19 +78,25 @@ export function WerewolfConfiguration({
   );
   const supported = (fixedView ?? variableView)?.supported ?? false;
 
-  const modeSwitch = (
-    <ChoiceGroup
-      hideLegend
-      initial={mode}
-      legend={t("werewolfConfig.modeLabel")}
-      name="mode"
-      onChange={(value) => onModeChange(value === "variable" ? "variable" : "fixed")}
-      options={[
-        { label: t("werewolfConfig.modeFixed"), value: "fixed" },
-        { label: t("werewolfConfig.modeVariable"), value: "variable" },
-      ]}
-      value={mode}
-    />
+  // The first row of the box at the top, like the other choices there.
+  const modeChoice = (
+    <div className="ww-core__row ww-core__mode">
+      <div className="ww-core__label">
+        <h4>{t("werewolfConfig.modeShort")}</h4>
+      </div>
+      <ChoiceGroup
+        hideLegend
+        initial={mode}
+        legend={t("werewolfConfig.modeLabel")}
+        name="mode"
+        onChange={(value) => onModeChange(value === "variable" ? "variable" : "fixed")}
+        options={[
+          { label: t("werewolfConfig.modeFixed"), value: "fixed" },
+          { label: t("werewolfConfig.modeVariable"), value: "variable" },
+        ]}
+        value={mode}
+      />
+    </div>
   );
 
   // The general rules belong to the draft of the mode that is shown.
@@ -110,6 +116,7 @@ export function WerewolfConfiguration({
   // The top is the same for both kinds of roles; only what it shows differs.
   const top = (
     <CoreBlock
+      modeChoice={modeChoice}
       fixedWolves={variableView ? !variableView.wolf.choice : (fixedView?.wolf.fixed ?? true)}
       onPickWolves={(count) =>
         variableView
@@ -157,20 +164,13 @@ export function WerewolfConfiguration({
   const rolesView: ReactNode = variableView ? (
     <VariableRoles
       draft={variableDraft}
-      modeSwitch={modeSwitch}
       onChange={onVariableChange}
       players={players}
       top={top}
       view={variableView}
     />
   ) : fixedView ? (
-    <FixedRoles
-      draft={draft}
-      modeSwitch={modeSwitch}
-      onChange={onChange}
-      top={top}
-      view={fixedView}
-    />
+    <FixedRoles draft={draft} onChange={onChange} top={top} view={fixedView} />
   ) : null;
 
   // The settings frame of every game: the roles in the form, "Done" at the bottom, the settings and the wake-up

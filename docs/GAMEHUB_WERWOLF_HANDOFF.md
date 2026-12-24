@@ -280,3 +280,9 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - `ReadyBox` zeigt nur noch Titel und Hinweis. Der Satz `guide.day.villageSleeps` bleibt am Ende des Tages; für die erste Nacht kommt er in die Nacht-Szene (Sound-Sitzung).
 - `ww-truerole` hat keinen eigenen Kasten mehr, nur den abgedunkelten Hintergrund; die Karte ist höchstens telefonbreit.
 - Spielregeln bleiben gleich.
+
+## 2026-12-24 Konfiguration in Boxen (We-01-259, Branch `gamehub/word-lists`)
+
+- `CoreBlock` bekommt `modeChoice` als erste Zeile; `FixedRoles` und `VariableRoles` haben kein `modeSwitch` mehr.
+- Feste Rollen: Zusätze und Rollen je in `ww-rolebox`, die letzte Box füllt die Höhe. Zeilenabstand über `--ww-row-gap`.
+- Die Kompaktregeln für niedrige PC-Fenster entfallen; die Rollenliste scrollt dort. Spielregeln bleiben gleich.

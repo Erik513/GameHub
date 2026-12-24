@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Werwolf-Konfiguration in Boxen)
+
+- We-01-259: Der Spielmodus (feste oder variable Rollen) ist die erste Zeile der oberen Box. Zusätze und Rollen stehen bei festen Rollen in je einer Box mit Überschrift, die Rollenbox reicht bis unten. Die Zeilenabstände sind überall 8 px.
+
 ## 2026-12-24 (Rollenverteilung und Fenster der wahren Rolle)
 
 - We-01-257: Nach der Rollenverteilung steht kein Kasten mehr mit „Alle Spieler schließen die Augen, das Dorf schläft ein“.

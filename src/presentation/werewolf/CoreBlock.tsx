@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfigCardHead, ConfigInfo } from "./ConfigInfo";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
@@ -13,6 +14,8 @@ export interface WolfOption {
 }
 
 interface CoreBlockProps {
+  /** The row with the choice between fixed and variable roles, on top of the box. */
+  readonly modeChoice: ReactNode;
   /** True when there is nothing to choose (only one wolf count is possible). */
   readonly fixedWolves: boolean;
   readonly onPickWolves: (count: number) => void;
@@ -26,11 +29,12 @@ interface CoreBlockProps {
 }
 
 /**
- * The top of the configuration, the same for fixed and variable roles: one box with three rows, the werewolves, the
- * first night they attack, and who is always in (the villagers, the number the line-up leaves, and the one seer).
+ * The top of the configuration, the same for fixed and variable roles: one box with four rows, the kind of roles, the
+ * werewolves, the first night they attack, and who is always in (the villagers, the number the line-up leaves, and the one seer).
  */
 export function CoreBlock({
   fixedWolves,
+  modeChoice,
   onPickWolves,
   onRule,
   severalWolves = false,
@@ -45,6 +49,7 @@ export function CoreBlock({
   ] as const;
   return (
     <section className="ww-core">
+      {modeChoice}
       <div className="ww-core__row ww-card--wolves">
         <div className="ww-core__label">
           <ConfigCardHead

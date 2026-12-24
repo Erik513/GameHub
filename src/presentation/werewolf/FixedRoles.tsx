@@ -18,8 +18,6 @@ import { RoleRow, RoleTile } from "./ConfigTiles";
 
 interface FixedRolesProps {
   readonly draft: FixedDraft;
-  /** The switch between fixed and variable roles; it stays in place above the boxes. */
-  readonly modeSwitch: ReactNode;
   /** The top of the configuration (wolves, villagers, seer, the first attack): the same in both kinds of roles. */
   readonly top: ReactNode;
   readonly onChange: (draft: FixedDraft) => void;
@@ -36,11 +34,12 @@ const variantValues = {
 } as const;
 
 /**
- * The fixed roles: the basic roles in a box (wolves with their choice, the villagers with their number, the seer who
- * is always in), the extras, the issues of a choice that no longer fits, and the roles in two boxes (the available
- * ones, the ones that are not available yet), each in rows by the number of players that unlocks them.
+ * The fixed roles: the basic roles in the box at the top (wolves with their choice, the villagers with their number,
+ * the seer who is always in), the extras in a box of their own, the issues of a choice that no longer fits, and all
+ * roles in one large box (the available ones first, then the ones that are not available yet), in rows by the number of
+ * players that unlocks them.
  */
-export function FixedRoles({ draft, modeSwitch, onChange, top, view }: FixedRolesProps) {
+export function FixedRoles({ draft, onChange, top, view }: FixedRolesProps) {
   const { t } = useTranslation();
 
   const roleName = (role: WerewolfSpecialRole) => t(`werewolfConfig.roles.${role}`);
@@ -178,18 +177,11 @@ export function FixedRoles({ draft, modeSwitch, onChange, top, view }: FixedRole
   const hasIssues = view.issues.length > 0;
 
   return (
-    <TabPane
-      header={
-        <div className="ww-players-head">
-          {modeSwitch}
-          {top}
-        </div>
-      }
-    >
+    <TabPane header={<div className="ww-players-head">{top}</div>}>
       {
         <>
-          <section className="ww-group">
-            <h3 className="visually-hidden">{t("werewolfConfig.extrasHeading")}</h3>
+          <section className="ww-group ww-rolebox">
+            <h3 className="ww-box__title">{t("werewolfConfig.extrasHeading")}</h3>
             <div className="ww-list">
               {view.addons.map((addon) => (
                 <RoleTile
@@ -228,8 +220,11 @@ export function FixedRoles({ draft, modeSwitch, onChange, top, view }: FixedRole
             </section>
           )}
 
-          {renderBox(t("werewolfConfig.availableHeading"), available, true)}
-          {locked.length > 0 && renderBox(t("werewolfConfig.unavailableHeading"), locked, false)}
+          <div className="ww-rolebox">
+            <h3 className="ww-box__title">{t("werewolfConfig.allRolesHeading")}</h3>
+            {renderBox(t("werewolfConfig.availableHeading"), available, true)}
+            {locked.length > 0 && renderBox(t("werewolfConfig.unavailableHeading"), locked, false)}
+          </div>
         </>
       }
     </TabPane>

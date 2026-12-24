@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 546,
-      "totalTasks": 557,
+      "completedTasks": 547,
+      "totalTasks": 558,
       "percent": 98
     }
   },
@@ -2984,6 +2984,12 @@
           "title": "Fenster der wahren Rolle ohne eckigen Hintergrund",
           "status": "done",
           "validation": "Werwolf-Tests (319) und Build; mit nachgestellter Karte am PC angesehen, nicht in einem echten Spiel."
+        },
+        {
+          "id": "We-01-259",
+          "title": "Konfiguration: Spielmodus oben, Zusätze und Rollen in Boxen",
+          "status": "done",
+          "validation": "Oberflächentests (812), tsc, ESLint, Build und Browser-Tests (68 grün im zweiten Lauf); bei 390 px und am PC angesehen."
         }
       ]
     },

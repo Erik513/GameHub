@@ -192,9 +192,13 @@ it("shows the extras, the roles and the locked roles as three groups", async () 
   ]);
   const [extras, , locked] = groups as [Element, Element, Element];
   expect(extras.querySelectorAll("input[type='checkbox']")).toHaveLength(2);
-  // Only the heading of the locked roles is visible; the buttons do not repeat why they are locked.
+  // The extras and all roles stand in a box of their own, each with its heading.
+  expect(
+    [...document.querySelectorAll(".ww-rolebox > h3")].map((heading) => heading.textContent),
+  ).toEqual(["Extras", "Roles"]);
+  // The buttons do not repeat why they are locked.
   expect(groups.map((group) => group.querySelector("h3")?.className)).toEqual([
-    "visually-hidden",
+    "ww-box__title",
     "visually-hidden",
     "ww-box__title",
   ]);

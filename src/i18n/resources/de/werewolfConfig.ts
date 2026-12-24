@@ -3,6 +3,7 @@ export const werewolfConfigTexts = {
   werewolfConfig: {
     open: "Konfiguration",
     modeLabel: "Art der Rollen",
+    modeShort: "Spielmodus",
     modeFixed: "Feste Rollen",
     modeVariable: "Variable Rollen",
     label: "Konfiguration",
@@ -26,6 +27,7 @@ export const werewolfConfigTexts = {
       signals: "Signale (Tag, Nacht, Tod)",
     },
     extrasHeading: "Zusätze",
+    allRolesHeading: "Rollen",
     attackLabel: "Wolfsangriff ab",
     attackNight1: "Nacht 1",
     attackNight2: "Nacht 2",
