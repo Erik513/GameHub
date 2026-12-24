@@ -155,11 +155,14 @@ function Explosion({
       <Blast />
       <Burst symbol="💣" />
       <div className="wb-stage" role="alert">
-        <span aria-hidden="true" className="wb-symbol wb-symbol--boom">
-          💥
-        </span>
-        <h2 className="wb-big">{t("wordBombGame.round.boom")}</h2>
-        <p>{t("wordBombGame.round.wasActive", { player: view.activePlayer })}</p>
+        <div className="wb-stage__main">
+          <span aria-hidden="true" className="wb-symbol wb-symbol--boom">
+            💥
+          </span>
+          <h2 className="wb-big">{t("wordBombGame.round.boom")}</h2>
+          <p>{t("wordBombGame.round.wasActive", { player: view.activePlayer })}</p>
+        </div>
+        {/* The question stands right above the two buttons that answer it. */}
         {view.challengePlayer !== null && (
           <p className="wb-muted wb-note">
             {t("wordBombGame.round.challenge", { player: view.challengePlayer })}

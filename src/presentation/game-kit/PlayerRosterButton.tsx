@@ -64,6 +64,7 @@ function NameForm({
       <Button
         aria-label={t("kitRoster.add")}
         className="kit-roster__plus"
+        data-next={name.trim() !== "" || undefined}
         title={t("kitRoster.add")}
         type="submit"
         variant="success"

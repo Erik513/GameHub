@@ -236,3 +236,10 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 - `ConfirmButton` zeigt im Wartezustand denselben Inhalt wie vorher; die Eigenschaft `armedContent` entfällt. `armedLabel` bleibt als Name für Screenreader.
 - `PlayedPool`: Einträge als Raster (`kit-setup.css`).
 - Prüfungen: tsc, ESLint, 802 Oberflächentests, Build, Browser-Tests (68 grün, 40 übersprungen).
+
+## Al-08-25, Al-08-26 (gamehub/word-lists)
+
+- Wortbombe, Explosion: Titel und Spielername stehen in `wb-stage__main`, die Frage darunter; am PC nimmt die Bühne die ganze Höhe ein.
+- `PlayerAdder` und das Namensfeld der Spielerliste setzen `data-next` am Plus-Knopf; der Rahmen ist derselbe wie bei den anderen nächsten Schritten.
+- Offen: Auf sehr niedrigen Fenstern (640 px) ist in der Spielerliste das Feld für eine neue Gruppe unten abgeschnitten.
+- Prüfungen: tsc, ESLint, 805 Oberflächentests, Build, Browser-Tests (68 grün, 40 übersprungen).

@@ -724,6 +724,8 @@
   gap: var(--space-3);
   margin-top: auto;
   padding-top: var(--space-3);
+  /* Room for the frame of the plus button, which would be cut off at the edge of the window. */
+  padding-bottom: 0.3125rem;
 }
 
 .kit-roster__footer > .button {
@@ -1692,7 +1694,9 @@ body:has(.kit-onepage) {
 .kit-start-bar > .kit-action-row > .button--danger:not(:disabled),
 .kit-step-nav .button[data-next],
 .kit-action-row .button[data-next],
-.kit-start-bar > .button[data-next] {
+.kit-start-bar > .button[data-next],
+.kit-adder > .button[data-next],
+.kit-roster__plus[data-next] {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }

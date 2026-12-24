@@ -56,6 +56,8 @@ export function PlayerAdder({
         <Button
           aria-label={t("kitPlayers.addButton")}
           className="icon-button"
+          // Framed as the next step as soon as there is something to add.
+          data-next={(!full && text.trim() !== "") || undefined}
           disabled={full || text.trim() === ""}
           onClick={add}
           variant="success"

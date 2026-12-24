@@ -13,7 +13,8 @@
   text-align: center;
 }
 
-.wb-stage {
+.wb-stage,
+.wb-stage__main {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -93,7 +94,7 @@
 }
 
 .wb-note {
-  max-width: 22rem;
+  align-self: stretch;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
@@ -171,4 +172,11 @@
   border-color: var(--color-accent);
   color: var(--color-accent);
   font-weight: var(--weight-bold);
+}
+
+/* At the PC the explosion takes the whole height, so that the question stands right above the two buttons. */
+@media (min-width: 64rem) {
+  .wb-round[data-status="exploded"] .wb-stage {
+    grid-row: 1 / span 2;
+  }
 }

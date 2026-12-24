@@ -1,5 +1,10 @@
 # GameHub Changelog
 
+## 2026-12-24 (Wortbomben-Frage und Plus-Knopf)
+
+- Al-08-25: Nach der Explosion steht die Frage nach dem ungültigen Wort direkt über den beiden Knöpfen, am Handy und am PC.
+- Al-08-26: Sobald im Namensfeld etwas steht, bekommt der Plus-Knopf den blauen Rahmen, in den Spielen und in der Spielerliste.
+
 ## 2026-12-24 (Wortraster und Bestätigen-Knopf)
 
 - Al-08-23: Bestätigen-Knöpfe behalten beim ersten Tippen ihren Text und werden nur rot, zum Beispiel „Pool zurücksetzen“ (gemeinsamer Baustein `ConfirmButton`).
