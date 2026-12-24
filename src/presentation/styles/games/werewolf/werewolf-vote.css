@@ -404,9 +404,10 @@
 }
 
 /* One nominated person: the name, below it the three results as one joined bar. */
-.ww-voteresult__single {
+.ww-voteinput .ww-voteresult__single {
   flex-direction: column;
   align-items: stretch;
+  height: auto;
   padding-block: var(--space-2);
 }
 

@@ -291,3 +291,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 
 - Nur Oberfläche, die Spiellogik bleibt gleich: `VoteInput.tsx` zeigt die Nominierten in denselben Zeilen wie mit Zahlen, `NarratorView.tsx` übergibt die Stimmentabelle auch hier und zeigt „Noch kein Ergebnis“.
 - `VoteProps.result.question` ist optional und fehlt bei einer Person; der Schlüssel `resultQuestionSingle` ist entfernt, `resultNone` neu.
+
+## 2026-12-24 Ergebniszeile der Abstimmung (We-01-261, Branch `gamehub/word-lists`)
+
+- Nur `werewolf-vote.css`: Die Zeile mit den drei Ergebnissen hat keine feste Höhe mehr. Verhalten bleibt gleich.

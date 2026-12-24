@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Ergebniszeile der Abstimmung)
+
+- We-01-261: Beim fortgeschrittenen Erzähler steht der Name wieder über den drei Ergebnisknöpfen, alles innerhalb der Zeile.
+
 ## 2026-12-24 (Pause zwischen den Rollen)
 
 - Al-12-16: Zwischen zwei Rollen in der Nacht steht 4 Sekunden lang „Alle schlafen“, antippbar. Der Ton der nächsten Rolle kommt erst danach.
