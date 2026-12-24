@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
@@ -44,16 +44,16 @@ afterEach(async () => {
 
 describe("sound of the app", () => {
   it.each([
-    ["en", "Settings", "Off", "On"],
-    ["de", "Einstellungen", "Aus", "An"],
+    ["en", "Settings", "Mute sound", "Turn sound on"],
+    ["de", "Einstellungen", "Ton ausschalten", "Ton einschalten"],
   ])("is muted and brought back in the game bar (%s)", async (language, settings, off, on) => {
     await gameHubI18n.changeLanguage(language);
     const player = fakePlayer();
     show(player, <GameBar status="x" />);
     await userEvent.click(screen.getByRole("button", { name: settings }));
-    await userEvent.click(screen.getByRole("radio", { name: off }));
+    await userEvent.click(screen.getByRole("button", { name: off }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
-    await userEvent.click(screen.getByRole("radio", { name: on }));
+    await userEvent.click(screen.getByRole("button", { name: on }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
   });
 
@@ -76,18 +76,18 @@ describe("sound of the app", () => {
     }
     show(player, <Switcher />);
     await userEvent.click(screen.getByRole("button", { name: "Settings" }));
-    await userEvent.click(screen.getByRole("radio", { name: "Off" }));
+    await userEvent.click(screen.getByRole("button", { name: "Mute sound" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
     // The volume of the app stays as it is.
     expect(screen.getByTestId("volume")).toHaveTextContent("7");
 
     await userEvent.click(screen.getByRole("button", { name: "other" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
-    expect(screen.getByRole("radio", { name: "On" })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Mute sound" })).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "other" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
-    await userEvent.click(screen.getByRole("radio", { name: "On" }));
+    await userEvent.click(screen.getByRole("button", { name: "Turn sound on" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
   });
 
@@ -121,10 +121,22 @@ describe("sound of the app", () => {
     fireEvent.change(slider, { target: { value: "1" } });
     fireEvent.change(slider, { target: { value: "0" } });
     fireEvent.pointerUp(slider);
-    await userEvent.click(screen.getByRole("button", { name: "Settings", hidden: true }));
-    const sound = screen.getByRole("group", { name: "Sound", hidden: true });
-    await userEvent.click(within(sound).getByRole("radio", { name: "On", hidden: true }));
+    await userEvent.click(screen.getByRole("button", { name: "Turn sound on" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(1);
+  });
+
+  it("greys the slider while the sound is off and switches it on with a tap on it", async () => {
+    const player = fakePlayer();
+    show(player, <SettingsDialog onClose={vi.fn()} onLanguageChange={vi.fn()} open />);
+    const slider = screen.getByRole("slider", { name: "Volume" });
+    await userEvent.click(screen.getByRole("button", { name: "Mute sound" }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(0);
+    // The slider keeps its place.
+    expect(slider).toHaveValue("7");
+    expect(slider).toBeDisabled();
+    await userEvent.click(document.querySelector(".kit-volume__wake")!);
+    expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
+    expect(slider).toBeEnabled();
   });
 
   it("warns in the last seconds and tells when the time is up", () => {

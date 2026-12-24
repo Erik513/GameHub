@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Lautsprecher am Lautstärkeregler)
+
+- Al-08-31: Ton und Lautstärke sind eine Zeile. Der Lautsprecher schaltet den Ton aus und ein, ausgeschaltet ist der Regler grau; ein Tipp darauf schaltet den Ton wieder ein.
+
 ## 2026-12-24 (Farbige Kästchen bei den Toten)
 
 - We-01-262: Das verlorene Amulett und der Pokal des Gerbers stehen bei den Toten und in der Zusammenfassung in ihren goldenen Kästchen.

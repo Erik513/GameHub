@@ -31,7 +31,8 @@ export const kitTexts = {
   },
   kitSound: {
     window: "Einstellungen",
-    sound: "Ton",
+    mute: "Ton ausschalten",
+    unmute: "Ton einschalten",
     level: "Lautstärke",
     vibration: "Vibration",
     on: "An",

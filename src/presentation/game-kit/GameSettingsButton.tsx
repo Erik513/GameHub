@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Dialog, Icon } from "../components";
-import { ChoiceGroup } from "./ChoiceGroup";
 import { useFeedback } from "./FeedbackContext";
 import { VolumeSlider } from "./VolumeSlider";
 
@@ -11,7 +10,7 @@ import { VolumeSlider } from "./VolumeSlider";
  */
 export function GameSettingsButton({ onRules }: { readonly onRules?: (() => void) | undefined }) {
   const { t } = useTranslation();
-  const { available, muted, toggleMute } = useFeedback();
+  const { available } = useFeedback();
   const [open, setOpen] = useState(false);
   if (!onRules && !available) return null;
   const label = t("kitSound.window");
@@ -39,24 +38,7 @@ export function GameSettingsButton({ onRules }: { readonly onRules?: (() => void
               {t("kitSetup.rulesButton")}
             </Button>
           )}
-          {available && (
-            <>
-              <ChoiceGroup
-                initial={muted ? "off" : "on"}
-                legend={t("kitSound.sound")}
-                name="gameSound"
-                onChange={(value) => {
-                  if ((value === "off") !== muted) toggleMute();
-                }}
-                options={[
-                  { value: "on", label: t("kitSound.on") },
-                  { value: "off", label: t("kitSound.off") },
-                ]}
-                value={muted ? "off" : "on"}
-              />
-              <VolumeSlider />
-            </>
-          )}
+          {available && <VolumeSlider />}
         </div>
       </Dialog>
     </>

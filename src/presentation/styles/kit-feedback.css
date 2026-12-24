@@ -284,6 +284,35 @@
   background: var(--color-surface-muted);
 }
 
+.kit-volume__box {
+  padding-left: var(--space-1);
+}
+
+.kit-volume__box .kit-volume__speaker {
+  flex: none;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+.kit-volume__track {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.kit-volume__box[data-off] :is(input, output) {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.kit-volume__wake {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
 .kit-volume input {
   flex: 1;
   min-width: 0;

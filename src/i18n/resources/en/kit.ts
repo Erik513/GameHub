@@ -30,7 +30,8 @@ export const kitTexts = {
   },
   kitSound: {
     window: "Settings",
-    sound: "Sound",
+    mute: "Mute sound",
+    unmute: "Turn sound on",
     level: "Volume",
     vibration: "Vibration",
     on: "On",

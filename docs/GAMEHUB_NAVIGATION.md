@@ -266,3 +266,8 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 - Neuer Baustein `game-kit/GameSettingsButton.tsx` ersetzt `SoundButton` (entfernt) und den Regelknopf in `GameBar`. Reihenfolge: Status, eigene Knöpfe des Spiels, Zahnrad, Beenden. `GameBar` behält seine Eigenschaften.
 - `Icon` kennt `gear` und eine optionale Größe; die Startseite nutzt dasselbe Zeichen.
 - Ton stummschalten braucht jetzt zwei Tipper (Zahnrad, Aus).
+
+## 2026-12-24 Lautsprecher am Regler (Al-08-31, Branch `gamehub/word-lists`)
+
+- `VolumeSlider` enthält den Lautsprecherknopf; `GameSettingsButton` zeigt nur noch diesen Baustein statt An/Aus und Regler. Auch die App-Einstellungen nutzen ihn.
+- `FeedbackProvider` merkt sich `off`: Stumm außerhalb eines Spiels ändert die Lautstärke nicht mehr. Alte gespeicherte Werte gelten weiter.
