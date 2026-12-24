@@ -22,7 +22,7 @@ interface Props {
     readonly called?: "wolf" | "cupid" | "bodyguard" | "nightGuest" | "drunk" | "lovers" | "seer";
     readonly cover?: boolean;
     readonly decided?: readonly ("bodyguard" | "cupid" | "drunk" | "nightGuest" | "wolf")[];
-    readonly loop?: "brew" | "magic" | null;
+    readonly loop?: "brew" | "keys" | "magic" | null;
     readonly shot?: boolean;
   };
 }

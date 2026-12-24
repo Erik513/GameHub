@@ -31,6 +31,7 @@ function fakeBrowser() {
     setValueAtTime: vi.fn(),
     exponentialRampToValueAtTime: vi.fn(),
     linearRampToValueAtTime: vi.fn(),
+    cancelScheduledValues: vi.fn(),
   });
   const node = () => ({
     gain: param(),
@@ -39,6 +40,7 @@ function fakeBrowser() {
     buffer: null,
     loop: false,
     connect: <T>(next: T) => next,
+    playbackRate: param(),
     start: (at: number) => started.push(at),
     stop: vi.fn(),
   });
@@ -68,6 +70,8 @@ function fakeBrowser() {
   const target = {
     AudioContext: FakeContext,
     fetch,
+    setTimeout: (run: () => void, after: number) => window.setTimeout(run, after),
+    clearTimeout: (timer: number) => window.clearTimeout(timer),
     navigator: { vibrate },
     addEventListener: (type: string, listener: () => void) => listeners.set(type, listener),
   } as unknown as Window & typeof globalThis;
@@ -96,7 +100,7 @@ describe("createWebAudioFeedback", () => {
     player.play("howl");
     await vi.waitFor(() => expect(started).toHaveLength(3));
     // Every recording of the app, once.
-    expect(fetch).toHaveBeenCalledTimes(19);
+    expect(fetch).toHaveBeenCalledTimes(21);
   });
 
   it("plays one of the bells for a death, and the two parts of the bow one after the other", async () => {
@@ -115,6 +119,23 @@ describe("createWebAudioFeedback", () => {
     createWebAudioFeedback(target).play("howl");
     await new Promise((resolve) => setTimeout(resolve));
     expect(started).toEqual([]);
+  });
+
+  it("plays the keys piece by piece until they are ended", async () => {
+    const { started, target } = fakeBrowser();
+    const player = createWebAudioFeedback(target);
+    vi.useFakeTimers();
+    player.loop("keys");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(started).toHaveLength(1);
+    // Never longer than the longest piece with the longest pause.
+    await vi.advanceTimersByTimeAsync(3500);
+    expect(started.length).toBeGreaterThan(1);
+    player.loop(null);
+    const heard = started.length;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(started).toHaveLength(heard);
+    vi.useRealTimers();
   });
 
   it("starts a delayed cue later", () => {

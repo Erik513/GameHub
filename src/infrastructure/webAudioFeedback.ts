@@ -1,5 +1,7 @@
 import arrowNockUrl from "../assets/sounds/effect-arrow-nock.mp3";
 import gavelUrl from "../assets/sounds/effect-gavel.wav";
+import witchUrl from "../assets/sounds/effect-witch-laugh.mp3";
+import keysUrl from "../assets/sounds/effect-keys.mp3";
 import loveHarpUrl from "../assets/sounds/effect-love-harp.mp3";
 import chairUrl from "../assets/sounds/effect-chair-push.mp3";
 import hushUrl from "../assets/sounds/effect-hush.mp3";
@@ -38,6 +40,7 @@ interface Part {
 const recordings = {
   // The arrows of Cupid: a fairytale harp; the file is silent after two seconds.
   arrows: [[{ url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 }]],
+  cackle: [[{ url: witchUrl, level: 0.18, length: 6, fade: 1.2 }]],
   creak: [[{ url: chairUrl, level: 0.24 }]],
   hush: [[{ url: hushUrl, level: 0.51 }]],
   ponder: [[{ url: thinkingUrl, level: 0.26 }]],
@@ -103,8 +106,29 @@ interface Synth {
  * The explosion stays louder than the rest and the swipe of the cards stays quiet on purpose.
  */
 /** The sounds that repeat while something is going on; of several, one is picked by chance each time. */
-const loops: Record<LoopSound, readonly { readonly url: string; readonly level: number }[]> = {
+interface Loop {
+  readonly url: string;
+  readonly level: number;
+  /** Stretches of the recording, played one at a time in changing order instead of the whole as a loop. */
+  readonly pieces?: readonly (readonly [from: number, to: number])[];
+}
+const loops: Record<LoopSound, readonly Loop[]> = {
   brew: [{ url: cauldronUrl, level: 0.2 }],
+  // Somebody fiddling with keys: a plain loop would be noticed, so quiet pieces follow each other with pauses.
+  keys: [
+    {
+      url: keysUrl,
+      level: 0.29,
+      pieces: [
+        [0.3, 1.1],
+        [1.15, 1.9],
+        [1.9, 2.95],
+        [3.3, 4.15],
+        [4.35, 5.1],
+        [5.05, 5.7],
+      ],
+    },
+  ],
   magic: [
     { url: magicOneUrl, level: 0.15 },
     { url: magicTwoUrl, level: 0.26 },
@@ -457,8 +481,41 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
   // The repeating sound: it fades in and out, and its end runs into its start without a gap.
   let looping: LoopSound | null = null;
   let endLoop: (() => void) | undefined;
+  /** Plays piece after piece, never the same twice in a row, each a little higher or lower; returns how to stop. */
+  function scatter(
+    context: AudioContext,
+    buffer: AudioBuffer,
+    pieces: NonNullable<Loop["pieces"]>,
+    out: AudioNode,
+  ): () => void {
+    let last = -1;
+    let timer: number | undefined;
+    const next = () => {
+      let index = Math.floor(Math.random() * (last < 0 ? pieces.length : pieces.length - 1));
+      if (last >= 0 && index >= last) index += 1;
+      last = index;
+      const [from, to] = pieces[index]!;
+      const rate = 0.93 + Math.random() * 0.14;
+      const length = (to - from) / rate;
+      const now = context.currentTime;
+      const edge = context.createGain();
+      edge.gain.setValueAtTime(0, now);
+      edge.gain.linearRampToValueAtTime(1, now + 0.05);
+      edge.gain.setValueAtTime(1, now + length - 0.08);
+      edge.gain.linearRampToValueAtTime(0, now + length);
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = rate;
+      source.connect(edge).connect(out);
+      source.start(now, from, to - from);
+      timer = target.setTimeout(next, (length + 0.4 + Math.random() * 1.8) * 1000);
+    };
+    next();
+    return () => target.clearTimeout(timer);
+  }
+
   function startLoop(audio: Stage, name: LoopSound): void {
-    const { url, level } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
+    const { url, level, pieces } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
     let stopped = false;
     let end: (() => void) | undefined;
     endLoop = () => {
@@ -472,17 +529,23 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       gain.gain.setValueAtTime(0, context.currentTime);
       gain.gain.linearRampToValueAtTime(level, context.currentTime + loopFadeSeconds);
       gain.connect(audio.master);
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-      source.connect(gain);
-      source.start();
+      let silence: (when: number) => void;
+      if (pieces) {
+        silence = scatter(context, buffer, pieces, gain);
+      } else {
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(gain);
+        source.start();
+        silence = (when) => source.stop(when);
+      }
       end = () => {
         const now = context.currentTime;
         gain.gain.cancelScheduledValues(now);
         gain.gain.setValueAtTime(gain.gain.value, now);
         gain.gain.linearRampToValueAtTime(0, now + loopFadeSeconds);
-        source.stop(now + loopFadeSeconds);
+        silence(now + loopFadeSeconds);
       };
     });
   }

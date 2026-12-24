@@ -196,8 +196,12 @@ describe("NarratorView playthrough", () => {
       expect(cues.includes("swallow"), "the drunk drinks").toBe(settings.drunk === true);
       expect(loops.includes("brew"), "the cauldron runs").toBe(roles.includes("witch"));
       expect(loops.includes("magic"), "the magician works").toBe(roles.includes("magician"));
+      expect(loops.includes("keys"), "the holder plays with the amulet").toBe(
+        settings.amulet === true,
+      );
       expect(loops.at(-1)).toBeNull();
       expect(cues.includes("vision"), "the seer sees").toBe(true);
+      expect(cues.includes("cackle"), "the witch cackles").toBe(roles.includes("witch"));
       expect(cues.includes("hush"), "somebody is silenced").toBe(roles.includes("spellcaster"));
       expect(cues.includes("creak"), "the mayor stands up").toBe(settings.mayor === "hammer");
       expect(cues.includes("ponder"), "the investigator thinks").toBe(

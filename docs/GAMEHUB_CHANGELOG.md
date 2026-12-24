@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-24 (Amulettträger)
+
+- Al-12-16: Während der Träger des Amuletts entscheidet, klimpern leise Schlüssel in wechselnden kurzen Stücken.
+
+## 2026-12-24 (Hexenkichern)
+
+- Al-12-16: Beim Aufruf der Hexe kichert sie, während der Kessel blubbert.
+
 ## 2026-12-24 (Hammer bei der Abstimmung)
 
 - Al-12-16: Wird jemand durch die Abstimmung verbannt, schlägt erst der Hammer, dann folgt die Totenglocke.

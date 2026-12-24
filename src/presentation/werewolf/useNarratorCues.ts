@@ -46,6 +46,7 @@ const callSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
   drunk: "bottles",
   mayor: "creak",
   paranormalInvestigator: "ponder",
+  witch: "cackle",
   wolf: "howl",
 };
 

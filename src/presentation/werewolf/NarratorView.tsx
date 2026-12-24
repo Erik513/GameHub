@@ -251,7 +251,9 @@ export function NarratorView({
           ? "brew"
           : called === "magician"
             ? "magic"
-            : null,
+            : called === "amuletPass"
+              ? "keys"
+              : null,
     shot: view.card?.role === "hunter" && view.phase === "outro" && view.selection.picks.length > 0,
   });
   // The drunk: the window with the card of his true role (the narrator shows it to him).
