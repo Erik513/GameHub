@@ -150,3 +150,7 @@ Neue Töne `attack` (Werwölfe, sobald der Schritt beendet ist; bewusst nicht vo
 ## 2026-12-24, Al-12-16: fünf weitere Rollen
 
 `vision` (Seherin/Lehrling) und `hush` (Alte Vettel) erklingen, sobald die Wahl bestätigt ist, `ponder` (Ermittler) und `creak` (Bürgermeister) beim Aufruf. Neue Schleife `magic` mit zwei Varianten, per Zufall je Aufruf; sie läuft wie der Kessel bis zur Entscheidung. Beim Scheinaufruf klingt alles wie beim echten. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Hammer bei der Abstimmung
+
+Neuer Ton `verdict` beim Wechsel von der Abstimmung zur Verbannung; die Glocke `death` folgt 1,3 s später. Gehört zu den Signaltönen. Vorläufige Wahl des Auftraggebers, ein besserer Hammer ist noch möglich.

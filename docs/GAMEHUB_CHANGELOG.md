@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Hammer bei der Abstimmung)
+
+- Al-12-16: Wird jemand durch die Abstimmung verbannt, schlägt erst der Hammer, dann folgt die Totenglocke.
+
 ## 2026-12-24 (Quellen der Sounds)
 
 - Al-12-16: Neue Liste `docs/GAMEHUB_SOUND_SOURCES.md` mit Herkunft und Bearbeitung jeder Aufnahme.

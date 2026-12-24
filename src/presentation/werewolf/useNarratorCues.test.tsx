@@ -195,6 +195,15 @@ describe("useNarratorCues", () => {
     expect(ambience()).toBe(background);
   });
 
+  it("closes the vote with the gavel and lets the bell follow", () => {
+    const { close, cues, go, player } = run();
+    go(at("vote"));
+    close();
+    go(at("exile"));
+    expect(cues().slice(-2)).toEqual(["verdict", "death"]);
+    expect(player.play.mock.lastCall).toEqual(["death", 1.3]);
+  });
+
   it("fires the shot of the hunter once", () => {
     const { cues, go } = run();
     go(at("hunter"), { shot: true });

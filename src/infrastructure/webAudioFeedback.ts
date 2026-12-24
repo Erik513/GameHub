@@ -1,4 +1,5 @@
 import arrowNockUrl from "../assets/sounds/effect-arrow-nock.mp3";
+import gavelUrl from "../assets/sounds/effect-gavel.wav";
 import loveHarpUrl from "../assets/sounds/effect-love-harp.mp3";
 import chairUrl from "../assets/sounds/effect-chair-push.mp3";
 import hushUrl from "../assets/sounds/effect-hush.mp3";
@@ -40,6 +41,7 @@ const recordings = {
   creak: [[{ url: chairUrl, level: 0.24 }]],
   hush: [[{ url: hushUrl, level: 0.51 }]],
   ponder: [[{ url: thinkingUrl, level: 0.26 }]],
+  verdict: [[{ url: gavelUrl, level: 0.3 }]],
   vision: [[{ url: seerUrl, level: 0.34 }]],
   attack: [[{ url: wolfAttackUrl, level: 0.24 }]],
   swallow: [[{ url: swallowUrl, level: 0.28 }]],

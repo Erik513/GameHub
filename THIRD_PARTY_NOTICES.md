@@ -86,6 +86,7 @@ the needed seconds):
 - `effect-magic-loop-1.wav`: "battle mode space ship background hum loop" by qubodup, https://freesound.org/people/qubodup/sounds/861428/ (looped)
 - `effect-magic-loop-2.wav`: "evil space ship warp core hum loop" by qubodup, https://freesound.org/people/qubodup/sounds/861430/ (looped)
 - `effect-seer-magic.mp3`: "Magical Transformation" by Qvantor, https://freesound.org/people/Qvantor/sounds/880779/
+- `effect-gavel.wav`: "Wooden Gavel Hits" by Stefan021, https://freesound.org/people/Stefan021/sounds/798872/ (one strike cut out)
 - `effect-wolf-attack.mp3`: "wolf 2" by genel, https://freesound.org/people/genel/sounds/399186/
 - `effect-swallow-ah.mp3`: "Sip of coffee, swallow then ah" by odditonic, https://freesound.org/people/odditonic/sounds/194808/
 - `effect-cauldron-loop.wav`: "MagicCauldronBubbling" by katzlbt, https://freesound.org/people/katzlbt/sounds/361540/ (cut, level evened out, looped)

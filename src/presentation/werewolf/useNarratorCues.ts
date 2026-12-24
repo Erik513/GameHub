@@ -22,6 +22,9 @@ function phaseOf(state: WerewolfState): number {
 /** When the sunrise scene starts to clear and the dead can be seen behind it, after its beginning. */
 const dawnMilliseconds = 4800;
 
+/** How long the gavel is heard before the bell begins. */
+const verdictSeconds = 1.3;
+
 interface CalledStep {
   /** The roles are dealt, but the narrator has not begun the game yet: it is not night. */
   readonly waiting?: boolean;
@@ -186,7 +189,11 @@ export function useNarratorCues(
     before.current = { phase, status: state.status };
     if (last.status === state.status || phase < last.phase) return;
     // The end has its own fanfare.
-    if (last.status === "vote" && state.status === "exile") signal("death");
+    // The gavel closes the vote, the bell follows it.
+    if (last.status === "vote" && state.status === "exile") {
+      signal("verdict");
+      signal("death", verdictSeconds);
+    }
   }, [phase, signal, state]);
 
   return { veil: shown.veil, closeVeil };

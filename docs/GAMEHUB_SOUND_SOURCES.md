@@ -29,6 +29,7 @@ In der App liegt bisher die hochwertige MP3-Vorschau von Freesound oder eine dar
 | Trunkenbold: Schluck | `effect-swallow-ah.mp3` | keine | [Freesound](https://freesound.org/people/odditonic/sounds/194808/) |
 | Jäger: Schuss | `effect-rifle-shot.mp3` | geschnitten, Mono | [Freesound](https://freesound.org/people/kyles/sounds/450853/) |
 | Bürgermeister | `effect-chair-push.mp3` | keine | [Freesound](https://freesound.org/people/santiagogra/sounds/532983/) |
+| Abstimmung: Hammer | `effect-gavel.wav` | ein Schlag ausgeschnitten | [Freesound](https://freesound.org/people/Stefan021/sounds/798872/) |
 | Alte Vettel | `effect-hush.mp3` | keine | [Freesound](https://freesound.org/people/connerdrake98/sounds/701175/) |
 
 ## Werwolf: Todesfall (zufällig eine Glocke)

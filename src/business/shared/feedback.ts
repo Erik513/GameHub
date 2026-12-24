@@ -27,6 +27,7 @@ export type SoundCue =
   | "tick"
   | "timeUp"
   | "turn"
+  | "verdict"
   | "vision"
   | "vote"
   | "warning"
