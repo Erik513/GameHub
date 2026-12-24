@@ -1,18 +1,3 @@
-/* The script before the first night: what the narrator says first (blue frame: this is the next thing to do). */
-.ww-ready__script {
-  box-sizing: border-box;
-  width: 100%;
-  margin: 0;
-  padding: var(--space-3);
-  border: 2px solid var(--color-accent);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-muted);
-  font-size: 1.1rem;
-  font-weight: var(--weight-bold);
-  line-height: 1.3;
-  text-align: left;
-}
-
 /* The notes at the day (who is silenced, who is wounded) stand at the top of the upper box; the row of the box grows with
    them (no scrolling area, so the row does not collapse), and the line break after the name stays. */
 .ww-role-card__notes {
@@ -52,13 +37,12 @@
   white-space: pre-line;
 }
 
-/* The full-screen window with the card of the true role: the cross at the top right closes it. */
-
-/* The window with the true role fills the whole screen of the phone, only a small gap stays; the card inside fills the
-   window, and the cross at the top right sits on it (the info button of the card is not shown here). */
-
+/* The full-screen window with the card of the true role: the card fills the screen of the phone up to a small gap, the
+   cross at the top right sits on it and closes it (the info button of the card is not shown here). */
 .ww-truerole .ww-deal {
+  width: min(100%, var(--phone-width));
   height: 100%;
+  margin-inline: auto;
 }
 
 .ww-truerole .ww-deal__face {
@@ -83,23 +67,18 @@
   background: var(--color-surface-muted);
   color: var(--color-ink);
   top: var(--space-4);
-  right: var(--space-4);
+  /* On the card, which is only as wide as a phone. */
+  right: max(var(--space-4), calc((100% - var(--phone-width)) / 2 + var(--space-3)));
   z-index: 1;
 }
 
-/* The window has the format of the phone (the width of the app column), centered on a wide screen; the rest of the screen
-   behind it is dimmed. On a phone it fills the whole screen. */
+/* No box of its own behind the card: its corners would show around the round ones. The card stands right on the
+   darkened screen; on a wide screen it keeps the width of a phone. */
 .ww-truerole {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: block;
-  align-content: center;
   padding: var(--space-2);
-  overflow-y: auto;
-  background: var(--color-bg, var(--color-surface));
   overflow: hidden;
-  width: min(100%, var(--phone-width));
-  margin-inline: auto;
-  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.65);
+  background: rgb(8 9 12 / 96%);
 }

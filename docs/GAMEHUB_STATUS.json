@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 544,
-      "totalTasks": 555,
+      "completedTasks": 546,
+      "totalTasks": 557,
       "percent": 98
     }
   },
@@ -2972,6 +2972,18 @@
           "title": "Konfiguration kompakter, Ton-Auswahl und Raster der Rollen",
           "status": "done",
           "validation": "Oberflächen-Tests, tsc, ESLint, Build und Browser-Tests; am Handy und PC angesehen. Die Wirkung der Ton-Auswahl im Spiel ist nicht angehört."
+        },
+        {
+          "id": "We-01-257",
+          "title": "Einschlaf-Kasten nach der Rollenverteilung entfernt",
+          "status": "done",
+          "validation": "Oberflächentests (805), tsc, ESLint und Build; nicht im Browser angesehen."
+        },
+        {
+          "id": "We-01-258",
+          "title": "Fenster der wahren Rolle ohne eckigen Hintergrund",
+          "status": "done",
+          "validation": "Werwolf-Tests (319) und Build; mit nachgestellter Karte am PC angesehen, nicht in einem echten Spiel."
         }
       ]
     },

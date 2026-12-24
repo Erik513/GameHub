@@ -274,3 +274,9 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - Schnittstelle: `werewolfSounds.ts` mit `WerewolfSoundsContext` (`ambience`, `roles`, `signals`), gespeichert unter `werewolf.sounds`. Ausgewertet wird er in `useNarratorCues`; diese Änderung liegt bei der Sound-Sitzung und ist in diesem Commit nicht enthalten.
 - Gemeinsam: Gruppen aus Knopf und Aufliegendem tragen `kit-press`.
 - Prüfungen: tsc, ESLint, Oberflächen- und i18n-Tests (801), Browser-Tests (68 grün, 40 übersprungen).
+
+## 2026-12-24 Rollenverteilung und wahre Rolle (We-01-257, We-01-258, Branch `gamehub/word-lists`)
+
+- `ReadyBox` zeigt nur noch Titel und Hinweis. Der Satz `guide.day.villageSleeps` bleibt am Ende des Tages; für die erste Nacht kommt er in die Nacht-Szene (Sound-Sitzung).
+- `ww-truerole` hat keinen eigenen Kasten mehr, nur den abgedunkelten Hintergrund; die Karte ist höchstens telefonbreit.
+- Spielregeln bleiben gleich.

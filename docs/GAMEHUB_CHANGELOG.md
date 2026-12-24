@@ -1,5 +1,10 @@
 # GameHub Changelog
 
+## 2026-12-24 (Rollenverteilung und Fenster der wahren Rolle)
+
+- We-01-257: Nach der Rollenverteilung steht kein Kasten mehr mit „Alle Spieler schließen die Augen, das Dorf schläft ein“.
+- We-01-258: Beim Zeigen der wahren Rolle (Trunkenbold) liegt kein eckiger Kasten mehr hinter der runden Karte.
+
 ## 2026-12-24 (Wortbomben-Frage und Plus-Knopf)
 
 - Al-08-25: Nach der Explosion steht die Frage nach dem ungültigen Wort direkt über den beiden Knöpfen, am Handy und am PC.
