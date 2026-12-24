@@ -88,7 +88,7 @@ function Roles({
   const lang = view.settings.language;
   return (
     <Screen label={t("imposterGame.phase.roles")} view={view}>
-      <CardSlide cardKey={view.position}>
+      <CardSlide audible cardKey={view.position}>
         <RevealCard
           after={
             reveal === null && (

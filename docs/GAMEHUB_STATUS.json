@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 539,
-      "totalTasks": 550,
+      "completedTasks": 540,
+      "totalTasks": 551,
       "percent": 98
     }
   },
@@ -559,6 +559,12 @@
           "title": "Beenden-Knopf bleibt beim ersten Tippen gleich groß",
           "status": "done",
           "validation": "Alle Oberflächen-Tests, tsc und ESLint; bei 320 px angesehen."
+        },
+        {
+          "id": "Al-08-21",
+          "title": "Stummschalten je Spiel merken",
+          "status": "done",
+          "validation": "Alle Tests, tsc, ESLint, Build und Browser-Tests; im Spiel noch nicht ausprobiert."
         },
         {
           "id": "Al-08-22",

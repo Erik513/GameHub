@@ -1,9 +1,29 @@
 # GameHub Changelog
 
+## 2026-12-24 (Lautstärken angeglichen)
+
+- Al-12-16: Alle Töne sind nachgemessen und ähnlich laut; Karte umdrehen und Überspringen sind deutlich leiser. Die Tondateien sind einheitlich benannt.
+
 ## 2026-12-24 (Werwolf-Konfiguration)
 
 - We-01-256: Die Konfiguration ist kompakter: oben Werwölfe, „Angriff ab“ und „Immer dabei“ in drei Zeilen, darunter die Rollen in zwei Spalten, am PC wie am Handy. Unten links öffnet ein blauer Knopf Erzähler-Stufe und Töne (Kulisse, Rollengeräusche, Signale), daneben die Aufwachreihenfolge; beide sind jetzt auch am PC erreichbar. Bei variablen Rollen sind die Karten flacher, die drei Boxen teilen sich die Höhe, und mehrere Werwolfzahlen sind getrennte Knöpfe.
 - Al-08-22: Beim Drücken bewegt sich alles mit, was auf einem Knopf liegt (Info-Zeichen, „empfohlen“). Der Hintergrund der oberen Leiste geht über die ganze Fensterbreite.
+
+## 2026-12-24 (Kulisse für Nacht und Tag)
+
+- Al-12-16: Werwolf hat nachts und am Tag eine leise Geräuschkulisse: am Tag eine von vier, nachts eine von zwei Aufnahmen, an zufälliger Stelle gestartet; sie wird ab und zu etwas lauter oder leiser und nie ganz still. Nach 60 bis 150 Sekunden wechselt sie an einer leisen Stelle zu einer anderen Aufnahme. Die App wird dadurch rund 30 MB größer.
+
+## 2026-12-23 (Stumm je Spiel)
+
+- Al-08-21: Der Lautsprecher in der Spielleiste schaltet nur das laufende Spiel stumm, und jedes Spiel merkt sich das. Die Lautstärke bleibt ein Wert für die ganze App; wer den Regler bewegt, hebt die Stummschaltung des offenen Spiels auf.
+
+## 2026-12-23 (Szene für Nacht und Tag)
+
+- Al-12-16: Die Szene blendet länger über (6,5 Sekunden), und die nächste Rollenkarte blitzt am Anfang nicht mehr durch; sie erscheint erst danach.
+
+## 2026-12-23 (Kartenwischen)
+
+- Al-12-16: Beim Weitergeben der Karten in Imposter und Werwolf ist ein ganz leises Wischen zu hören.
 
 ## 2026-12-23 (Beenden-Knopf)
 

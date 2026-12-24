@@ -7,6 +7,7 @@ import type { FeedbackPlayer } from "../../business/shared/feedback";
 import { gameHubI18n } from "../../i18n";
 import { SettingsDialog } from "../SettingsDialog";
 import { Blast } from "./Blast";
+import { useFeedback, useOpenGame } from "./FeedbackContext";
 import { FeedbackProvider } from "./FeedbackProvider";
 import { GameBar } from "./GameBar";
 import { RevealCard } from "./RevealCard";
@@ -19,6 +20,7 @@ function fakePlayer() {
   return {
     canVibrate: true,
     play: vi.fn<FeedbackPlayer["play"]>(),
+    ambience: vi.fn(),
     setVolume: vi.fn<FeedbackPlayer["setVolume"]>(),
     vibrate: vi.fn<FeedbackPlayer["vibrate"]>(),
   };
@@ -50,6 +52,39 @@ describe("sound of the app", () => {
     await userEvent.click(screen.getByRole("button", { name: mute }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
     await userEvent.click(screen.getByRole("button", { name: unmute }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
+  });
+
+  it("mutes only the open game and remembers it", async () => {
+    const player = fakePlayer();
+    function Game({ id }: { readonly id: string }) {
+      useOpenGame(id);
+      return <GameBar status="x" />;
+    }
+    function Switcher() {
+      const [id, setId] = useState("first");
+      const { volume } = useFeedback();
+      return (
+        <>
+          <Game id={id} />
+          <button onClick={() => setId(id === "first" ? "second" : "first")}>other</button>
+          <output>{volume}</output>
+        </>
+      );
+    }
+    show(player, <Switcher />);
+    await userEvent.click(screen.getByRole("button", { name: "Mute sound" }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(0);
+    // The volume of the app stays as it is.
+    expect(screen.getByRole("status")).toHaveTextContent("7");
+
+    await userEvent.click(screen.getByRole("button", { name: "other" }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
+    expect(screen.getByRole("button", { name: "Mute sound" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "other" }));
+    expect(player.setVolume).toHaveBeenLastCalledWith(0);
+    await userEvent.click(screen.getByRole("button", { name: "Turn sound on" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
   });
 

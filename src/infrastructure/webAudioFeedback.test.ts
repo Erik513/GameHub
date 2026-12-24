@@ -14,6 +14,7 @@ const cues: readonly SoundCue[] = [
   "open",
   "pass",
   "skip",
+  "swipe",
   "tick",
   "timeUp",
   "turn",

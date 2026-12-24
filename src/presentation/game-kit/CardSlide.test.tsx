@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { CardSlide } from "./CardSlide";
+import { FeedbackProvider } from "./FeedbackProvider";
 
 const moves: string[] = [];
 
@@ -66,6 +67,29 @@ it("stays put at the end where something else closes the view", async () => {
   unmount();
   await Promise.resolve();
   expect(moves).toEqual([]);
+});
+
+it("swipes audibly only where asked to", () => {
+  fakeAnimations();
+  const player = {
+    canVibrate: false,
+    play: vi.fn(),
+    ambience: vi.fn(),
+    setVolume: vi.fn(),
+    vibrate: vi.fn(),
+  };
+  const view = (audible: boolean, key: number) => (
+    <FeedbackProvider player={player}>
+      <CardSlide audible={audible} cardKey={key}>
+        <p>Card {key}</p>
+      </CardSlide>
+    </FeedbackProvider>
+  );
+  const { rerender } = render(view(false, 1));
+  rerender(view(false, 2));
+  expect(player.play).not.toHaveBeenCalled();
+  rerender(view(true, 3));
+  expect(player.play.mock.calls.map(([cue]) => cue as string)).toEqual(["swipe"]);
 });
 
 it("changes the card at once without animations", () => {

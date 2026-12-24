@@ -57,7 +57,7 @@
   font-size: 1.25rem;
   text-align: center;
   cursor: pointer;
-  animation: kit-veil 5s ease both;
+  animation: kit-veil 6.5s ease-in-out both;
 }
 
 .kit-veil__sign {
@@ -79,13 +79,20 @@
   color: #2b1a00;
 }
 
+/* How to skip stands at the bottom, apart from the text of the scene, like the hint on a card. */
+.kit-veil small {
+  position: absolute;
+  inset: auto var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
+  opacity: 0.75;
+}
+
 @keyframes kit-veil {
   0% {
     opacity: 0;
   }
 
-  8%,
-  90% {
+  18%,
+  80% {
     opacity: 1;
   }
 

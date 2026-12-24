@@ -2,12 +2,11 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../components";
 import { useFeedback } from "./FeedbackContext";
 
-/** Mutes the sound and brings it back; in the bar of every running game, where the app settings are not reachable. */
+/** Mutes the running game and brings its sound back; in the bar of every running game, where the app settings are not reachable. */
 export function SoundButton() {
   const { t } = useTranslation();
-  const { available, volume, toggleMute } = useFeedback();
+  const { available, muted, toggleMute } = useFeedback();
   if (!available) return null;
-  const muted = volume === 0;
   const label = t(muted ? "kitSound.unmute" : "kitSound.mute");
   return (
     <Button aria-label={label} onClick={toggleMute} title={label} variant="secondary">

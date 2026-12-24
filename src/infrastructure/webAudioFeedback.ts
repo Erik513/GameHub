@@ -1,10 +1,13 @@
-import rifleShotUrl from "../assets/sounds/rifle-shot.mp3";
-import wolfHowlUrl from "../assets/sounds/wolf-howl.mp3";
-import type { FeedbackPlayer, SoundCue } from "../business/shared/feedback";
+import rifleShotUrl from "../assets/sounds/effect-rifle-shot.mp3";
+import wolfHowlUrl from "../assets/sounds/effect-wolf-howl.mp3";
+import type { Ambience, FeedbackPlayer, SoundCue } from "../business/shared/feedback";
+import { createAmbiencePlayer } from "./webAudioAmbience";
 
 /** The cues that are recordings (cut and levelled in the file, see THIRD_PARTY_NOTICES.md); all others are calculated. */
 const recordings = { howl: wolfHowlUrl, shot: rifleShotUrl };
 type RecordedCue = keyof typeof recordings;
+/** Brings the recordings to the loudness of the calculated cues. */
+const recordingLevels: Record<RecordedCue, number> = { howl: 0.47, shot: 1.19 };
 type CalculatedCue = Exclude<SoundCue, RecordedCue>;
 
 function isRecorded(cue: SoundCue): cue is RecordedCue {
@@ -40,25 +43,29 @@ interface Synth {
   readonly noise: (length: number, options?: NoiseOptions) => void;
 }
 
-/** Makes every cue evenly loud; calibrated by measuring the rendered sounds. The explosion stays the loudest. */
+/**
+ * Makes every cue evenly loud; calibrated by measuring the rendered sounds (ear weighted, loudest fifth of a second).
+ * The explosion stays the loudest and the swipe of the cards stays quiet on purpose.
+ */
 const levels: Record<CalculatedCue, number> = {
-  buzz: 0.41,
+  buzz: 0.4,
   correct: 0.32,
-  day: 0.3,
-  death: 0.33,
-  explosion: 0.6,
-  flip: 1.88,
-  fuse: 0.72,
+  day: 0.25,
+  death: 0.2,
+  explosion: 0.37,
+  flip: 0.93,
+  fuse: 0.91,
   night: 0.25,
-  open: 0.25,
-  pass: 1.32,
-  skip: 1.03,
-  tick: 2.21,
-  timeUp: 0.32,
-  turn: 0.29,
-  vote: 0.72,
-  warning: 0.82,
-  win: 0.36,
+  open: 0.34,
+  pass: 2.46,
+  skip: 1.01,
+  swipe: 1.5,
+  tick: 3.54,
+  timeUp: 0.25,
+  turn: 0.26,
+  vote: 1.19,
+  warning: 1.54,
+  win: 0.19,
 };
 
 /** A fixed series of numbers between -1 and 1, so the calculated noise and echo sound the same on every device. */
@@ -115,7 +122,9 @@ function playRecording(stage: Stage, cue: RecordedCue, delaySeconds: number): vo
     if (!buffer) return;
     const source = context.createBufferSource();
     source.buffer = buffer;
-    source.connect(stage.master);
+    const level = context.createGain();
+    level.gain.value = recordingLevels[cue];
+    source.connect(level).connect(stage.master);
     source.start(Math.max(at, context.currentTime));
   });
 }
@@ -217,6 +226,10 @@ function sound(synth: Synth, cue: CalculatedCue, tock: boolean): void {
       return;
     case "pass":
       noise(0.2, { filter: "bandpass", frequency: 500, to: 1700, attack: 0.08 });
+      return;
+    case "swipe":
+      // Very quiet: a card sliding over paper.
+      noise(0.2, { filter: "bandpass", frequency: 1800, to: 3600, gain: 0.09, attack: 0.09 });
       return;
     case "explosion":
       noise(0.09, { frequency: 6000, gain: 0.7, attack: 0.002 });
@@ -362,8 +375,12 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
     }
   }
 
+  const background = createAmbiencePlayer(target, ready);
+  let scene: Ambience | null = null;
+
   // Safari only starts the audio inside a touch or a key press, so a sound from a timer needs this before.
   const unlock = () => {
+    if (volume > 0) background.unlock();
     if (volume > 0) ready();
   };
   target.addEventListener("pointerdown", unlock, { capture: true, passive: true });
@@ -382,9 +399,15 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       if (cue === "tick") tock = !tock;
       sound(createSynth(audio, levels[cue], delaySeconds), cue, tock);
     },
+    ambience(next) {
+      scene = next;
+      // While muted it is not even started; it comes with the sound.
+      background.play(volume > 0 ? scene : null);
+    },
     setVolume(next) {
       volume = Math.min(1, Math.max(0, next));
       if (stage) stage.master.gain.value = volume;
+      if (scene) background.play(volume > 0 ? scene : null);
     },
     vibrate(pattern) {
       if (canVibrate) target.navigator.vibrate([...pattern]);

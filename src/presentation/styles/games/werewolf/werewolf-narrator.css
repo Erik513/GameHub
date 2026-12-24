@@ -1735,3 +1735,23 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* While night falls or day breaks nothing of the next step shows, not even through the fading scene; it appears
+   only afterwards. */
+.ww-night:has(.kit-veil) * {
+  visibility: hidden;
+}
+
+.ww-night .kit-veil,
+.ww-night .kit-veil * {
+  visibility: visible;
+}
+
+.ww-night__stage {
+  transition: opacity 0.5s ease;
+}
+
+.ww-night:has(.kit-veil) .ww-night__stage {
+  opacity: 0;
+  transition: none;
+}

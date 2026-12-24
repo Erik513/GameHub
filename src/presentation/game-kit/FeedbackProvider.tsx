@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { FeedbackPlayer } from "../../business/shared/feedback";
 import { FeedbackContext, maxVolume, type Feedback } from "./FeedbackContext";
 import { usePersistentState } from "./usePersistentState";
@@ -8,9 +8,11 @@ interface Saved {
   /** The volume before the sound was switched off. */
   readonly lastVolume: number;
   readonly vibration: boolean;
+  /** The games that were muted with the speaker in their bar. */
+  readonly mutedGames: readonly string[];
 }
 
-const start: Saved = { volume: 7, lastVolume: 7, vibration: true };
+const start: Saved = { volume: 7, lastVolume: 7, vibration: true, mutedGames: [] };
 
 const isStep = (value: unknown): value is number =>
   typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= maxVolume;
@@ -20,13 +22,21 @@ const gainOf = (volume: number) => (volume / maxVolume) ** 1.5;
 
 function parseSaved(raw: unknown): Saved | undefined {
   if (typeof raw !== "object" || raw === null) return undefined;
-  const { volume, lastVolume, vibration } = raw as Record<string, unknown>;
+  const { volume, lastVolume, vibration, mutedGames } = raw as Record<string, unknown>;
   return isStep(volume) && isStep(lastVolume) && lastVolume > 0 && typeof vibration === "boolean"
-    ? { volume, lastVolume, vibration }
+    ? {
+        volume,
+        lastVolume,
+        vibration,
+        // Saved before games could be muted one by one: none is.
+        mutedGames: Array.isArray(mutedGames)
+          ? mutedGames.filter((id): id is string => typeof id === "string")
+          : [],
+      }
     : undefined;
 }
 
-/** Gives every screen the sound of the app and remembers how loud it is. */
+/** Gives every screen the sound of the app and remembers how loud it is and which games are muted. */
 export function FeedbackProvider({
   player,
   children,
@@ -35,9 +45,13 @@ export function FeedbackProvider({
   readonly children: ReactNode;
 }) {
   const [saved, setSaved] = usePersistentState("app.sound", () => start, parseSaved);
-  const { volume, vibration } = saved;
+  const { volume, vibration, mutedGames } = saved;
+  const [gameId, openGame] = useState<string | null>(null);
+  const gameMuted = gameId !== null && mutedGames.includes(gameId);
+  const muted = volume === 0 || gameMuted;
 
-  useEffect(() => player?.setVolume(gainOf(volume)), [volume, player]);
+  // The level of the whole player, so a sound that is already running stops too.
+  useEffect(() => player?.setVolume(muted ? 0 : gainOf(volume)), [muted, volume, player]);
 
   const play = useCallback<Feedback["play"]>(
     (cue, delaySeconds) => player?.play(cue, delaySeconds),
@@ -50,11 +64,21 @@ export function FeedbackProvider({
     [player, vibration],
   );
 
+  const setAmbience = useCallback<Feedback["setAmbience"]>(
+    (scene) => player?.ambience(scene),
+    [player],
+  );
+
   const value = useMemo<Feedback>(() => {
     const setVolume = (next: number) => {
       // At once, so a sound in the same tap already has the new volume.
       player?.setVolume(gainOf(next));
-      setSaved((now) => ({ ...now, volume: next }));
+      // Who moves the slider wants to hear it, also in a game that was muted.
+      setSaved((now) => ({
+        ...now,
+        volume: next,
+        mutedGames: now.mutedGames.filter((id) => id !== gameId),
+      }));
     };
     const keepVolume = () =>
       setSaved((now) => (now.volume > 0 ? { ...now, lastVolume: now.volume } : now));
@@ -62,15 +86,40 @@ export function FeedbackProvider({
       available: player !== undefined,
       canVibrate: player?.canVibrate ?? false,
       volume,
+      muted,
+      openGame,
       vibration,
       play,
       vibrate,
+      setAmbience,
       setVolume,
       keepVolume,
-      toggleMute: () => setVolume(volume === 0 ? saved.lastVolume : 0),
+      toggleMute: () => {
+        if (volume === 0) return setVolume(saved.lastVolume);
+        if (gameId === null) return setVolume(0);
+        player?.setVolume(gameMuted ? gainOf(volume) : 0);
+        setSaved((now) => ({
+          ...now,
+          mutedGames: gameMuted
+            ? now.mutedGames.filter((id) => id !== gameId)
+            : [...now.mutedGames, gameId],
+        }));
+      },
       setVibration: (on) => setSaved((now) => ({ ...now, vibration: on })),
     };
-  }, [volume, play, player, saved.lastVolume, setSaved, vibrate, vibration]);
+  }, [
+    gameId,
+    gameMuted,
+    muted,
+    volume,
+    play,
+    player,
+    saved.lastVolume,
+    setAmbience,
+    setSaved,
+    vibrate,
+    vibration,
+  ]);
 
   return <FeedbackContext.Provider value={value}>{children}</FeedbackContext.Provider>;
 }

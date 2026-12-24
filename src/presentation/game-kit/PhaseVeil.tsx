@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 /** How long the scene stays before it goes away on its own. */
-export const veilMilliseconds = 5000;
+export const veilMilliseconds = 6500;
 
 interface PhaseVeilProps {
   readonly time: "day" | "night";

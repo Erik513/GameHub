@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect } from "react";
-import type { SoundCue } from "../../business/shared/feedback";
+import type { Ambience, SoundCue } from "../../business/shared/feedback";
 
 /** The volume is set in steps from 0 (silent) to this. */
 export const maxVolume = 10;
@@ -10,13 +10,18 @@ export interface Feedback {
   readonly canVibrate: boolean;
   /** From 0 (silent) to `maxVolume`. */
   readonly volume: number;
+  /** Whether nothing is heard now: the volume is zero or the open game is muted. */
+  readonly muted: boolean;
+  /** Tells which game is open, so its own mute applies; `null` outside of a game. */
+  readonly openGame: (gameId: string | null) => void;
   readonly vibration: boolean;
   readonly play: (cue: SoundCue, delaySeconds?: number) => void;
   readonly vibrate: (pattern: readonly number[]) => void;
+  readonly setAmbience: (scene: Ambience | null) => void;
   readonly setVolume: (volume: number) => void;
   /** The slider was let go: this is the volume to come back to after muting. */
   readonly keepVolume: () => void;
-  /** Switches the sound off, or back on at the volume it had. */
+  /** Mutes the open game and brings it back; outside of a game the whole app. */
   readonly toggleMute: () => void;
   readonly setVibration: (on: boolean) => void;
 }
@@ -27,9 +32,12 @@ export const FeedbackContext = createContext<Feedback>({
   available: false,
   canVibrate: false,
   volume: 0,
+  muted: true,
+  openGame: nothing,
   vibration: false,
   play: nothing,
   vibrate: nothing,
+  setAmbience: nothing,
   setVolume: nothing,
   keepVolume: nothing,
   toggleMute: nothing,
@@ -39,6 +47,15 @@ export const FeedbackContext = createContext<Feedback>({
 /** Sound and vibration of the app; silent without a provider. */
 export function useFeedback(): Feedback {
   return useContext(FeedbackContext);
+}
+
+/** Marks the game as the open one for as long as the screen shows it. */
+export function useOpenGame(gameId: string | null): void {
+  const { openGame } = useFeedback();
+  useEffect(() => {
+    openGame(gameId);
+    return () => openGame(null);
+  }, [gameId, openGame]);
 }
 
 /** Plays a cue once when the screen appears. */

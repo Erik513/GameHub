@@ -1,4 +1,5 @@
-import { Component, createRef, type ReactNode } from "react";
+import { Component, createRef, type ContextType, type ReactNode } from "react";
+import { FeedbackContext } from "./FeedbackContext";
 
 interface CardSlideProps {
   /** Which card this is. A new key pushes the old card out and lets the new one come in. */
@@ -6,6 +7,8 @@ interface CardSlideProps {
   readonly children: ReactNode;
   /** Whether the card leaves the screen when the whole view is closed; off where something else ends it. */
   readonly leaves?: boolean;
+  /** A quiet swipe is heard with every movement; only where no other sound belongs to the same moment. */
+  readonly audible?: boolean;
 }
 
 const durationMs = 350;
@@ -59,11 +62,19 @@ function shellAround(holder: HTMLElement, copy: HTMLElement): HTMLElement {
  * reduced motion) cards change at once.
  */
 export class CardSlide extends Component<CardSlideProps> {
+  static override contextType = FeedbackContext;
+  declare context: ContextType<typeof FeedbackContext>;
+
   private readonly holder = createRef<HTMLDivElement>();
+
+  private swipe() {
+    if (this.props.audible) this.context.play("swipe");
+  }
 
   override componentDidMount() {
     const card = this.holder.current?.firstElementChild;
     if (!animates(card)) return;
+    this.swipe();
     card.animate([at(window.innerWidth - card.getBoundingClientRect().left), at(0)], timing);
   }
 
@@ -86,6 +97,7 @@ export class CardSlide extends Component<CardSlideProps> {
     const { left, right } = card.getBoundingClientRect();
     const toLeftEdge = -right;
     const toRightEdge = window.innerWidth - left;
+    this.swipe();
     // Inside the holder, so the copy keeps the styles of its screen.
     holder.append(copy);
     const remove = () => copy.remove();
@@ -104,6 +116,7 @@ export class CardSlide extends Component<CardSlideProps> {
     // Only when the view is really gone (React also runs this once as a rehearsal in development).
     queueMicrotask(() => {
       if (holder.isConnected) return;
+      this.swipe();
       document.body.append(shell);
       const remove = () => shell.remove();
       void copy.animate([at(0), at(distance)], timing).finished.then(remove, remove);

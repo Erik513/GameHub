@@ -62,7 +62,7 @@ export function PlainBox({ view }: { readonly view: GuideView }) {
     const dealt = currentWerewolfRole(state);
     if (!dealt) return null;
     return (
-      <CardSlide cardKey={state.index}>
+      <CardSlide audible cardKey={state.index}>
         <DealCard
           amulet={state.amulet?.holder === dealt.name}
           key={dealt.name}

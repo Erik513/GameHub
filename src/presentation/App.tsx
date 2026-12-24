@@ -14,7 +14,7 @@ import { AppShell } from "./AppShell";
 import { GamePreviewPage } from "./GamePreviewPage";
 import { ensureHubBelow, pushGameEntry, returnToHub } from "./useSystemBack";
 import { GameSelectionPage } from "./GameSelectionPage";
-import { GameErrorBoundary } from "./game-kit";
+import { GameErrorBoundary, useOpenGame } from "./game-kit";
 import type { GameModule } from "./gameModule";
 
 interface AppProps {
@@ -39,6 +39,9 @@ export function App({
   const [currentRoute, setCurrentRoute] = useState(() => parseHashRoute(window.location.hash));
   const selectedGame = findGameByRoute(currentRoute);
   const GameScreen = modules.find((module) => module.id === selectedGame?.id)?.Screen;
+
+  // A game keeps its own mute.
+  useOpenGame(selectedGame && isGameOpenable(selectedGame) ? selectedGame.id : null);
 
   useEffect(() => {
     function handleHashChange() {

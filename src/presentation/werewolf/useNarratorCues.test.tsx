@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { WerewolfState } from "../../business/games/werewolf/stateMachine";
 import { FeedbackProvider } from "../game-kit";
 import { useNarratorCues } from "./useNarratorCues";
+import { allWerewolfSounds, WerewolfSoundsContext, type WerewolfSounds } from "./werewolfSounds";
 
 // The announcement needs a whole game; here somebody has always died in the night.
 vi.mock("../../business/games/werewolf/stateMachine", () => ({
@@ -23,24 +24,28 @@ interface Props {
   };
 }
 
-function run() {
+function run(sounds: WerewolfSounds = allWerewolfSounds) {
   const player = {
     canVibrate: false,
     play: vi.fn(),
+    ambience: vi.fn(),
     setVolume: vi.fn(),
     vibrate: vi.fn(),
   };
   const hook = renderHook(({ state, step }: Props) => useNarratorCues(state, step), {
     initialProps: { state: at("roles"), step: {} },
     wrapper: ({ children }: { children: ReactNode }) => (
-      <FeedbackProvider player={player}>{children}</FeedbackProvider>
+      <WerewolfSoundsContext.Provider value={sounds}>
+        <FeedbackProvider player={player}>{children}</FeedbackProvider>
+      </WerewolfSoundsContext.Provider>
     ),
   });
   const go = (state: WerewolfState, step?: Props["step"]) =>
     act(() => hook.rerender({ state, step: step ?? {} }));
   const cues = () => player.play.mock.calls.map(([cue]) => cue as string);
   const close = () => act(() => hook.result.current.closeVeil());
-  return { close, cues, go, hook, player };
+  const ambience = () => player.ambience.mock.lastCall?.[0] as string | null;
+  return { ambience, close, cues, go, hook, player, unmount: () => hook.unmount() };
 }
 
 describe("useNarratorCues", () => {
@@ -80,6 +85,32 @@ describe("useNarratorCues", () => {
     close();
     expect(cues()).toEqual(["night", "day", "death"]);
     expect(player.play.mock.calls[2]![1]).toBe(1.5);
+  });
+
+  it("keeps the background of night and day, and ends it with the game", () => {
+    const { ambience, go, unmount } = run();
+    expect(ambience()).toBeNull();
+    go(at("attack"));
+    expect(ambience()).toBe("night");
+    go(at("morning"));
+    expect(ambience()).toBe("day");
+    unmount();
+    expect(ambience()).toBeNull();
+  });
+
+  it.each([
+    ["ambience", ["night", "howl", "shot", "day", "death"], null],
+    ["roles", ["night", "day", "death"], "day"],
+    ["signals", ["howl", "shot"], "day"],
+  ] as const)("leaves out what is switched off: %s", (off, heard, background) => {
+    const { ambience, close, cues, go } = run({ ...allWerewolfSounds, [off]: false });
+    go(at("wolves"), { wolves: true });
+    close();
+    go(at("wolves"), { shot: true });
+    go(at("morning"));
+    close();
+    expect(cues()).toEqual(heard);
+    expect(ambience()).toBe(background);
   });
 
   it("fires the shot of the hunter once", () => {
