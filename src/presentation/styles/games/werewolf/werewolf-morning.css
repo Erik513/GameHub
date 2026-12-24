@@ -67,16 +67,13 @@
 
 /* The amulet that is lost with the death, at the bottom right; the box only shows when the amulet is lost. */
 .ww-guide__dead-slot {
+  flex: none;
   display: grid;
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border: 1px dashed var(--color-line);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-sm);
-}
-
-.ww-guide__dead-slot[data-filled] {
-  border-style: solid;
 }
 
 .ww-guide__dead-causes small {

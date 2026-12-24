@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-24 (Farbige Kästchen bei den Toten)
+
+- We-01-262: Das verlorene Amulett und der Pokal des Gerbers stehen bei den Toten und in der Zusammenfassung in ihren goldenen Kästchen.
+
 ## 2026-12-24 (Ergebniszeile der Abstimmung)
 
 - We-01-261: Beim fortgeschrittenen Erzähler steht der Name wieder über den drei Ergebnisknöpfen, alles innerhalb der Zeile.

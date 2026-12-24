@@ -13,9 +13,9 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 553,
-      "totalTasks": 564,
-      "percent": 98
+      "completedTasks": 554,
+      "totalTasks": 565,
+      "percent": 98.1
     }
   },
   "environment": {
@@ -3026,6 +3026,12 @@
           "title": "Ergebniszeile der Abstimmung reparieren",
           "status": "done",
           "validation": "Zeile nachgebaut im Testbrowser angesehen; Prettier."
+        },
+        {
+          "id": "We-01-262",
+          "title": "Farbige Kästchen für Amulett und Gerber bei den Toten",
+          "status": "done",
+          "validation": "327 Werwolf-Tests, tsc, ESLint, Prettier."
         }
       ]
     },

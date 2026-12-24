@@ -295,3 +295,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-24 Ergebniszeile der Abstimmung (We-01-261, Branch `gamehub/word-lists`)
 
 - Nur `werewolf-vote.css`: Die Zeile mit den drei Ergebnissen hat keine feste Höhe mehr. Verhalten bleibt gleich.
+
+## 2026-12-24 Farbige Kästchen bei den Toten (We-01-262, Branch `gamehub/word-lists`)
+
+- `GuidePlainBox.tsx`, `GuideSummary.tsx`, `werewolf-morning.css`: Amulett und Gerber-Pokal nutzen die Zustandsfarben aus `stateLook`. Fähigkeiten (Symbol mit Kreis) bleiben ohne Farbe. Verhalten bleibt gleich.

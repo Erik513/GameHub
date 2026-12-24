@@ -17,6 +17,7 @@ import { describePlayers } from "../../business/games/werewolf/selectors";
 import { PlayerLegend, PlayerList } from "./PlayerRows";
 import { variantOfRole } from "./roleAbilities";
 import { lineGlyphs } from "./symbols/glyphs";
+import { slotStyle, wonSlotStyle } from "./symbols/stateLook";
 import type { SymbolId } from "./symbols/catalog";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
 
@@ -141,14 +142,20 @@ export function PlainBox({ view }: { readonly view: GuideView }) {
                         </span>
                         {tannerWon.has(name) && (
                           <span className="ww-guide__dead-won">
-                            <WerewolfSymbol id="tanner" size={20} />
+                            <span className="ww-guide__dead-slot ww-slot" style={wonSlotStyle}>
+                              <WerewolfSymbol id="tanner" size={20} />
+                            </span>
                             <span>{t("werewolfNarrator.guide.tannerWon", { name })}</span>
                           </span>
                         )}
                       </span>
                       {/* The amulet that is lost with this death, at the bottom right; no empty place without it. */}
                       {deathOf(name)?.amuletLost && (
-                        <span className="ww-guide__dead-slot" data-filled>
+                        <span
+                          className="ww-guide__dead-slot ww-slot"
+                          data-effect="amulet"
+                          style={slotStyle("amulet")}
+                        >
                           <WerewolfSymbol
                             id="amulet"
                             label={t("werewolfNarrator.guide.amuletLost")}

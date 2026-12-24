@@ -6,6 +6,7 @@ import { Verdict } from "./RoleStepContent";
 import { factOf } from "./stepText";
 import type { SymbolId } from "./symbols/catalog";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
+import { wonSlotStyle } from "./symbols/stateLook";
 
 function Chosen({ children }: { readonly children: ReactNode }) {
   return <span className="ww-guide__chosen">{children}</span>;
@@ -67,7 +68,9 @@ export function Summary({ view }: { readonly view: GuideView }) {
             {/* The tanner who was voted out has won: he keeps his role secret until the end of the game. */}
             {name === view.state.tannerWinner && (
               <span className="ww-guide__chosen-part">
-                <WerewolfSymbol id="tanner" size={20} />
+                <span className="ww-guide__dead-slot ww-slot" style={wonSlotStyle}>
+                  <WerewolfSymbol id="tanner" size={20} />
+                </span>
                 <span>{t("werewolfNarrator.guide.tannerWon", { name })}</span>
               </span>
             )}
