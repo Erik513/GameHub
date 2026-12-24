@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 555,
-      "totalTasks": 566,
+      "completedTasks": 556,
+      "totalTasks": 567,
       "percent": 98.1
     }
   },
@@ -3038,6 +3038,12 @@
           "title": "Farbige Kästchen für Amulett und Gerber bei den Toten",
           "status": "done",
           "validation": "327 Werwolf-Tests, tsc, ESLint, Prettier."
+        },
+        {
+          "id": "We-01-263",
+          "title": "Zurück bleibt auf eine Rolle begrenzt, auch nach zurückgenommener Entscheidung",
+          "status": "done",
+          "validation": "Regressionstest (ohne Korrektur rot), zufällige Vor-und-Zurück-Partien, Werwolf-Tests, tsc, ESLint, Prettier."
         }
       ]
     },

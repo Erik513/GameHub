@@ -32,6 +32,7 @@ import {
   emptySelection,
   type DeathNote,
   type Guide,
+  type GuideFrame,
   type GuidePhase,
   type GuideSelection,
   type GuideView,
@@ -513,19 +514,31 @@ function takeBackResult(guide: Guide): Guide {
     return guide;
   const undone = undoWerewolfSession(guide.session);
   if (!undone.ok) return guide;
+  const length = undone.session.past.length;
   return {
     session: undone.session,
-    trail: [
-      ...guide.trail,
-      {
-        ...frame,
-        event: null,
-        pastLength: undone.session.past.length,
-        phase: "act" as const,
-        selection: emptySelection,
-      },
-    ],
+    trail: rewound(guide, length + 1, {
+      ...frame,
+      event: null,
+      pastLength: length,
+      phase: "act" as const,
+      selection: emptySelection,
+    }),
   };
+}
+
+/**
+ * The trail after a decision was taken back in the game: the steps the game no longer knows (`from` and later) give way to
+ * the step that is open again. That the narrator had come back here stays known, so "back" gets no second role.
+ */
+function rewound(guide: Guide, from: number, open: GuideFrame): readonly GuideFrame[] {
+  const returned = guide.trail.some(
+    (entry) => entry.returned === true && entry.pastLength >= open.pastLength,
+  );
+  return [
+    ...guide.trail.filter((entry) => entry.pastLength < from),
+    returned ? { ...open, returned: true } : open,
+  ];
 }
 
 /**
@@ -733,10 +746,7 @@ function undoDayVote(guide: Guide): Guide {
     if (session.present.status === "day" && !votedToday(session.present)) break;
   }
   const frame = frameOf(session.present, session.past.length);
-  return {
-    session,
-    trail: [...guide.trail.filter((entry) => entry.pastLength < session.past.length), frame],
-  };
+  return { session, trail: rewound(guide, session.past.length, frame) };
 }
 
 /** Takes back the choice of this step (not the step itself). */

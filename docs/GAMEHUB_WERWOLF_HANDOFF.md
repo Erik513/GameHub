@@ -299,3 +299,9 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-24 Farbige Kästchen bei den Toten (We-01-262, Branch `gamehub/word-lists`)
 
 - `GuidePlainBox.tsx`, `GuideSummary.tsx`, `werewolf-morning.css`: Amulett und Gerber-Pokal nutzen die Zustandsfarben aus `stateLook`. Fähigkeiten (Symbol mit Kreis) bleiben ohne Farbe. Verhalten bleibt gleich.
+
+## 2026-12-25 Zurück nur eine Rolle (We-01-263, Branch `gamehub/word-lists`)
+
+- `takeBackResult` und `undoDayVote` in `narratorGuide.ts` entfernten beziehungsweise verschoben die Schritte mit der Marke `returned`. Beide nutzen jetzt `rewound`: unbekannt gewordene Schritte fallen weg, die Marke bleibt am wieder offenen Schritt.
+- Keine Schnittstellen- oder Oberflächenänderung. Während einer laufenden Abstimmung ist „Zurück“ weiterhin immer möglich (Abbruch).
+- Ein bereits gespeichertes Spiel, das die Marke verloren hat, bekommt sie beim nächsten Zurücksprung neu.

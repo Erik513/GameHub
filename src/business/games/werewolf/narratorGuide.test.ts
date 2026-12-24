@@ -795,6 +795,29 @@ describe("narrator guide", () => {
     expect(describeGuide(ahead).canGoBack).toBe(true);
   });
 
+  it("still allows only one role back after the result of the seer was taken back", () => {
+    let guide = game();
+    for (let step = 0; step < 100 && describeGuide(guide).phase !== "plain"; step += 1)
+      guide = forward(guide)!;
+    while (guide.session.present.status === "roles") guide = forward(guide)!;
+    for (let step = 0; step < 100 && describeGuide(guide).state.status !== "morning"; step += 1)
+      guide = forward(guide)!;
+    // One role back: the seer with her result, which is taken back to choose again.
+    const back = backGuide(guide, true);
+    expect(back.ok && back.guide.session.present.status).toBe("vision");
+    if (!back.ok) return;
+    let again = undoSelection(back.guide);
+    expect(again.session.present.status).not.toBe("vision");
+    // Back inside the role stays possible, but it never leads to the role before.
+    for (let step = 0; step < 10; step += 1) {
+      const further = backGuide(again, true);
+      if (!further.ok) break;
+      again = further.guide;
+    }
+    expect(describeGuide(again).card?.role).toBe("seer");
+    expect(describeGuide(again).canGoBack).toBe(false);
+  });
+
   it("asks the magician two questions: the healing spell or a death spell first, then a second death spell", () => {
     const toMagician = () => {
       let guide = game(["magician"], { attackOnFirstNight: true });

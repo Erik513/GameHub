@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-25 (Zurück nur eine Rolle)
+
+- We-01-263: Wurde nach „Zurück“ eine Entscheidung zurückgenommen (Ergebnis der Seherin oder des Ermittlers, Abstimmung), ging die Sperre verloren und man konnte weiter zurück. Jetzt bleibt es bei einer Rolle.
+
 ## 2026-12-24 (Lautsprecher am Lautstärkeregler)
 
 - Al-08-31: Ton und Lautstärke sind eine Zeile. Der Lautsprecher schaltet den Ton aus und ein, ausgeschaltet ist der Regler grau; ein Tipp darauf schaltet den Ton wieder ein.
