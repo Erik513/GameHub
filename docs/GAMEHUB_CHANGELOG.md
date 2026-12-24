@@ -7,7 +7,7 @@
 ## 2026-12-24 (Werwolf-Konfiguration)
 
 - We-01-256: Die Konfiguration ist kompakter: oben Werwölfe, „Angriff ab“ und „Immer dabei“ in drei Zeilen, darunter die Rollen in zwei Spalten, am PC wie am Handy. Unten links öffnet ein blauer Knopf Erzähler-Stufe und Töne (Kulisse, Rollengeräusche, Signale), daneben die Aufwachreihenfolge; beide sind jetzt auch am PC erreichbar. Bei variablen Rollen sind die Karten flacher, die drei Boxen teilen sich die Höhe, und mehrere Werwolfzahlen sind getrennte Knöpfe.
-- Al-08-22: Beim Drücken bewegt sich alles mit, was auf einem Knopf liegt (Info-Zeichen, „empfohlen“). Der Hintergrund der oberen Leiste geht über die ganze Fensterbreite.
+- Al-08-22: Beim Drücken bewegt sich alles mit, was auf einem Knopf liegt (Info-Zeichen, „empfohlen“). Die obere Leiste ist durchsichtig und hat nur eine Trennlinie über die ganze Fensterbreite.
 
 ## 2026-12-24 (Kulisse für Nacht und Tag)
 
