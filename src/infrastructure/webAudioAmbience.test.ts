@@ -113,6 +113,26 @@ describe("background of a scene", () => {
     expect(next?.currentTime).toBe(0);
   });
 
+  it("turns down softly under the sound of a role and comes back after it", async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const { load, loudness, player } = fakeBrowser();
+    player.play("night");
+    await load();
+    await vi.advanceTimersByTimeAsync(5000);
+    const full = loudness();
+    player.soften(true);
+    await vi.advanceTimersByTimeAsync(300);
+    // On the way, not at once.
+    expect(loudness()).toBeLessThan(full);
+    expect(loudness()).toBeGreaterThan(full / 2);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(loudness()).toBeCloseTo(full / 4);
+    player.soften(false);
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(loudness()).toBeCloseTo(full);
+  });
+
   it("changes to another recording in a quiet moment", async () => {
     vi.useFakeTimers();
     vi.spyOn(Math, "random").mockReturnValue(0);

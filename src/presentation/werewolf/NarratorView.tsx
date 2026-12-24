@@ -228,7 +228,6 @@ export function NarratorView({
   const { veil, closeVeil } = useNarratorCues(view.state, {
     waiting: view.phase === "ready",
     called: view.state.status === "drunkReveal" ? "drunk" : view.card?.role,
-    cover: view.card?.cover === true,
     decided: [
       // Cupid chooses only in the first night; the lovers stay for the whole game.
       ...(view.state.night === 1 && after.lovers ? (["cupid"] as const) : []),
@@ -242,17 +241,22 @@ export function NarratorView({
       (called === "seer" || called === "apprenticeSeer" || called === "spellcaster")
         ? [called]
         : []),
+      // A call for show has nobody to choose: the narrator skips, and the door is heard at that tap as at a real one.
+      ...(view.card?.cover === true &&
+      view.phase === "outro" &&
+      (called === "bodyguard" || called === "nightGuest")
+        ? [called]
+        : []),
     ],
+    // The cauldron and the magic last until the next role is up, the keys only until the amulet's way is decided.
     loop:
-      view.phase === "outro"
-        ? null
-        : called === "witch"
-          ? "brew"
-          : called === "magician"
-            ? "magic"
-            : called === "amuletPass"
-              ? "keys"
-              : null,
+      called === "witch"
+        ? "brew"
+        : called === "magician"
+          ? "magic"
+          : called === "amuletPass" && view.phase !== "outro"
+            ? "keys"
+            : null,
     shot: view.card?.role === "hunter" && view.phase === "outro" && view.selection.picks.length > 0,
   });
   // The drunk: the window with the card of his true role (the narrator shows it to him).
@@ -406,6 +410,7 @@ export function NarratorView({
           }
           key={`${veil.phase} ${veil.role ?? ""}`}
           onDone={closeVeil}
+          restSign={<WerewolfSymbol id="asleep" size={64} />}
           time={veil.time}
         />
       )}

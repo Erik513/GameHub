@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 /**
@@ -12,18 +12,37 @@ interface PhaseVeilProps {
   readonly time: "day" | "night" | "rest";
   /** A sentence the narrator reads aloud, in place of the usual text; the scene then stays longer. */
   readonly announcement?: string | undefined;
+  /** The game's own symbol of the rest. */
+  readonly restSign?: ReactNode;
   /** The scene is over: its time has passed, or it was tapped away. */
   readonly onDone: () => void;
 }
 
-/** The nightfall, the sunrise or a rest in the night as a short scene of its own over the whole screen, for everybody at the table. */
-export function PhaseVeil({ time, announcement, onDone }: PhaseVeilProps) {
+/**
+ * The nightfall or the sunrise as a short scene of its own over the whole screen, for everybody at the table. The rest
+ * between two roles is deliberately quiet: the background of the app, the symbol and one line, below the bar of the game.
+ */
+export function PhaseVeil({ time, announcement, restSign, onDone }: PhaseVeilProps) {
   const { t } = useTranslation();
   const milliseconds = announcement ? veilMilliseconds.announced : veilMilliseconds[time];
   useEffect(() => {
     const timer = window.setTimeout(onDone, milliseconds);
     return () => window.clearTimeout(timer);
   }, [milliseconds, onDone]);
+  if (time === "rest")
+    return (
+      <button
+        className="kit-rest"
+        data-testid="veil"
+        data-time={time}
+        onClick={onDone}
+        style={{ animationDuration: `${milliseconds}ms` }}
+        type="button"
+      >
+        {restSign}
+        <span>{t("kitVeil.rest")}</span>
+      </button>
+    );
   return (
     <button
       className="kit-veil"

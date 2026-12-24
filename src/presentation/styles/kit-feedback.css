@@ -73,8 +73,7 @@
   font-size: 2rem;
 }
 
-.kit-veil[data-time="night"],
-.kit-veil[data-time="rest"] {
+.kit-veil[data-time="night"] {
   background: linear-gradient(#050a24, #1b2b63);
   color: #fff;
 }
@@ -99,6 +98,52 @@
 
   18%,
   80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The rest between two roles: nothing like the scenes of night and day. It covers the screen at once (the next role is
+   already behind it), only its content fades in, and the bar of the game stays on top. */
+.kit-rest {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  border: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  animation: kit-rest-out 4s ease-in both;
+}
+
+.kit-rest > * {
+  opacity: 0.75;
+  animation: kit-rest-in 0.6s ease-out both;
+}
+
+body:has(.kit-rest) .app-shell > .kit-game-bar {
+  position: relative;
+  z-index: 41;
+}
+
+@keyframes kit-rest-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-rest-out {
+  85% {
     opacity: 1;
   }
 

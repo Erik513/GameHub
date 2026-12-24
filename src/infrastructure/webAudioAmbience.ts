@@ -65,6 +65,11 @@ const fadeSeconds = 5;
 /** How long the background of a scene that is over takes to fade out. */
 const endSeconds = 2;
 
+/** What is left of the background under a sound of a role, and how long the way there and back takes. */
+const softened = 0.25;
+const softenSeconds = 1.2;
+const returnSeconds = 2.5;
+
 /** A tiny silent sound: played inside the first touch, it lets a player start later without one (Safari). */
 const silence =
   "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
@@ -81,6 +86,8 @@ export interface AmbiencePlayer {
   unlock(): void;
   /** Starts the background of the scene, or ends it with `null`. */
   play(scene: Ambience | null): void;
+  /** Turns the background down while another sound carries the scene, and up again after it. */
+  soften(quiet: boolean): void;
 }
 
 export function createAmbiencePlayer(
@@ -92,6 +99,9 @@ export function createAmbiencePlayer(
   /** The scenes that are still fading out. */
   const fading = new Map<Ambience, number>();
   let current: Ambience | null = null;
+  // The part of its loudness the background gets, and the part it is on its way to.
+  let share = 1;
+  let wantedShare = 1;
   const loaded = new Map<string, Promise<string | undefined>>();
 
   /** As a whole file in memory: it comes from the cache of the app and can be searched without the network. */
@@ -207,8 +217,11 @@ export function createAmbiencePlayer(
       }
       cross = Math.min(1, cross + change);
       const other = 1 - active;
-      players[active]!.gain.gain.value = level * cross * loudnessOf[active]!;
-      players[other]!.gain.gain.value = level * (1 - cross) * loudnessOf[other]!;
+      const most =
+        (seconds / (wantedShare < share ? softenSeconds : returnSeconds)) * (1 - softened);
+      share += Math.max(-most, Math.min(most, wantedShare - share));
+      players[active]!.gain.gain.value = share * level * cross * loudnessOf[active]!;
+      players[other]!.gain.gain.value = share * level * (1 - cross) * loudnessOf[other]!;
     };
 
     for (const { gain } of players) gain.gain.value = 0;
@@ -258,8 +271,13 @@ export function createAmbiencePlayer(
       stop = undefined;
       current = scene;
       if (!scene) return;
+      // A new scene starts as loud as it is meant to be at this moment.
+      share = wantedShare;
       const players = createDecks();
       if (players) stop = run(scene, players[scene]);
+    },
+    soften(quiet) {
+      wantedShare = quiet ? softened : 1;
     },
   };
 }

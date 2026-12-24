@@ -6,21 +6,28 @@ import { FeedbackProvider } from "../game-kit";
 import { useNarratorCues } from "./useNarratorCues";
 import { allWerewolfSounds, WerewolfSoundsContext, type WerewolfSounds } from "./werewolfSounds";
 
-// The announcement needs a whole game; here somebody has always died in the night.
+// The announcement needs a whole game; here Anna has died unless a test says otherwise.
 vi.mock("../../business/games/werewolf/stateMachine", () => ({
-  werewolfAnnouncement: () => [{ name: "Anna" }],
+  werewolfAnnouncement: (state: { dead?: readonly string[] }) =>
+    (state.dead ?? ["Anna"]).map((name) => ({ name })),
 }));
 
 // Only the fields the cues look at.
 const at = (status: string, night = 1) =>
   ({ status, night, announcement: [], log: [] }) as unknown as WerewolfState;
 
+// The result of a vote: the people who left are entered in the history, and the day goes on.
+const outAt = (...names: string[]) =>
+  ({
+    ...at("day"),
+    history: names.map((player) => ({ kind: "death", phase: "exile", night: 1, player })),
+  }) as unknown as WerewolfState;
+
 interface Props {
   readonly state: WerewolfState;
   readonly step?: {
     readonly waiting?: boolean;
     readonly called?: "wolf" | "cupid" | "bodyguard" | "nightGuest" | "drunk" | "lovers" | "seer";
-    readonly cover?: boolean;
     readonly decided?: readonly ("bodyguard" | "cupid" | "drunk" | "nightGuest" | "wolf")[];
     readonly loop?: "brew" | "keys" | "magic" | null;
     readonly shot?: boolean;
@@ -66,6 +73,9 @@ describe("useNarratorCues", () => {
     go(at("attack"));
     expect(cues()).toEqual([]);
     expect(hook.result.current.veil).toBeNull();
+    // Forward again: the sunrise was heard already.
+    go(at("day"));
+    expect(cues()).toEqual([]);
   });
 
   it("howls once a night when the werewolves are called, after the scene of the nightfall", () => {
@@ -141,14 +151,16 @@ describe("useNarratorCues", () => {
     expect(cues()).toEqual(["night", "door", "door"]);
   });
 
-  it("closes the door after a call for show too, when the narrator goes on", () => {
-    const { close, cues, go } = run();
-    go(at("bodyguard"), { called: "bodyguard", cover: true });
+  it("stays silent when the narrator goes back from a role that has not decided", () => {
+    const { close, cues, go, player } = run();
+    go(at("wolves"), { called: "seer" });
     close();
-    expect(cues()).toEqual(["night"]);
-    go(at("wolves"), { called: "wolf" });
+    go(at("bodyguard"), { called: "bodyguard" });
     close();
-    expect(cues()).toEqual(["night", "door", "howl"]);
+    player.play.mockClear();
+    go(at("wolves"), { called: "seer" });
+    close();
+    expect(cues()).toEqual([]);
   });
 
   it("tolls for the dead while the sunrise clears, once", () => {
@@ -160,9 +172,9 @@ describe("useNarratorCues", () => {
     act(() => void vi.advanceTimersByTime(4799));
     expect(cues()).toEqual(["night", "day"]);
     act(() => void vi.advanceTimersByTime(1));
-    expect(cues()).toEqual(["night", "day", "death"]);
+    expect(cues()).toEqual(["night", "day", "lastDeath"]);
     close();
-    expect(cues()).toEqual(["night", "day", "death"]);
+    expect(cues()).toEqual(["night", "day", "lastDeath"]);
     vi.useRealTimers();
   });
 
@@ -172,7 +184,51 @@ describe("useNarratorCues", () => {
     close();
     go(at("morning"));
     close();
+    expect(cues()).toEqual(["night", "day", "lastDeath"]);
+  });
+
+  it("does not toll for the hunter before the shot, but after it", () => {
+    const { close, cues, go, player } = run();
+    const hunted = (status: string, ...dead: string[]) =>
+      ({
+        ...at(status),
+        dead,
+        players: [{ name: "Jan", role: "hunter" }],
+      }) as unknown as WerewolfState;
+    go(at("attack"));
+    close();
+    go(hunted("morning", "Jan"));
+    close();
+    go(hunted("hunter", "Jan"));
+    expect(cues()).toEqual(["night", "day"]);
+    go(hunted("morning", "Jan"));
+    expect(cues()).toEqual(["night", "day"]);
+    go(hunted("hunter", "Jan"));
+    go(hunted("day"));
     expect(cues()).toEqual(["night", "day", "death"]);
+    expect(player.play.mock.lastCall).toEqual(["death", 1]);
+  });
+
+  it("tolls once for every dead person, with the crows only for the last one of the morning", () => {
+    const { close, cues, go, player } = run();
+    const dead = (status: string, ...names: string[]) =>
+      ({ ...at(status), dead: names }) as unknown as WerewolfState;
+    go(at("attack"));
+    close();
+    go(dead("morning", "Anna", "Ben", "Cem"));
+    close();
+    expect(cues().slice(2)).toEqual(["death", "death", "lastDeath"]);
+    expect(player.play.mock.calls.slice(2).map(([, delay]) => delay as number)).toEqual([
+      0, 2.5, 5,
+    ]);
+    go(at("vote"));
+    player.play.mockClear();
+    go(outAt("Dora", "Eli"));
+    expect(cues()).toEqual(["verdict", "death", "death"]);
+    go({ ...at("hunter"), dead: ["Jan"] } as unknown as WerewolfState);
+    player.play.mockClear();
+    go({ ...at("day"), shotDeaths: [{ name: "Ben" }] } as unknown as WerewolfState);
+    expect(cues()).toEqual(["death", "death"]);
   });
 
   it("keeps the background of night and day, and ends it with the game", () => {
@@ -187,8 +243,8 @@ describe("useNarratorCues", () => {
   });
 
   it.each([
-    ["ambience", ["night", "howl", "shot", "day", "death"], null],
-    ["roles", ["night", "day", "death"], "day"],
+    ["ambience", ["night", "howl", "shot", "day", "lastDeath"], null],
+    ["roles", ["night", "day", "lastDeath"], "day"],
     ["signals", ["howl", "shot"], "day"],
   ] as const)("leaves out what is switched off: %s", (off, heard, background) => {
     const { ambience, close, cues, go } = run({ ...allWerewolfSounds, [off]: false });
@@ -205,7 +261,7 @@ describe("useNarratorCues", () => {
     const { close, cues, go, player } = run();
     go(at("vote"));
     close();
-    go(at("exile"));
+    go(outAt("Anna"));
     expect(cues().slice(-2)).toEqual(["verdict", "death"]);
     expect(player.play.mock.lastCall).toEqual(["death", 1.3]);
   });

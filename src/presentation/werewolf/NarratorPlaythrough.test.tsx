@@ -169,7 +169,7 @@ describe("NarratorView playthrough", () => {
           expect(now.skip, "skip button of " + now.role + " vanished at step " + step).toBe(true);
         before = now;
         // The scene of the night and of the day would end by itself; here it is tapped away.
-        const veil = document.querySelector(".kit-veil");
+        const veil = document.querySelector(".kit-veil, .kit-rest");
         if (veil) fireEvent.click(veil);
         const options = candidates();
         if (options.length === 0) {
@@ -203,6 +203,7 @@ describe("NarratorView playthrough", () => {
       expect(cues.includes("vision"), "the seer sees").toBe(true);
       expect(cues.includes("love"), "the lovers wake to the harp").toBe(roles.includes("cupid"));
       expect(cues.includes("cackle"), "the witch cackles").toBe(roles.includes("witch"));
+      expect(cues.includes("hmm"), "the magician hums").toBe(roles.includes("magician"));
       expect(cues.includes("hush"), "somebody is silenced").toBe(roles.includes("spellcaster"));
       expect(cues.includes("creak"), "the mayor stands up").toBe(settings.mayor === "hammer");
       expect(cues.includes("ponder"), "the investigator thinks").toBe(

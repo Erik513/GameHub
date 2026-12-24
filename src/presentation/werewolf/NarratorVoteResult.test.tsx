@@ -2,10 +2,11 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createWerewolfSession, type WerewolfSession } from "../../business/games/werewolf/session";
 import { createWerewolf, transitionWerewolf } from "../../business/games/werewolf/stateMachine";
 import { createGameHubI18n } from "../../i18n";
+import { FeedbackProvider } from "../game-kit";
 import { NarratorView } from "./NarratorView";
 
 /** A day with four living people and a vote about the given number of nominated people. */
@@ -89,6 +90,39 @@ describe("the vote of the narrator", () => {
     expect(document.querySelector(".ww-vote__leader")!.textContent).toContain("Gleichstand");
     expect(screen.getByRole("button", { name: "Neue Abstimmung" })).toBeEnabled();
   });
+
+  it.each([
+    [1, "Leaves the game"],
+    [3, "Anna"],
+  ])(
+    "is heard when a vote about %i removes somebody: the gavel, then the bell",
+    async (count, choice) => {
+      const player = {
+        canVibrate: false,
+        play: vi.fn(),
+        ambience: vi.fn(),
+        loop: vi.fn(),
+        setVolume: vi.fn(),
+        vibrate: vi.fn(),
+      };
+      const i18n = await createGameHubI18n("en");
+      const user = userEvent.setup();
+      render(
+        <I18nextProvider i18n={i18n}>
+          <FeedbackProvider player={player}>
+            <Harness count={count} experienced />
+          </FeedbackProvider>
+        </I18nextProvider>,
+      );
+      await user.click(screen.getByRole("button", { name: choice }));
+      await user.click(screen.getByRole("button", { name: "Confirm the choice" }));
+      const heard = player.play.mock.calls.filter(([cue]) => cue === "verdict" || cue === "death");
+      expect(heard).toEqual([
+        ["verdict", undefined],
+        ["death", 1.3],
+      ]);
+    },
+  );
 
   it("keeps the numbers for the beginner", async () => {
     await show("en", false, 3);

@@ -27,13 +27,40 @@ const dawnMilliseconds = 4800;
 /** How long the gavel is heard before the bell begins. */
 const verdictSeconds = 1.3;
 
+/** A moment between the shot of the hunter and the bell, when the narrator goes on at once. */
+const shotSeconds = 1;
+
+/**
+ * How many people of the announcement are dead for good: one toll each. The hunter is not among them: he still shoots,
+ * and the bell for him follows the shot.
+ */
+function deadNow(state: WerewolfState): number {
+  const hunter = state.players?.find((player) => player.role === "hunter")?.name;
+  return werewolfAnnouncement(state).filter(({ name }) => name !== hunter).length;
+}
+
+/** The time from one toll to the next, so they can be counted. */
+const tollSeconds = 2.5;
+
+/**
+ * Who has left the game by the votes of this day: everybody, and those the bell tolls for (not the hunter). The result
+ * of a vote is entered at once, so there is no step of its own that could be heard.
+ */
+function votedOut(state: WerewolfState): { readonly all: number; readonly tolled: number } {
+  const hunter = state.players?.find((player) => player.role === "hunter")?.name;
+  const names = (state.history ?? []).flatMap((entry) =>
+    entry.kind === "death" && entry.phase === "exile" && entry.night === state.night
+      ? [entry.player]
+      : [],
+  );
+  return { all: names.length, tolled: names.filter((name) => name !== hunter).length };
+}
+
 interface CalledStep {
   /** The roles are dealt, but the narrator has not begun the game yet: it is not night. */
   readonly waiting?: boolean;
   /** The role that is called: its card is open. The drunk is called when he learns his role. */
   readonly called?: CardRoleSymbol | "drunk" | undefined;
-  /** The call is only for show: the drunk does not know this role yet, so there is nothing to decide. */
-  readonly cover?: boolean;
   /** The roles whose choice of this night the narrator has confirmed. */
   readonly decided?: readonly (CardRoleSymbol | "drunk")[];
   /** What repeats behind the call of a role that has not decided yet. */
@@ -47,6 +74,7 @@ const callSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
   cupid: "bow",
   drunk: "bottles",
   lovers: "love",
+  magician: "hmm",
   mayor: "creak",
   paranormalInvestigator: "ponder",
   witch: "cackle",
@@ -78,7 +106,7 @@ export function useNarratorCues(
   state: WerewolfState,
   step: CalledStep = {},
 ): { readonly veil: Veil | null; readonly closeVeil: () => void } {
-  const { waiting = false, called, cover = false, decided, shot = false, loop = null } = step;
+  const { waiting = false, called, decided, shot = false, loop = null } = step;
   const phase = waiting ? 0 : phaseOf(state);
   // `calls` are the roles called in this phase: the last one is the one that is up.
   const [shown, setShown] = useState<{
@@ -126,8 +154,12 @@ export function useNarratorCues(
   const veilPhase = shown.veil?.phase;
   const covered = shown.veil !== null;
   const closeVeil = useCallback(() => setShown((current) => ({ ...current, veil: null })), []);
+  // Each nightfall and sunrise is heard once, also when the narrator goes back and forward again.
+  const heardScene = useRef(0);
   useEffect(() => {
-    if (time) signal(time);
+    if (!time || veilPhase === undefined || heardScene.current >= veilPhase) return;
+    heardScene.current = veilPhase;
+    signal(time);
   }, [signal, time, veilPhase]);
 
   // The background of the night and of the day, from their scene on until the next one or the end of the game.
@@ -169,14 +201,6 @@ export function useNarratorCues(
     for (const role of chosen ? (chosen.split(" ") as (CardRoleSymbol | "drunk")[]) : [])
       once(`choice ${role}`, choiceSounds[role]);
   }, [chosen, once]);
-  const lastCall = useRef({ called, cover, night: state.night });
-  useEffect(() => {
-    const last = lastCall.current;
-    lastCall.current = { called, cover, night: state.night };
-    // The call for show is over: the narrator has gone on, in the same night.
-    if (last.cover && last.called && last.called !== called && last.night === state.night)
-      once(`choice ${last.called}`, choiceSounds[last.called]);
-  }, [called, cover, once, state.night]);
 
   // The dead of the night, once a morning: the bell sounds as the sunrise clears and they come into sight, or at once
   // when the scene is tapped away before.
@@ -185,7 +209,10 @@ export function useNarratorCues(
     if (state.status !== "morning" || tolled.current >= phase) return;
     const toll = () => {
       tolled.current = phase;
-      if (werewolfAnnouncement(state).length > 0) signal("death");
+      // Only the sunrise ends with the crows.
+      const dead = deadNow(state);
+      for (let i = 0; i < dead; i++)
+        signal(i === dead - 1 ? "lastDeath" : "death", i * tollSeconds);
     };
     if (!covered) {
       toll();
@@ -203,16 +230,27 @@ export function useNarratorCues(
     roleSound("shot");
   }, [phase, roleSound, shot]);
 
-  const before = useRef({ phase, status: state.status });
+  const before = useRef({ phase, status: state.status, voted: votedOut(state) });
   useEffect(() => {
     const last = before.current;
-    before.current = { phase, status: state.status };
+    const voted = votedOut(state);
+    before.current = { phase, status: state.status, voted };
     if (last.status === state.status || phase < last.phase) return;
     // The end has its own fanfare.
     // The gavel closes the vote, the bell follows it.
-    if (last.status === "vote" && state.status === "exile") {
+    if (last.status === "vote" && state.status !== "finished" && voted.all > last.voted.all) {
       signal("verdict");
-      signal("death", verdictSeconds);
+      for (let i = 0; i < voted.tolled - last.voted.tolled; i++)
+        signal("death", verdictSeconds + i * tollSeconds);
+    }
+    // The hunter has shot (or passed) and is gone now; not on the way back to the morning or the exile.
+    if (
+      last.status === "hunter" &&
+      !["morning", "exile", "drunkHunter", "finished"].includes(state.status)
+    ) {
+      // The hunter himself and everybody who goes with his shot.
+      const dead = 1 + (state.shotDeaths?.length ?? 0);
+      for (let i = 0; i < dead; i++) signal("death", shotSeconds + i * tollSeconds);
     }
   }, [phase, signal, state]);
 

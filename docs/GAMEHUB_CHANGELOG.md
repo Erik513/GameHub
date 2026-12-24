@@ -1,24 +1,72 @@
 # GameHub Changelog
 
+## 2026-12-25 (Leisere Nacht bei Kessel und Magie)
+
+- Al-12-16: Solange die Hexe oder der Magier dran ist, wird die Nachtkulisse weich auf ein Viertel heruntergefahren und kommt danach wieder.
+
+## 2026-12-25 (Töne beim Zurückgehen)
+
+- Al-12-16: Beim Zurückgehen aus einem Scheinaufruf ist kein Ton mehr zu hören. Nacht- und Tagesbeginn klingen nur einmal, auch bei „zurück und wieder vor“.
+
+## 2026-12-25 (Scheinaufruf klingt wie ein echter Aufruf)
+
+- Al-12-16: Beim betrunkenen Leibwächter und Nachtgast kommt das Türknarren schon beim Tipp auf „Verzichten“.
+
 ## 2026-12-25 (Zurück überall eine Seite)
 
 - We-01-264: „Zurück“ geht bei Werwolf überall nur eine Seite zurück, jetzt auch bei der Rollenverteilung. Danach muss erst wieder weitergegangen werden.
+
+## 2026-12-25 (Magier wacht hörbar auf)
+
+- Al-12-16: Beim Aufwachen des Magiers erklingt zufällig eines von zwei kurzen „Hm“ eines Mannes.
 
 ## 2026-12-25 (Zurück nur eine Rolle)
 
 - We-01-263: Wurde nach „Zurück“ eine Entscheidung zurückgenommen (Ergebnis der Seherin oder des Ermittlers, Abstimmung), ging die Sperre verloren und man konnte weiter zurück. Jetzt bleibt es bei einer Rolle.
 
+## 2026-12-24 (Glocken ohne Loch)
+
+- Al-12-16: Die Glockenschläge klingen ineinander, zwischen zwei Toten wird es nicht mehr kurz still.
+
 ## 2026-12-24 (Lautsprecher am Lautstärkeregler)
 
 - Al-08-31: Ton und Lautstärke sind eine Zeile. Der Lautsprecher schaltet den Ton aus und ein, ausgeschaltet ist der Regler grau; ein Tipp darauf schaltet den Ton wieder ein.
+
+## 2026-12-24 (Fehler: kein Ton nach der Abstimmung)
+
+- Al-12-16: Wird jemand durch die Abstimmung verbannt, sind Hammer und Glocke jetzt zu hören. Bisher fehlten beide.
 
 ## 2026-12-24 (Farbige Kästchen bei den Toten)
 
 - We-01-262: Das verlorene Amulett und der Pokal des Gerbers stehen bei den Toten und in der Zusammenfassung in ihren goldenen Kästchen.
 
+## 2026-12-24 (Rabenschlag klingt aus)
+
+- Al-12-16: Beim letzten Toten am Morgen klingen die Raben länger nach, statt hart abzubrechen.
+
+## 2026-12-24 (Totenglocke ohne Raben)
+
+- Al-12-16: Der schlichte Schlag kommt jetzt aus derselben Glocke wie der Rabenschlag; die Kirchenglocke ist entfernt.
+
+## 2026-12-24 (Ein Glockenschlag je Toten)
+
+- Al-12-16: Die Glocke läutet einmal je toter Person. Beim Sonnenaufgang ist der letzte Schlag der mit den Raben, sonst immer der schlichte.
+
+## 2026-12-24 (Glocke beim Jäger)
+
+- Al-12-16: Für den Jäger läutet die Glocke erst nach seinem Schuss, nicht schon beim Sonnenaufgang oder beim Hammer.
+
+## 2026-12-24 (Schlichte Pause zwischen den Rollen)
+
+- Al-12-16: Die Pause zwischen den Rollen ist kein Vollbild-Übergang wie Nacht und Tag mehr, sondern zeigt nur das Schlaf-Symbol und „Alle schlafen“ auf dem normalen Hintergrund.
+
 ## 2026-12-24 (Ergebniszeile der Abstimmung)
 
 - We-01-261: Beim fortgeschrittenen Erzähler steht der Name wieder über den drei Ergebnisknöpfen, alles innerhalb der Zeile.
+
+## 2026-12-24 (Rückmeldung zu den Rollentönen)
+
+- Al-12-16: Hexe und Magier leiser; Kessel und Magie laufen bis zur nächsten Rolle und klingen 2,5 s aus; längere, unregelmäßige Pausen beim Schlüsselklimpern.
 
 ## 2026-12-24 (Pause zwischen den Rollen)
 

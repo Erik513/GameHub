@@ -170,3 +170,51 @@ Neuer Ton `love` beim Aufwachen der Verliebten (Schritt `lovers`). Gehört zu de
 ## 2026-12-24, Al-12-16: Pause zwischen den Rollen
 
 `PhaseVeil` kennt zusätzlich `rest` (4 s). `useNarratorCues` zeigt es, wenn in einer Nacht eine neue Rolle aufgerufen wird: nicht vor der ersten und nicht auf dem Weg zurück. Ruftöne und Schleifen warten, bis es weg ist. Spielregeln bleiben gleich. Geänderte Dateien: PhaseVeil.tsx, useNarratorCues.ts, NarratorView.tsx (nur der key), kit-feedback.css, i18n kit.ts.
+
+## 2026-12-24, Al-12-16: Rückmeldung aus dem ersten Test
+
+Pegel: `cackle` 0,11, `brew` 0,12, `magic` 0,11/0,18. `brew` und `magic` enden nicht mehr mit der Entscheidung, sondern beim Wechsel zur nächsten Rolle; alle Schleifen blenden 2,5 s aus. `keys`: Pausen 1,5 bis 7 s. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Schlichtere Pause
+
+`PhaseVeil` zeichnet `rest` als eigene ruhige Fläche (`.kit-rest`) unter der Spielleiste; neue Eigenschaft `restSign` für das Symbol des Spiels. Übersetzung `kitVeil.rest` ist jetzt ein einzelner Text. Verhalten (4 s, antippbar, Ton erst danach) bleibt gleich.
+
+## 2026-12-24, Al-12-16: Glocke beim Jäger
+
+`useNarratorCues`: Bei Sonnenaufgang und Verbannung läutet es nicht, wenn nur der Jäger in der Ansage steht. Beim Verlassen des Schritts `hunter` (nach Schuss oder Verzicht) folgt `death` nach 1 s. Spielregeln bleiben gleich. Offen: ein Schlag je Toten (Wahl des Schlags steht aus).
+
+## 2026-12-24, Al-12-16: Ein Schlag je Toten
+
+`death` ist nur noch ein Schlag der Totenglocke, neu `lastDeath` (erster Schlag der Rabenglocke). Abstand 2,5 s. Sonnenaufgang: alle `death`, der letzte `lastDeath`; Verbannung und nach dem Jägerschuss nur `death`. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Totenglocke ohne Raben
+
+`death` ist jetzt der dritte Schlag aus `effect-crow-bell.mp3` (ab 5,9 s), `effect-church-bell.mp3` ist gelöscht. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Rabenschlag
+
+`lastDeath` spielt jetzt `effect-raven-bell.wav` (4,3 s, aus der Rabenglocke geschnitten). Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Ton nach der Abstimmung
+
+Die Führung trägt `announceExile` im selben Schritt ein wie die Stimme, der Zustand `exile` ist in der Oberfläche nie sichtbar. `useNarratorCues` erkennt das Ergebnis jetzt an den neuen Todeseinträgen mit `phase: exile` in `state.history`. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Glocken ineinander
+
+`death` spielt `effect-death-bell.wav` (dritter Schlag ab dem Anschlag, Nachklang aus dem Ausklang des zweiten), `lastDeath` mit Pegel 1,73 gleich laut. `effect-crow-bell.mp3` ist gelöscht, beide Dateien stammen aus dieser Aufnahme. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Magier-Aufwachton
+
+Neuer Cue `hmm` (zwei Varianten), in `useNarratorCues` als `callSounds.magician`. Die Magie-Schleife bleibt. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Ton beim Scheinaufruf
+
+`NarratorView` zählt `bodyguard` und `nightGuest` bei `card.cover` und Phase `outro` als entschieden (Seherin und Magierin des Schweigens galt das schon). Abgesichert in `NarratorShowCall.test.tsx`. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Zurückgehen
+
+Der Ersatzauslöser „Scheinaufruf vorbei“ in `useNarratorCues` (samt `cover`) ist entfernt: Er feuerte auch beim Zurückgehen. Die Töne der Scheinaufrufe laufen jetzt alle über `decided`. `heardScene` verhindert eine zweite Nacht- oder Tagesfanfare. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Kulisse unter den Schleifen
+
+`AmbiencePlayer.soften(quiet)` senkt in 1,2 s auf ein Viertel und hebt in 2,5 s wieder an; `createWebAudioFeedback.loop` ruft es für `brew` und `magic`. Test: `webAudioFeedbackSoften.test.ts`. Spielregeln bleiben gleich.

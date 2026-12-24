@@ -73,8 +73,8 @@ backgrounds (2026-12-24) are the high quality preview files as they are.
 The following effects were added on 2026-12-24 (all CC0, high quality preview files as they are; the app plays only
 the needed seconds):
 
-- `effect-church-bell.mp3`: "funeral bell-cloche funèbre" by aoristos, https://freesound.org/people/aoristos/sounds/329324/
-- `effect-crow-bell.mp3`: "Bell with Crows" by MKzing, https://freesound.org/people/MKzing/sounds/474266/
+- `effect-death-bell.wav`: "Bell with Crows" by MKzing, https://freesound.org/people/MKzing/sounds/474266/ (one stroke, with a longer ring)
+- `effect-raven-bell.wav`: "Bell with Crows" by MKzing, https://freesound.org/people/MKzing/sounds/474266/ (first stroke joined to the end of the recording)
 - `effect-arrow-nock.mp3`: "Arrow - Bow manipulation & tree branch" by Vrymaa,
   https://freesound.org/people/Vrymaa/sounds/734609/
 - `effect-bow-draw.mp3`: "Bow Loading" by EminYILDIRIM, https://freesound.org/people/EminYILDIRIM/sounds/536067/
@@ -89,6 +89,8 @@ the needed seconds):
 - `effect-gavel.wav`: "Wooden Gavel Hits" by Stefan021, https://freesound.org/people/Stefan021/sounds/798872/ (one strike cut out)
 - `effect-lovers-harp.wav`: "harp gliss 02.mp3" by nomiqbomi, https://freesound.org/people/nomiqbomi/sounds/578782/ (the upward run cut out)
 - `effect-witch-laugh.mp3`: "Witch.mp3" by gadziller, https://freesound.org/people/gadziller/sounds/322358/
+- `effect-magician-hmm-1.mp3`: "Hmm RTS Select Male NPC" by VSE00, https://freesound.org/people/VSE00/sounds/867879/
+- `effect-magician-hmm-2.mp3`: "approving hm.wav" by trimono, https://freesound.org/people/trimono/sounds/519112/
 - `effect-keys.mp3`: "Keys Jingle" by BanditXF, https://freesound.org/people/BanditXF/sounds/676839/ (only the quiet beginning is played, in pieces)
 - `effect-wolf-attack.mp3`: "wolf 2" by genel, https://freesound.org/people/genel/sounds/399186/
 - `effect-swallow-ah.mp3`: "Sip of coffee, swallow then ah" by odditonic, https://freesound.org/people/odditonic/sounds/194808/

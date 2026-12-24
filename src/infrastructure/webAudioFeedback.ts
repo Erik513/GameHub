@@ -1,8 +1,11 @@
 import arrowNockUrl from "../assets/sounds/effect-arrow-nock.mp3";
 import gavelUrl from "../assets/sounds/effect-gavel.wav";
+import magicianHmmOneUrl from "../assets/sounds/effect-magician-hmm-1.mp3";
+import magicianHmmTwoUrl from "../assets/sounds/effect-magician-hmm-2.mp3";
 import witchUrl from "../assets/sounds/effect-witch-laugh.mp3";
 import keysUrl from "../assets/sounds/effect-keys.mp3";
 import loversUrl from "../assets/sounds/effect-lovers-harp.wav";
+import ravenBellUrl from "../assets/sounds/effect-raven-bell.wav";
 import loveHarpUrl from "../assets/sounds/effect-love-harp.mp3";
 import chairUrl from "../assets/sounds/effect-chair-push.mp3";
 import hushUrl from "../assets/sounds/effect-hush.mp3";
@@ -15,8 +18,7 @@ import swallowUrl from "../assets/sounds/effect-swallow-ah.mp3";
 import wolfAttackUrl from "../assets/sounds/effect-wolf-attack.mp3";
 import bottlesUrl from "../assets/sounds/effect-bottles.mp3";
 import bowDrawUrl from "../assets/sounds/effect-bow-draw.mp3";
-import churchBellUrl from "../assets/sounds/effect-church-bell.mp3";
-import crowBellUrl from "../assets/sounds/effect-crow-bell.mp3";
+import deathBellUrl from "../assets/sounds/effect-death-bell.wav";
 import doorCreakUrl from "../assets/sounds/effect-door-creak.mp3";
 import rifleShotUrl from "../assets/sounds/effect-rifle-shot.mp3";
 import wolfHowlUrl from "../assets/sounds/effect-wolf-howl.mp3";
@@ -41,8 +43,13 @@ interface Part {
 const recordings = {
   // The arrows of Cupid: a fairytale harp; the file is silent after two seconds.
   arrows: [[{ url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 }]],
-  cackle: [[{ url: witchUrl, level: 0.18, length: 6, fade: 1.2 }]],
+  cackle: [[{ url: witchUrl, level: 0.11, length: 6, fade: 1.2 }]],
   love: [[{ url: loversUrl, level: 0.2 }]],
+  // The magician wakes: one of two short hums of a man; the second file begins with a moment of silence.
+  hmm: [
+    [{ url: magicianHmmOneUrl, level: 0.59 }],
+    [{ url: magicianHmmTwoUrl, level: 0.55, from: 0.3 }],
+  ],
   creak: [[{ url: chairUrl, level: 0.24 }]],
   hush: [[{ url: hushUrl, level: 0.51 }]],
   ponder: [[{ url: thinkingUrl, level: 0.26 }]],
@@ -57,12 +64,10 @@ const recordings = {
       { url: bowDrawUrl, level: 0.61, length: 0.55, fade: 0.05 },
     ],
   ],
-  death: [
-    // One toll of a funeral bell that dies away.
-    [{ url: churchBellUrl, level: 0.22, from: 7.45, length: 5, fade: 2.5 }],
-    // Two strokes of a bell with crows, faded out before the third.
-    [{ url: crowBellUrl, level: 1.32, length: 6, fade: 1.3 }],
-  ],
+  // One toll for one person, without crows. It begins with the stroke and rings on under the next one.
+  death: [[{ url: deathBellUrl, level: 1.32 }]],
+  // The last toll of a morning: the first stroke with its crows, which ring on with the end of the recording.
+  lastDeath: [[{ url: ravenBellUrl, level: 1.73 }]],
   door: [[{ url: doorCreakUrl, level: 0.38 }]],
   howl: [[{ url: wolfHowlUrl, level: 0.47 }]],
   shot: [[{ url: rifleShotUrl, level: 1.19 }]],
@@ -115,7 +120,7 @@ interface Loop {
   readonly pieces?: readonly (readonly [from: number, to: number])[];
 }
 const loops: Record<LoopSound, readonly Loop[]> = {
-  brew: [{ url: cauldronUrl, level: 0.2 }],
+  brew: [{ url: cauldronUrl, level: 0.12 }],
   // Somebody fiddling with keys: a plain loop would be noticed, so quiet pieces follow each other with pauses.
   keys: [
     {
@@ -132,11 +137,13 @@ const loops: Record<LoopSound, readonly Loop[]> = {
     },
   ],
   magic: [
-    { url: magicOneUrl, level: 0.15 },
-    { url: magicTwoUrl, level: 0.26 },
+    { url: magicOneUrl, level: 0.11 },
+    { url: magicTwoUrl, level: 0.18 },
   ],
 };
 const loopFadeSeconds = 0.6;
+/** A repeating sound ends slowly. */
+const loopEndSeconds = 2.5;
 
 const levels: Record<CalculatedCue, number> = {
   buzz: 0.4,
@@ -203,7 +210,8 @@ function createStage(
   };
   const variants: readonly (readonly Part[])[] = Object.values(recordings).flat();
   const urls = [...variants.flat(), ...Object.values(loops).flat()].map(({ url }) => url);
-  const samples = new Map(urls.map((url) => [url, decode(url)]));
+  // A file that serves several sounds is loaded only once.
+  const samples = new Map([...new Set(urls)].map((url) => [url, decode(url)]));
   return { context, master, room, noise, samples };
 }
 
@@ -510,7 +518,9 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       source.playbackRate.value = rate;
       source.connect(edge).connect(out);
       source.start(now, from, to - from);
-      timer = target.setTimeout(next, (length + 0.4 + Math.random() * 1.8) * 1000);
+      // Mostly a few seconds, now and then a long one: somebody who thinks for long must not rattle all the time.
+      const pause = 1.5 + Math.random() ** 2 * 5.5;
+      timer = target.setTimeout(next, (length + pause) * 1000);
     };
     next();
     return () => target.clearTimeout(timer);
@@ -546,8 +556,8 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
         const now = context.currentTime;
         gain.gain.cancelScheduledValues(now);
         gain.gain.setValueAtTime(gain.gain.value, now);
-        gain.gain.linearRampToValueAtTime(0, now + loopFadeSeconds);
-        silence(now + loopFadeSeconds);
+        gain.gain.linearRampToValueAtTime(0, now + loopEndSeconds);
+        silence(now + loopEndSeconds);
       };
     });
   }
@@ -555,6 +565,8 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
   return {
     canVibrate,
     loop(next) {
+      // The cauldron and the magic stand in front of the night; the keys sound only now and then and leave it as it is.
+      background.soften(next === "brew" || next === "magic");
       if (next === looping) return;
       endLoop?.();
       endLoop = undefined;

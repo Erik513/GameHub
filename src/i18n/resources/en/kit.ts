@@ -15,7 +15,7 @@ export const kitTexts = {
   kitVeil: {
     night: { title: "Night falls", text: "Everybody close your eyes." },
     day: { title: "The day breaks", text: "Everybody open your eyes." },
-    rest: { title: "Everybody is asleep", text: "A moment of silence …" },
+    rest: "Everybody is asleep",
     skip: "Tap to skip",
   },
   kitCrash: {
