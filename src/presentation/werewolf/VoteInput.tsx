@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Icon } from "../components";
 import { HoldButton } from "./HoldButton";
 import type { VoteProps } from "./NarratorCard";
 
@@ -11,23 +12,65 @@ export function VoteInput({ votes }: { readonly votes: VoteProps }) {
   // With the double vote of the mayor (several nominated people) one vote is kept free for the second vote.
   const limit =
     votes.total - (votes.bonus && !votes.bonus.yesNo && votes.bonus.chosen === null ? 1 : 0);
+  const legend = votes.legend && (
+    <table className="ww-vote__legend">
+      <thead>
+        <tr>
+          <th scope="col">{votes.legend.heading[0]}</th>
+          <th scope="col">{votes.legend.heading[1]}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {votes.legend.rows.map((row) => (
+          <tr data-kind={row.kind} key={row.range}>
+            <td>{row.range}</td>
+            <td>{row.result}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+  // Without numbers (experienced narrator): the same rows of nominated people, but the result is tapped in them.
   if (votes.result) {
     const { result } = votes;
+    const single = votes.names.length === 1;
     return (
       <div className="ww-voteinput">
-        <strong className="ww-voteresult__question">{result.question}</strong>
-        <div className="ww-voteresult" role="group" aria-label={result.question}>
-          {result.options.map((option) => (
-            <button
-              aria-pressed={result.selected.includes(option.key)}
-              key={option.key}
-              onClick={() => result.onChoose(option.key)}
-              type="button"
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
+        {result.question && <strong className="ww-voteresult__question">{result.question}</strong>}
+        <ul aria-label={t("werewolfNarrator.guide.vote.nominees")} className="ww-voteresult">
+          {single ? (
+            <li className="ww-nominee ww-voteresult__single">
+              <strong className="ww-nominee__name">{votes.names[0]}</strong>
+              <div aria-label={votes.names[0]} className="ww-voteresult__bar" role="group">
+                {result.options.map((option) => (
+                  <button
+                    aria-pressed={result.selected.includes(option.key)}
+                    key={option.key}
+                    onClick={() => result.onChoose(option.key)}
+                    type="button"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </li>
+          ) : (
+            result.options.map((option) => (
+              <li key={option.key}>
+                <button
+                  aria-pressed={result.selected.includes(option.key)}
+                  className="ww-nominee ww-voteresult__person"
+                  onClick={() => result.onChoose(option.key)}
+                  type="button"
+                >
+                  <strong className="ww-nominee__name">{option.label}</strong>
+                  <Icon name="check" />
+                </button>
+              </li>
+            ))
+          )}
+        </ul>
+        {legend}
       </div>
     );
   }
@@ -114,24 +157,7 @@ export function VoteInput({ votes }: { readonly votes: VoteProps }) {
           </div>
         </div>
       )}
-      {votes.legend && (
-        <table className="ww-vote__legend">
-          <thead>
-            <tr>
-              <th scope="col">{votes.legend.heading[0]}</th>
-              <th scope="col">{votes.legend.heading[1]}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {votes.legend.rows.map((row) => (
-              <tr data-kind={row.kind} key={row.range}>
-                <td>{row.range}</td>
-                <td>{row.result}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      {legend}
     </div>
   );
 }

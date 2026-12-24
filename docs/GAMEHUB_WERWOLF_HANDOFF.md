@@ -286,3 +286,8 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - `CoreBlock` bekommt `modeChoice` als erste Zeile; `FixedRoles` und `VariableRoles` haben kein `modeSwitch` mehr.
 - Feste Rollen: Zusätze und Rollen je in `ww-rolebox`, die letzte Box füllt die Höhe. Zeilenabstand über `--ww-row-gap`.
 - Die Kompaktregeln für niedrige PC-Fenster entfallen; die Rollenliste scrollt dort. Spielregeln bleiben gleich.
+
+## 2026-12-24 Abstimmung beim fortgeschrittenen Erzähler (We-01-260, Branch `gamehub/word-lists`)
+
+- Nur Oberfläche, die Spiellogik bleibt gleich: `VoteInput.tsx` zeigt die Nominierten in denselben Zeilen wie mit Zahlen, `NarratorView.tsx` übergibt die Stimmentabelle auch hier und zeigt „Noch kein Ergebnis“.
+- `VoteProps.result.question` ist optional und fehlt bei einer Person; der Schlüssel `resultQuestionSingle` ist entfernt, `resultNone` neu.

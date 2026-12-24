@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
@@ -44,15 +44,16 @@ afterEach(async () => {
 
 describe("sound of the app", () => {
   it.each([
-    ["en", "Mute sound", "Turn sound on"],
-    ["de", "Ton ausschalten", "Ton einschalten"],
-  ])("is muted and brought back in the game bar (%s)", async (language, mute, unmute) => {
+    ["en", "Settings", "Off", "On"],
+    ["de", "Einstellungen", "Aus", "An"],
+  ])("is muted and brought back in the game bar (%s)", async (language, settings, off, on) => {
     await gameHubI18n.changeLanguage(language);
     const player = fakePlayer();
     show(player, <GameBar status="x" />);
-    await userEvent.click(screen.getByRole("button", { name: mute }));
+    await userEvent.click(screen.getByRole("button", { name: settings }));
+    await userEvent.click(screen.getByRole("radio", { name: off }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
-    await userEvent.click(screen.getByRole("button", { name: unmute }));
+    await userEvent.click(screen.getByRole("radio", { name: on }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
   });
 
@@ -69,23 +70,24 @@ describe("sound of the app", () => {
         <>
           <Game id={id} />
           <button onClick={() => setId(id === "first" ? "second" : "first")}>other</button>
-          <output>{volume}</output>
+          <output data-testid="volume">{volume}</output>
         </>
       );
     }
     show(player, <Switcher />);
-    await userEvent.click(screen.getByRole("button", { name: "Mute sound" }));
+    await userEvent.click(screen.getByRole("button", { name: "Settings" }));
+    await userEvent.click(screen.getByRole("radio", { name: "Off" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
     // The volume of the app stays as it is.
-    expect(screen.getByRole("status")).toHaveTextContent("7");
+    expect(screen.getByTestId("volume")).toHaveTextContent("7");
 
     await userEvent.click(screen.getByRole("button", { name: "other" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
-    expect(screen.getByRole("button", { name: "Mute sound" })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: "On" })).toBeChecked();
 
     await userEvent.click(screen.getByRole("button", { name: "other" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0);
-    await userEvent.click(screen.getByRole("button", { name: "Turn sound on" }));
+    await userEvent.click(screen.getByRole("radio", { name: "On" }));
     expect(player.setVolume).toHaveBeenLastCalledWith(0.7 ** 1.5);
   });
 
@@ -95,7 +97,7 @@ describe("sound of the app", () => {
         <GameBar status="x" />
       </I18nextProvider>,
     );
-    expect(screen.queryByRole("button", { name: "Mute sound" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
   });
 
   it("is set with a slider in the settings, next to vibration", async () => {
@@ -119,7 +121,9 @@ describe("sound of the app", () => {
     fireEvent.change(slider, { target: { value: "1" } });
     fireEvent.change(slider, { target: { value: "0" } });
     fireEvent.pointerUp(slider);
-    await userEvent.click(screen.getByRole("button", { name: "Turn sound on" }));
+    await userEvent.click(screen.getByRole("button", { name: "Settings", hidden: true }));
+    const sound = screen.getByRole("group", { name: "Sound", hidden: true });
+    await userEvent.click(within(sound).getByRole("radio", { name: "On", hidden: true }));
     expect(player.setVolume).toHaveBeenLastCalledWith(1);
   });
 

@@ -1,8 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
-import { useTranslation } from "react-i18next";
-import { Button, Icon } from "../components";
+import { Icon } from "../components";
 import { EndGameButton } from "./EndGameButton";
-import { SoundButton } from "./SoundButton";
+import { GameSettingsButton } from "./GameSettingsButton";
 
 interface GameBarProps {
   /** Where the game stands, at the left (the night, the round …). */
@@ -13,17 +12,17 @@ interface GameBarProps {
   readonly statusLabel?: string;
   /** A look of the status that the game styles itself (for example the day of Werewolf). */
   readonly tone?: string;
-  /** Opens the rules; without it there is no rules button (for example while the roles are dealt). */
+  /** Opens the rules, from the window of the settings button; without it that window has no rules. */
   readonly onRules?: () => void;
-  /** The game's own buttons, between the rules and "End game" (the overview, the pause …). */
+  /** The game's own buttons, left of the settings button (the overview, the pause …). */
   readonly children?: ReactNode;
   /** Ends the game (after the second tap); without it there is no button (the game ends another way). */
   readonly onEnd?: () => void;
 }
 
 /**
- * The bar of a running game, the same in every game: the status at the left, then the symbol of the rules, the game's
- * own buttons and "End game" at the right. While a game runs it takes the place of the header of the app.
+ * The bar of a running game, the same in every game: the status at the left, then the game's own buttons, the settings
+ * (rules and sound) and "End game" at the right. While a game runs it takes the place of the header of the app.
  */
 export function GameBar({
   status,
@@ -34,7 +33,6 @@ export function GameBar({
   children,
   onEnd,
 }: GameBarProps) {
-  const { t } = useTranslation();
   return (
     <header className="kit-game-bar">
       <span
@@ -46,18 +44,8 @@ export function GameBar({
         {icon && <Icon name={icon} />}
         <strong>{status}</strong>
       </span>
-      {onRules && (
-        <Button
-          aria-label={t("kitSetup.rulesButton")}
-          onClick={onRules}
-          title={t("kitSetup.rulesButton")}
-          variant="secondary"
-        >
-          <Icon name="book" />
-        </Button>
-      )}
       {children}
-      <SoundButton />
+      <GameSettingsButton onRules={onRules} />
       {onEnd && <EndGameButton compact onConfirm={onEnd} />}
     </header>
   );

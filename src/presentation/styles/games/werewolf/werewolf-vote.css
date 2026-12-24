@@ -397,23 +397,67 @@
 
 .ww-voteresult {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.ww-voteresult button {
+/* One nominated person: the name, below it the three results as one joined bar. */
+.ww-voteresult__single {
+  flex-direction: column;
+  align-items: stretch;
+  padding-block: var(--space-2);
+}
+
+.ww-voteresult__bar {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.ww-voteresult__bar button,
+.ww-voteresult__person {
   min-height: 44px;
-  padding: 0 var(--space-2);
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
   background: var(--color-surface-muted);
   color: var(--color-ink);
   font: inherit;
   cursor: pointer;
 }
 
-.ww-voteresult button[aria-pressed="true"] {
-  border: 2px solid var(--color-accent);
+.ww-voteresult__bar button {
+  padding: 0 var(--space-1);
+}
+
+.ww-voteresult__bar button + button {
+  margin-left: -1px;
+}
+
+.ww-voteresult__bar button:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.ww-voteresult__bar button:last-child {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.ww-voteresult__person {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.ww-voteresult__person .icon {
+  visibility: hidden;
+}
+
+.ww-voteresult__person[aria-pressed="true"] .icon {
+  visibility: visible;
+}
+
+.ww-voteresult__bar button[aria-pressed="true"],
+.ww-voteresult__person[aria-pressed="true"] {
+  border-color: var(--color-accent);
   background: var(--color-accent);
   color: var(--color-accent-contrast);
 }

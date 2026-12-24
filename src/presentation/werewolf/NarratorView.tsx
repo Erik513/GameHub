@@ -87,7 +87,8 @@ function voteLeaderText(view: GuideView, t: TFunction, byResult = false): string
 /** The vote without numbers: what the narrator tapped, in words (nothing tapped yet: the question stays open). */
 function voteResultText(view: GuideView, t: TFunction): string {
   const { state, voteOutcome } = view;
-  if (state.status !== "vote" || voteOutcome === null) return "";
+  if (state.status !== "vote") return "";
+  if (voteOutcome === null) return t("werewolfNarrator.guide.vote.resultNone");
   if (voteOutcome === "leaves")
     return t("werewolfNarrator.guide.vote.leaves", { name: state.candidates[0] });
   if (voteOutcome === "stays")
@@ -123,9 +124,7 @@ function voteResultOf(
   const { state, voteOutcome } = view;
   const candidates = state.status === "vote" ? state.candidates : [];
   if (candidates.length === 1) {
-    const name = candidates[0]!;
     return {
-      question: t("werewolfNarrator.guide.vote.resultQuestionSingle", { name }),
       options: [
         { key: "leaves", label: t("werewolfNarrator.guide.vote.resultLeaves") },
         { key: "stays", label: t("werewolfNarrator.guide.vote.resultStays") },
@@ -309,7 +308,7 @@ export function NarratorView({
           canConfirm: view.canContinue && (!experienced || view.voteOutcome !== null),
           leader: voteLeaderText(view, t, experienced),
           tie: experienced ? resultTies(view) : voteTies(view),
-          ...(!experienced && voteLegend(view, t) ? { legend: voteLegend(view, t)! } : {}),
+          ...(voteLegend(view, t) ? { legend: voteLegend(view, t)! } : {}),
           ...(experienced ? { result: voteResultOf(view, t, guide) } : {}),
           max: view.voteMax,
           complete: experienced

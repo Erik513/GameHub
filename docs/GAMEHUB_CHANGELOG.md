@@ -1,5 +1,10 @@
 # GameHub Changelog
 
+## 2026-12-24 (Zahnrad und Abstimmung)
+
+- Al-08-30: In der oberen Leiste laufender Spiele ersetzt ein Zahnrad den Regel- und den Ton-Knopf. Sein Fenster hat die Spielregeln, Ton an/aus und die Lautstärke.
+- We-01-260: Die Abstimmung des fortgeschrittenen Erzählers sieht aus wie beim Anfänger: die Person in ihrer Zeile, darunter die drei Ergebnisse, die Stimmentabelle und das Ergebnisfeld.
+
 ## 2026-12-24 (Amulettträger)
 
 - Al-12-16: Während der Träger des Amuletts entscheidet, klimpern leise Schlüssel in wechselnden kurzen Stücken.

@@ -6,11 +6,11 @@ import { createGameHubI18n } from "../../i18n";
 import { GameBar } from "./GameBar";
 
 it.each([
-  { language: "en", rules: "Rules", end: "End game" },
-  { language: "de", rules: "Spielregeln", end: "Spiel beenden" },
+  { language: "en", settings: "Settings", rules: "Rules", end: "End game" },
+  { language: "de", settings: "Einstellungen", rules: "Spielregeln", end: "Spiel beenden" },
 ] as const)(
   "shows the status, the rules, the game's own buttons and $end in $language",
-  async ({ language, rules, end }) => {
+  async ({ language, settings, rules, end }) => {
     const i18n = await createGameHubI18n(language);
     const onRules = vi.fn();
     const onEnd = vi.fn();
@@ -26,8 +26,9 @@ it.each([
     const buttons = screen
       .getAllByRole("button")
       .map((button) => button.getAttribute("aria-label") ?? button.textContent);
-    expect(buttons).toEqual([rules, "Own", end]);
+    expect(buttons).toEqual(["Own", settings, end]);
 
+    await user.click(screen.getByRole("button", { name: settings }));
     await user.click(screen.getByRole("button", { name: rules }));
     expect(onRules).toHaveBeenCalledOnce();
     // "End game" asks first: only the second tap ends the game.

@@ -28,12 +28,12 @@ export const kitTexts = {
     resetConfirm: "Tap again",
   },
   kitSound: {
+    window: "Settings",
+    sound: "Sound",
     level: "Volume",
     vibration: "Vibration",
     on: "On",
     off: "Off",
-    mute: "Mute sound",
-    unmute: "Turn sound on",
   },
   kitSetup: {
     playersTab: "Players",

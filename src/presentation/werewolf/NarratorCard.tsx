@@ -102,7 +102,8 @@ interface NarratorCardProps {
      * One nominated person: leaves, stays, tie; several: the people with the most votes (more than one is a tie).
      */
     readonly result?: {
-      readonly question: string;
+      /** The instruction above several people; one person needs none, the head of the box already asks. */
+      readonly question?: string;
       readonly options: readonly { readonly key: string; readonly label: string }[];
       readonly selected: readonly string[];
       readonly onChoose: (key: string) => void;

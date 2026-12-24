@@ -260,3 +260,9 @@ Regel: Zähler werden in beiden Sprachen als „x/y“ geschrieben, nie „x von
 
 - Nur `e2e/language-parity.spec.ts`: `controlSizes` wartet zwei Bildaufbauten ab. Direkt nach dem Öffnen eines Fensters galten einzelne Werte noch nicht (Übergänge von 0,01 ms bei reduzierter Bewegung). Das Verhalten der App bleibt gleich.
 - Prüfungen: language-parity 10/10 (fünffach wiederholt), alle Browser-Tests 68 grün, 40 übersprungen, tsc, Prettier.
+
+## 2026-12-24 Zahnrad in der Spielleiste (Al-08-30, Branch `gamehub/word-lists`)
+
+- Neuer Baustein `game-kit/GameSettingsButton.tsx` ersetzt `SoundButton` (entfernt) und den Regelknopf in `GameBar`. Reihenfolge: Status, eigene Knöpfe des Spiels, Zahnrad, Beenden. `GameBar` behält seine Eigenschaften.
+- `Icon` kennt `gear` und eine optionale Größe; die Startseite nutzt dasselbe Zeichen.
+- Ton stummschalten braucht jetzt zwei Tipper (Zahnrad, Aus).

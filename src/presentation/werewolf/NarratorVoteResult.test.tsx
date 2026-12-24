@@ -59,7 +59,11 @@ async function show(language: "en" | "de", experienced: boolean, count: number) 
 describe("the vote of the narrator", () => {
   it("asks the experienced narrator only for the result of a vote about one person", async () => {
     const user = await show("en", true, 1);
-    expect(document.querySelector(".ww-nominee")).toBeNull();
+    // The same row as with numbers, without the counter, and the same table of what a number of votes means.
+    expect(document.querySelector(".ww-nominee")).not.toBeNull();
+    expect(document.querySelector(".ww-nominee__count")).toBeNull();
+    expect(document.querySelector(".ww-vote__legend")).not.toBeNull();
+    expect(document.querySelector(".ww-vote__leader")!.textContent).toBe("No result yet");
     expect(screen.getByRole("button", { name: "Leaves the game" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Confirm the choice" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "Stays in the game" }));
@@ -75,7 +79,7 @@ describe("the vote of the narrator", () => {
 
   it("lets the experienced narrator tap the winner among several people, in German as well", async () => {
     const user = await show("de", true, 3);
-    expect(document.querySelector(".ww-nominee")).toBeNull();
+    expect(document.querySelector(".ww-nominee__count")).toBeNull();
     expect(screen.getByText(/Wer hat die meisten Stimmen/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Anna" }));
     expect(document.querySelector(".ww-vote__leader")!.textContent).toContain(

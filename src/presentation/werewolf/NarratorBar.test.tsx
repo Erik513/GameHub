@@ -101,6 +101,7 @@ describe("NarratorBar", () => {
   it("opens the rules through the book symbol", async () => {
     const onRules = vi.fn();
     const user = await renderBar("en", false, () => undefined, onRules);
+    await user.click(screen.getByRole("button", { name: "Settings" }));
     await user.click(screen.getByRole("button", { name: "Rules" }));
     expect(onRules).toHaveBeenCalledTimes(1);
   });
@@ -135,7 +136,7 @@ describe("NarratorBar during the role reveal", () => {
     // The state of the line-up is the role reveal.
     expect(state.status).toBe("roles");
     expect(screen.queryByRole("button", { name: /^All players and roles/ })).toBeNull();
-    expect(screen.getByRole("button", { name: "Rules" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Settings" })).toBeInTheDocument();
     // No moon and no night while the players look at their roles.
     expect(screen.queryByRole("img", { name: /Night|Nacht/ })).toBeNull();
     expect(screen.getByText("Role reveal")).toBeInTheDocument();
@@ -155,7 +156,7 @@ describe("NarratorBar during the role reveal", () => {
       </I18nextProvider>,
     );
     expect(screen.getByRole("button", { name: /^All players and roles/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Rules" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Settings" })).toBeInTheDocument();
   });
 });
 

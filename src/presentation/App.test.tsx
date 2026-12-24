@@ -103,7 +103,10 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
 
     // During the game: no hub navigation, no settings.
-    expect(screen.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
+    // The settings button of the game bar has the rules, not the settings of the app.
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.queryByText("Language and sound of the app.")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("button", { name: "Close game" })).not.toBeInTheDocument();
     // First press arms the button, a second press within a few seconds confirms.
     fireEvent.click(screen.getByRole("button", { name: "End game" }));
@@ -146,7 +149,10 @@ describe("App", () => {
     expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start round" }));
 
-    expect(screen.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
+    // The settings button of the game bar has the rules, not the settings of the app.
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.queryByText("Language and sound of the app.")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("button", { name: "Close game" })).not.toBeInTheDocument();
     const term = screen.getByRole("heading", { level: 2 }).textContent;
     act(() => void vi.advanceTimersByTime(5000));

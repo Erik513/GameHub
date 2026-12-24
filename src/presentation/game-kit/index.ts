@@ -8,7 +8,7 @@ export { FeedbackProvider } from "./FeedbackProvider";
 export { maxVolume, useCueOnShow, useFeedback, useOpenGame } from "./FeedbackContext";
 export { VolumeSlider } from "./VolumeSlider";
 export { PhaseVeil } from "./PhaseVeil";
-export { SoundButton } from "./SoundButton";
+export { GameSettingsButton } from "./GameSettingsButton";
 export { StepNav } from "./StepNav";
 export { CircleLineup } from "./CircleLineup";
 export { RevealCard } from "./RevealCard";
