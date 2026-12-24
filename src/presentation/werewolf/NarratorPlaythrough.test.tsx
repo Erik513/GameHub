@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { useState } from "react";
 import { I18nextProvider } from "react-i18next";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createWerewolfSession, type WerewolfSession } from "../../business/games/werewolf/session";
 import {
   createWerewolf,
@@ -9,6 +9,7 @@ import {
   type WerewolfSpecialRole,
 } from "../../business/games/werewolf/stateMachine";
 import { createGameHubI18n } from "../../i18n";
+import { FeedbackProvider } from "../game-kit";
 import { NarratorView } from "./NarratorView";
 
 /**
@@ -111,9 +112,19 @@ describe("NarratorView playthrough", () => {
     "plays a game to the end with taps alone: $roles",
     async ({ roles, seed, settings }) => {
       const i18n = await createGameHubI18n("en");
+      const player = {
+        canVibrate: false,
+        play: vi.fn(),
+        ambience: vi.fn(),
+        loop: vi.fn(),
+        setVolume: vi.fn(),
+        vibrate: vi.fn(),
+      };
       render(
         <I18nextProvider i18n={i18n}>
-          <Harness roles={roles} seed={seed} settings={settings} />
+          <FeedbackProvider player={player}>
+            <Harness roles={roles} seed={seed} settings={settings} />
+          </FeedbackProvider>
         </I18nextProvider>,
       );
       let word = seed * 97;
@@ -157,6 +168,9 @@ describe("NarratorView playthrough", () => {
         if (before?.skip && now?.role === before.role)
           expect(now.skip, "skip button of " + now.role + " vanished at step " + step).toBe(true);
         before = now;
+        // The scene of the night and of the day would end by itself; here it is tapped away.
+        const veil = document.querySelector(".kit-veil");
+        if (veil) fireEvent.click(veil);
         const options = candidates();
         if (options.length === 0) {
           const buttons = [...document.querySelectorAll("button")]
@@ -175,6 +189,20 @@ describe("NarratorView playthrough", () => {
       cleanup();
       // The last text on the screen helps to find the place where a game does not end.
       expect(finished, last).toBe(true);
+      // The sounds of a whole game come at their moments on the real screen.
+      const cues = player.play.mock.calls.map(([cue]) => cue as string);
+      const loops = player.loop.mock.calls.map(([sound]) => sound as string | null);
+      expect(cues).toContain("attack");
+      expect(cues.includes("swallow"), "the drunk drinks").toBe(settings.drunk === true);
+      expect(loops.includes("brew"), "the cauldron runs").toBe(roles.includes("witch"));
+      expect(loops.includes("magic"), "the magician works").toBe(roles.includes("magician"));
+      expect(loops.at(-1)).toBeNull();
+      expect(cues.includes("vision"), "the seer sees").toBe(true);
+      expect(cues.includes("hush"), "somebody is silenced").toBe(roles.includes("spellcaster"));
+      expect(cues.includes("creak"), "the mayor stands up").toBe(settings.mayor === "hammer");
+      expect(cues.includes("ponder"), "the investigator thinks").toBe(
+        roles.includes("paranormalInvestigator"),
+      );
     },
     120000,
   );

@@ -64,3 +64,31 @@ backgrounds (2026-12-24) are the high quality preview files as they are.
   https://freesound.org/people/felix.blume/sounds/612651/
 - `ambience-day-4.mp3`: "tawny owl and Robin early Night" by ianStelar,
   https://freesound.org/people/ianStelar/sounds/549275/
+- `ambience-day-5.mp3`: "Nature_Ambient_Noon_Birds_Bugs_Creek_5 Min" by edmondsr,
+  https://freesound.org/people/edmondsr/sounds/711208/
+- `ambience-day-6.mp3`: "Back Garden Spring day" by spookee, https://freesound.org/people/spookee/sounds/235782/
+- `ambience-day-7.mp3`: "Birds in the forest three" by straget, https://freesound.org/people/straget/sounds/403318/
+- `ambience-night-3.mp3`: "night_forest_owl" by thom_cookes, https://freesound.org/people/thom_cookes/sounds/475376/
+
+The following effects were added on 2026-12-24 (all CC0, high quality preview files as they are; the app plays only
+the needed seconds):
+
+- `effect-church-bell.mp3`: "funeral bell-cloche funèbre" by aoristos, https://freesound.org/people/aoristos/sounds/329324/
+- `effect-crow-bell.mp3`: "Bell with Crows" by MKzing, https://freesound.org/people/MKzing/sounds/474266/
+- `effect-arrow-nock.mp3`: "Arrow - Bow manipulation & tree branch" by Vrymaa,
+  https://freesound.org/people/Vrymaa/sounds/734609/
+- `effect-bow-draw.mp3`: "Bow Loading" by EminYILDIRIM, https://freesound.org/people/EminYILDIRIM/sounds/536067/
+- `effect-door-creak.mp3`: "Creaky Door Closing Slowly" by Rudmer_Rotteveel,
+  https://freesound.org/people/Rudmer_Rotteveel/sounds/590950/
+- `effect-thinking-hum.mp3`: "Voice Male humming - Thinking" by bolkmar, https://freesound.org/people/bolkmar/sounds/469603/
+- `effect-chair-push.mp3`: "Pushing chair.wav" by santiagogra, https://freesound.org/people/santiagogra/sounds/532983/
+- `effect-hush.mp3`: "sh sound effect (voice shh)" by connerdrake98, https://freesound.org/people/connerdrake98/sounds/701175/
+- `effect-magic-loop-1.wav`: "battle mode space ship background hum loop" by qubodup, https://freesound.org/people/qubodup/sounds/861428/ (looped)
+- `effect-magic-loop-2.wav`: "evil space ship warp core hum loop" by qubodup, https://freesound.org/people/qubodup/sounds/861430/ (looped)
+- `effect-seer-magic.mp3`: "Magical Transformation" by Qvantor, https://freesound.org/people/Qvantor/sounds/880779/
+- `effect-wolf-attack.mp3`: "wolf 2" by genel, https://freesound.org/people/genel/sounds/399186/
+- `effect-swallow-ah.mp3`: "Sip of coffee, swallow then ah" by odditonic, https://freesound.org/people/odditonic/sounds/194808/
+- `effect-cauldron-loop.wav`: "MagicCauldronBubbling" by katzlbt, https://freesound.org/people/katzlbt/sounds/361540/ (cut, level evened out, looped)
+- `effect-love-harp.mp3`: "Good answer harp glissando" by oggraphics, https://freesound.org/people/oggraphics/sounds/610703/
+- `effect-bottles.mp3`: "Full Glass Wine Bottles Tapping Against Each Other" by AttaKat,
+  https://freesound.org/people/AttaKat/sounds/852571/

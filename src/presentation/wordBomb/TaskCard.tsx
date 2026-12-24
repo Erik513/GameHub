@@ -25,7 +25,7 @@ export function TaskCard({
         {value}
       </p>
       <span aria-hidden="true" className="wb-symbol" data-beat={beat}>
-        💣
+        <span className="wb-bomb">💣</span>
       </span>
     </div>
   );

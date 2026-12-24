@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ScreenWakeLock } from "../business/shared/screenWakeLock";
 import {
@@ -14,7 +14,7 @@ import { AppShell } from "./AppShell";
 import { GamePreviewPage } from "./GamePreviewPage";
 import { ensureHubBelow, pushGameEntry, returnToHub } from "./useSystemBack";
 import { GameSelectionPage } from "./GameSelectionPage";
-import { GameErrorBoundary, useOpenGame } from "./game-kit";
+import { GameErrorBoundary, useFeedback, useOpenGame } from "./game-kit";
 import type { GameModule } from "./gameModule";
 
 interface AppProps {
@@ -41,7 +41,20 @@ export function App({
   const GameScreen = modules.find((module) => module.id === selectedGame?.id)?.Screen;
 
   // A game keeps its own mute.
-  useOpenGame(selectedGame && isGameOpenable(selectedGame) ? selectedGame.id : null);
+  const openGameId = selectedGame && isGameOpenable(selectedGame) ? selectedGame.id : null;
+  useOpenGame(openGameId);
+
+  // Leaving a game is heard, on every way back to the hub, the Back key of the system included.
+  const { play } = useFeedback();
+  const previousGameId = useRef(openGameId);
+  useEffect(() => {
+    const left = previousGameId.current !== null && openGameId === null;
+    previousGameId.current = openGameId;
+    if (!left) return;
+    // As a task of its own: the mute of the game that was left is lifted first.
+    const timer = window.setTimeout(() => play("close"), 0);
+    return () => window.clearTimeout(timer);
+  }, [openGameId, play]);
 
   useEffect(() => {
     function handleHashChange() {

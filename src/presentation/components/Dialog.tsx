@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useBackClosesWindow } from "../GameChrome";
 import { Button } from "./Button";
+import { fadeWindow } from "./fade";
 
 interface DialogProps {
   children: ReactNode;
@@ -36,6 +37,9 @@ export function Dialog({
   const descriptionId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   useBackClosesWindow(open, onClose);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  // Every window of the app appears and goes away gently.
+  useLayoutEffect(() => (open ? fadeWindow(backdropRef.current) : undefined), [open]);
 
   // The latest close handler is kept in a ref so a new function on every render does not move the
   // focus back to the close button while someone types in the window.
@@ -70,6 +74,7 @@ export function Dialog({
   return createPortal(
     <div
       className="dialog-backdrop"
+      ref={backdropRef}
       role="presentation"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
       // React hands events on to the parents of the component, also out of the window. A form in the window must not

@@ -76,8 +76,9 @@ describe("background of a scene", () => {
     const [first] = playing().filter((element) => element.src.includes("-day-"));
     expect(first?.currentTime).toBe(45);
     await vi.advanceTimersByTimeAsync(2000);
-    expect(loudness()).toBeGreaterThan(0.25);
-    expect(loudness()).toBeLessThan(0.45);
+    // The pinned number picks the fourth recording of the day; its trim is 0.033.
+    expect(loudness()).toBeGreaterThan(0.25 * 0.033);
+    expect(loudness()).toBeLessThan(0.45 * 0.033);
   });
 
   it.each([

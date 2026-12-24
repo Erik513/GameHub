@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect } from "react";
-import type { Ambience, SoundCue } from "../../business/shared/feedback";
+import type { Ambience, LoopSound, SoundCue } from "../../business/shared/feedback";
 
 /** The volume is set in steps from 0 (silent) to this. */
 export const maxVolume = 10;
@@ -18,6 +18,7 @@ export interface Feedback {
   readonly play: (cue: SoundCue, delaySeconds?: number) => void;
   readonly vibrate: (pattern: readonly number[]) => void;
   readonly setAmbience: (scene: Ambience | null) => void;
+  readonly setLoop: (sound: LoopSound | null) => void;
   readonly setVolume: (volume: number) => void;
   /** The slider was let go: this is the volume to come back to after muting. */
   readonly keepVolume: () => void;
@@ -38,6 +39,7 @@ export const FeedbackContext = createContext<Feedback>({
   play: nothing,
   vibrate: nothing,
   setAmbience: nothing,
+  setLoop: nothing,
   setVolume: nothing,
   keepVolume: nothing,
   toggleMute: nothing,

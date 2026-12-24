@@ -1,10 +1,12 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { isDayStep } from "../../business/games/werewolf/narratorGuide";
+import type { CardRoleSymbol } from "../../business/games/werewolf/narratorCard";
 import {
   werewolfAnnouncement,
   type WerewolfState,
 } from "../../business/games/werewolf/stateMachine";
 import { useFeedback } from "../game-kit";
+import type { LoopSound, SoundCue } from "../../business/shared/feedback";
 import { WerewolfSoundsContext } from "./werewolfSounds";
 
 interface Veil {
@@ -17,21 +19,51 @@ function phaseOf(state: WerewolfState): number {
   return state.status === "roles" ? 0 : state.night * 2 + (isDayStep(state) ? 1 : 0);
 }
 
-/** The breath between the sunrise scene and the bell for the dead. */
-const deathDelaySeconds = 1.5;
+/** When the sunrise scene starts to clear and the dead can be seen behind it, after its beginning. */
+const dawnMilliseconds = 4800;
 
 interface CalledStep {
   /** The roles are dealt, but the narrator has not begun the game yet: it is not night. */
   readonly waiting?: boolean;
-  /** The werewolves are called (their card is open). */
-  readonly wolves?: boolean;
+  /** The role that is called: its card is open. The drunk is called when he learns his role. */
+  readonly called?: CardRoleSymbol | "drunk" | undefined;
+  /** The call is only for show: the drunk does not know this role yet, so there is nothing to decide. */
+  readonly cover?: boolean;
+  /** The roles whose choice of this night the narrator has confirmed. */
+  readonly decided?: readonly (CardRoleSymbol | "drunk")[];
+  /** What repeats behind the call of a role that has not decided yet. */
+  readonly loop?: LoopSound | null;
   /** The narrator has confirmed whom the hunter shoots. */
   readonly shot?: boolean;
 }
 
+/** How a call is heard; the narrator calls the role aloud anyway, so the sound tells nobody anything. */
+const callSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
+  cupid: "bow",
+  drunk: "bottles",
+  mayor: "creak",
+  paranormalInvestigator: "ponder",
+  wolf: "howl",
+};
+
+/**
+ * Heard once the choice is made. A call for show has no choice, so there it follows when the narrator goes on; silence
+ * would give the drunk away.
+ */
+const choiceSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
+  apprenticeSeer: "vision",
+  bodyguard: "door",
+  cupid: "arrows",
+  drunk: "swallow",
+  nightGuest: "door",
+  seer: "vision",
+  spellcaster: "hush",
+  wolf: "attack",
+};
+
 /**
  * The sounds of the narrator's game. The others have their eyes closed, so only what everybody may know is heard: the
- * night falls, the werewolves are called (the narrator calls them aloud anyway), the morning comes, somebody is dead,
+ * night falls, a role is called (the narrator calls it aloud anyway), the morning comes, somebody is dead,
  * the vote is over, the hunter shoots. Never a sound for a choice at night, and none when the narrator goes back
  * (nobody may hear the morning while they sleep again).
  */
@@ -39,7 +71,7 @@ export function useNarratorCues(
   state: WerewolfState,
   step: CalledStep = {},
 ): { readonly veil: Veil | null; readonly closeVeil: () => void } {
-  const { waiting = false, wolves = false, shot = false } = step;
+  const { waiting = false, called, cover = false, decided, shot = false, loop = null } = step;
   const phase = waiting ? 0 : phaseOf(state);
   const [shown, setShown] = useState<{ readonly phase: number; readonly veil: Veil | null }>({
     phase,
@@ -52,7 +84,7 @@ export function useNarratorCues(
     });
   }
 
-  const { play, setAmbience } = useFeedback();
+  const { play, setAmbience, setLoop } = useFeedback();
   // What the narrator switched off in the configuration of the game.
   const wanted = useContext(WerewolfSoundsContext);
   const signal = useCallback<typeof play>(
@@ -85,20 +117,59 @@ export function useNarratorCues(
   useEffect(() => setAmbience(ambience), [ambience, setAmbience]);
   useEffect(() => () => setAmbience(null), [setAmbience]);
 
-  // Once a night, after the scene of the nightfall. A game that is opened in the middle of the call stays silent.
-  const howled = useRef(wolves ? state.night : 0);
-  useEffect(() => {
-    if (!wolves || covered || howled.current >= state.night) return;
-    howled.current = state.night;
-    roleSound("howl");
-  }, [covered, roleSound, state.night, wolves]);
+  // It runs for as long as the role has not decided.
+  const running = wanted.roles && !covered ? loop : null;
+  useEffect(() => setLoop(running), [running, setLoop]);
+  useEffect(() => () => setLoop(null), [setLoop]);
 
-  // The dead of the night: the bell follows the sunrise, once a morning.
+  // Once a night for every call and every choice, after the scene of the nightfall. A game that is opened in the middle
+  // of a call stays silent, and so does the way back.
+  const [first] = useState(() => [
+    ...(called ? [[`call ${called}`, state.night] as const] : []),
+    ...(decided ?? []).map((role) => [`choice ${role}`, state.night] as const),
+  ]);
+  const heard = useRef(new Map<string, number>(first));
+  const once = useCallback(
+    (key: string, cue: SoundCue | undefined) => {
+      if (!cue || (heard.current.get(key) ?? 0) >= state.night) return;
+      heard.current.set(key, state.night);
+      roleSound(cue);
+    },
+    [roleSound, state.night],
+  );
+  useEffect(() => {
+    if (called && !covered) once(`call ${called}`, callSounds[called]);
+  }, [called, covered, once]);
+  // A string, so the effect only runs when the choices change and not with every new list.
+  const chosen = (decided ?? []).join(" ");
+  useEffect(() => {
+    for (const role of chosen ? (chosen.split(" ") as (CardRoleSymbol | "drunk")[]) : [])
+      once(`choice ${role}`, choiceSounds[role]);
+  }, [chosen, once]);
+  const lastCall = useRef({ called, cover, night: state.night });
+  useEffect(() => {
+    const last = lastCall.current;
+    lastCall.current = { called, cover, night: state.night };
+    // The call for show is over: the narrator has gone on, in the same night.
+    if (last.cover && last.called && last.called !== called && last.night === state.night)
+      once(`choice ${last.called}`, choiceSounds[last.called]);
+  }, [called, cover, once, state.night]);
+
+  // The dead of the night, once a morning: the bell sounds as the sunrise clears and they come into sight, or at once
+  // when the scene is tapped away before.
   const tolled = useRef(state.status === "morning" ? phase : -1);
   useEffect(() => {
-    if (state.status !== "morning" || covered || tolled.current >= phase) return;
-    tolled.current = phase;
-    if (werewolfAnnouncement(state).length > 0) signal("death", deathDelaySeconds);
+    if (state.status !== "morning" || tolled.current >= phase) return;
+    const toll = () => {
+      tolled.current = phase;
+      if (werewolfAnnouncement(state).length > 0) signal("death");
+    };
+    if (!covered) {
+      toll();
+      return;
+    }
+    const timer = window.setTimeout(toll, dawnMilliseconds);
+    return () => window.clearTimeout(timer);
   }, [covered, phase, signal, state]);
 
   // Once a day or night: a shot that is taken back and confirmed again is not fired twice.

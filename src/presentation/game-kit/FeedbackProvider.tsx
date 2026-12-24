@@ -69,6 +69,8 @@ export function FeedbackProvider({
     [player],
   );
 
+  const setLoop = useCallback<Feedback["setLoop"]>((sound) => player?.loop(sound), [player]);
+
   const value = useMemo<Feedback>(() => {
     const setVolume = (next: number) => {
       // At once, so a sound in the same tap already has the new volume.
@@ -92,6 +94,7 @@ export function FeedbackProvider({
       play,
       vibrate,
       setAmbience,
+      setLoop,
       setVolume,
       keepVolume,
       toggleMute: () => {
@@ -116,6 +119,7 @@ export function FeedbackProvider({
     player,
     saved.lastVolume,
     setAmbience,
+    setLoop,
     setSaved,
     vibrate,
     vibration,

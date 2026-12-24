@@ -21,6 +21,7 @@ function fakePlayer() {
     canVibrate: true,
     play: vi.fn<FeedbackPlayer["play"]>(),
     ambience: vi.fn(),
+    loop: vi.fn(),
     setVolume: vi.fn<FeedbackPlayer["setVolume"]>(),
     vibrate: vi.fn<FeedbackPlayer["vibrate"]>(),
   };

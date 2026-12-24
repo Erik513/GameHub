@@ -1,29 +1,42 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-/** How long the scene stays before it goes away on its own. */
-export const veilMilliseconds = 6500;
+/**
+ * How long a scene stays before it goes away on its own. The night is longer, so that not one thing follows the other
+ * at once; longest when a sentence has to be read aloud in it.
+ */
+const veilMilliseconds = { day: 6500, night: 9000, announced: 12000 };
 
 interface PhaseVeilProps {
   readonly time: "day" | "night";
+  /** A sentence the narrator reads aloud, in place of the usual text; the scene then stays longer. */
+  readonly announcement?: string | undefined;
   /** The scene is over: its time has passed, or it was tapped away. */
   readonly onDone: () => void;
 }
 
 /** The nightfall or the sunrise as a short scene of its own over the whole screen, for everybody at the table. */
-export function PhaseVeil({ time, onDone }: PhaseVeilProps) {
+export function PhaseVeil({ time, announcement, onDone }: PhaseVeilProps) {
   const { t } = useTranslation();
+  const milliseconds = announcement ? veilMilliseconds.announced : veilMilliseconds[time];
   useEffect(() => {
-    const timer = window.setTimeout(onDone, veilMilliseconds);
+    const timer = window.setTimeout(onDone, milliseconds);
     return () => window.clearTimeout(timer);
-  }, [onDone]);
+  }, [milliseconds, onDone]);
   return (
-    <button className="kit-veil" data-testid="veil" data-time={time} onClick={onDone} type="button">
+    <button
+      className="kit-veil"
+      data-testid="veil"
+      data-time={time}
+      onClick={onDone}
+      style={{ animationDuration: `${milliseconds}ms` }}
+      type="button"
+    >
       <span aria-hidden="true" className="kit-veil__sign">
         {time === "day" ? "☀️" : "🌙"}
       </span>
       <strong className="kit-veil__title">{t(`kitVeil.${time}.title`)}</strong>
-      <span>{t(`kitVeil.${time}.text`)}</span>
+      <span>{announcement ?? t(`kitVeil.${time}.text`)}</span>
       <small>{t("kitVeil.skip")}</small>
     </button>
   );

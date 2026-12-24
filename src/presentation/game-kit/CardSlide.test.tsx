@@ -77,6 +77,7 @@ it("swipes audibly only where asked to", () => {
     canVibrate: false,
     play: vi.fn(),
     ambience: vi.fn(),
+    loop: vi.fn(),
     setVolume: vi.fn(),
     vibrate: vi.fn(),
   };

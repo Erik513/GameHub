@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-24 (Quellen der Sounds)
+
+- Al-12-16: Neue Liste `docs/GAMEHUB_SOUND_SOURCES.md` mit Herkunft und Bearbeitung jeder Aufnahme.
+
+## 2026-12-24 (Seherin, Ermittler, Magier, Bürgermeister, Alte Vettel)
+
+- Al-12-16: Neue Rollentöne: Verwandlung nach der Wahl der Seherin, Nachdenken beim Ermittler, Stuhl beim Bürgermeister, „Sch“ bei der Alten Vettel und zwei zufällig wechselnde Summ-Schleifen beim Magier.
+
 ## 2026-12-24 (Sprachtest der Spielerliste)
 
 - Al-08-29: Der Browser-Test zum Sprachvergleich misst erst, wenn das Fenster fertig gezeichnet ist. Am Programm ändert sich nichts.
@@ -12,24 +20,61 @@
 
 - Al-08-27: Startseite und Spiele sind gleich breit, Zahnrad und Home-Knopf sitzen an derselben Stelle. Blaue Rahmen liegen in den unteren Leisten und auf der Imposter-Karte innen. Das Werwolf-Einstellungsfenster scrollt nicht mehr, und die blauen Knöpfe unten links sind am PC anklickbar.
 
+## 2026-12-24 (Angriff, Schluck, Zauberkessel)
+
+- Al-12-16: Nach der Wahl der Werwölfe erklingt ein Wolf, nach dem Zeigen der wahren Rolle schluckt der Trunkenbold, und bei der Hexe blubbert der Kessel in Schleife, bis sie entschieden hat.
+
+## 2026-12-24 (Ton beim Verlassen)
+
+- Al-12-16: Beim Zurückgehen zur Spielauswahl erklingt das Gegenstück zum Startton, von hell nach dunkel.
+
 ## 2026-12-24 (Werwolf-Konfiguration in Boxen)
 
 - We-01-259: Der Spielmodus (feste oder variable Rollen) ist die erste Zeile der oberen Box. Zusätze und Rollen stehen bei festen Rollen in je einer Box mit Überschrift, die Rollenbox reicht bis unten. Die Zeilenabstände sind überall 8 px.
+
+## 2026-12-24 (Amors Pfeile)
+
+- Al-12-16: Hat Amor die Verliebten bestätigt, erklingt leise eine kurze Harfe.
+
+## 2026-12-24 (Trunkenbold-Intro länger)
+
+- Al-12-16: Beim Aufruf des Trunkenbolds klirren die Flaschen jetzt etwa 10 statt 4 Sekunden.
+
+## 2026-12-24 (Totenglocke früher)
+
+- Al-12-16: Die Glocke für die Toten klingt schon, während die Tagesszene ausblendet, beim Antippen sofort.
 
 ## 2026-12-24 (Rollenverteilung und Fenster der wahren Rolle)
 
 - We-01-257: Nach der Rollenverteilung steht kein Kasten mehr mit „Alle Spieler schließen die Augen, das Dorf schläft ein“.
 - We-01-258: Beim Zeigen der wahren Rolle (Trunkenbold) liegt kein eckiger Kasten mehr hinter der runden Karte.
 
+## 2026-12-24 (Längere Nachtszene)
+
+- Al-12-16: Die Nachtszene dauert 9 statt 6,5 Sekunden. In der ersten Nacht steht dort der Satz zum Einschlafen und sie dauert 12 Sekunden. Die Tagesszene ist unverändert, Antippen überspringt weiterhin.
+
+## 2026-12-24 (Tür erst nach der Wahl)
+
+- Al-12-16: Die Tür von Leibwächter und Dorfmatratze klingt erst, wenn der Erzähler die gewählte Person bestätigt hat; beim Scheinaufruf, wenn er weitergeht.
+
 ## 2026-12-24 (Wortbomben-Frage und Plus-Knopf)
 
 - Al-08-25: Nach der Explosion steht die Frage nach dem ungültigen Wort direkt über den beiden Knöpfen, am Handy und am PC.
 - Al-08-26: Sobald im Namensfeld etwas steht, bekommt der Plus-Knopf den blauen Rahmen, in den Spielen und in der Spielerliste.
 
+## 2026-12-24 (Neue Geräusche für Werwolf)
+
+- Al-12-16: Sieben Kulissen am Tag und drei in der Nacht. Der Todesfall klingt als eine von zwei Glocken. Amor, Leibwächter, Dorfmatratze und Trunkenbold haben beim Aufruf ein eigenes Geräusch (Schalter „Rollengeräusche“).
+
 ## 2026-12-24 (Wortraster und Bestätigen-Knopf)
 
 - Al-08-23: Bestätigen-Knöpfe behalten beim ersten Tippen ihren Text und werden nur rot, zum Beispiel „Pool zurücksetzen“ (gemeinsamer Baustein `ConfirmButton`).
 - Al-08-24: In den Wörterfenstern von Imposter und Wortbombe stehen die Einträge in gleich breiten Spalten.
+
+## 2026-12-24 (Wortbombe und Fenster)
+
+- Al-12-16: Fehler behoben, durch den nach der Explosion kein Knopf mehr reagierte. Ticken, Lunte, Weitergeben und Explosion sind leiser. Die Bombe ist auf allen Geräten schwarz mit dezentem Schein.
+- Al-08-19: Alle Fenster blenden beim Öffnen ein und beim Schließen aus (gemeinsamer Baustein `Dialog`); ohne Bewegung, wenn das Gerät weniger Animationen wünscht.
 
 ## 2026-12-24 (Zurück schiebt die Karte rückwärts)
 

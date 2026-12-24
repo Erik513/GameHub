@@ -2,8 +2,12 @@ import ambienceDay1Url from "../assets/sounds/ambience-day-1.mp3";
 import ambienceDay2Url from "../assets/sounds/ambience-day-2.mp3";
 import ambienceDay3Url from "../assets/sounds/ambience-day-3.mp3";
 import ambienceDay4Url from "../assets/sounds/ambience-day-4.mp3";
+import ambienceDay5Url from "../assets/sounds/ambience-day-5.mp3";
+import ambienceDay6Url from "../assets/sounds/ambience-day-6.mp3";
+import ambienceDay7Url from "../assets/sounds/ambience-day-7.mp3";
 import ambienceNight1Url from "../assets/sounds/ambience-night-1.mp3";
 import ambienceNight2Url from "../assets/sounds/ambience-night-2.mp3";
+import ambienceNight3Url from "../assets/sounds/ambience-night-3.mp3";
 import type { Ambience } from "../business/shared/feedback";
 
 /**
@@ -15,8 +19,16 @@ import type { Ambience } from "../business/shared/feedback";
  */
 /** The recordings are numbered per scene; THIRD_PARTY_NOTICES.md says which is which. */
 const scenes: Record<Ambience, readonly string[]> = {
-  day: [ambienceDay1Url, ambienceDay2Url, ambienceDay3Url, ambienceDay4Url],
-  night: [ambienceNight1Url, ambienceNight2Url],
+  day: [
+    ambienceDay1Url,
+    ambienceDay2Url,
+    ambienceDay3Url,
+    ambienceDay4Url,
+    ambienceDay5Url,
+    ambienceDay6Url,
+    ambienceDay7Url,
+  ],
+  night: [ambienceNight1Url, ambienceNight2Url, ambienceNight3Url],
 };
 
 /**
@@ -28,8 +40,12 @@ const trims: Record<string, number> = {
   [ambienceDay2Url]: 0.67,
   [ambienceDay3Url]: 0.88,
   [ambienceDay4Url]: 0.033,
+  [ambienceDay5Url]: 7.7,
+  [ambienceDay6Url]: 1.12,
+  [ambienceDay7Url]: 0.2,
   [ambienceNight1Url]: 0.71,
   [ambienceNight2Url]: 0.061,
+  [ambienceNight3Url]: 2.16,
 };
 
 /** The quietest and the loudest a background gets, as parts of the volume of the app. */

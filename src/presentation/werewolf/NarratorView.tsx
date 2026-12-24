@@ -220,9 +220,38 @@ export function NarratorView({
   const desktop = useIsDesktop();
   const guide = useNarratorGuide(session, onSession, trail, experienced);
   const { view } = guide;
+  // The choices of this night that are made, also before the game has taken them over (as the overview shows them).
+  const after = view.overviewState;
+  // These roles are heard as soon as their choice is confirmed, not only when they are asleep again.
+  const called = view.card?.role;
+  const confirmed =
+    view.phase === "outro" || (view.selection.ability === null && view.selection.picks.length > 0);
   const { veil, closeVeil } = useNarratorCues(view.state, {
     waiting: view.phase === "ready",
-    wolves: view.card?.role === "wolf",
+    called: view.state.status === "drunkReveal" ? "drunk" : view.card?.role,
+    cover: view.card?.cover === true,
+    decided: [
+      // Cupid chooses only in the first night; the lovers stay for the whole game.
+      ...(view.state.night === 1 && after.lovers ? (["cupid"] as const) : []),
+      ...(after.protectedNight === view.state.night ? (["bodyguard"] as const) : []),
+      ...(after.hostNight === view.state.night ? (["nightGuest"] as const) : []),
+      // Not from the victim: a protected one would stay silent and give the protection away.
+      ...(view.card?.role === "wolf" && view.phase === "outro" ? (["wolf"] as const) : []),
+      // The drunk has seen his true role.
+      ...(view.state.status === "drunkReveal" && view.progress >= 1 ? (["drunk"] as const) : []),
+      ...(confirmed &&
+      (called === "seer" || called === "apprenticeSeer" || called === "spellcaster")
+        ? [called]
+        : []),
+    ],
+    loop:
+      view.phase === "outro"
+        ? null
+        : called === "witch"
+          ? "brew"
+          : called === "magician"
+            ? "magic"
+            : null,
     shot: view.card?.role === "hunter" && view.phase === "outro" && view.selection.picks.length > 0,
   });
   // The drunk: the window with the card of his true role (the narrator shows it to him).
@@ -366,7 +395,19 @@ export function NarratorView({
         )
       }
     >
-      {veil && <PhaseVeil key={veil.phase} onDone={closeVeil} time={veil.time} />}
+      {veil && (
+        <PhaseVeil
+          // Before the first night the narrator tells everybody to fall asleep.
+          announcement={
+            veil.time === "night" && view.state.night === 1
+              ? t("werewolfNarrator.guide.day.villageSleeps")
+              : undefined
+          }
+          key={veil.phase}
+          onDone={closeVeil}
+          time={veil.time}
+        />
+      )}
       <NarratorBar
         day={isDayStep(view.state)}
         dealing={view.phase === "ready"}

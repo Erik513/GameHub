@@ -7,6 +7,11 @@
   overflow: hidden;
 }
 
+/* Only the night and day scene takes taps (to skip it). The explosion stays in the page and must let them through. */
+.kit-blast {
+  pointer-events: none;
+}
+
 .kit-blast__flash {
   position: absolute;
   inset: 0;

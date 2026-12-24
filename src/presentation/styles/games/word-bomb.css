@@ -104,14 +104,26 @@
   font-size: 2.5rem;
 }
 
-/* The bomb is dark on the dark card: a warm glow behind it, which beats along with the ticking. */
+/* The bomb is black, also on the dark card: a faint warm shine behind it, which beats along with the ticking. */
 .wb-stage .wb-symbol {
   display: inline-grid;
   place-items: center;
   width: 1.7em;
   height: 1.7em;
   border-radius: 50%;
-  background: radial-gradient(circle, #ffe3a8 0, #ffbe55 56%, rgb(255 140 40 / 0%) 72%);
+  background: radial-gradient(
+    circle,
+    rgb(255 190 90 / 40%) 0,
+    rgb(255 150 50 / 16%) 48%,
+    rgb(255 140 40 / 0%) 70%
+  );
+  filter: drop-shadow(0 0 5px rgb(255 180 90 / 45%));
+}
+
+/* Black on every system: some draw the bomb purple. Also the bombs that fly at the explosion. */
+.wb-bomb,
+.wb-round .kit-burst__piece {
+  filter: grayscale(1) brightness(0.45);
 }
 
 .wb-symbol--boom {

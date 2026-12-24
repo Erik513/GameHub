@@ -1,22 +1,33 @@
 /** Every moment of a game that can be heard. The sound of a cue belongs to the player that implements the port. */
 export type SoundCue =
+  | "arrows"
+  | "attack"
+  | "bottles"
+  | "bow"
   | "buzz"
   | "correct"
+  | "creak"
   | "day"
   | "death"
+  | "door"
   | "explosion"
   | "flip"
   | "fuse"
   | "howl"
+  | "hush"
   | "night"
   | "open"
+  | "close"
   | "pass"
+  | "ponder"
   | "shot"
   | "skip"
+  | "swallow"
   | "swipe"
   | "tick"
   | "timeUp"
   | "turn"
+  | "vision"
   | "vote"
   | "warning"
   | "win";
@@ -24,12 +35,17 @@ export type SoundCue =
 /** The quiet background of a scene, for as long as it lasts. */
 export type Ambience = "day" | "night";
 
+/** A sound that runs again and again while something is going on: the witch at her cauldron, the magician at work. */
+export type LoopSound = "brew" | "magic";
+
 /** Sound and vibration of the device. Implementations live outside the business layer. */
 export interface FeedbackPlayer {
   /** Plays a cue now or after a delay. Without sound support, or at volume 0, nothing happens. */
   play(cue: SoundCue, delaySeconds?: number): void;
   /** Starts the background of a scene, or ends it with `null`. It follows the volume. */
   ambience(scene: Ambience | null): void;
+  /** Starts a sound that repeats without a break, or ends it with `null`. It follows the volume. */
+  loop(sound: LoopSound | null): void;
   /** From 0 (silent) to 1. */
   setVolume(volume: number): void;
   /** Whether the device can vibrate at all. */

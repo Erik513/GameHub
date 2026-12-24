@@ -112,3 +112,41 @@ K8 (Rotkehlchen) klang nachts nach Tag und gehört jetzt zur Tageskulisse (`day-
 ## 2026-12-24: einheitliche Namen und gleiche Lautstärke
 
 Dateien: `ambience-day-1..4.mp3`, `ambience-night-1..2.mp3`, `effect-wolf-howl.mp3`, `effect-rifle-shot.mp3` (frühere Probenkürzel: Tag 1 = T2, Tag 2 = T3, Tag 3 = T4, Tag 4 = K8, Nacht 1 = K3, Nacht 2 = K5). Alle Cues nachgemessen und angeglichen (ohrgewichtet, lauteste 200 ms: rund -25 dB, kurze Klicks -26 bis -28, Explosion lauter, Kartenwischen absichtlich leise); Aufnahmen über `recordingLevels`, Kulissen über `trims`.
+
+## 2026-12-24, Al-12-16: Rollengeräusche und weitere Kulissen (Branch `gamehub/word-lists`)
+
+**Fachliche Änderung:** `useNarratorCues` bekommt statt `wolves` den aufgerufenen Ruf (`called`); Amor (`bow`), Leibwächter und Dorfmatratze (`door`), Trunkenbold (`bottles`) und Werwölfe (`howl`) klingen einmal pro Nacht, auch bei Scheinaufrufen. Der Todesfall (`death`) ist eine von zwei Aufnahmen. Spielregeln bleiben gleich.
+
+**Betroffene Dateien:** `business/shared/feedback.ts` (neue Töne), `infrastructure/webAudioFeedback.ts` (Aufnahmen mit Ausschnitt, Ausblenden und Teilen), `webAudioAmbience.ts`, `werewolf/useNarratorCues.ts`, `NarratorView.tsx`, `assets/sounds/`, `THIRD_PARTY_NOTICES.md`.
+
+**Prüfungen:** `tsc`, ESLint, 213 Testdateien mit 2045 Tests, Schichtprüfung, Build, Playwright (68 bestanden, 40 übersprungen).
+
+**Offen:** Klang am Gerät abnehmen; die App ist mit Aufnahmen etwa 49 MB groß (alles wird für den Betrieb ohne Internet geladen).
+
+## 2026-12-24, Al-12-16: Geräusch nach der Wahl
+
+`useNarratorCues` trennt `callSounds` (beim Aufruf) und `choiceSounds` (nach der Wahl, derzeit Tür). `NarratorView` übergibt `cover` und `decided` (aus `overviewState`). Spielregeln bleiben gleich. **Prüfungen:** `tsc`, ESLint und 319 Werwolf-Oberflächentests erfolgreich. **Offen:** Pfeilschuss für Amor nach der Wahl (Proben R35 bis R39).
+
+## 2026-12-24, Al-12-16: längere Nachtszene
+
+`PhaseVeil` hat neu `announcement` (vorzulesender Satz) und je nach Fall 6,5 s (Tag), 9 s (Nacht) oder 12 s. `NarratorView` übergibt in der ersten Nacht `werewolfNarrator.guide.day.villageSleeps`. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Zeitpunkt der Totenglocke
+
+`useNarratorCues` spielt `death` am Morgen 4,8 s nach Beginn der Tagesszene (beim Antippen sofort) statt 1,5 s nach deren Ende. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Amors Pfeile
+
+Neuer Ton `arrows` (`effect-love-harp.mp3`, die ersten 2 s) nach der Wahl der Verliebten in der ersten Nacht, beim Scheinaufruf beim Weitergehen. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Ton beim Verlassen
+
+Neuer berechneter Ton `close` (Startton umgekehrt). `App.tsx` spielt ihn bei jedem Wechsel von einem Spiel zur Auswahl, auch über die Zurück-Taste. Spielregeln bleiben gleich.
+
+## 2026-12-24, Al-12-16: Angriff, Schluck, Zauberkessel
+
+Neue Töne `attack` (Werwölfe, sobald der Schritt beendet ist; bewusst nicht vom Opfer abgeleitet, damit ein Schutz geheim bleibt) und `swallow` (Trunkenbold hat seine Rolle gesehen). Der Port hat neu `loop("brew" | null)`: eine nahtlose Schleife, solange die Hexe aufgerufen ist und nicht entschieden hat, auch beim Scheinaufruf. Sie gehört zu den Rollentönen und lässt sich mit ihnen abschalten.
+
+## 2026-12-24, Al-12-16: fünf weitere Rollen
+
+`vision` (Seherin/Lehrling) und `hush` (Alte Vettel) erklingen, sobald die Wahl bestätigt ist, `ponder` (Ermittler) und `creak` (Bürgermeister) beim Aufruf. Neue Schleife `magic` mit zwei Varianten, per Zufall je Aufruf; sie läuft wie der Kessel bis zur Entscheidung. Beim Scheinaufruf klingt alles wie beim echten. Spielregeln bleiben gleich.

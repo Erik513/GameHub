@@ -6,12 +6,12 @@ const cues: readonly SoundCue[] = [
   "buzz",
   "correct",
   "day",
-  "death",
   "explosion",
   "flip",
   "fuse",
   "night",
   "open",
+  "close",
   "pass",
   "skip",
   "swipe",
@@ -30,6 +30,7 @@ function fakeBrowser() {
     value: 0,
     setValueAtTime: vi.fn(),
     exponentialRampToValueAtTime: vi.fn(),
+    linearRampToValueAtTime: vi.fn(),
   });
   const node = () => ({
     gain: param(),
@@ -94,7 +95,18 @@ describe("createWebAudioFeedback", () => {
     await vi.waitFor(() => expect(started).toEqual([13, 10]));
     player.play("howl");
     await vi.waitFor(() => expect(started).toHaveLength(3));
-    expect(fetch).toHaveBeenCalledTimes(2);
+    // Every recording of the app, once.
+    expect(fetch).toHaveBeenCalledTimes(18);
+  });
+
+  it("plays one of the bells for a death, and the two parts of the bow one after the other", async () => {
+    const { started, target } = fakeBrowser();
+    const player = createWebAudioFeedback(target);
+    player.play("death");
+    await vi.waitFor(() => expect(started).toEqual([10]));
+    started.length = 0;
+    player.play("bow");
+    await vi.waitFor(() => expect(started).toEqual([10, 10.65]));
   });
 
   it("stays silent when a recording cannot be loaded", async () => {

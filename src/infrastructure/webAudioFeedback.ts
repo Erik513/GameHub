@@ -1,13 +1,66 @@
+import arrowNockUrl from "../assets/sounds/effect-arrow-nock.mp3";
+import loveHarpUrl from "../assets/sounds/effect-love-harp.mp3";
+import chairUrl from "../assets/sounds/effect-chair-push.mp3";
+import hushUrl from "../assets/sounds/effect-hush.mp3";
+import magicOneUrl from "../assets/sounds/effect-magic-loop-1.wav";
+import magicTwoUrl from "../assets/sounds/effect-magic-loop-2.wav";
+import seerUrl from "../assets/sounds/effect-seer-magic.mp3";
+import thinkingUrl from "../assets/sounds/effect-thinking-hum.mp3";
+import cauldronUrl from "../assets/sounds/effect-cauldron-loop.wav";
+import swallowUrl from "../assets/sounds/effect-swallow-ah.mp3";
+import wolfAttackUrl from "../assets/sounds/effect-wolf-attack.mp3";
+import bottlesUrl from "../assets/sounds/effect-bottles.mp3";
+import bowDrawUrl from "../assets/sounds/effect-bow-draw.mp3";
+import churchBellUrl from "../assets/sounds/effect-church-bell.mp3";
+import crowBellUrl from "../assets/sounds/effect-crow-bell.mp3";
+import doorCreakUrl from "../assets/sounds/effect-door-creak.mp3";
 import rifleShotUrl from "../assets/sounds/effect-rifle-shot.mp3";
 import wolfHowlUrl from "../assets/sounds/effect-wolf-howl.mp3";
-import type { Ambience, FeedbackPlayer, SoundCue } from "../business/shared/feedback";
+import type { Ambience, LoopSound, FeedbackPlayer, SoundCue } from "../business/shared/feedback";
 import { createAmbiencePlayer } from "./webAudioAmbience";
 
-/** The cues that are recordings (cut and levelled in the file, see THIRD_PARTY_NOTICES.md); all others are calculated. */
-const recordings = { howl: wolfHowlUrl, shot: rifleShotUrl };
+/** A piece of a recording: which seconds of the file are played, how loud, and how long it fades out. */
+interface Part {
+  readonly url: string;
+  readonly level: number;
+  readonly from?: number;
+  /** Without it the file is played to its end. */
+  readonly length?: number;
+  readonly fade?: number;
+}
+
+/**
+ * The cues that are recordings (see THIRD_PARTY_NOTICES.md); all others are calculated. Each cue has one or more
+ * variants, picked by chance, and each variant is played part after part. The levels bring them to the loudness of the
+ * calculated cues.
+ */
+const recordings = {
+  // The arrows of Cupid: a fairytale harp; the file is silent after two seconds.
+  arrows: [[{ url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 }]],
+  creak: [[{ url: chairUrl, level: 0.24 }]],
+  hush: [[{ url: hushUrl, level: 0.51 }]],
+  ponder: [[{ url: thinkingUrl, level: 0.26 }]],
+  vision: [[{ url: seerUrl, level: 0.34 }]],
+  attack: [[{ url: wolfAttackUrl, level: 0.24 }]],
+  swallow: [[{ url: swallowUrl, level: 0.28 }]],
+  bottles: [[{ url: bottlesUrl, level: 0.32, length: 10, fade: 0.8 }]],
+  bow: [
+    [
+      { url: arrowNockUrl, level: 0.61, from: 0.1, length: 0.65, fade: 0.1 },
+      { url: bowDrawUrl, level: 0.61, length: 0.55, fade: 0.05 },
+    ],
+  ],
+  death: [
+    // One toll of a funeral bell that dies away.
+    [{ url: churchBellUrl, level: 0.22, from: 7.45, length: 5, fade: 2.5 }],
+    // Two strokes of a bell with crows, faded out before the third.
+    [{ url: crowBellUrl, level: 1.32, length: 6, fade: 1.3 }],
+  ],
+  door: [[{ url: doorCreakUrl, level: 0.38 }]],
+  howl: [[{ url: wolfHowlUrl, level: 0.47 }]],
+  shot: [[{ url: rifleShotUrl, level: 1.19 }]],
+} satisfies Record<string, readonly (readonly Part[])[]>;
 type RecordedCue = keyof typeof recordings;
-/** Brings the recordings to the loudness of the calculated cues. */
-const recordingLevels: Record<RecordedCue, number> = { howl: 0.47, shot: 1.19 };
 type CalculatedCue = Exclude<SoundCue, RecordedCue>;
 
 function isRecorded(cue: SoundCue): cue is RecordedCue {
@@ -34,8 +87,8 @@ interface Stage {
   readonly master: GainNode;
   readonly room: ConvolverNode;
   readonly noise: AudioBuffer;
-  /** The decoded recordings; undefined when one could not be loaded. */
-  readonly samples: Readonly<Record<RecordedCue, Promise<AudioBuffer | undefined>>>;
+  /** The decoded recordings by address; undefined when one could not be loaded. */
+  readonly samples: ReadonlyMap<string, Promise<AudioBuffer | undefined>>;
 }
 
 interface Synth {
@@ -45,22 +98,32 @@ interface Synth {
 
 /**
  * Makes every cue evenly loud; calibrated by measuring the rendered sounds (ear weighted, loudest fifth of a second).
- * The explosion stays the loudest and the swipe of the cards stays quiet on purpose.
+ * The explosion stays louder than the rest and the swipe of the cards stays quiet on purpose.
  */
+/** The sounds that repeat while something is going on; of several, one is picked by chance each time. */
+const loops: Record<LoopSound, readonly { readonly url: string; readonly level: number }[]> = {
+  brew: [{ url: cauldronUrl, level: 0.2 }],
+  magic: [
+    { url: magicOneUrl, level: 0.15 },
+    { url: magicTwoUrl, level: 0.26 },
+  ],
+};
+const loopFadeSeconds = 0.6;
+
 const levels: Record<CalculatedCue, number> = {
   buzz: 0.4,
   correct: 0.32,
   day: 0.25,
-  death: 0.2,
-  explosion: 0.37,
+  explosion: 0.1,
   flip: 0.93,
-  fuse: 0.91,
+  fuse: 0.55,
   night: 0.25,
   open: 0.34,
-  pass: 2.46,
+  close: 0.34,
+  pass: 1.6,
   skip: 1.01,
   swipe: 1.5,
-  tick: 3.54,
+  tick: 0.6,
   timeUp: 0.25,
   turn: 0.26,
   vote: 1.19,
@@ -110,7 +173,9 @@ function createStage(
       return undefined;
     }
   };
-  const samples = { howl: decode(recordings.howl), shot: decode(recordings.shot) };
+  const variants: readonly (readonly Part[])[] = Object.values(recordings).flat();
+  const urls = [...variants.flat(), ...Object.values(loops).flat()].map(({ url }) => url);
+  const samples = new Map(urls.map((url) => [url, decode(url)]));
   return { context, master, room, noise, samples };
 }
 
@@ -118,14 +183,25 @@ function createStage(
 function playRecording(stage: Stage, cue: RecordedCue, delaySeconds: number): void {
   const { context } = stage;
   const at = context.currentTime + delaySeconds;
-  void stage.samples[cue].then((buffer) => {
-    if (!buffer) return;
-    const source = context.createBufferSource();
-    source.buffer = buffer;
-    const level = context.createGain();
-    level.gain.value = recordingLevels[cue];
-    source.connect(level).connect(stage.master);
-    source.start(Math.max(at, context.currentTime));
+  const variants: readonly (readonly Part[])[] = recordings[cue];
+  const parts = variants[Math.floor(Math.random() * variants.length)]!;
+  void Promise.all(parts.map(({ url }) => stage.samples.get(url)!)).then((buffers) => {
+    let start = Math.max(at, context.currentTime);
+    parts.forEach(({ level, from = 0, length, fade }, index) => {
+      const buffer = buffers[index];
+      if (!buffer) return;
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      const gain = context.createGain();
+      gain.gain.value = level;
+      if (length !== undefined && fade !== undefined) {
+        gain.gain.setValueAtTime(level, start + length - fade);
+        gain.gain.linearRampToValueAtTime(0, start + length);
+      }
+      source.connect(gain).connect(stage.master);
+      source.start(start, from, length);
+      start += length ?? buffer.duration;
+    });
   });
 }
 
@@ -331,20 +407,10 @@ function sound(synth: Synth, cue: CalculatedCue, tock: boolean): void {
         tone(frequency, 0.08, { to: frequency * 1.25, gain: 0.07, delay, attack: 0.02 });
       }
       return;
-    case "death":
-      // A deep church bell: its partial tones, the high ones fade first.
-      for (const [ratio, gain, length] of [
-        [0.5, 0.25, 3.2],
-        [1, 0.3, 2.8],
-        [1.19, 0.2, 2],
-        [1.5, 0.12, 1.6],
-        [2, 0.14, 1.3],
-        [2.67, 0.07, 0.8],
-        [4.07, 0.04, 0.4],
-      ] as const) {
-        tone(220 * ratio, length, { gain, attack: 0.006 });
-      }
-      noise(0.03, { filter: "bandpass", frequency: 1500, gain: 0.2, attack: 0.002 });
+    // The start of a game turned around: from the bright note to the dark one.
+    case "close":
+      mallet(synth, 784, 0, 0.5);
+      mallet(synth, 523, 0.08);
       return;
     case "open":
       mallet(synth, 523, 0, 0.5);
@@ -386,8 +452,51 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
   target.addEventListener("pointerdown", unlock, { capture: true, passive: true });
   target.addEventListener("keydown", unlock, { capture: true });
 
+  // The repeating sound: it fades in and out, and its end runs into its start without a gap.
+  let looping: LoopSound | null = null;
+  let endLoop: (() => void) | undefined;
+  function startLoop(audio: Stage, name: LoopSound): void {
+    const { url, level } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
+    let stopped = false;
+    let end: (() => void) | undefined;
+    endLoop = () => {
+      stopped = true;
+      end?.();
+    };
+    void audio.samples.get(url)!.then((buffer) => {
+      if (stopped || !buffer) return;
+      const { context } = audio;
+      const gain = context.createGain();
+      gain.gain.setValueAtTime(0, context.currentTime);
+      gain.gain.linearRampToValueAtTime(level, context.currentTime + loopFadeSeconds);
+      gain.connect(audio.master);
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.connect(gain);
+      source.start();
+      end = () => {
+        const now = context.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(gain.gain.value, now);
+        gain.gain.linearRampToValueAtTime(0, now + loopFadeSeconds);
+        source.stop(now + loopFadeSeconds);
+      };
+    });
+  }
+
   return {
     canVibrate,
+    loop(next) {
+      if (next === looping) return;
+      endLoop?.();
+      endLoop = undefined;
+      looping = null;
+      const audio = next ? ready() : undefined;
+      if (!next || !audio) return;
+      looping = next;
+      startLoop(audio, next);
+    },
     play(cue, delaySeconds = 0) {
       if (volume <= 0) return;
       const audio = ready();

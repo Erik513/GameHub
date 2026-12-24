@@ -19,7 +19,10 @@ interface Props {
   readonly state: WerewolfState;
   readonly step?: {
     readonly waiting?: boolean;
-    readonly wolves?: boolean;
+    readonly called?: "wolf" | "cupid" | "bodyguard" | "nightGuest" | "drunk" | "lovers" | "seer";
+    readonly cover?: boolean;
+    readonly decided?: readonly ("bodyguard" | "cupid" | "drunk" | "nightGuest" | "wolf")[];
+    readonly loop?: "brew" | "magic" | null;
     readonly shot?: boolean;
   };
 }
@@ -29,6 +32,7 @@ function run(sounds: WerewolfSounds = allWerewolfSounds) {
     canVibrate: false,
     play: vi.fn(),
     ambience: vi.fn(),
+    loop: vi.fn(),
     setVolume: vi.fn(),
     vibrate: vi.fn(),
   };
@@ -45,7 +49,8 @@ function run(sounds: WerewolfSounds = allWerewolfSounds) {
   const cues = () => player.play.mock.calls.map(([cue]) => cue as string);
   const close = () => act(() => hook.result.current.closeVeil());
   const ambience = () => player.ambience.mock.lastCall?.[0] as string | null;
-  return { ambience, close, cues, go, hook, player, unmount: () => hook.unmount() };
+  const loop = () => player.loop.mock.lastCall?.[0] as string | null;
+  return { ambience, close, cues, go, hook, loop, player, unmount: () => hook.unmount() };
 }
 
 describe("useNarratorCues", () => {
@@ -64,27 +69,104 @@ describe("useNarratorCues", () => {
 
   it("howls once a night when the werewolves are called, after the scene of the nightfall", () => {
     const { close, cues, go } = run();
-    go(at("wolves"), { wolves: true });
+    go(at("wolves"), { called: "wolf" });
     expect(cues()).toEqual(["night"]);
     close();
     expect(cues()).toEqual(["night", "howl"]);
     go(at("witch"));
-    go(at("wolves"), { wolves: true });
+    go(at("wolves"), { called: "wolf" });
     expect(cues()).toEqual(["night", "howl"]);
-    go(at("wolves", 2), { wolves: true });
+    go(at("wolves", 2), { called: "wolf" });
     close();
     expect(cues().filter((cue) => cue === "howl")).toHaveLength(2);
   });
 
-  it("tolls for the dead of the night after the scene of the sunrise", () => {
-    const { close, cues, go, player } = run();
+  it("has its own sound for single calls and none for the others", () => {
+    const { close, cues, go } = run();
+    go(at("cupid"), { called: "cupid" });
+    close();
+    go(at("seer"), { called: "seer" });
+    go(at("drunkReveal"), { called: "drunk" });
+    expect(cues()).toEqual(["night", "bow", "bottles"]);
+  });
+
+  it("shoots Cupid's arrows once the lovers are chosen", () => {
+    const { close, cues, go } = run();
+    go(at("cupid"), { called: "cupid" });
+    close();
+    expect(cues()).toEqual(["night", "bow"]);
+    go(at("cupid"), { called: "cupid", decided: ["cupid"] });
+    go(at("lovers"), { called: "lovers", decided: ["cupid"] });
+    expect(cues()).toEqual(["night", "bow", "arrows"]);
+  });
+
+  it("growls once the wolves have chosen and gulps once the drunk has seen his role", () => {
+    const { close, cues, go } = run();
+    go(at("attack"), { called: "wolf" });
+    close();
+    go(at("attack"), { called: "wolf", decided: ["wolf"] });
+    go(at("drunkReveal"), { called: "drunk" });
+    go(at("drunkReveal"), { called: "drunk", decided: ["drunk"] });
+    expect(cues()).toEqual(["night", "howl", "attack", "bottles", "swallow"]);
+  });
+
+  it("lets the cauldron run until the witch has decided", () => {
+    const { close, go, loop, unmount, player } = run();
+    go(at("witch"), { loop: "brew" });
+    expect(loop()).toBeNull();
+    close();
+    expect(loop()).toBe("brew");
+    go(at("witch"), { loop: null });
+    expect(loop()).toBeNull();
+    go(at("magician"), { loop: "magic" });
+    expect(loop()).toBe("magic");
+    unmount();
+    expect(player.loop.mock.lastCall?.[0]).toBeNull();
+  });
+
+  it("closes the door only once the person is chosen", () => {
+    const { close, cues, go } = run();
+    go(at("bodyguard"), { called: "bodyguard" });
+    close();
+    expect(cues()).toEqual(["night"]);
+    go(at("bodyguard"), { called: "bodyguard", decided: ["bodyguard"] });
+    go(at("nightGuest"), { called: "nightGuest", decided: ["bodyguard"] });
+    expect(cues()).toEqual(["night", "door"]);
+    go(at("nightGuest"), { called: "nightGuest", decided: ["bodyguard", "nightGuest"] });
+    expect(cues()).toEqual(["night", "door", "door"]);
+  });
+
+  it("closes the door after a call for show too, when the narrator goes on", () => {
+    const { close, cues, go } = run();
+    go(at("bodyguard"), { called: "bodyguard", cover: true });
+    close();
+    expect(cues()).toEqual(["night"]);
+    go(at("wolves"), { called: "wolf" });
+    expect(cues()).toEqual(["night", "howl", "door"]);
+  });
+
+  it("tolls for the dead while the sunrise clears, once", () => {
+    vi.useFakeTimers();
+    const { close, cues, go } = run();
     go(at("attack"));
     close();
     go(at("morning"));
+    act(() => void vi.advanceTimersByTime(4799));
     expect(cues()).toEqual(["night", "day"]);
+    act(() => void vi.advanceTimersByTime(1));
+    expect(cues()).toEqual(["night", "day", "death"]);
     close();
     expect(cues()).toEqual(["night", "day", "death"]);
-    expect(player.play.mock.calls[2]![1]).toBe(1.5);
+    vi.useRealTimers();
+  });
+
+  it("tolls at once when the scene of the sunrise is tapped away", () => {
+    const { close, cues, go } = run();
+    go(at("attack"));
+    close();
+    go(at("morning"));
+    close();
+    expect(cues()).toEqual(["night", "day", "death"]);
   });
 
   it("keeps the background of night and day, and ends it with the game", () => {
@@ -104,7 +186,7 @@ describe("useNarratorCues", () => {
     ["signals", ["howl", "shot"], "day"],
   ] as const)("leaves out what is switched off: %s", (off, heard, background) => {
     const { ambience, close, cues, go } = run({ ...allWerewolfSounds, [off]: false });
-    go(at("wolves"), { wolves: true });
+    go(at("wolves"), { called: "wolf" });
     close();
     go(at("wolves"), { shot: true });
     go(at("morning"));
