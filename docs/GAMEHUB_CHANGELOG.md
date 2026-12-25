@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-25 (Glocken direkt nach dem Schuss)
+
+- Al-12-16: Nach dem Schuss des Jägers läuten die Glocken sofort, je Person ein Schlag, nicht erst beim Weitergehen.
+
 ## 2026-12-25 (Kreuz gehört zur Karte)
 
 - We-01-270: Beim Drücken der Karte mit der wahren Rolle bewegt sich das Schließen-Kreuz jetzt mit.

@@ -246,3 +246,7 @@ Schleife und Schluck hängen an `view.phase === "outro"` statt an `progress`.
 ## 2026-12-25, Al-12-16: Flaschen ab zufälliger Stelle
 
 `Loop.starts` lässt die Flaschenschleife an einer von sieben stillen Stellen beginnen; `webAudioFeedback.ts` neu mit Prettier formatiert.
+
+## 2026-12-25, Al-12-16: Glocken nach dem Schuss
+
+`useNarratorCues` läutet beim Schuss (`shotDead` aus der Vorschau `overviewState.shotDeaths`) und nicht noch einmal beim Verlassen von `hunter`; ohne Schuss (Verzicht) wie bisher. Spielregeln bleiben gleich.

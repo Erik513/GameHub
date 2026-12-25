@@ -268,6 +268,8 @@ export function NarratorView({
               ? "keys"
               : null,
     shot: view.card?.role === "hunter" && view.phase === "outro" && view.selection.picks.length > 0,
+    // Already known from the preview of the step: the hunter, the one he hits and a partner of that one.
+    shotDead: 1 + (after.shotDeaths?.length ?? 0),
   });
   // The players who have turned their card over: the deal goes on only for them, also after stepping back.
   const [seenRoles, setSeenRoles] = useState<readonly string[]>([]);

@@ -31,6 +31,7 @@ interface Props {
     readonly decided?: readonly ("bodyguard" | "cupid" | "drunk" | "nightGuest" | "wolf")[];
     readonly loop?: "bottles" | "brew" | "keys" | "magic" | null;
     readonly shot?: boolean;
+    readonly shotDead?: number;
   };
 }
 
@@ -253,8 +254,8 @@ describe("useNarratorCues", () => {
   });
 
   it.each([
-    ["ambience", ["night", "howl", "shot", "day", "lastDeath"], null],
-    ["roles", ["night", "day", "lastDeath"], "day"],
+    ["ambience", ["night", "howl", "shot", "death", "day", "lastDeath"], null],
+    ["roles", ["night", "death", "day", "lastDeath"], "day"],
     ["signals", ["howl", "shot"], "day"],
   ] as const)("leaves out what is switched off: %s", (off, heard, background) => {
     const { ambience, close, cues, go } = run({ ...allWerewolfSounds, [off]: false });
@@ -289,6 +290,22 @@ describe("useNarratorCues", () => {
     go(at("cupid"), { called: "cupid" });
     go(at("attack"), { called: "wolf" });
     expect(view()).toBeNull();
+  });
+
+  it("tolls right after the shot, once for each, and not again when the narrator goes on", () => {
+    const { close, cues, go, player } = run();
+    go(at("hunter"));
+    close();
+    player.play.mockClear();
+    go(at("hunter"), { shot: true, shotDead: 2 });
+    expect(player.play.mock.calls).toEqual([
+      ["shot", undefined],
+      ["death", 1],
+      ["death", 3.5],
+    ]);
+    go(at("day"));
+    close();
+    expect(cues().filter((cue) => cue === "death")).toHaveLength(2);
   });
 
   it("fires the shot of the hunter once", () => {

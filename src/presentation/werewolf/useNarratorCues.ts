@@ -69,6 +69,8 @@ interface CalledStep {
   readonly loop?: LoopSound | null;
   /** The narrator has confirmed whom the hunter shoots. */
   readonly shot?: boolean;
+  /** How many leave with that shot: the hunter and everybody who goes with it. */
+  readonly shotDead?: number;
 }
 
 /** How a call is heard; the narrator calls the role aloud anyway, so the sound tells nobody anything. */
@@ -107,7 +109,7 @@ export function useNarratorCues(
   state: WerewolfState,
   step: CalledStep = {},
 ): { readonly veil: Veil | null; readonly closeVeil: () => void } {
-  const { waiting = false, called, decided, shot = false, loop = null } = step;
+  const { waiting = false, called, decided, shot = false, shotDead = 1, loop = null } = step;
   const phase = waiting ? 0 : phaseOf(state);
   // `calls` are the roles called in this phase: the last one is the one that is up.
   const [shown, setShown] = useState<{
@@ -232,11 +234,15 @@ export function useNarratorCues(
 
   // Once a day or night: a shot that is taken back and confirmed again is not fired twice.
   const fired = useRef(shot ? phase : -1);
+  // The bell of this shot has rung, so it does not ring again when the narrator goes on.
+  const rung = useRef(-1);
   useEffect(() => {
     if (!shot || fired.current === phase) return;
     fired.current = phase;
+    rung.current = phase;
     roleSound("shot");
-  }, [phase, roleSound, shot]);
+    for (let i = 0; i < shotDead; i++) signal("death", shotSeconds + i * tollSeconds);
+  }, [phase, roleSound, shot, shotDead, signal]);
 
   const before = useRef({ phase, status: state.status, voted: votedOut(state) });
   useEffect(() => {
@@ -251,9 +257,11 @@ export function useNarratorCues(
       for (let i = 0; i < voted.tolled - last.voted.tolled; i++)
         signal("death", verdictSeconds + i * tollSeconds);
     }
-    // The hunter has shot (or passed) and is gone now; not on the way back to the morning or the exile.
+    // The hunter has passed and is gone now (after a shot the bell has rung already); not on the way back to the
+    // morning or the exile.
     if (
       last.status === "hunter" &&
+      rung.current !== last.phase &&
       !["morning", "exile", "drunkHunter", "finished"].includes(state.status)
     ) {
       // The hunter himself and everybody who goes with his shot.
