@@ -330,3 +330,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-25 Kreuz gehört zur Karte (We-01-270, Branch `gamehub/word-lists`)
 
 - `TrueRoleWindow` fasst Kreuz und Karte in `.ww-truerole__card` zusammen; gedrückt wird der ganze Kasten kleiner, nicht nur die Karte.
+
+## 2026-12-25 Augen gehen mit dem Grabstein (We-01-271, Branch `gamehub/word-lists`)
+
+- `describePlayers` (selectors.ts) zählt Markierungen nicht mehr, deren Urheber gerade als tot angesagt ist. Gilt auch für den Ermittler.

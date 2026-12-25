@@ -203,6 +203,24 @@ it("keeps every mark of the seer until she leaves, and the apprentice starts ane
   expect(looked(anew)).toEqual([three!.name]);
 });
 
+it("takes the marks of the seer away with the announcement of her death", () => {
+  const start = createWerewolf(names, "Max", () => 0.3, ["apprenticeSeer"], { wolfCount: 2 })!;
+  const seer = start.players.find((p) => p.role === "seer")!;
+  const target = villagers(start)[0]!;
+  const morning = {
+    ...start,
+    status: "morning",
+    victim: seer,
+    poisoned: null,
+    inspections: [{ by: seer.name, kind: "seer", target: target.name }],
+  } as unknown as WerewolfState;
+  const marked = (announce: boolean) =>
+    describePlayers(morning, announce).some((person) => person.inspected);
+  // The night is not announced yet: her marks stay. With the announcement she is out, and so are they.
+  expect(marked(false)).toBe(true);
+  expect(marked(true)).toBe(false);
+});
+
 it("marks the three people the investigator examined until he leaves", () => {
   const start = createWerewolf(names, "Max", () => 0.3, ["paranormalInvestigator"], {
     wolfCount: 2,

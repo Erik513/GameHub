@@ -162,12 +162,14 @@ export function describePlayers(state: WerewolfState, announce = true) {
     if (state.hammerVictim === name) causes.push("hammer");
     return causes;
   };
-  // Whether somebody carries a mark of the seer or of the investigator who is still in the game.
+  // Whether somebody carries a mark of the seer or of the investigator who is still in the game (and not announced as
+  // dead: in the morning the marks go together with the gravestone).
   const carriesMark = (name: string, kind: "investigator" | "seer") =>
     state.inspections.some(
       (entry) =>
         entry.kind === kind &&
         entry.target === name &&
+        !announced.has(entry.by) &&
         state.alive.some((person) => person.name === entry.by),
     );
   const night = !notNight.includes(state.status) || (!announce && state.status === "morning");

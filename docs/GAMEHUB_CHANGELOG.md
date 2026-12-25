@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-25 (Augen gehen mit dem Grabstein)
+
+- We-01-271: Stirbt die Seherin oder der Ermittler in der Nacht, verschwinden ihre Markierungen in der Übersicht schon am Morgen mit dem Grabstein.
+
 ## 2026-12-25 (Glocken direkt nach dem Schuss)
 
 - Al-12-16: Nach dem Schuss des Jägers läuten die Glocken sofort, je Person ein Schlag, nicht erst beim Weitergehen.
