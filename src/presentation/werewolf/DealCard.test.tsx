@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { I18nextProvider } from "react-i18next";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createGameHubI18n } from "../../i18n";
 import { DealCard } from "./DealCard";
 import type { RoleVariant } from "./roleAbilities";
@@ -44,6 +44,30 @@ describe("DealCard", () => {
       }
     },
   );
+
+  it("does not turn a card that stays open (the true role of the drunk)", async () => {
+    const i18n = await createGameHubI18n("en");
+    const animate = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, "animate", { configurable: true, value: animate });
+    render(
+      <I18nextProvider i18n={i18n}>
+        <DealCard
+          amulet={false}
+          mayor="doubleVote"
+          name="Anna"
+          open
+          position={1}
+          role="hunter"
+          total={1}
+          variant={null}
+        />
+      </I18nextProvider>,
+    );
+    await userEvent.click(screen.getByRole("button", { pressed: true }));
+    expect(animate).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { pressed: true })).toBeInTheDocument();
+    Reflect.deleteProperty(HTMLElement.prototype, "animate");
+  });
 
   it("shows no label for a role without options", async () => {
     const user = await renderCard("en", null);

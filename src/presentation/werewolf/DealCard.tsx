@@ -78,12 +78,16 @@ export function DealCard({
       art={art ? { image: art, side: shown ? "front" : "back" } : undefined}
       base="ww-deal"
       label={name}
-      onToggle={() => {
-        if (open) return;
-        setShown((current) => !current);
-        setSeen(true);
-        reportSeen(name);
-      }}
+      // A card that stays open is fixed: without a tap it does not turn (and makes no sound).
+      onToggle={
+        open
+          ? undefined
+          : () => {
+              setShown((current) => !current);
+              setSeen(true);
+              reportSeen(name);
+            }
+      }
       seen={seen}
       shown={shown}
       tapLabel={

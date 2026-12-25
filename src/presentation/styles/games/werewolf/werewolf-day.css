@@ -48,6 +48,7 @@
 .ww-truerole .ww-deal__face {
   height: 100%;
   min-height: 0;
+  cursor: default;
 }
 
 .ww-truerole .ww-deal__info {
