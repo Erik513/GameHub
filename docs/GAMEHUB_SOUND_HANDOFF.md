@@ -242,3 +242,7 @@ Gemessen im Player (K-gewichtet, lauteste 400 ms): Signale -22 bis -29 dB. Neu: 
 ## 2026-12-25, Al-12-16: Ende des Klimperns
 
 Schleife und Schluck hängen an `view.phase === "outro"` statt an `progress`.
+
+## 2026-12-25, Al-12-16: Flaschen ab zufälliger Stelle
+
+`Loop.starts` lässt die Flaschenschleife an einer von sieben stillen Stellen beginnen; `webAudioFeedback.ts` neu mit Prettier formatiert.

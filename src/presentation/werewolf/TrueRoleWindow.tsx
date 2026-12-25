@@ -43,25 +43,28 @@ export function TrueRoleWindow({
       className="ww-truerole"
       role="dialog"
     >
-      <button
-        aria-label={t("werewolfNarrator.guide.trueRole.close")}
-        className="ww-truerole__close"
-        onClick={onClose}
-        title={t("werewolfNarrator.guide.trueRole.close")}
-        type="button"
-      >
-        <Icon name="close" />
-      </button>
-      <DealCard
-        amulet={amulet}
-        mayor={mayor}
-        name={name}
-        open
-        position={1}
-        role={role}
-        total={1}
-        variant={variant}
-      />
+      {/* The cross belongs to the card: both give way together when the card is pressed. */}
+      <div className="ww-truerole__card">
+        <button
+          aria-label={t("werewolfNarrator.guide.trueRole.close")}
+          className="ww-truerole__close"
+          onClick={onClose}
+          title={t("werewolfNarrator.guide.trueRole.close")}
+          type="button"
+        >
+          <Icon name="close" />
+        </button>
+        <DealCard
+          amulet={amulet}
+          mayor={mayor}
+          name={name}
+          open
+          position={1}
+          role={role}
+          total={1}
+          variant={variant}
+        />
+      </div>
     </div>
   );
 }

@@ -120,11 +120,18 @@ interface Loop {
   readonly pieces?: readonly (readonly [from: number, to: number])[];
   /** How long it takes to fade out, where the usual time is too long. */
   readonly endSeconds?: number;
+  /**
+   * Places in the recording where the loop may begin, one picked by chance, so it does not sound the same every time.
+   * Each lies in a silent stretch (measured), so no sound begins cut off.
+   */
+  readonly starts?: readonly number[];
 }
 const loops: Record<LoopSound, readonly Loop[]> = {
   brew: [{ url: cauldronUrl, level: 0.055 }],
   // The drunk, until he knows who he is. It ends quickly, so his swallow is heard by itself.
-  bottles: [{ url: bottlesUrl, level: 0.32, endSeconds: 0.4 }],
+  bottles: [
+    { url: bottlesUrl, level: 0.32, endSeconds: 0.4, starts: [1.5, 3.8, 5.8, 9.7, 11, 14.5, 16.5] },
+  ],
   // Somebody fiddling with keys: a plain loop would be noticed, so quiet pieces follow each other with pauses.
   keys: [
     {
@@ -531,7 +538,13 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
   }
 
   function startLoop(audio: Stage, name: LoopSound): void {
-    const { url, level, pieces, endSeconds = loopEndSeconds } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
+    const {
+      url,
+      level,
+      pieces,
+      endSeconds = loopEndSeconds,
+      starts,
+    } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
     let stopped = false;
     let end: (() => void) | undefined;
     endLoop = () => {
@@ -553,7 +566,8 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
         source.buffer = buffer;
         source.loop = true;
         source.connect(gain);
-        source.start();
+        if (starts) source.start(0, starts[Math.floor(Math.random() * starts.length)]);
+        else source.start();
         silence = (when) => source.stop(when);
       }
       end = () => {

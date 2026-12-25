@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-25 (Kreuz gehört zur Karte)
+
+- We-01-270: Beim Drücken der Karte mit der wahren Rolle bewegt sich das Schließen-Kreuz jetzt mit.
+
+## 2026-12-25 (Flaschen ab zufälliger Stelle)
+
+- Al-12-16: Das Klimpern beim Trunkenbold beginnt jedes Mal an einer anderen Stelle der Aufnahme.
+
 ## 2026-12-25 (Klimpern bis zur Bestätigung)
 
 - Al-12-16: Die Flaschen klimpern, bis der Erzähler „Aufgabe erledigt“ antippt, nicht nur bis die Karte geschlossen ist. Erst dann folgt der Schluck.
