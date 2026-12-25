@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 564,
-      "totalTasks": 575,
+      "completedTasks": 565,
+      "totalTasks": 576,
       "percent": 98.1
     }
   },
@@ -3092,6 +3092,12 @@
           "title": "Markierungen der Seherin verschwinden mit der Ansage ihres Todes",
           "status": "done",
           "validation": "Regressionstest, Werwolf- und Oberflächentests, tsc, ESLint, Prettier."
+        },
+        {
+          "id": "We-01-272",
+          "title": "Endbildschirm: kein Leerraum unter der eingeklappten Legende",
+          "status": "done",
+          "validation": "Im eigenen Testbrowser gemessen und angesehen (486 x 992), Oberflächentests, Prettier."
         }
       ]
     },

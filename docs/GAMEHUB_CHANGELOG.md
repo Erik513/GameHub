@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-25 (Endbildschirm: Legende weiter unten)
+
+- We-01-272: Unter der eingeklappten Legende am Spielende liegen bis zum „Zurück“-Knopf nur noch 8 statt 48 Pixel; die Spielerliste bekommt den Platz.
+
 ## 2026-12-25 (Augen gehen mit dem Grabstein)
 
 - We-01-271: Stirbt die Seherin oder der Ermittler in der Nacht, verschwinden ihre Markierungen in der Übersicht schon am Morgen mit dem Grabstein.

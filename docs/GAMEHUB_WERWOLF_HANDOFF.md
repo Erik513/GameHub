@@ -334,3 +334,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-25 Augen gehen mit dem Grabstein (We-01-271, Branch `gamehub/word-lists`)
 
 - `describePlayers` (selectors.ts) zählt Markierungen nicht mehr, deren Urheber gerade als tot angesagt ist. Gilt auch für den Ermittler.
+
+## 2026-12-25 Endbildschirm: Legende weiter unten (We-01-272, Branch `gamehub/word-lists`)
+
+- `werewolf-narrator.css`: Der Ergebniskasten hat beim Werwolf-Ende keinen Zeilenabstand und der „Zurück“-Knopf keinen oberen Rand mehr. Nur Darstellung.
