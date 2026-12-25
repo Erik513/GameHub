@@ -5,7 +5,7 @@ import { PhaseVeil } from "./PhaseVeil";
 afterEach(() => vi.useRealTimers());
 
 it.each([
-  ["day", undefined, 6500],
+  ["day", undefined, 8000],
   ["night", undefined, 9000],
   ["night", "Everybody closes their eyes", 12000],
 ] as const)("stays for its time (%s, %s)", async (time, announcement, milliseconds) => {

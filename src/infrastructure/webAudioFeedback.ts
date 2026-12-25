@@ -56,8 +56,8 @@ const recordings = {
   verdict: [[{ url: gavelUrl, level: 0.3 }]],
   vision: [[{ url: seerUrl, level: 0.34 }]],
   attack: [[{ url: wolfAttackUrl, level: 0.24 }]],
-  swallow: [[{ url: swallowUrl, level: 0.28 }]],
-  bottles: [[{ url: bottlesUrl, level: 0.32, length: 10, fade: 0.8 }]],
+  // The gulp and the "ah"; the file ends with the start of another gulp, which is left out.
+  swallow: [[{ url: swallowUrl, level: 0.28, length: 3.45, fade: 0.15 }]],
   bow: [
     [
       { url: arrowNockUrl, level: 0.61, from: 0.1, length: 0.65, fade: 0.1 },
@@ -118,9 +118,13 @@ interface Loop {
   readonly level: number;
   /** Stretches of the recording, played one at a time in changing order instead of the whole as a loop. */
   readonly pieces?: readonly (readonly [from: number, to: number])[];
+  /** How long it takes to fade out, where the usual time is too long. */
+  readonly endSeconds?: number;
 }
 const loops: Record<LoopSound, readonly Loop[]> = {
   brew: [{ url: cauldronUrl, level: 0.055 }],
+  // The drunk, until he knows who he is. It ends quickly, so his swallow is heard by itself.
+  bottles: [{ url: bottlesUrl, level: 0.32, endSeconds: 0.4 }],
   // Somebody fiddling with keys: a plain loop would be noticed, so quiet pieces follow each other with pauses.
   keys: [
     {
@@ -527,7 +531,7 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
   }
 
   function startLoop(audio: Stage, name: LoopSound): void {
-    const { url, level, pieces } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
+    const { url, level, pieces, endSeconds = loopEndSeconds } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
     let stopped = false;
     let end: (() => void) | undefined;
     endLoop = () => {
@@ -556,8 +560,8 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
         const now = context.currentTime;
         gain.gain.cancelScheduledValues(now);
         gain.gain.setValueAtTime(gain.gain.value, now);
-        gain.gain.linearRampToValueAtTime(0, now + loopEndSeconds);
-        silence(now + loopEndSeconds);
+        gain.gain.linearRampToValueAtTime(0, now + endSeconds);
+        silence(now + endSeconds);
       };
     });
   }

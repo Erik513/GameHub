@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
  * How long a scene stays before it goes away on its own. The night is longer, so that not one thing follows the other
  * at once; longest when a sentence has to be read aloud in it.
  */
-const veilMilliseconds = { day: 6500, night: 9000, rest: 4000, announced: 12000 };
+const veilMilliseconds = { day: 8000, night: 9000, rest: 4000, announced: 12000 };
 
 interface PhaseVeilProps {
   /** `rest` is the short pause in the night between two roles. */

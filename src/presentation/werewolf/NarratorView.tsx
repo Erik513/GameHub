@@ -226,6 +226,8 @@ export function NarratorView({
   const called = view.card?.role;
   const confirmed =
     view.phase === "outro" || (view.selection.ability === null && view.selection.picks.length > 0);
+  // The drunk: the window with the card of his true role (the narrator shows it to him).
+  const [revealOpen, setRevealOpen] = useState(false);
   const { veil, closeVeil } = useNarratorCues(view.state, {
     waiting: view.phase === "ready",
     called: view.state.status === "drunkReveal" ? "drunk" : view.card?.role,
@@ -237,7 +239,9 @@ export function NarratorView({
       // Not from the victim: a protected one would stay silent and give the protection away.
       ...(view.card?.role === "wolf" && view.phase === "outro" ? (["wolf"] as const) : []),
       // The drunk has seen his true role.
-      ...(view.state.status === "drunkReveal" && view.progress >= 1 ? (["drunk"] as const) : []),
+      ...(view.state.status === "drunkReveal" && view.phase === "outro"
+        ? (["drunk"] as const)
+        : []),
       ...(confirmed &&
       (called === "seer" || called === "apprenticeSeer" || called === "spellcaster")
         ? [called]
@@ -251,17 +255,20 @@ export function NarratorView({
     ],
     // The cauldron and the magic last until the next role is up, the keys only until the amulet's way is decided.
     loop:
-      called === "witch"
-        ? "brew"
-        : called === "magician"
-          ? "magic"
-          : called === "amuletPass" && view.phase !== "outro"
-            ? "keys"
-            : null,
+      view.state.status === "drunkReveal"
+        ? // The bottles clink from his waking until the narrator confirms the box; closing the card is not enough.
+          view.phase !== "outro"
+          ? "bottles"
+          : null
+        : called === "witch"
+          ? "brew"
+          : called === "magician"
+            ? "magic"
+            : called === "amuletPass" && view.phase !== "outro"
+              ? "keys"
+              : null,
     shot: view.card?.role === "hunter" && view.phase === "outro" && view.selection.picks.length > 0,
   });
-  // The drunk: the window with the card of his true role (the narrator shows it to him).
-  const [revealOpen, setRevealOpen] = useState(false);
   // The players who have turned their card over: the deal goes on only for them, also after stepping back.
   const [seenRoles, setSeenRoles] = useState<readonly string[]>([]);
   const markSeen = useCallback((player: string) => {

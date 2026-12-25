@@ -2,7 +2,6 @@
 export type SoundCue =
   | "arrows"
   | "attack"
-  | "bottles"
   | "bow"
   | "buzz"
   | "cackle"
@@ -41,7 +40,7 @@ export type SoundCue =
 export type Ambience = "day" | "night";
 
 /** A sound that runs again and again while something is going on: the witch at her cauldron, the magician at work, the holder playing with the amulet. */
-export type LoopSound = "brew" | "keys" | "magic";
+export type LoopSound = "bottles" | "brew" | "keys" | "magic";
 
 /** Sound and vibration of the device. Implementations live outside the business layer. */
 export interface FeedbackPlayer {

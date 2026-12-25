@@ -22,7 +22,7 @@ function phaseOf(state: WerewolfState): number {
 }
 
 /** When the sunrise scene starts to clear and the dead can be seen behind it, after its beginning. */
-const dawnMilliseconds = 4800;
+const dawnMilliseconds = 6000;
 
 /** How long the gavel is heard before the bell begins. */
 const verdictSeconds = 1.3;
@@ -42,7 +42,7 @@ function deadNow(state: WerewolfState): number {
 /** The time from one toll to the next, so they can be counted. */
 const tollSeconds = 2.5;
 /** How long the nightfall and the sunrise are seen before they are heard. */
-const sceneSoundSeconds = 1.2;
+const sceneSoundSeconds = 2.5;
 
 /**
  * Who has left the game by the votes of this day: everybody, and those the bell tolls for (not the hunter). The result
@@ -74,7 +74,6 @@ interface CalledStep {
 /** How a call is heard; the narrator calls the role aloud anyway, so the sound tells nobody anything. */
 const callSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
   cupid: "bow",
-  drunk: "bottles",
   lovers: "love",
   magician: "hmm",
   mayor: "creak",
@@ -172,7 +171,13 @@ export function useNarratorCues(
       : phase % 2
         ? "day"
         : "night";
-  useEffect(() => setAmbience(ambience), [ambience, setAmbience]);
+  // While its scene is up, the background waits for the same moment as the fanfare; the old one ends at once.
+  useEffect(() => {
+    if (!time || !ambience) return setAmbience(ambience);
+    setAmbience(null);
+    const timer = window.setTimeout(() => setAmbience(ambience), sceneSoundSeconds * 1000);
+    return () => window.clearTimeout(timer);
+  }, [ambience, setAmbience, time]);
   useEffect(() => () => setAmbience(null), [setAmbience]);
 
   // It runs for as long as the role has not decided.

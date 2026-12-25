@@ -1,5 +1,25 @@
 # GameHub Changelog
 
+## 2026-12-25 (Klimpern bis zur Bestätigung)
+
+- Al-12-16: Die Flaschen klimpern, bis der Erzähler „Aufgabe erledigt“ antippt, nicht nur bis die Karte geschlossen ist. Erst dann folgt der Schluck.
+
+## 2026-12-25 (Feste Karte beim Trunkenbold)
+
+- We-01-269: Die Karte mit der wahren Rolle des Trunkenbolds lässt sich nicht mehr umdrehen und hat keine Umdrehanimation.
+
+## 2026-12-25 (Trunkenbold: Klimpern und ein Schluck)
+
+- Al-12-16: Die Flaschen klimpern vom Aufwachen des Trunkenbolds, bis seine wahre Rolle gezeigt ist. Danach folgt ein Schluck; der abgehackte zweite am Ende ist weg.
+
+## 2026-12-25 (Flaschen beim Zeigen der Rolle)
+
+- Al-12-16: Die Flaschen klirren jetzt, wenn dem Trunkenbold seine wahre Rolle gezeigt wird, nicht schon beim Wecken.
+
+## 2026-12-25 (Tag und Nacht lassen sich Zeit)
+
+- Al-12-16: Fanfare und Kulisse beginnen erst 2,5 Sekunden nach dem Erscheinen von Nacht- oder Tagesansicht. Die Tagesansicht bleibt 8 statt 6,5 Sekunden.
+
 ## 2026-12-25 (Trunkenbold wacht von selbst auf)
 
 - We-01-268: Beim erfahrenen Erzähler wird auch der Trunkenbold von selbst geweckt. Nur das Zeigen der wahren Rolle bleibt eine Aufgabe.

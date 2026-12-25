@@ -62,7 +62,7 @@
   font-size: 1.25rem;
   text-align: center;
   cursor: pointer;
-  animation: kit-veil 6.5s ease-in-out both;
+  animation: kit-veil 8s ease-in-out both;
 }
 
 .kit-veil__sign {

@@ -29,7 +29,7 @@ interface Props {
     readonly waiting?: boolean;
     readonly called?: "wolf" | "cupid" | "bodyguard" | "nightGuest" | "drunk" | "lovers" | "seer";
     readonly decided?: readonly ("bodyguard" | "cupid" | "drunk" | "nightGuest" | "wolf")[];
-    readonly loop?: "brew" | "keys" | "magic" | null;
+    readonly loop?: "bottles" | "brew" | "keys" | "magic" | null;
     readonly shot?: boolean;
   };
 }
@@ -67,7 +67,7 @@ describe("useNarratorCues", () => {
     go(at("attack"));
     expect(cues()).toEqual(["night"]);
     // A moment after the scene has appeared.
-    expect(player.play.mock.lastCall).toEqual(["night", 1.2]);
+    expect(player.play.mock.lastCall).toEqual(["night", 2.5]);
     expect(hook.result.current.veil?.time).toBe("night");
     go(at("day"));
     expect(cues()).toEqual(["night", "day"]);
@@ -102,7 +102,8 @@ describe("useNarratorCues", () => {
     close();
     go(at("drunkReveal"), { called: "drunk" });
     close();
-    expect(cues()).toEqual(["night", "bow", "bottles"]);
+    // The bottles are a repeating sound, not a cue of their own.
+    expect(cues()).toEqual(["night", "bow"]);
   });
 
   it("shoots Cupid's arrows once the lovers are chosen and plays their harp when they wake", () => {
@@ -124,7 +125,7 @@ describe("useNarratorCues", () => {
     go(at("drunkReveal"), { called: "drunk" });
     close();
     go(at("drunkReveal"), { called: "drunk", decided: ["drunk"] });
-    expect(cues()).toEqual(["night", "howl", "attack", "bottles", "swallow"]);
+    expect(cues()).toEqual(["night", "howl", "attack", "swallow"]);
   });
 
   it("lets the cauldron run until the witch has decided", () => {
@@ -171,7 +172,7 @@ describe("useNarratorCues", () => {
     go(at("attack"));
     close();
     go(at("morning"));
-    act(() => void vi.advanceTimersByTime(4799));
+    act(() => void vi.advanceTimersByTime(5999));
     expect(cues()).toEqual(["night", "day"]);
     act(() => void vi.advanceTimersByTime(1));
     expect(cues()).toEqual(["night", "day", "lastDeath"]);
@@ -234,14 +235,21 @@ describe("useNarratorCues", () => {
   });
 
   it("keeps the background of night and day, and ends it with the game", () => {
+    vi.useFakeTimers();
     const { ambience, go, unmount } = run();
     expect(ambience()).toBeNull();
     go(at("attack"));
+    // Not with the picture at once, but together with its fanfare.
+    expect(ambience()).toBeNull();
+    act(() => void vi.advanceTimersByTime(2500));
     expect(ambience()).toBe("night");
     go(at("morning"));
+    expect(ambience()).toBeNull();
+    act(() => void vi.advanceTimersByTime(2500));
     expect(ambience()).toBe("day");
     unmount();
     expect(ambience()).toBeNull();
+    vi.useRealTimers();
   });
 
   it.each([

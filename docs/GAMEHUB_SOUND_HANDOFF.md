@@ -226,3 +226,19 @@ Der Ersatzauslöser „Scheinaufruf vorbei“ in `useNarratorCues` (samt `cover`
 ## 2026-12-25, Al-12-16: Lautstärken
 
 Gemessen im Player (K-gewichtet, lauteste 400 ms): Signale -22 bis -29 dB. Neu: `cackle` 0,065 (-33 dB), `brew` 0,055 (-40 dB), `magic` 0,06 und 0,095 (-37 dB), `hmm` 0,47 und 0,69 (-31 dB). Kulissen liegen bei etwa -55 dB und blieben. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Spätere Szenentöne
+
+`sceneSoundSeconds` 2,5, auch für die Kulisse (die alte endet sofort). `veilMilliseconds.day` 8000, `dawnMilliseconds` 6000. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Flaschen des Trunkenbolds
+
+`bottles` ist kein `callSounds`-Eintrag mehr, sondern folgt `showing` (Fenster mit der wahren Rolle). Das Schlucken beim Schließen bleibt. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Trunkenbold-Töne
+
+`bottles` ist jetzt eine `LoopSound` (Ausklang 0,4 s), aktiv bei `drunkReveal` mit `progress < 1`; der Cue und `showing` sind entfernt. `swallow` endet nach 3,45 s. Ersetzt die beiden früheren Flaschen-Einträge. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Ende des Klimperns
+
+Schleife und Schluck hängen an `view.phase === "outro"` statt an `progress`.

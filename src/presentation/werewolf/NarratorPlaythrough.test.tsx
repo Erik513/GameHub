@@ -183,7 +183,12 @@ describe("NarratorView playthrough", () => {
         const total = options.reduce((sum, option) => sum + option.weight, 0);
         let pick = random() * total;
         const chosen = options.find((option) => (pick -= option.weight) < 0) ?? options[0]!;
+        const heardBefore = player.play.mock.calls.length;
+        const tapped = chosen.element.getAttribute("aria-label") ?? chosen.element.textContent;
         fireEvent.click(chosen.element);
+        // The drunk drinks when the narrator confirms the box, not already when the card is closed.
+        if (player.play.mock.calls.slice(heardBefore).some((call) => call[0] === "swallow"))
+          expect(tapped).toBe("Task done");
       }
       const last = (document.querySelector(".ww-night")?.textContent ?? "").slice(0, 300);
       cleanup();
@@ -194,6 +199,7 @@ describe("NarratorView playthrough", () => {
       const loops = player.loop.mock.calls.map(([sound]) => sound as string | null);
       expect(cues).toContain("attack");
       expect(cues.includes("swallow"), "the drunk drinks").toBe(settings.drunk === true);
+      expect(loops.includes("bottles"), "the bottles clink").toBe(settings.drunk === true);
       expect(loops.includes("brew"), "the cauldron runs").toBe(roles.includes("witch"));
       expect(loops.includes("magic"), "the magician works").toBe(roles.includes("magician"));
       expect(loops.includes("keys"), "the holder plays with the amulet").toBe(
