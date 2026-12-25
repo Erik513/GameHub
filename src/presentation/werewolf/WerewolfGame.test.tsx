@@ -69,6 +69,7 @@ it.each(["en", "de"] as const)(
         /Hand the device to this person|Gib das Gerät an diese Person weiter/,
       ),
     ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^(Settings|Einstellungen)$/ }));
     await user.click(screen.getByRole("button", { name: /End game|Spiel beenden/ }));
     await new Promise((resolve) => setTimeout(resolve, 450));
     await user.click(screen.getByRole("button", { name: /Tap again|Nochmal tippen/ }));

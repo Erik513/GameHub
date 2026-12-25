@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-25 (Spiel beenden im Einstellungsfenster)
+
+- Al-08-32: In der Leiste eines laufenden Spiels gibt es kein rotes Kreuz mehr. Das Zahnrad steht immer ganz rechts, „Spiel beenden“ (mit Bestätigung durch zweites Tippen) steht in seinem Fenster. Gilt für alle Spiele über den gemeinsamen Baustein.
+
 ## 2026-12-25 (Amor: Abschuss der zwei Pfeile)
 
 - Al-12-16: Zwischen Bogenspannen und Harfe hört man jetzt, wie zwei Pfeile von der Sehne gehen.

@@ -1,18 +1,25 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Dialog, Icon } from "../components";
+import { EndGameButton } from "./EndGameButton";
 import { useFeedback } from "./FeedbackContext";
 import { VolumeSlider } from "./VolumeSlider";
 
 /**
- * The one button of the game bar for everything besides the game itself: its window leads to the rules and sets the
- * sound of the running game, where the app settings are not reachable.
+ * The one button of the game bar for everything besides the game itself: its window leads to the rules, sets the sound
+ * of the running game (the app settings are not reachable then) and ends the game.
  */
-export function GameSettingsButton({ onRules }: { readonly onRules?: (() => void) | undefined }) {
+export function GameSettingsButton({
+  onEnd,
+  onRules,
+}: {
+  readonly onEnd?: (() => void) | undefined;
+  readonly onRules?: (() => void) | undefined;
+}) {
   const { t } = useTranslation();
   const { available } = useFeedback();
   const [open, setOpen] = useState(false);
-  if (!onRules && !available) return null;
+  if (!onRules && !onEnd && !available) return null;
   const label = t("kitSound.window");
   return (
     <>
@@ -39,6 +46,14 @@ export function GameSettingsButton({ onRules }: { readonly onRules?: (() => void
             </Button>
           )}
           {available && <VolumeSlider />}
+          {onEnd && (
+            <EndGameButton
+              onConfirm={() => {
+                setOpen(false);
+                onEnd();
+              }}
+            />
+          )}
         </div>
       </Dialog>
     </>

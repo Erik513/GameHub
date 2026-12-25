@@ -1,4 +1,5 @@
 import { act, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { I18nextProvider } from "react-i18next";
 import { expect, it, vi } from "vitest";
 import { createGameHubI18n } from "../i18n";
@@ -49,8 +50,10 @@ it("keeps the header of the main menu in the setup screen and goes back without 
 it("keeps the bar of the game in the end screen and goes back without asking", async () => {
   const onBack = await renderGame("end");
   expect(screen.getByText("Round 2/5")).toBeVisible();
-  expect(screen.getByRole("button", { name: "End game" })).toBeVisible();
   expect(screen.queryByRole("button", { name: "Close game" })).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Settings" }));
+  expect(screen.getByRole("button", { name: "End game" })).toBeVisible();
+  await userEvent.click(screen.getByRole("button", { name: "Close" }));
 
   await pressSystemBack();
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -60,7 +63,8 @@ it("keeps the bar of the game in the end screen and goes back without asking", a
 it("shows the bar of the game while it runs and asks before the Back key ends it", async () => {
   const onBack = await renderGame("game");
   expect(screen.getByText("Round 2/5")).toBeVisible();
-  expect(screen.queryByRole("button", { name: "Settings" })).not.toBeInTheDocument();
+  // Without rules and sound the settings button is still there: its window ends the game.
+  expect(screen.getByRole("button", { name: "Settings" })).toBeVisible();
 
   await pressSystemBack();
   expect(screen.getByRole("dialog", { name: "End the game?" })).toBeVisible();

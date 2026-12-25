@@ -6,11 +6,23 @@ import { createGameHubI18n } from "../../i18n";
 import { GameBar } from "./GameBar";
 
 it.each([
-  { language: "en", settings: "Settings", rules: "Rules", end: "End game" },
-  { language: "de", settings: "Einstellungen", rules: "Spielregeln", end: "Spiel beenden" },
+  {
+    language: "en",
+    settings: "Settings",
+    rules: "Rules",
+    end: "End game",
+    armed: "Tap again to end",
+  },
+  {
+    language: "de",
+    settings: "Einstellungen",
+    rules: "Spielregeln",
+    end: "Spiel beenden",
+    armed: "Nochmal tippen zum Beenden",
+  },
 ] as const)(
   "shows the status, the rules, the game's own buttons and $end in $language",
-  async ({ language, settings, rules, end }) => {
+  async ({ language, settings, rules, end, armed }) => {
     const i18n = await createGameHubI18n(language);
     const onRules = vi.fn();
     const onEnd = vi.fn();
@@ -26,18 +38,21 @@ it.each([
     const buttons = screen
       .getAllByRole("button")
       .map((button) => button.getAttribute("aria-label") ?? button.textContent);
-    expect(buttons).toEqual(["Own", settings, end]);
+    // The settings button is always the last one of the bar; ending the game is in its window.
+    expect(buttons).toEqual(["Own", settings]);
 
     await user.click(screen.getByRole("button", { name: settings }));
     await user.click(screen.getByRole("button", { name: rules }));
     expect(onRules).toHaveBeenCalledOnce();
     // "End game" asks first: only the second tap ends the game.
+    await user.click(screen.getByRole("button", { name: settings }));
     await user.click(screen.getByRole("button", { name: end }));
     expect(onEnd).not.toHaveBeenCalled();
     // A tap right after the first one is ignored (double tap).
     await new Promise((resolve) => setTimeout(resolve, 450));
-    await user.click(screen.getAllByRole("button").at(-1)!);
+    await user.click(screen.getByRole("button", { name: armed }));
     expect(onEnd).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   },
 );
 

@@ -892,7 +892,7 @@ button:active:not(:disabled),
 
 /* A button that waits for the second tap keeps its size: it only pulses. */
 .site-header .confirm-button[data-armed="true"],
-.kit-game-bar .confirm-button[data-armed="true"] {
+.dialog .confirm-button[data-armed="true"] {
   animation: confirm-pulse 1s ease-in-out infinite;
 }
 

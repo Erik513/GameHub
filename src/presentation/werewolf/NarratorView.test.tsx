@@ -152,6 +152,7 @@ describe.each([
   it("asks inside the button before it ends the game", async () => {
     const onEnd = vi.fn();
     const user = await renderView(language, onEnd);
+    await user.click(screen.getByRole("button", { name: /^(Settings|Einstellungen)$/ }));
     await user.click(screen.getByRole("button", { name: /End game|Spiel beenden/ }));
     expect(onEnd).not.toHaveBeenCalled();
     expect(screen.queryByRole("alertdialog")).toBeNull();

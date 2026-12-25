@@ -1,6 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "../components";
-import { EndGameButton } from "./EndGameButton";
 import { GameSettingsButton } from "./GameSettingsButton";
 
 interface GameBarProps {
@@ -16,13 +15,13 @@ interface GameBarProps {
   readonly onRules?: () => void;
   /** The game's own buttons, left of the settings button (the overview, the pause …). */
   readonly children?: ReactNode;
-  /** Ends the game (after the second tap); without it there is no button (the game ends another way). */
+  /** Ends the game, from the window of the settings button; without it that window has no "End game". */
   readonly onEnd?: () => void;
 }
 
 /**
- * The bar of a running game, the same in every game: the status at the left, then the game's own buttons, the settings
- * (rules and sound) and "End game" at the right. While a game runs it takes the place of the header of the app.
+ * The bar of a running game, the same in every game: the status at the left, then the game's own buttons and, always at
+ * the right, the settings (rules, sound and "End game"). While a game runs it takes the place of the header of the app.
  */
 export function GameBar({
   status,
@@ -45,8 +44,7 @@ export function GameBar({
         <strong>{status}</strong>
       </span>
       {children}
-      <GameSettingsButton onRules={onRules} />
-      {onEnd && <EndGameButton compact onConfirm={onEnd} />}
+      <GameSettingsButton onEnd={onEnd} onRules={onRules} />
     </header>
   );
 }

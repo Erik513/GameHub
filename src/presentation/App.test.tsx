@@ -108,6 +108,8 @@ describe("App", () => {
     expect(screen.queryByText("Language and sound of the app.")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.queryByRole("button", { name: "Close game" })).not.toBeInTheDocument();
+    // "End game" is in the window of the settings button.
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     // First press arms the button, a second press within a few seconds confirms.
     fireEvent.click(screen.getByRole("button", { name: "End game" }));
     expect(screen.getByRole("button", { name: "Tap again to end" })).toHaveAttribute(
@@ -173,8 +175,10 @@ describe("App", () => {
     act(() => void vi.advanceTimersByTime(5000));
     expect(screen.getByRole("timer")).toHaveTextContent("50");
 
-    // The bar can end the game during a round, too.
+    // The settings window of the bar can end the game during a round, too.
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByRole("button", { name: "End game" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     fireEvent.click(screen.getByRole("button", { name: "Correct" }));
     // Round and points are not shown during the turn.
     expect(screen.queryByText(/Score:/)).not.toBeInTheDocument();
@@ -203,6 +207,7 @@ describe("App", () => {
     expect(screen.getByRole("region", { name: "Round overview" })).toBeVisible();
     // The restart discarded the first point: the turn brought exactly the one point after it.
     expect(document.querySelector(".kit-scoreboard__gain")).toHaveTextContent("+1");
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     fireEvent.click(screen.getByRole("button", { name: "End game" }));
     act(() => void vi.advanceTimersByTime(600));
     fireEvent.click(screen.getByRole("button", { name: "Tap again to end" }));

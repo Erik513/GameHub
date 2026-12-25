@@ -1,10 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { ConfirmButton, Icon } from "../components";
+import { ConfirmButton } from "../components";
 
 interface EndGameButtonProps {
   readonly onConfirm: () => void;
-  /** Only the X (in a bar or the header); without it the button shows the words "End game". */
-  readonly compact?: boolean;
   readonly className?: string;
 }
 
@@ -14,9 +12,8 @@ interface EndGameButtonProps {
  * covered; it only turns solid red and pulses. No window; screen readers hear "Tap again to end". It leads back to the
  * main menu of the game.
  */
-export function EndGameButton({ onConfirm, compact = false, className }: EndGameButtonProps) {
+export function EndGameButton({ onConfirm, className }: EndGameButtonProps) {
   const { t } = useTranslation();
-  const content = compact ? <Icon name="close" /> : t("navigation.exitGame");
   return (
     <ConfirmButton
       armedLabel={t("navigation.exitGameConfirm")}
@@ -25,7 +22,7 @@ export function EndGameButton({ onConfirm, compact = false, className }: EndGame
       idleVariant="danger"
       onConfirm={onConfirm}
     >
-      {content}
+      {t("navigation.exitGame")}
     </ConfirmButton>
   );
 }

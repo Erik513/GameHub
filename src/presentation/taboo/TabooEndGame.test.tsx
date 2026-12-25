@@ -41,10 +41,10 @@ it.each(modes)(
     fireEvent.click(screen.getByRole("button", { name: "Start game" }));
     fireEvent.click(screen.getByRole("button", { name: start }));
 
-    // The bar can always end the game; the pause card offers it, too.
-    expect(
-      within(screen.getByRole("banner")).getByRole("button", { name: "End game" }),
-    ).toBeVisible();
+    // The settings window of the bar can always end the game; the pause card offers it, too.
+    fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "Settings" }));
+    expect(screen.getByRole("button", { name: "End game" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     fireEvent.click(screen.getByRole("button", { name: "Pause" }));
     const card = screen.getByRole("heading", { name: "Paused" }).closest("section")!;
     const endGame = within(card).getByRole("button", { name: "End game" });

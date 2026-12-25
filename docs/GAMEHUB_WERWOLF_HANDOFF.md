@@ -338,3 +338,9 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-25 Endbildschirm: Legende weiter unten (We-01-272, Branch `gamehub/word-lists`)
 
 - `werewolf-narrator.css`: Der Ergebniskasten hat beim Werwolf-Ende keinen Zeilenabstand und der „Zurück“-Knopf keinen oberen Rand mehr. Nur Darstellung.
+
+## 2026-12-25 Spiel beenden im Einstellungsfenster (Al-08-32, Branch `gamehub/word-lists`, alle Spiele)
+
+- `game-kit/GameBar.tsx` zeigt keinen Beenden-Knopf mehr; `onEnd` geht an `GameSettingsButton`, das den `EndGameButton` (ohne `compact`) in seinem Fenster zeigt. Das Zahnrad erscheint, sobald `onEnd`, `onRules` oder Ton vorhanden ist.
+- Neue Spiele übergeben nur `onEnd` an die Leiste beziehungsweise melden sich über `useGameChrome` an. Spiellogik unverändert.
+- Prüfungen: TypeScript, ESLint, Prettier, Oberflächen- und Übersetzungstests.

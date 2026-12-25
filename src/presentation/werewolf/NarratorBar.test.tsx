@@ -106,9 +106,10 @@ describe("NarratorBar", () => {
     expect(onRules).toHaveBeenCalledTimes(1);
   });
 
-  it("asks to leave through the close button", async () => {
+  it("asks to leave through the settings window", async () => {
     const onClose = vi.fn();
     const user = await renderBar("de", false, onClose);
+    await user.click(screen.getByRole("button", { name: "Einstellungen" }));
     await user.click(screen.getByRole("button", { name: "Spiel beenden" }));
     // The first tap only asks; the button stays as it is.
     expect(onClose).not.toHaveBeenCalled();
@@ -140,7 +141,6 @@ describe("NarratorBar during the role reveal", () => {
     // No moon and no night while the players look at their roles.
     expect(screen.queryByRole("img", { name: /Night|Nacht/ })).toBeNull();
     expect(screen.getByText("Role reveal")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "End game" })).toBeInTheDocument();
   });
 
   it("shows them as soon as the game begins", async () => {
