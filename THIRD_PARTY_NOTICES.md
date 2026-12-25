@@ -78,6 +78,8 @@ the needed seconds):
 - `effect-arrow-nock.mp3`: "Arrow - Bow manipulation & tree branch" by Vrymaa,
   https://freesound.org/people/Vrymaa/sounds/734609/
 - `effect-bow-draw.mp3`: "Bow Loading" by EminYILDIRIM, https://freesound.org/people/EminYILDIRIM/sounds/536067/
+- `effect-arrow-release.mp3`: "Arrow  Loose.wav" by saturdaysoundguy,
+  https://freesound.org/people/saturdaysoundguy/sounds/394185/
 - `effect-door-creak.mp3`: "Creaky Door Closing Slowly" by Rudmer_Rotteveel,
   https://freesound.org/people/Rudmer_Rotteveel/sounds/590950/
 - `effect-thinking-hum.mp3`: "Voice Male humming - Thinking" by bolkmar, https://freesound.org/people/bolkmar/sounds/469603/

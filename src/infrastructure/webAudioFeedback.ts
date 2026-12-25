@@ -1,4 +1,5 @@
 import arrowNockUrl from "../assets/sounds/effect-arrow-nock.mp3";
+import arrowReleaseUrl from "../assets/sounds/effect-arrow-release.mp3";
 import gavelUrl from "../assets/sounds/effect-gavel.wav";
 import magicianHmmOneUrl from "../assets/sounds/effect-magician-hmm-1.mp3";
 import magicianHmmTwoUrl from "../assets/sounds/effect-magician-hmm-2.mp3";
@@ -33,6 +34,8 @@ interface Part {
   /** Without it the file is played to its end. */
   readonly length?: number;
   readonly fade?: number;
+  /** The next part begins this long after this one begins, instead of after its end. */
+  readonly next?: number;
 }
 
 /**
@@ -41,8 +44,17 @@ interface Part {
  * calculated cues.
  */
 const recordings = {
-  // The arrows of Cupid: a fairytale harp; the file is silent after two seconds.
-  arrows: [[{ url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 }]],
+  // The arrows of Cupid, one after the other: an arrow is laid on the bow, the bow is drawn, two arrows leave it
+  // (the same release twice, a moment apart) and a fairytale harp carries them off (silent after two seconds).
+  arrows: [
+    [
+      { url: arrowNockUrl, level: 0.61, from: 0.1, length: 0.65, fade: 0.1 },
+      { url: bowDrawUrl, level: 0.61, length: 0.55, fade: 0.05 },
+      { url: arrowReleaseUrl, level: 0.8, next: 0.11 },
+      { url: arrowReleaseUrl, level: 0.8, next: 0.34 },
+      { url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 },
+    ],
+  ],
   cackle: [[{ url: witchUrl, level: 0.065, length: 6, fade: 1.2 }]],
   love: [[{ url: loversUrl, level: 0.2 }]],
   // The magician wakes: one of two short hums of a man; the second file begins with a moment of silence.
@@ -58,12 +70,6 @@ const recordings = {
   attack: [[{ url: wolfAttackUrl, level: 0.24 }]],
   // The gulp and the "ah"; the file ends with the start of another gulp, which is left out.
   swallow: [[{ url: swallowUrl, level: 0.28, length: 3.45, fade: 0.15 }]],
-  bow: [
-    [
-      { url: arrowNockUrl, level: 0.61, from: 0.1, length: 0.65, fade: 0.1 },
-      { url: bowDrawUrl, level: 0.61, length: 0.55, fade: 0.05 },
-    ],
-  ],
   // One toll for one person, without crows. It begins with the stroke and rings on under the next one.
   death: [[{ url: deathBellUrl, level: 1.32 }]],
   // The last toll of a morning: the first stroke with its crows, which ring on with the end of the recording.
@@ -234,7 +240,7 @@ function playRecording(stage: Stage, cue: RecordedCue, delaySeconds: number): vo
   const parts = variants[Math.floor(Math.random() * variants.length)]!;
   void Promise.all(parts.map(({ url }) => stage.samples.get(url)!)).then((buffers) => {
     let start = Math.max(at, context.currentTime);
-    parts.forEach(({ level, from = 0, length, fade }, index) => {
+    parts.forEach(({ level, from = 0, length, fade, next }, index) => {
       const buffer = buffers[index];
       if (!buffer) return;
       const source = context.createBufferSource();
@@ -247,7 +253,7 @@ function playRecording(stage: Stage, cue: RecordedCue, delaySeconds: number): vo
       }
       source.connect(gain).connect(stage.master);
       source.start(start, from, length);
-      start += length ?? buffer.duration;
+      start += next ?? length ?? buffer.duration;
     });
   });
 }

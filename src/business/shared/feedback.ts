@@ -2,7 +2,6 @@
 export type SoundCue =
   | "arrows"
   | "attack"
-  | "bow"
   | "buzz"
   | "cackle"
   | "correct"

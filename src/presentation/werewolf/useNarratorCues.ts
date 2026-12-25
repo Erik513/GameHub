@@ -75,7 +75,6 @@ interface CalledStep {
 
 /** How a call is heard; the narrator calls the role aloud anyway, so the sound tells nobody anything. */
 const callSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
-  cupid: "bow",
   lovers: "love",
   magician: "hmm",
   mayor: "creak",

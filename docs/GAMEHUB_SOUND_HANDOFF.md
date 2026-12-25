@@ -250,3 +250,11 @@ Schleife und Schluck hängen an `view.phase === "outro"` statt an `progress`.
 ## 2026-12-25, Al-12-16: Glocken nach dem Schuss
 
 `useNarratorCues` läutet beim Schuss (`shotDead` aus der Vorschau `overviewState.shotDeaths`) und nicht noch einmal beim Verlassen von `hunter`; ohne Schuss (Verzicht) wie bisher. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Amor
+
+Der Cue `bow` ist entfernt; seine zwei Teile stehen jetzt vorn in `arrows`. Amor hat keinen Aufwachton mehr. Spielregeln bleiben gleich.
+
+## 2026-12-25, Al-12-16: Abschuss beim Amor
+
+`Part.next` lässt den nächsten Teil vor dem Ende des vorigen beginnen; `effect-arrow-release.mp3` (CC0) spielt so doppelt.

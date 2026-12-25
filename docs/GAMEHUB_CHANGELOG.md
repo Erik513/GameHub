@@ -1,5 +1,13 @@
 # GameHub Changelog
 
+## 2026-12-25 (Amor: Abschuss der zwei Pfeile)
+
+- Al-12-16: Zwischen Bogenspannen und Harfe hört man jetzt, wie zwei Pfeile von der Sehne gehen.
+
+## 2026-12-25 (Amor: Spannen und Pfeile zusammen)
+
+- Al-12-16: Nach der Wahl des Liebespaars hört man erst den Bogen spannen und dann die Pfeile. Beim Aufwachen bleibt Amor still.
+
 ## 2026-12-25 (Endbildschirm: Legende weiter unten)
 
 - We-01-272: Unter der eingeklappten Legende am Spielende liegen bis zum „Zurück“-Knopf nur noch 8 statt 48 Pixel; die Spielerliste bekommt den Platz.

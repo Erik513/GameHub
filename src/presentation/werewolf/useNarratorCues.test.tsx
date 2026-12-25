@@ -104,18 +104,18 @@ describe("useNarratorCues", () => {
     go(at("drunkReveal"), { called: "drunk" });
     close();
     // The bottles are a repeating sound, not a cue of their own.
-    expect(cues()).toEqual(["night", "bow"]);
+    expect(cues()).toEqual(["night"]);
   });
 
-  it("shoots Cupid's arrows once the lovers are chosen and plays their harp when they wake", () => {
+  it("shoots Cupid's arrows only once the lovers are chosen and plays their harp when they wake", () => {
     const { close, cues, go } = run();
     go(at("cupid"), { called: "cupid" });
     close();
-    expect(cues()).toEqual(["night", "bow"]);
+    expect(cues()).toEqual(["night"]);
     go(at("cupid"), { called: "cupid", decided: ["cupid"] });
     go(at("lovers"), { called: "lovers", decided: ["cupid"] });
     close();
-    expect(cues()).toEqual(["night", "bow", "arrows", "love"]);
+    expect(cues()).toEqual(["night", "arrows", "love"]);
   });
 
   it("growls once the wolves have chosen and gulps once the drunk has seen his role", () => {
@@ -284,9 +284,9 @@ describe("useNarratorCues", () => {
     expect(view()).toBeNull();
     go(at("attack"), { called: "wolf" });
     expect(view()?.time).toBe("rest");
-    expect(cues()).toEqual(["night", "bow"]);
+    expect(cues()).toEqual(["night"]);
     close();
-    expect(cues()).toEqual(["night", "bow", "howl"]);
+    expect(cues()).toEqual(["night", "howl"]);
     go(at("cupid"), { called: "cupid" });
     go(at("attack"), { called: "wolf" });
     expect(view()).toBeNull();
