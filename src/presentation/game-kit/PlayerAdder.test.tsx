@@ -36,3 +36,14 @@ it("switches the field off when there is no room left", async () => {
   expect(screen.getByRole("textbox", { name: "Add player" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Add" })).toBeDisabled();
 });
+
+it("goes back into the field after the plus button, so names can be typed one after another", async () => {
+  const added: string[] = [];
+  const user = await renderAdder(undefined, (input) => added.push(input));
+  const field = screen.getByRole("textbox", { name: "Add player" });
+  await user.type(field, "Anna");
+  await user.click(screen.getByRole("button", { name: "Add" }));
+  expect(field).toHaveFocus();
+  await user.keyboard("Ben{enter}");
+  expect(added).toEqual(["Anna", "Ben"]);
+});

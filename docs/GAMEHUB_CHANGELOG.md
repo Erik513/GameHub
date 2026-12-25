@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-25 (Spieler nacheinander eingeben)
+
+- Al-08-33: Nach dem Tipp auf den Plus-Button steht der Cursor wieder im Namensfeld (Spielerreiter und Spielerliste).
+
 ## 2026-12-25 (Spiel beenden im Einstellungsfenster)
 
 - Al-08-32: In der Leiste eines laufenden Spiels gibt es kein rotes Kreuz mehr. Das Zahnrad steht immer ganz rechts, „Spiel beenden“ (mit Bestätigung durch zweites Tippen) steht in seinem Fenster. Gilt für alle Spiele über den gemeinsamen Baustein.

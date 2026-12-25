@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { maxPlayerNameLength } from "../../business/shared/playerRoster";
 import { parsePlayers } from "../../business/shared/players";
@@ -21,6 +21,7 @@ export function PlayerAdder({
   const [text, setText] = useState("");
   const [skipped, setSkipped] = useState<{ added: number; total: number } | null>(null);
   const full = room !== undefined && room <= 0;
+  const input = useRef<HTMLInputElement>(null);
 
   function add() {
     if (text.trim() === "" || full) return;
@@ -33,6 +34,8 @@ export function PlayerAdder({
       setSkipped(null);
     }
     setText("");
+    // Back into the field (the plus button takes the focus), so the next name can be typed at once.
+    input.current?.focus();
   }
 
   return (
@@ -51,6 +54,7 @@ export function PlayerAdder({
             add();
           }}
           placeholder={t("kitPlayers.addPlaceholder")}
+          ref={input}
           value={text}
         />
         <Button

@@ -35,12 +35,15 @@ function NameForm({
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [problem, setProblem] = useState<Problem>();
+  const input = useRef<HTMLInputElement>(null);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const result = onSubmit(name);
     setProblem(result);
     if (!result) setName("");
+    // Back into the field (the plus button takes the focus), so the next name can be typed at once.
+    input.current?.focus();
   }
 
   const line = (
@@ -59,6 +62,7 @@ function NameForm({
         maxLength={maxPlayerNameLength}
         onChange={(event) => setName(event.target.value)}
         placeholder={placeholder}
+        ref={input}
         value={name}
       />
       <Button

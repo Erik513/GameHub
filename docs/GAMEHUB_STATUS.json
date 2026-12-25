@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 566,
-      "totalTasks": 577,
+      "completedTasks": 567,
+      "totalTasks": 578,
       "percent": 98.1
     }
   },
@@ -629,6 +629,12 @@
         {
           "id": "Al-08-32",
           "title": "Spiel beenden im Fenster des Zahnrads statt in der Spielleiste",
+          "status": "done",
+          "validation": "TypeScript, ESLint, Prettier, Oberflächen- und Übersetzungstests."
+        },
+        {
+          "id": "Al-08-33",
+          "title": "Nach dem Plus-Button bleibt der Fokus im Namensfeld",
           "status": "done",
           "validation": "TypeScript, ESLint, Prettier, Oberflächen- und Übersetzungstests."
         }
