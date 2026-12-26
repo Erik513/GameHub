@@ -127,6 +127,25 @@ describe("createWebAudioFeedback", () => {
     expect(started).toEqual([]);
   });
 
+  it.each([
+    ["brew", 12],
+    ["magic", 10.5],
+  ] as const)("lets the role wake before its background begins: %s", async (loop, begin) => {
+    const { started, target } = fakeBrowser();
+    createWebAudioFeedback(target).loop(loop);
+    await vi.waitFor(() => expect(started).toEqual([begin]));
+  });
+
+  it("ends a recording early, also one that is not loaded yet", async () => {
+    const { started, target } = fakeBrowser();
+    const player = createWebAudioFeedback(target);
+    player.play("cackle");
+    player.fadeOut?.(["cackle"]);
+    player.play("howl");
+    player.fadeOut?.(["cackle"]);
+    await vi.waitFor(() => expect(started).toHaveLength(1));
+  });
+
   it("plays the keys piece by piece until they are ended", async () => {
     const { started, target } = fakeBrowser();
     const player = createWebAudioFeedback(target);

@@ -73,6 +73,7 @@ export function FeedbackProvider({
   );
 
   const setLoop = useCallback<Feedback["setLoop"]>((sound) => player?.loop(sound), [player]);
+  const fadeOut = useCallback<Feedback["fadeOut"]>((cues) => player?.fadeOut?.(cues), [player]);
 
   const value = useMemo<Feedback>(() => {
     const setVolume = (next: number) => {
@@ -99,6 +100,7 @@ export function FeedbackProvider({
       vibrate,
       setAmbience,
       setLoop,
+      fadeOut,
       setVolume,
       keepVolume,
       toggleMute: () => {
@@ -131,6 +133,7 @@ export function FeedbackProvider({
     saved.lastVolume,
     setAmbience,
     setLoop,
+    fadeOut,
     setSaved,
     vibrate,
     vibration,

@@ -67,6 +67,8 @@ interface CalledStep {
   readonly decided?: readonly (CardRoleSymbol | "drunk")[];
   /** What repeats behind the call of a role that has not decided yet. */
   readonly loop?: LoopSound | null;
+  /** How far the narrator has come; it gets smaller on the way back. */
+  readonly position?: number;
   /** The narrator has confirmed whom the hunter shoots. */
   readonly shot?: boolean;
   /** How many leave with that shot: the hunter and everybody who goes with it. */
@@ -98,6 +100,13 @@ const choiceSounds: Partial<Record<CardRoleSymbol | "drunk", SoundCue>> = {
   wolf: "attack",
 };
 
+/** Everything that belongs to one role: it dies away when the narrator leaves that role. */
+const roleCues: readonly SoundCue[] = [
+  ...Object.values(callSounds),
+  ...Object.values(choiceSounds),
+  "shot",
+];
+
 /**
  * The sounds of the narrator's game. The others have their eyes closed, so only what everybody may know is heard: the
  * night falls, a role is called (the narrator calls it aloud anyway), the morning comes, somebody is dead,
@@ -108,7 +117,15 @@ export function useNarratorCues(
   state: WerewolfState,
   step: CalledStep = {},
 ): { readonly veil: Veil | null; readonly closeVeil: () => void } {
-  const { waiting = false, called, decided, shot = false, shotDead = 1, loop = null } = step;
+  const {
+    waiting = false,
+    called,
+    decided,
+    shot = false,
+    shotDead = 1,
+    loop = null,
+    position = 0,
+  } = step;
   const phase = waiting ? 0 : phaseOf(state);
   // `calls` are the roles called in this phase: the last one is the one that is up.
   const [shown, setShown] = useState<{
@@ -136,7 +153,7 @@ export function useNarratorCues(
     });
   }
 
-  const { play, setAmbience, setLoop } = useFeedback();
+  const { play, fadeOut, setAmbience, setLoop } = useFeedback();
   // What the narrator switched off in the configuration of the game.
   const wanted = useContext(WerewolfSoundsContext);
   const signal = useCallback<typeof play>(
@@ -186,20 +203,48 @@ export function useNarratorCues(
   useEffect(() => setLoop(running), [running, setLoop]);
   useEffect(() => () => setLoop(null), [setLoop]);
 
-  // Once a night for every call and every choice, after the scene of the nightfall. A game that is opened in the middle
-  // of a call stays silent, and so does the way back.
+  // Declared before the sounds below, so what starts together with the next role is not cut.
+  const roleUp = useRef(called);
+  useEffect(() => {
+    if (roleUp.current === called) return;
+    roleUp.current = called;
+    fadeOut(roleCues);
+  }, [called, fadeOut]);
+
+  // Once for every call and every choice, after the scene of the nightfall. A game that is opened in the middle of a
+  // call stays silent, and so does the way back; what comes after the role gone back to is heard again on the way on.
+  // Every sound is remembered with its night and the place where it was heard.
   const [first] = useState(() => [
-    ...(called ? [[`call ${called}`, state.night] as const] : []),
-    ...(decided ?? []).map((role) => [`choice ${role}`, state.night] as const),
+    ...(called ? [[`call ${called}`, { at: position, night: state.night }] as const] : []),
+    ...(decided ?? []).map(
+      (role) => [`choice ${role}`, { at: position, night: state.night }] as const,
+    ),
   ]);
-  const heard = useRef(new Map<string, number>(first));
+  const heard = useRef(new Map<string, { at: number; night: number }>(first));
+  // On the way back everything heard further on is as if it had not happened, and what the narrator lands on stays
+  // silent, whether it was heard in this view or not (it may have been opened further on).
+  const lastPosition = useRef(position);
+  useEffect(() => {
+    const back = position < lastPosition.current;
+    lastPosition.current = position;
+    if (!back) return;
+    for (const [key, { at }] of heard.current) if (at > position) heard.current.delete(key);
+    const landed = [
+      ...(called ? [`call ${called}`] : []),
+      ...(decided ?? []).map((role) => `choice ${role}`),
+    ];
+    for (const key of landed) {
+      if ((heard.current.get(key)?.night ?? 0) < state.night)
+        heard.current.set(key, { at: position, night: state.night });
+    }
+  }, [called, decided, position, state.night]);
   const once = useCallback(
     (key: string, cue: SoundCue | undefined) => {
-      if (!cue || (heard.current.get(key) ?? 0) >= state.night) return;
-      heard.current.set(key, state.night);
+      if (!cue || (heard.current.get(key)?.night ?? 0) >= state.night) return;
+      heard.current.set(key, { at: position, night: state.night });
       roleSound(cue);
     },
-    [roleSound, state.night],
+    [position, roleSound, state.night],
   );
   useEffect(() => {
     if (called && !covered) once(`call ${called}`, callSounds[called]);
@@ -207,9 +252,11 @@ export function useNarratorCues(
   // A string, so the effect only runs when the choices change and not with every new list.
   const chosen = (decided ?? []).join(" ");
   useEffect(() => {
-    for (const role of chosen ? (chosen.split(" ") as (CardRoleSymbol | "drunk")[]) : [])
-      once(`choice ${role}`, choiceSounds[role]);
-  }, [chosen, once]);
+    const roles = chosen ? (chosen.split(" ") as (CardRoleSymbol | "drunk")[]) : [];
+    // A choice taken back while its role is up sounds again when it is made again.
+    if (called && !roles.includes(called)) heard.current.delete(`choice ${called}`);
+    for (const role of roles) once(`choice ${role}`, choiceSounds[role]);
+  }, [called, chosen, once]);
 
   // The dead of the night, once a morning: the bell sounds as the sunrise clears and they come into sight, or at once
   // when the scene is tapped away before.
@@ -231,11 +278,12 @@ export function useNarratorCues(
     return () => window.clearTimeout(timer);
   }, [covered, phase, signal, state]);
 
-  // Once a day or night: a shot that is taken back and confirmed again is not fired twice.
+  // A shot that is taken back and confirmed again is heard again.
   const fired = useRef(shot ? phase : -1);
   // The bell of this shot has rung, so it does not ring again when the narrator goes on.
   const rung = useRef(-1);
   useEffect(() => {
+    if (!shot) fired.current = -1;
     if (!shot || fired.current === phase) return;
     fired.current = phase;
     rung.current = phase;

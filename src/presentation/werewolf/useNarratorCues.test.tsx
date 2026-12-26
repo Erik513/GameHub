@@ -28,8 +28,11 @@ interface Props {
   readonly step?: {
     readonly waiting?: boolean;
     readonly called?: "wolf" | "cupid" | "bodyguard" | "nightGuest" | "drunk" | "lovers" | "seer";
-    readonly decided?: readonly ("bodyguard" | "cupid" | "drunk" | "nightGuest" | "wolf")[];
+    readonly decided?: readonly (
+      "seer" | "bodyguard" | "cupid" | "drunk" | "nightGuest" | "wolf"
+    )[];
     readonly loop?: "bottles" | "brew" | "keys" | "magic" | null;
+    readonly position?: number;
     readonly shot?: boolean;
     readonly shotDead?: number;
   };
@@ -43,6 +46,7 @@ function run(sounds: WerewolfSounds = allWerewolfSounds) {
     loop: vi.fn(),
     setVolume: vi.fn(),
     vibrate: vi.fn(),
+    fadeOut: vi.fn(),
   };
   const hook = renderHook(({ state, step }: Props) => useNarratorCues(state, step), {
     initialProps: { state: at("roles"), step: {} },
@@ -165,6 +169,70 @@ describe("useNarratorCues", () => {
     go(at("wolves"), { called: "seer" });
     close();
     expect(cues()).toEqual([]);
+  });
+
+  it("wakes a role and hears its choice again after the way back", () => {
+    const { close, cues, go, player } = run();
+    const seer = { called: "seer", position: 1 } as const;
+    const guard = { called: "bodyguard", position: 2 } as const;
+    const chosen = { ...guard, decided: ["bodyguard"], position: 3 } as const;
+    go(at("wolves"), seer);
+    close();
+    go(at("bodyguard"), guard);
+    close();
+    go(at("bodyguard"), chosen);
+    player.play.mockClear();
+    go(at("wolves"), seer);
+    expect(cues()).toEqual([]);
+    go(at("bodyguard"), guard);
+    go(at("bodyguard"), chosen);
+    expect(cues()).toEqual(["door"]);
+    // Taken back and confirmed again on the same page.
+    go(at("bodyguard"), { ...guard, position: 3 });
+    go(at("bodyguard"), chosen);
+    expect(cues()).toEqual(["door", "door"]);
+  });
+
+  it("wakes the role again that was up when the view was opened", () => {
+    const { close, cues, go } = run();
+    go(at("witch"), { called: "wolf", position: 5 });
+    close();
+    go(at("wolves"), { called: "seer", position: 4 });
+    close();
+    go(at("witch"), { called: "wolf", position: 5 });
+    expect(cues().filter((cue) => cue === "howl")).toHaveLength(2);
+  });
+
+  it("plays nothing on the way back, also when the view was opened further on", () => {
+    const { close, cues, go, player } = run();
+    // What was heard up to here is forgotten on the way back.
+    go(at("witch"), { called: "wolf", decided: ["bodyguard", "seer"], position: 5 });
+    close();
+    player.play.mockClear();
+    go(at("wolves"), { called: "seer", decided: ["bodyguard", "seer"], position: 4 });
+    close();
+    expect(cues()).toEqual([]);
+    go(at("witch"), { called: "wolf", decided: ["bodyguard", "seer"], position: 5 });
+    expect(cues()).toEqual(["howl"]);
+  });
+
+  it("fades the sounds of a role when the narrator leaves it, before the next one starts", () => {
+    const { close, go, player } = run();
+    go(at("wolves"), { called: "wolf" });
+    close();
+    player.fadeOut.mockClear();
+    player.play.mockClear();
+    go(at("wolves"), { called: "wolf", decided: ["wolf"] });
+    expect(player.fadeOut).not.toHaveBeenCalled();
+    go(at("wolves"), { called: "seer", decided: ["wolf", "seer"] });
+    expect(player.fadeOut).toHaveBeenCalledTimes(1);
+    expect(player.fadeOut.mock.calls[0]![0]).toEqual(
+      expect.arrayContaining(["howl", "attack", "cackle", "vision", "shot"]),
+    );
+    expect(player.fadeOut.mock.calls[0]![0]).not.toContain("death");
+    expect(player.fadeOut.mock.invocationCallOrder[0]).toBeLessThan(
+      player.play.mock.invocationCallOrder.at(-1)!,
+    );
   });
 
   it("tolls for the dead while the sunrise clears, once", () => {
@@ -308,12 +376,12 @@ describe("useNarratorCues", () => {
     expect(cues().filter((cue) => cue === "death")).toHaveLength(2);
   });
 
-  it("fires the shot of the hunter once", () => {
+  it("fires the shot of the hunter again when it was taken back", () => {
     const { cues, go } = run();
     go(at("hunter"), { shot: true });
     go(at("hunter"), { shot: false });
     go(at("hunter"), { shot: true });
-    expect(cues().filter((cue) => cue === "shot")).toHaveLength(1);
+    expect(cues().filter((cue) => cue === "shot")).toHaveLength(2);
   });
 
   it("lets the night fall only when the narrator begins the game", () => {

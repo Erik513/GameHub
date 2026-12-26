@@ -231,6 +231,7 @@ export function NarratorView({
   const { veil, closeVeil } = useNarratorCues(view.state, {
     waiting: view.phase === "ready",
     called: view.state.status === "drunkReveal" ? "drunk" : view.card?.role,
+    position: guide.position,
     decided: [
       // Cupid chooses only in the first night; the lovers stay for the whole game.
       ...(view.state.night === 1 && after.lovers ? (["cupid"] as const) : []),

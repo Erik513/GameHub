@@ -55,7 +55,7 @@ const recordings = {
       { url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 },
     ],
   ],
-  cackle: [[{ url: witchUrl, level: 0.065, length: 6, fade: 1.2 }]],
+  cackle: [[{ url: witchUrl, level: 0.065, length: 6, fade: 3.5 }]],
   love: [[{ url: loversUrl, level: 0.2 }]],
   // The magician wakes: one of two short hums of a man; the second file begins with a moment of silence.
   hmm: [
@@ -131,9 +131,13 @@ interface Loop {
    * Each lies in a silent stretch (measured), so no sound begins cut off.
    */
   readonly starts?: readonly number[];
+  /** It lets the sound of the waking role be heard first: it begins that much later and swells for so long. */
+  readonly after?: number;
+  readonly fadeSeconds?: number;
 }
 const loops: Record<LoopSound, readonly Loop[]> = {
-  brew: [{ url: cauldronUrl, level: 0.055 }],
+  // The cackle dies away far into the rising cauldron.
+  brew: [{ url: cauldronUrl, level: 0.055, after: 2, fadeSeconds: 4 }],
   // The drunk, until he knows who he is. It ends quickly, so his swallow is heard by itself.
   bottles: [
     { url: bottlesUrl, level: 0.32, endSeconds: 0.4, starts: [1.5, 3.8, 5.8, 9.7, 11, 14.5, 16.5] },
@@ -154,8 +158,8 @@ const loops: Record<LoopSound, readonly Loop[]> = {
     },
   ],
   magic: [
-    { url: magicOneUrl, level: 0.06 },
-    { url: magicTwoUrl, level: 0.095 },
+    { url: magicOneUrl, level: 0.06, after: 0.5, fadeSeconds: 2 },
+    { url: magicTwoUrl, level: 0.095, after: 0.5, fadeSeconds: 2 },
   ],
 };
 const loopFadeSeconds = 0.6;
@@ -232,13 +236,32 @@ function createStage(
   return { context, master, room, noise, samples };
 }
 
+/** A recording that is heard or waits for its time, so it can be ended early. */
+interface Sounding {
+  readonly cue: RecordedCue;
+  readonly output: GainNode;
+  readonly sources: AudioBufferSourceNode[];
+  ended: boolean;
+}
+const cutSeconds = 0.4;
+
 /** Plays a recording at its time, or as soon as it is loaded. */
-function playRecording(stage: Stage, cue: RecordedCue, delaySeconds: number): void {
+function playRecording(
+  stage: Stage,
+  cue: RecordedCue,
+  delaySeconds: number,
+  sounding: Set<Sounding>,
+): void {
   const { context } = stage;
+  const output = context.createGain();
+  output.connect(stage.master);
+  const sound: Sounding = { cue, output, sources: [], ended: false };
+  sounding.add(sound);
   const at = context.currentTime + delaySeconds;
   const variants: readonly (readonly Part[])[] = recordings[cue];
   const parts = variants[Math.floor(Math.random() * variants.length)]!;
   void Promise.all(parts.map(({ url }) => stage.samples.get(url)!)).then((buffers) => {
+    if (sound.ended) return;
     let start = Math.max(at, context.currentTime);
     parts.forEach(({ level, from = 0, length, fade, next }, index) => {
       const buffer = buffers[index];
@@ -251,10 +274,14 @@ function playRecording(stage: Stage, cue: RecordedCue, delaySeconds: number): vo
         gain.gain.setValueAtTime(level, start + length - fade);
         gain.gain.linearRampToValueAtTime(0, start + length);
       }
-      source.connect(gain).connect(stage.master);
+      source.connect(gain).connect(output);
       source.start(start, from, length);
+      sound.sources.push(source);
       start += next ?? length ?? buffer.duration;
     });
+    // The last one to end takes the recording off the list.
+    const last = sound.sources.at(-1);
+    if (last) last.onended = () => sounding.delete(sound);
   });
 }
 
@@ -550,6 +577,8 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       pieces,
       endSeconds = loopEndSeconds,
       starts,
+      after = 0,
+      fadeSeconds = loopFadeSeconds,
     } = loops[name][Math.floor(Math.random() * loops[name].length)]!;
     let stopped = false;
     let end: (() => void) | undefined;
@@ -561,8 +590,9 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       if (stopped || !buffer) return;
       const { context } = audio;
       const gain = context.createGain();
-      gain.gain.setValueAtTime(0, context.currentTime);
-      gain.gain.linearRampToValueAtTime(level, context.currentTime + loopFadeSeconds);
+      const begin = context.currentTime + after;
+      gain.gain.setValueAtTime(0, begin);
+      gain.gain.linearRampToValueAtTime(level, begin + fadeSeconds);
       gain.connect(audio.master);
       let silence: (when: number) => void;
       if (pieces) {
@@ -572,8 +602,7 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
         source.buffer = buffer;
         source.loop = true;
         source.connect(gain);
-        if (starts) source.start(0, starts[Math.floor(Math.random() * starts.length)]);
-        else source.start();
+        source.start(begin, starts?.[Math.floor(Math.random() * starts.length)] ?? 0);
         silence = (when) => source.stop(when);
       }
       end = () => {
@@ -585,6 +614,8 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       };
     });
   }
+
+  const sounding = new Set<Sounding>();
 
   return {
     canVibrate,
@@ -605,11 +636,23 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       const audio = ready();
       if (!audio) return;
       if (isRecorded(cue)) {
-        playRecording(audio, cue, delaySeconds);
+        playRecording(audio, cue, delaySeconds, sounding);
         return;
       }
       if (cue === "tick") tock = !tock;
       sound(createSynth(audio, levels[cue], delaySeconds), cue, tock);
+    },
+    fadeOut(cues) {
+      if (!stage) return;
+      const now = stage.context.currentTime;
+      for (const sound of sounding) {
+        if (!cues.includes(sound.cue)) continue;
+        sound.ended = true;
+        sound.output.gain.setValueAtTime(sound.output.gain.value, now);
+        sound.output.gain.linearRampToValueAtTime(0, now + cutSeconds);
+        for (const source of sound.sources) source.stop(now + cutSeconds);
+        sounding.delete(sound);
+      }
     },
     ambience(next) {
       scene = next;

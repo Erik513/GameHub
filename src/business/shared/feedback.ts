@@ -45,6 +45,8 @@ export type LoopSound = "bottles" | "brew" | "keys" | "magic";
 export interface FeedbackPlayer {
   /** Plays a cue now or after a delay. Without sound support, or at volume 0, nothing happens. */
   play(cue: SoundCue, delaySeconds?: number): void;
+  /** Lets those of these cues that are still heard, or waiting to be, die away quickly. */
+  fadeOut?(cues: readonly SoundCue[]): void;
   /** Starts the background of a scene, or ends it with `null`. It follows the volume. */
   ambience(scene: Ambience | null): void;
   /** Starts a sound that repeats without a break, or ends it with `null`. It follows the volume. */

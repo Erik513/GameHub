@@ -258,3 +258,19 @@ Der Cue `bow` ist entfernt; seine zwei Teile stehen jetzt vorn in `arrows`. Amor
 ## 2026-12-25, Al-12-16: Abschuss beim Amor
 
 `Part.next` lässt den nächsten Teil vor dem Ende des vorigen beginnen; `effect-arrow-release.mp3` (CC0) spielt so doppelt.
+
+## 2026-12-26, Al-12-16: Aufwachton vor der Kulisse
+
+`Loop.after` und `Loop.fadeSeconds`: `brew` beginnt 2 s später und blendet 4 s lang ein, das Kichern klingt 3,5 s aus (vom Auftraggeber gewählt), `magic` 0,5 s später (2 s). Auch auf dem Rückweg zu der Rolle. Spielregeln bleiben gleich.
+
+## 2026-12-26, Al-12-16: Zurück und wieder vor
+
+`useNarratorCues` merkt sich zu jedem Ton die Seite (`position` aus `useNarratorGuide`) und vergisst beim Zurückgehen alles, was weiter vorn gehört wurde; bei zurückgenommener Wahl auch den Wahlton. Sonnenaufgang, Nacht-/Tagkulisse und Totenglocken am Morgen bleiben einmalig. Spielregeln bleiben gleich.
+
+## 2026-12-26, Al-12-16: Rückweg nach Neuladen
+
+Fehler behoben: Nach einem Neuladen spielte der Rückweg alle früheren Rollentöne gleichzeitig. Was beim Zurückgehen erreicht wird, gilt jetzt als gehört.
+
+## 2026-12-26, Al-12-16: Rollentöne beim Verlassen ausblenden
+
+Neu im Port: `FeedbackPlayer.fadeOut(cues)` (0,4 s). `useNarratorCues` ruft es beim Rollenwechsel für Aufwach- und Wahltöne und den Schuss auf; Signale (Glocken, Tag, Nacht, Hammer) laufen weiter.

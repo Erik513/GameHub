@@ -19,6 +19,7 @@ export interface Feedback {
   readonly vibrate: (pattern: readonly number[]) => void;
   readonly setAmbience: (scene: Ambience | null) => void;
   readonly setLoop: (sound: LoopSound | null) => void;
+  readonly fadeOut: (cues: readonly SoundCue[]) => void;
   readonly setVolume: (volume: number) => void;
   /** The slider was let go: this is the volume to come back to after muting. */
   readonly keepVolume: () => void;
@@ -40,6 +41,7 @@ export const FeedbackContext = createContext<Feedback>({
   vibrate: nothing,
   setAmbience: nothing,
   setLoop: nothing,
+  fadeOut: nothing,
   setVolume: nothing,
   keepVolume: nothing,
   toggleMute: nothing,

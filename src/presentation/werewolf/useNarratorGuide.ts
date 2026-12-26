@@ -70,6 +70,8 @@ export function useNarratorGuide(
     onSession(result.guide.session, result.guide.trail);
   }, [experienced, guide, onSession]);
   return {
+    // Grows with every step and shrinks on the way back.
+    position: guide.session.past.length * 1000 + guide.trail.length,
     ability: (id: CardAbilityId) => update((g) => chooseAbility(g, id)),
     closeAbility: () => update(closeAbility),
     choose: (name: string) => update((g) => choosePlayer(g, name)),

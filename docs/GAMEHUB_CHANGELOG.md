@@ -1,5 +1,21 @@
 # GameHub Changelog
 
+## 2026-12-26 (Rollentöne enden mit der Rolle)
+
+- Al-12-16: Verlässt der Erzähler eine Rolle, blendet deren noch laufender Ton kurz aus.
+
+## 2026-12-26 (Rückweg wieder still)
+
+- Al-12-16: Nach einem Neuladen spielen beim Zurückgehen nicht mehr mehrere Rollentöne auf einmal.
+
+## 2026-12-26 (Töne nach dem Zurückgehen)
+
+- Al-12-16: Geht der Erzähler zurück und wieder vor, sind Aufwachtöne, Wahltöne und der Schuss erneut zu hören. Der Rückweg selbst bleibt still.
+
+## 2026-12-26 (Hexe und Magier: erst aufwachen, dann Kulisse)
+
+- Al-12-16: Zuerst hört man das Kichern beziehungsweise Brummen, danach blendet sich Kessel beziehungsweise Magie ein.
+
 ## 2026-12-25 (Spieler nacheinander eingeben)
 
 - Al-08-33: Nach dem Tipp auf den Plus-Button steht der Cursor wieder im Namensfeld (Spielerreiter und Spielerliste).
