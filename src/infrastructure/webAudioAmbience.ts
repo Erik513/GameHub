@@ -62,8 +62,8 @@ const stepMilliseconds = 100;
 /** How long a change of loudness and the change back to the beginning of a recording take. */
 const fadeSeconds = 5;
 
-/** How long the background of a scene that is over takes to fade out. */
-const endSeconds = 2;
+/** How long the background of a scene that is over takes to fade out, under the signal of the next one. */
+const endSeconds = 4;
 
 /** What is left of the background under a sound of a role, and how long the way there and back takes. */
 const softened = 0.25;

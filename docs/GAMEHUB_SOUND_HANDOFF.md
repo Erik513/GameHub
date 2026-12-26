@@ -274,3 +274,19 @@ Fehler behoben: Nach einem Neuladen spielte der Rückweg alle früheren Rollent�
 ## 2026-12-26, Al-12-16: Rollentöne beim Verlassen ausblenden
 
 Neu im Port: `FeedbackPlayer.fadeOut(cues)` (0,4 s). `useNarratorCues` ruft es beim Rollenwechsel für Aufwach- und Wahltöne und den Schuss auf; Signale (Glocken, Tag, Nacht, Hammer) laufen weiter.
+
+## 2026-12-26, Al-12-16: Übergänge
+
+Testpunkte 7 und 8: `leaveSeconds = 4` für Rollenschleifen und Rollentöne (Flaschen bleiben bei 0,4 s, damit der Schluck frei steht). Die alte Kulisse läuft bis zur Fanfare weiter und blendet dann 4 s unter ihr aus. Spielregeln bleiben gleich.
+
+## 2026-12-26, Al-12-16: Amor und Leibwächter
+
+Testpunkte 1 und 2: `arrows` spielt den Abschuss nur noch einmal, die Tür ist leiser (0,38 → 0,24). Für Alte Vettel, Seherin und Spielende stehen Proben auf der Sound-Seite. Spielregeln bleiben gleich.
+
+## 2026-12-26, Al-12-16: Seherin und Alte Vettel
+
+Testpunkte 5 und 6 (vom Auftraggeber gewählt): `Part.rate` und `Part.lowpass`. `vision` mit Tiefpass 2500 Hz und 0,26; `hush` mit Tempo 0,7, Tiefpass 5000 Hz und 0,3. Spielregeln bleiben gleich.
+
+## 2026-12-26, Al-12-16: Spielende (alle Spiele)
+
+Testpunkt 15 (vom Auftraggeber gewählt, Variante C): `win` hat jetzt eine absteigende Antwort und einen Schlussakkord, etwa 4,4 s. Gilt für alle Spiele. Spielregeln bleiben gleich.

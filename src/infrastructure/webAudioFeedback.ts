@@ -36,6 +36,10 @@ interface Part {
   readonly fade?: number;
   /** The next part begins this long after this one begins, instead of after its end. */
   readonly next?: number;
+  /** Slower and deeper below 1. */
+  readonly rate?: number;
+  /** Cuts off the tones above this pitch, in hertz, where they are sharp. */
+  readonly lowpass?: number;
 }
 
 /**
@@ -44,14 +48,12 @@ interface Part {
  * calculated cues.
  */
 const recordings = {
-  // The arrows of Cupid, one after the other: an arrow is laid on the bow, the bow is drawn, two arrows leave it
-  // (the same release twice, a moment apart) and a fairytale harp carries them off (silent after two seconds).
+  // The arrows of Cupid, one after the other: an arrow is laid on the bow, the bow is drawn, the arrow leaves it and a fairytale harp carries them off (silent after two seconds).
   arrows: [
     [
       { url: arrowNockUrl, level: 0.61, from: 0.1, length: 0.65, fade: 0.1 },
       { url: bowDrawUrl, level: 0.61, length: 0.55, fade: 0.05 },
-      { url: arrowReleaseUrl, level: 0.8, next: 0.11 },
-      { url: arrowReleaseUrl, level: 0.8, next: 0.34 },
+      { url: arrowReleaseUrl, level: 0.8, next: 0.45 },
       { url: loveHarpUrl, level: 0.7, length: 2, fade: 0.7 },
     ],
   ],
@@ -63,10 +65,11 @@ const recordings = {
     [{ url: magicianHmmTwoUrl, level: 0.69, from: 0.3 }],
   ],
   creak: [[{ url: chairUrl, level: 0.24 }]],
-  hush: [[{ url: hushUrl, level: 0.51 }]],
+  // Slowed down, so the hush lasts longer and sounds more like a whisper.
+  hush: [[{ url: hushUrl, level: 0.3, rate: 0.7, lowpass: 5000 }]],
   ponder: [[{ url: thinkingUrl, level: 0.26 }]],
   verdict: [[{ url: gavelUrl, level: 0.3 }]],
-  vision: [[{ url: seerUrl, level: 0.34 }]],
+  vision: [[{ url: seerUrl, level: 0.26, lowpass: 2500 }]],
   attack: [[{ url: wolfAttackUrl, level: 0.24 }]],
   // The gulp and the "ah"; the file ends with the start of another gulp, which is left out.
   swallow: [[{ url: swallowUrl, level: 0.28, length: 3.45, fade: 0.15 }]],
@@ -74,7 +77,7 @@ const recordings = {
   death: [[{ url: deathBellUrl, level: 1.32 }]],
   // The last toll of a morning: the first stroke with its crows, which ring on with the end of the recording.
   lastDeath: [[{ url: ravenBellUrl, level: 1.73 }]],
-  door: [[{ url: doorCreakUrl, level: 0.38 }]],
+  door: [[{ url: doorCreakUrl, level: 0.24 }]],
   howl: [[{ url: wolfHowlUrl, level: 0.47 }]],
   shot: [[{ url: rifleShotUrl, level: 1.19 }]],
 } satisfies Record<string, readonly (readonly Part[])[]>;
@@ -163,8 +166,8 @@ const loops: Record<LoopSound, readonly Loop[]> = {
   ],
 };
 const loopFadeSeconds = 0.6;
-/** A repeating sound ends slowly. */
-const loopEndSeconds = 2.5;
+/** Whatever belongs to a role dies away over the same time when it is left, repeating or not. */
+const leaveSeconds = 4;
 
 const levels: Record<CalculatedCue, number> = {
   buzz: 0.4,
@@ -243,7 +246,6 @@ interface Sounding {
   readonly sources: AudioBufferSourceNode[];
   ended: boolean;
 }
-const cutSeconds = 0.4;
 
 /** Plays a recording at its time, or as soon as it is loaded. */
 function playRecording(
@@ -263,21 +265,28 @@ function playRecording(
   void Promise.all(parts.map(({ url }) => stage.samples.get(url)!)).then((buffers) => {
     if (sound.ended) return;
     let start = Math.max(at, context.currentTime);
-    parts.forEach(({ level, from = 0, length, fade, next }, index) => {
+    parts.forEach(({ level, from = 0, length, fade, next, rate = 1, lowpass }, index) => {
       const buffer = buffers[index];
       if (!buffer) return;
       const source = context.createBufferSource();
       source.buffer = buffer;
+      source.playbackRate.value = rate;
       const gain = context.createGain();
       gain.gain.value = level;
       if (length !== undefined && fade !== undefined) {
         gain.gain.setValueAtTime(level, start + length - fade);
         gain.gain.linearRampToValueAtTime(0, start + length);
       }
-      source.connect(gain).connect(output);
+      if (lowpass === undefined) source.connect(gain).connect(output);
+      else {
+        const filter = context.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = lowpass;
+        source.connect(filter).connect(gain).connect(output);
+      }
       source.start(start, from, length);
       sound.sources.push(source);
-      start += next ?? length ?? buffer.duration;
+      start += next ?? length ?? buffer.duration / rate;
     });
     // The last one to end takes the recording off the list.
     const last = sound.sources.at(-1);
@@ -448,6 +457,13 @@ function sound(synth: Synth, cue: CalculatedCue, tock: boolean): void {
       mallet(synth, 1568, 0.7, 0.7, 0.08);
       mallet(synth, 2093, 0.85, 0.7, 0.08);
       mallet(synth, 1760, 1, 0.7, 0.08);
+      // An answer that comes down and a last chord: the game is over, also when it ends in a draw.
+      mallet(synth, 880, 1.45);
+      mallet(synth, 784, 1.65);
+      mallet(synth, 659, 1.85);
+      chord(synth, [196, 247, 294, 392], 1.5, 0.8, 0.1);
+      mallet(synth, 1047, 2.2, 1.8, 0.28);
+      chord(synth, [131, 262, 330, 392, 523], 2.2, 2.2, 0.11);
       return;
     case "flip":
       noise(0.07, { filter: "bandpass", frequency: 2600, to: 1500, attack: 0.02 });
@@ -575,7 +591,7 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
       url,
       level,
       pieces,
-      endSeconds = loopEndSeconds,
+      endSeconds = leaveSeconds,
       starts,
       after = 0,
       fadeSeconds = loopFadeSeconds,
@@ -649,8 +665,8 @@ export function createWebAudioFeedback(target: Window & typeof globalThis): Feed
         if (!cues.includes(sound.cue)) continue;
         sound.ended = true;
         sound.output.gain.setValueAtTime(sound.output.gain.value, now);
-        sound.output.gain.linearRampToValueAtTime(0, now + cutSeconds);
-        for (const source of sound.sources) source.stop(now + cutSeconds);
+        sound.output.gain.linearRampToValueAtTime(0, now + leaveSeconds);
+        for (const source of sound.sources) source.stop(now + leaveSeconds);
         sounding.delete(sound);
       }
     },

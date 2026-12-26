@@ -189,10 +189,10 @@ export function useNarratorCues(
       : phase % 2
         ? "day"
         : "night";
-  // While its scene is up, the background waits for the same moment as the fanfare; the old one ends at once.
+  // While its scene is up, the old background goes on until the fanfare, so there is no silence in between; then it
+  // fades out under it while the new one comes in.
   useEffect(() => {
     if (!time || !ambience) return setAmbience(ambience);
-    setAmbience(null);
     const timer = window.setTimeout(() => setAmbience(ambience), sceneSoundSeconds * 1000);
     return () => window.clearTimeout(timer);
   }, [ambience, setAmbience, time]);

@@ -313,7 +313,8 @@ describe("useNarratorCues", () => {
     act(() => void vi.advanceTimersByTime(2500));
     expect(ambience()).toBe("night");
     go(at("morning"));
-    expect(ambience()).toBeNull();
+    // The night goes on until the fanfare of the day, without a silence in between.
+    expect(ambience()).toBe("night");
     act(() => void vi.advanceTimersByTime(2500));
     expect(ambience()).toBe("day");
     unmount();

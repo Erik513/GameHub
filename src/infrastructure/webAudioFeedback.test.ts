@@ -110,12 +110,12 @@ describe("createWebAudioFeedback", () => {
     await vi.waitFor(() => expect(started).toEqual([10]));
     started.length = 0;
     player.play("arrows");
-    // Laid on, drawn, two arrows almost at once, then the harp.
-    await vi.waitFor(() => expect(started).toHaveLength(5));
+    // Laid on, drawn, released, then the harp.
+    await vi.waitFor(() => expect(started).toHaveLength(4));
     expect(started).toEqual([
       10,
       10.65,
-      ...[11.2, 11.31, 11.65].map((time) => expect.closeTo(time) as number),
+      ...[11.2, 11.65].map((time) => expect.closeTo(time) as number),
     ]);
   });
 

@@ -18,7 +18,7 @@ In der App liegt bisher die hochwertige MP3-Vorschau von Freesound oder eine dar
 | Werwölfe: Angriff | `effect-wolf-attack.mp3` | keine | [Freesound](https://freesound.org/people/genel/sounds/399186/) |
 | Amor: Bogen auflegen | `effect-arrow-nock.mp3` | nur ein Ausschnitt wird gespielt | [Freesound](https://freesound.org/people/Vrymaa/sounds/734609/) |
 | Amor: Bogen spannen | `effect-bow-draw.mp3` | nur der Anfang wird gespielt | [Freesound](https://freesound.org/people/EminYILDIRIM/sounds/536067/) |
-| Amor: Abschuss (zwei Pfeile) | `effect-arrow-release.mp3` | zweimal kurz nacheinander | [Freesound](https://freesound.org/people/saturdaysoundguy/sounds/394185/) |
+| Amor: Abschuss | `effect-arrow-release.mp3` | einmal | [Freesound](https://freesound.org/people/saturdaysoundguy/sounds/394185/) |
 | Amor: Liebespfeile | `effect-love-harp.mp3` | die ersten 2 Sekunden | [Freesound](https://freesound.org/people/oggraphics/sounds/610703/) |
 | Leibwächter und Dorfmatratze | `effect-door-creak.mp3` | keine | [Freesound](https://freesound.org/people/Rudmer_Rotteveel/sounds/590950/) |
 | Seherin und Lehrling | `effect-seer-magic.mp3` | keine | [Freesound](https://freesound.org/people/Qvantor/sounds/880779/) |

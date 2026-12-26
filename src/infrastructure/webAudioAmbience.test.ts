@@ -168,7 +168,7 @@ describe("background of a scene", () => {
     player.play(null);
     await vi.advanceTimersByTimeAsync(1000);
     expect(loudness()).toBeGreaterThan(0.1);
-    await vi.advanceTimersByTimeAsync(1500);
+    await vi.advanceTimersByTimeAsync(3500);
     expect(loudness()).toBe(0);
     expect(playing().filter((element) => element.src.includes("blob:"))).toHaveLength(0);
   });
