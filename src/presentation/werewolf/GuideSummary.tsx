@@ -6,7 +6,6 @@ import { Verdict } from "./RoleStepContent";
 import { factOf } from "./stepText";
 import type { SymbolId } from "./symbols/catalog";
 import { WerewolfSymbol } from "./symbols/WerewolfSymbol";
-import { wonSlotStyle } from "./symbols/stateLook";
 
 function Chosen({ children }: { readonly children: ReactNode }) {
   return <span className="ww-guide__chosen">{children}</span>;
@@ -29,7 +28,10 @@ function InfoMark() {
   );
 }
 
-/** What the narrator chose in this step, so it can be checked before the role falls asleep. */
+/**
+ * What the narrator chose in this step, so it can be checked before the role falls asleep. Every row of this box has a
+ * symbol with a ring; the colored squares of the states belong to the overview and the morning.
+ */
 export function Summary({ view }: { readonly view: GuideView }) {
   const { t } = useTranslation();
   const { card, selection } = view;
@@ -68,9 +70,7 @@ export function Summary({ view }: { readonly view: GuideView }) {
             {/* The tanner who was voted out has won: he keeps his role secret until the end of the game. */}
             {name === view.state.tannerWinner && (
               <span className="ww-guide__chosen-part">
-                <span className="ww-guide__dead-slot ww-slot" style={wonSlotStyle}>
-                  <WerewolfSymbol id="tanner" size={20} />
-                </span>
+                <WerewolfSymbol id="tanner" ring size={20} />
                 <span>{t("werewolfNarrator.guide.tannerWon", { name })}</span>
               </span>
             )}
@@ -164,7 +164,7 @@ export function Summary({ view }: { readonly view: GuideView }) {
     return (
       <Chosen>
         <span className="ww-guide__chosen-part">
-          <WerewolfSymbol id="amuletPass" size={20} />
+          <WerewolfSymbol id="amuletPass" ring size={20} />
           <span>
             {t("werewolfNarrator.guide.amuletKept", { name: view.state.amulet?.holder ?? "" })}
           </span>

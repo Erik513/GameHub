@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-26 (Zusammenfassung nur mit eingekreisten Symbolen)
+
+- We-01-273: In der blauen Zusammenfassung stehen nur noch eingekreiste Symbole, auch beim gewonnenen Gerber (vorher goldenes Quadrat) und beim behaltenen Amulett.
+
 ## 2026-12-26 (Rollentöne enden mit der Rolle)
 
 - Al-12-16: Verlässt der Erzähler eine Rolle, blendet deren noch laufender Ton kurz aus.

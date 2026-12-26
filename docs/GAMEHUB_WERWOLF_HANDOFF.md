@@ -348,3 +348,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-25 Spieler nacheinander eingeben (Al-08-33, Branch `gamehub/word-lists`, alle Spiele)
 
 - `game-kit/PlayerAdder.tsx` und das Namensformular in `game-kit/PlayerRosterButton.tsx` setzen nach dem Hinzufügen den Fokus zurück ins Feld. Nur Oberfläche.
+
+## 2026-12-26 Zusammenfassung mit eingekreisten Symbolen (We-01-273, Branch `gamehub/word-lists`)
+
+- `werewolf/GuideSummary.tsx`: Gerber-Sieg und behaltenes Amulett nutzen `WerewolfSymbol` mit `ring`. Übersicht und Morgenkasten behalten die farbigen Zustandsfelder. Nur Darstellung.
