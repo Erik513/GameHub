@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ConfirmButton } from "../components";
+import { fadeToMenu } from "./fadeToMenu";
 
 interface EndGameButtonProps {
   readonly onConfirm: () => void;
@@ -20,7 +21,7 @@ export function EndGameButton({ onConfirm, className }: EndGameButtonProps) {
       {...(className === undefined ? {} : { className })}
       idleLabel={t("navigation.exitGame")}
       idleVariant="danger"
-      onConfirm={onConfirm}
+      onConfirm={() => fadeToMenu(onConfirm)}
     >
       {t("navigation.exitGame")}
     </ConfirmButton>

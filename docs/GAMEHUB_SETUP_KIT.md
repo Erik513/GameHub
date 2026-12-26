@@ -133,3 +133,24 @@ Nach jedem Schritt laufen alle Tests, Prettier, tsc und eslint.
 - **Nachgebessert:** Die Karte ragte bei mittlerer Fensterbreite über die Spalte hinaus. Sie richtet sich jetzt nach Höhe und Breite ihres Raums; bei 360, 375, 486, 660, 900, 1366 und 1600 px gemessen.
 - **Prüfungen:** Karten in allen drei Spielen bei 375x812, 320x900, 360x640 und 1366x768 gemessen (Verhältnis 0,714, aufgedeckt kein Überlauf).
 - **Offen:** Blick des Auftraggebers auf ein echtes Gerät.
+
+## Übergabe: Kleine Fenster, Tabu wieder mit Wischen (Al-12-23, 2026-12-26)
+
+- **Branch:** `gamehub/word-lists`.
+- **Fachlich:** Schrift und Abstände auf den Karten sind Anteile der Kartenbreite (Klasse `kit-playing-card`); mit Maus schrumpft die Grundschrift der App in kleinen oder niedrigen Fenstern bis 13 px (auf Touch-Geräten nicht, wegen der Größe der Tippflächen). Umblättern und Stapel bei Tabu (Al-12-21) sind auf Wunsch des Auftraggebers zurückgenommen, `<CardSlide turns>` gibt es nicht mehr. `CardBack` bleibt als Baustein, wird derzeit aber nirgends angezeigt. Spiellogik unverändert.
+- **Dateien:** `styles/kit-feedback.css`, `styles/global.css`, `styles/games/{taboo,imposter}.css`, `werewolf-narrator.css`, `game-kit/CardSlide.tsx`, die vier Tabu-Rundenansichten.
+- **Offen:** Rollenkarte mit Variante und Amulett in sehr kleinem Fenster ansehen.
+
+## Übergabe: Bewertete Tabu-Karte blendet aus (Al-12-24, 2026-12-26)
+
+- **Branch:** `gamehub/word-lists`.
+- **Fachlich:** Vom Auftraggeber an einer Vorschau gewählt: Richtig grüner Rand und Schein, verbotenes Wort roter Rand mit Rütteln, Überspringen nur kurz dunkel ohne Farbe. Danach blendet die Karte aus und die neue ein. Der Begriff rutscht nicht mehr einzeln herein. Spiellogik unverändert.
+- **Schnittstelle:** `<CardSlide fades>` und `rateCard(rating)` aus `game-kit`; Öffnen und Schließen der Ansicht schieben wie bisher. Bei reduzierter Bewegung wechselt die Karte sofort.
+- **Dateien:** `game-kit/{CardSlide,cardRating}`, `styles/kit-feedback.css`, `taboo/TabooTurnActions.tsx`, die vier Tabu-Rundenansichten.
+
+## Übergabe: Spiel verlassen blendet über (Al-12-25, 2026-12-26)
+
+- **Branch:** `gamehub/word-lists`.
+- **Fachlich:** Beim Beenden eines Spiels (Knopf, Zurück-Taste) und bei „Hauptmenü“ nach Spielende blendet der Bildschirm aus und das Menü ein; keine Karte schiebt sich mehr weg. Spiellogik unverändert.
+- **Schnittstelle:** `fadeToMenu(leave)` aus `game-kit` (View Transitions; ohne Unterstützung oder mit reduzierter Bewegung sofort). `EndGameButton` und `EndActions` nutzen es selbst.
+- **Dateien:** `game-kit/{fadeToMenu,CardSlide,EndGameButton,EndActions}`, `AppShell.tsx`, `styles/kit-feedback.css`.

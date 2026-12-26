@@ -1,5 +1,17 @@
 # GameHub Changelog
 
+## 2026-12-26 (Überblenden beim Verlassen)
+
+- Al-12-25: Beim Beenden eines Spiels blendet der Bildschirm aus und das Hauptmenü ein.
+
+## 2026-12-26 (Tabu zeigt die Wertung an der Karte)
+
+- Al-12-24: Eine bewertete Tabu-Karte zeigt kurz die Wertung am Rand (grün richtig, rot mit Rütteln verboten, dunkel übersprungen) und blendet zur nächsten über.
+
+## 2026-12-26 (Kleine Fenster und Tabu-Karten)
+
+- Al-12-23: In kleinen Fenstern werden Schrift und Knöpfe mit kleiner, auf den Karten überschneidet sich nichts mehr. Tabu-Karten werden wieder zur Seite gewischt, ohne Stapel.
+
 ## 2026-12-26 (Trennlinie so breit wie der Inhalt)
 
 - Al-08-35: Die Linie unter der Kopfleiste ist auf der Startseite, im Hauptmenü und im Spiel genau so breit wie der Inhalt darunter.

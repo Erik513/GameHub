@@ -1760,3 +1760,35 @@
   opacity: 0;
   transition: none;
 }
+
+/* The writing of the card follows the size of the card (see kit-playing-card). */
+.kit-playing-card .ww-deal__face {
+  min-height: 0;
+}
+
+.kit-playing-card .ww-deal__face .ww-deal__name,
+.kit-playing-card .ww-deal__face[data-art="front"] .ww-deal__name {
+  font-size: clamp(1rem, 12cqw, 3rem);
+}
+
+.kit-playing-card .ww-deal__role {
+  width: min(128px, 37cqw);
+  height: min(128px, 37cqw);
+}
+
+.kit-playing-card .ww-deal__role .ww-symbol {
+  max-width: 70%;
+  max-height: 70%;
+}
+
+.kit-playing-card .ww-deal__ability .ww-symbol,
+.kit-playing-card .ww-deal__face[data-art="front"] .ww-deal__ability .ww-symbol {
+  width: min(36px, 11cqw);
+  height: min(36px, 11cqw);
+}
+
+.kit-playing-card .ww-deal__variant-slot,
+.kit-playing-card .ww-deal__face[data-art="front"] .ww-deal__variant-slot {
+  height: auto;
+  min-height: 0;
+}

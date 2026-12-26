@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button } from "../components";
@@ -7,6 +6,7 @@ import {
   ShortcutHint,
   StartBar,
   useFeedback,
+  rateCard,
   useShortcuts,
   type Shortcut,
 } from "../game-kit";
@@ -20,6 +20,7 @@ const outcomeVariants = {
 } as const;
 
 const outcomeCues = { correct: "correct", skipped: "skip", forbiddenWord: "buzz" } as const;
+const outcomeRatings = { correct: "correct", skipped: "skipped", forbiddenWord: "wrong" } as const;
 
 /** The keys of the answers as `KeyboardEvent.key` says them. */
 const answerKeys = {
@@ -60,11 +61,9 @@ export function TabooTurnActions({
   const { t } = useTranslation();
   const isDisabled = (outcome: TabooOutcome) => paused || disabled(outcome);
   const { play } = useFeedback();
-  // Counts the forbidden words, so the card shakes again for each one.
-  const [wrong, setWrong] = useState(0);
   const answer = (outcome: TabooOutcome) => {
     play(outcomeCues[outcome]);
-    if (outcome === "forbiddenWord") setWrong((count) => count + 1);
+    rateCard(outcomeRatings[outcome]);
     onPress(outcome);
   };
   const pause: Shortcut = { keys: ["p"], run: onTogglePause };
@@ -80,7 +79,6 @@ export function TabooTurnActions({
 
   return (
     <StartBar>
-      {wrong > 0 && <span data-wrong={wrong % 2 ? "a" : "b"} hidden />}
       <ActionRow>
         {outcomes
           .filter((outcome) => outcome !== "skipped" || !skipHidden)

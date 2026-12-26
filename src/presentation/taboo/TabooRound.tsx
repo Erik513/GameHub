@@ -76,7 +76,7 @@ export function TabooRound({
         timerLabel={t("tabooRound.seconds", { seconds })}
         title={configuration.teams[teamIndex]?.name ?? ""}
       />
-      <CardSlide cardKey={card.id} turns>
+      <CardSlide cardKey={card.id} fades>
         <div className="kit-card-room">
           {paused ? (
             <div className="kit-playing-card taboo-round__card taboo-round__card--paused">

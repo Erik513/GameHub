@@ -1,5 +1,6 @@
 import { Component, createRef, type ContextType, type ReactNode } from "react";
-import { CardBack } from "./CardBack";
+import { takeRating, type CardRating } from "./cardRating";
+import { fadingToMenu } from "./fadeToMenu";
 import { FeedbackContext } from "./FeedbackContext";
 import { steppingBack } from "./slideDirection";
 
@@ -12,15 +13,43 @@ interface CardSlideProps {
   /** A quiet swipe is heard with every movement; only where no other sound belongs to the same moment. */
   readonly audible?: boolean;
   /**
-   * A change of the card turns the old one over like a leaf, its back showing, instead of sliding it away; the
-   * cards lie as a pile. Opening and closing the view still slide.
+   * A change of the card does not move it: the old one shows how it was rated at its edge and fades out, then the
+   * new one fades in (see `rateCard`). Opening and closing the view still slide.
    */
-  readonly turns?: boolean;
+  readonly fades?: boolean;
 }
 
 const durationMs = 350;
 const timing = { duration: durationMs, easing: "ease-in-out" };
-const turnTiming = { duration: 550, easing: "ease-in-out", fill: "forwards" as const };
+/** How long the rated card shows its color, then fades out, and the next one fades in. */
+const holdMs = 300;
+const fadeOutMs = 160;
+const fadeInMs = 180;
+/** A wrong card shakes while it shows its color. */
+const shake = ["0px", "-10px", "10px", "-10px", "0px"];
+
+/** The rated card stays for a moment and fades out where it is; the next one appears after it. */
+function fadeOver(copy: HTMLElement, next: HTMLElement, rating: CardRating | null) {
+  if (rating) copy.dataset.rating = rating;
+  const total = holdMs + fadeOutMs;
+  const held = holdMs / total;
+  const frames = [
+    { opacity: 1, offset: 0 },
+    { opacity: 1, offset: held },
+    { opacity: 0, offset: 1 },
+  ];
+  const remove = () => copy.remove();
+  if (rating === "wrong") {
+    const moves = shake.map((x, step) => ({ translate: x, offset: (held * step) / 4 }));
+    copy.animate([...moves, { translate: "0px", offset: 1 }], { duration: total });
+  }
+  void copy.animate(frames, { duration: total, fill: "forwards" }).finished.then(remove, remove);
+  next.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: fadeInMs,
+    delay: total,
+    fill: "backwards",
+  });
+}
 
 function at(distance: number) {
   return { translate: `${distance}px 0` };
@@ -47,25 +76,6 @@ function pictureOf(card: HTMLElement): HTMLElement {
     pointerEvents: "none",
   });
   return copy;
-}
-
-/** The picture of a card as a leaf, hinged at its left edge, with the back of the card behind it. */
-function leafOf(copy: HTMLElement, back: Element): { stage: HTMLElement; leaf: HTMLElement } {
-  const stage = document.createElement("div");
-  stage.className = "kit-card-turn";
-  stage.setAttribute("aria-hidden", "true");
-  stage.setAttribute("inert", "");
-  const { left, top, width, height } = copy.style;
-  Object.assign(stage.style, { left, top, width, height });
-  const leaf = document.createElement("div");
-  leaf.className = "kit-card-turn__leaf";
-  Object.assign(copy.style, { position: "absolute", left: "0", top: "0" });
-  copy.classList.add("kit-card-turn__front");
-  const behind = back.cloneNode(true) as HTMLElement;
-  behind.className = "kit-card-turn__back";
-  leaf.append(copy, behind);
-  stage.append(leaf);
-  return { stage, leaf };
 }
 
 /** Empty shells of the elements around a card, so its picture keeps the styles of a screen that is gone. */
@@ -95,15 +105,15 @@ export class CardSlide extends Component<CardSlideProps> {
 
   private readonly holder = createRef<HTMLDivElement>();
 
-  private readonly back = createRef<HTMLDivElement>();
-
   private swipe() {
     if (this.props.audible) this.context.play("swipe");
   }
 
   override componentDidMount() {
+    // A rating from before this view is none of its cards.
+    takeRating();
     const card = this.holder.current?.firstElementChild;
-    if (!animates(card)) return;
+    if (fadingToMenu() || !animates(card)) return;
     this.swipe();
     const { left, right } = card.getBoundingClientRect();
     card.animate([at(steppingBack() ? -right : window.innerWidth - left), at(0)], timing);
@@ -112,22 +122,20 @@ export class CardSlide extends Component<CardSlideProps> {
   override getSnapshotBeforeUpdate(previous: CardSlideProps): HTMLElement | null {
     const card = this.holder.current?.firstElementChild;
     if (previous.cardKey === this.props.cardKey || !animates(card)) return null;
-    // A turned card is turned itself, not the room around it.
-    const turned = this.props.turns ? card.querySelector<HTMLElement>(".kit-playing-card") : null;
-    return pictureOf(turned ?? card);
+    // A card which fades is pictured itself, not the room around it, so its edge can take a color.
+    const own = this.props.fades ? card.querySelector<HTMLElement>(".kit-playing-card") : null;
+    return pictureOf(own ?? card);
   }
 
   override componentDidUpdate(previous: CardSlideProps, _state: unknown, copy: HTMLElement | null) {
     const holder = this.holder.current;
     const card = holder?.firstElementChild;
     if (!copy || !holder || !(card instanceof HTMLElement)) return;
-    const { cardKey, turns } = this.props;
-    if (turns && this.back.current) {
-      const { stage, leaf } = leafOf(copy, this.back.current);
-      holder.append(stage);
-      const gone = () => stage.remove();
-      const frames = [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-172deg)" }];
-      void leaf.animate(frames, turnTiming).finished.then(gone, gone);
+    const { cardKey, fades } = this.props;
+    if (fades) {
+      // Inside the holder, so the copy keeps the styles of its screen.
+      holder.append(copy);
+      fadeOver(copy, card, takeRating());
       return;
     }
     const back =
@@ -151,7 +159,7 @@ export class CardSlide extends Component<CardSlideProps> {
   override componentWillUnmount() {
     const holder = this.holder.current;
     const card = holder?.firstElementChild;
-    if (this.props.leaves === false || !holder || !animates(card)) return;
+    if (this.props.leaves === false || !holder || fadingToMenu() || !animates(card)) return;
     const { left, right } = card.getBoundingClientRect();
     const distance = steppingBack() ? window.innerWidth - left : -right;
     const copy = pictureOf(card);
@@ -170,11 +178,6 @@ export class CardSlide extends Component<CardSlideProps> {
     return (
       <div className="kit-card-slide" ref={this.holder}>
         {this.props.children}
-        {this.props.turns && (
-          <div aria-hidden="true" className="kit-card-turn__template" ref={this.back}>
-            <CardBack />
-          </div>
-        )}
       </div>
     );
   }

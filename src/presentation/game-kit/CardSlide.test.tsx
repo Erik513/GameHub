@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, expect, it, vi } from "vitest";
+import { rateCard } from "./cardRating";
 import { CardSlide } from "./CardSlide";
 import { FeedbackProvider } from "./FeedbackProvider";
 import { StepNav } from "./StepNav";
@@ -137,24 +138,26 @@ it("moves the other way round after the back button", async () => {
   expect(travelled()).toEqual([-1]);
 });
 
-it("turns the old card over, its back showing, where the cards lie as a pile", () => {
+it("lets a rated card fade out where it is, its rating at the edge", () => {
   fakeAnimations();
-  const turned = (key: number) => (
-    <CardSlide cardKey={key} turns>
-      <p>Card {key}</p>
+  const faded = (key: number) => (
+    <CardSlide cardKey={key} fades>
+      <div className="kit-card-room">
+        <div className="kit-playing-card">Card {key}</div>
+      </div>
     </CardSlide>
   );
-  const { rerender } = render(turned(1));
+  const { rerender } = render(faded(1));
   moves.length = 0;
-  rerender(turned(2));
+  rateCard("wrong");
+  rerender(faded(2));
 
-  // Only the leaf moves; the next card lies under it.
-  expect(moves).toHaveLength(1);
-  const leaf = document.querySelector(".kit-card-turn__leaf");
-  expect(leaf?.querySelector(".kit-card-turn__front")).toHaveTextContent("Card 1");
-  expect(leaf?.querySelector(".kit-card-turn__back svg")).not.toBeNull();
-  expect(document.querySelector(".kit-card-turn")).toHaveAttribute("aria-hidden", "true");
-  expect(screen.getByText("Card 2")).toBeInTheDocument();
+  const copy = document.querySelector("[data-rating]");
+  expect(copy).toHaveAttribute("data-rating", "wrong");
+  expect(copy).toHaveTextContent("Card 1");
+  expect(copy).toHaveAttribute("aria-hidden", "true");
+  // It shakes and fades out, then the next card fades in.
+  expect(moves).toHaveLength(3);
 });
 
 it("changes the card at once without animations", () => {

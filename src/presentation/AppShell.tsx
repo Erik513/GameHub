@@ -9,7 +9,7 @@ import {
   type GameExit,
   type GameRulesAction,
 } from "./GameChrome";
-import { ActionRow, GameBar, PlayerRosterButton } from "./game-kit";
+import { fadeToMenu, ActionRow, GameBar, PlayerRosterButton } from "./game-kit";
 import type { AppRefreshResult } from "../infrastructure/appUpdate";
 import { PullToRefresh } from "./PullToRefresh";
 import { SettingsDialog } from "./SettingsDialog";
@@ -228,7 +228,7 @@ export function AppShell({
         title={t("navigation.leaveGameTitle")}
       >
         <ActionRow>
-          <Button variant="danger" onClick={endGameNow}>
+          <Button variant="danger" onClick={() => fadeToMenu(endGameNow)}>
             {t("navigation.exitGame")}
           </Button>
           <Button variant="success" onClick={keepPlaying}>

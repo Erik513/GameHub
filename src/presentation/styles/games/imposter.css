@@ -286,3 +286,17 @@
     inset 0 0 0 3px var(--color-surface),
     inset 0 0 0 5px var(--color-accent);
 }
+
+/* The writing of the card follows the size of the card (see kit-playing-card). */
+.kit-playing-card .im-symbol {
+  font-size: min(4rem, 19cqw);
+}
+
+.kit-playing-card .im-word {
+  font-size: clamp(1rem, 12cqw, 3rem);
+}
+
+.kit-playing-card .ww-symbol {
+  max-width: 34cqw;
+  max-height: 34cqw;
+}

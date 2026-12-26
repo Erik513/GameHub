@@ -1,4 +1,5 @@
 export { CardBack } from "./CardBack";
+export { rateCard, type CardRating } from "./cardRating";
 export { CardSlide } from "./CardSlide";
 export { EndActions } from "./EndActions";
 export { PlayedPool } from "./PlayedPool";
@@ -39,6 +40,7 @@ export { PlayerAdder } from "./PlayerAdder";
 export { RosterPicker } from "./RosterPicker";
 export { RosterRow } from "./RosterRow";
 export { EndGameButton } from "./EndGameButton";
+export { fadeToMenu } from "./fadeToMenu";
 export { RulesDialog } from "./RulesDialog";
 export { GameBar } from "./GameBar";
 export { ResultList, type ResultRow } from "./ResultList";

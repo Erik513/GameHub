@@ -179,13 +179,6 @@ body:has(.kit-rest) .app-shell > .kit-game-bar {
   }
 }
 
-@keyframes kit-slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(45%);
-  }
-}
-
 /* Two names for the same movement, so it starts again when the state changes back and forth. */
 @keyframes kit-beat-a {
   40% {
@@ -196,28 +189,6 @@ body:has(.kit-rest) .app-shell > .kit-game-bar {
 @keyframes kit-beat-b {
   40% {
     transform: scale(1.25) rotate(-5deg);
-  }
-}
-
-@keyframes kit-wobble-a {
-  25%,
-  75% {
-    transform: translateX(-10px);
-  }
-
-  50% {
-    transform: translateX(10px);
-  }
-}
-
-@keyframes kit-wobble-b {
-  25%,
-  75% {
-    transform: translateX(-10px);
-  }
-
-  50% {
-    transform: translateX(10px);
   }
 }
 
@@ -257,22 +228,9 @@ body:has(.kit-rest) .app-shell > .kit-game-bar {
   animation: kit-pop 0.4s ease-out;
 }
 
-/* Taboo: the next word slides in, a forbidden word shakes the card. */
-/* The word starts beside its place: the card cuts it off, so the page never grows sideways. */
+/* Taboo: the word itself does not move, it comes with its card. */
 .taboo-round__card {
   overflow: clip;
-}
-
-.taboo-round__card h2 {
-  animation: kit-slide-in 0.3s ease-out;
-}
-
-.taboo-round:has([data-wrong="a"]) .taboo-round__card {
-  animation: kit-wobble-a 0.4s;
-}
-
-.taboo-round:has([data-wrong="b"]) .taboo-round__card {
-  animation: kit-wobble-b 0.4s;
 }
 
 /* Every running game: the name of the next one jumps into view, the last seconds pulse. */
@@ -388,8 +346,6 @@ body:has(.kit-rest) .app-shell > .kit-game-bar {
   .wb-round[data-status],
   .wb-round[data-status] .wb-symbol,
   .wb-round[data-status] .wb-big,
-  .taboo-round__card h2,
-  .taboo-round:has([data-wrong]) .taboo-round__card,
   .kit-hud__title,
   .kit-turn__main > p,
   .kit-turn__aside[role="timer"][data-ending],
@@ -423,6 +379,22 @@ section[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
   display: contents;
 }
 
+/* The edge of a rated card which is about to fade out; skipping has no color, the card only darkens. */
+.kit-playing-card.kit-playing-card[data-rating="correct"] {
+  border: 3px solid var(--color-success);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-success) 30%, transparent);
+}
+
+.kit-playing-card.kit-playing-card[data-rating="wrong"] {
+  border: 3px solid var(--color-danger-fill);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-danger-fill) 30%, transparent);
+}
+
+.kit-playing-card.kit-playing-card[data-rating="skipped"] {
+  border-color: var(--color-line);
+  filter: brightness(0.6);
+}
+
 /*
  * Every playing card of every game has the shape of a real one, upright, on a phone and at the PC. The room around it
  * takes all the space the screen leaves; the card is as large as fits into it, by its height or by its width, and
@@ -447,49 +419,24 @@ section[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
   min-height: 0;
   margin: 0;
   aspect-ratio: 5 / 7;
+  container-type: size;
 }
 
-/* The back of a turning card, kept ready to be copied. Not display: none, its pattern would not be drawn then. */
-.kit-card-turn__template {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-}
-
-/* A card which is turned over like a leaf of a pile. */
-.kit-card-turn {
-  position: fixed;
-  z-index: 5;
-  perspective: 1100px;
-  pointer-events: none;
-}
-
-.kit-card-turn__leaf {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-origin: left center;
-  transform-style: preserve-3d;
-}
-
-.kit-card-turn__front,
-.kit-card-turn__back {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-/* A hair in front of the back, so the two do not show through each other. */
-.kit-card-turn__leaf > .kit-card-turn__front {
-  box-shadow: none;
-  transform: translateZ(0.5px);
-}
-
-.kit-card-turn__back {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
+/*
+ * What stands on a card grows and shrinks with the card: the text sizes and gaps are shares of its width, up to their
+ * usual size. A small window so gives a small card with small writing instead of writing on top of writing.
+ */
+.kit-playing-card > * {
+  --text-xs: clamp(0.5625rem, 3.5cqw, 0.75rem);
+  --text-sm: clamp(0.625rem, 4.1cqw, 0.875rem);
+  --text-md: clamp(0.6875rem, 4.7cqw, 1rem);
+  --text-lg: clamp(0.8125rem, 5.8cqw, 1.25rem);
+  --space-1: min(0.25rem, 1.2cqw);
+  --space-2: min(0.5rem, 2.4cqw);
+  --space-3: min(0.75rem, 3.5cqw);
+  --space-4: min(1rem, 4.7cqw);
+  --space-5: min(1.5rem, 7cqw);
+  font-size: var(--text-md);
 }
 
 /* At the PC a card which is the only content of its screen takes both content rows (the slide around it is not a box). */
@@ -497,5 +444,26 @@ section[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
   .kit-turn-layout.kit-onepage:not(:has(> :nth-child(4))) > .kit-card-slide > .kit-card-room {
     grid-column: 1;
     grid-row: 1 / span 2;
+  }
+}
+
+/* Leaving a game (fadeToMenu): the screen fades out, then the menu fades in. */
+::view-transition-old(root) {
+  animation: kit-screen-out 0.2s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: kit-screen-in 0.25s 0.2s ease-out both;
+}
+
+@keyframes kit-screen-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes kit-screen-in {
+  from {
+    opacity: 0;
   }
 }

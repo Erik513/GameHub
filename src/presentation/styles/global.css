@@ -18,6 +18,13 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* With a mouse, writing and controls shrink with a small or low window. Fingers keep their large targets. */
+@media (pointer: fine) {
+  html {
+    font-size: clamp(81.25%, min(4.5vw, 2.4vh), 100%);
+  }
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
