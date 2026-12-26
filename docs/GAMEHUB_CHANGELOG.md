@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-26 (Protokoll des letzten Spiels)
+
+- We-01-275: Wird ein Werwolf-Spiel beendet oder neu gestartet, bleiben Rollen und Protokoll dieses Spiels auf dem Gerät gespeichert, bis das nächste Spiel entfernt wird. In der App ist es noch nicht sichtbar.
+
 ## 2026-12-26 (Harter Bursche: Ursache der Wunde sichtbar)
 
 - We-01-274: Stirbt der Harte Bursche an seiner Wunde, stehen in der Übersicht und im Morgenkasten neben „Verwundet“ auch die Ursache (Gifttrank, Todeszauber oder Werwölfe).

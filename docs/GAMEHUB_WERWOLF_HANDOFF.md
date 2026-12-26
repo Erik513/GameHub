@@ -356,3 +356,9 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-26 Ursache der Wunde beim Harten Burschen (We-01-274, Branch `gamehub/word-lists`)
 
 - Neu `causesOfDeath(sources)` in `business/games/werewolf/eventLog.ts`: nimmt bei einem Tod durch Verwundung auch `attackCause` mit. `selectors.ts` (Übersicht) und `narratorGuide.ts` (Morgenkasten) nutzen es; die Ursachenliste kann dadurch zwei Einträge haben (zum Beispiel `witchPoison`, `toughGuy`). Regeln und gespeicherte Spielstände unverändert.
+
+## 2026-12-26 Protokoll des letzten Spiels (We-01-275, Branch `gamehub/word-lists`)
+
+- Neu `business/games/werewolf/gameArchive.ts`: `archiveWerewolfGame(state)` liefert Spieler mit Rolle, Sieger (oder null) und `history`; null, solange nur Rollen angesehen wurden.
+- `presentation/werewolf/useWerewolfSession.ts` schreibt das vor `end` und vor einem neuen `start` unter `werewolf.lastGame` (localStorage `gamehub.settings.werewolf.lastGame`).
+- Noch keine Anzeige in der App. Nachsehen in der Browser-Konsole: `JSON.parse(localStorage.getItem("gamehub.settings.werewolf.lastGame"))`.
