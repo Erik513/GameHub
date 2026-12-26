@@ -1,3 +1,4 @@
+export { CardBack } from "./CardBack";
 export { CardSlide } from "./CardSlide";
 export { EndActions } from "./EndActions";
 export { PlayedPool } from "./PlayedPool";

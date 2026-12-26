@@ -47,6 +47,15 @@
   overflow-wrap: anywhere;
 }
 
+/* The cards of a round lie on a pile. */
+.taboo-round .taboo-round__card {
+  box-shadow:
+    4px 4px 0 -1px var(--color-surface-muted),
+    4px 4px 0 0 var(--color-line),
+    8px 8px 0 -1px var(--color-surface-muted),
+    8px 8px 0 0 var(--color-line);
+}
+
 .taboo-round .taboo-round__card h2 {
   margin: 0;
   font-size: clamp(2rem, 10vw, 2.75rem);
@@ -800,5 +809,39 @@
 
   .game-preview .kit-start-bar .kit-action-row .button[data-outcome="skipped"] {
     min-height: var(--touch-target);
+  }
+}
+
+/* The card keeps its shape also where there is little room; then what stands on it gets smaller. */
+.taboo-round .taboo-round__card {
+  container-type: size;
+}
+
+@container (max-height: 23rem) {
+  .taboo-round .taboo-round__card h2 {
+    min-height: 2.5rem;
+    font-size: clamp(1.25rem, 12cqw, 2rem);
+  }
+
+  .taboo-round .taboo-round__card ul {
+    gap: 4px;
+    padding-top: 0;
+  }
+
+  .taboo-round .taboo-round__card li {
+    min-height: 2rem;
+    padding: 2px;
+    font-size: var(--text-sm);
+  }
+
+  .taboo-round .taboo-round__forbidden-label {
+    padding-top: var(--space-2);
+  }
+}
+
+@media (max-height: 44rem) {
+  .taboo-round .taboo-round__card {
+    gap: var(--space-1);
+    padding: var(--space-2);
   }
 }

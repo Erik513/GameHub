@@ -41,24 +41,20 @@
    cross at the top right sits on it and closes it (the info button of the card is not shown here). */
 .ww-truerole__card {
   position: relative;
-  width: min(100%, var(--phone-width));
-  height: 100%;
-  margin-inline: auto;
+  /* The shape of the card, so the cross stays on it. */
+  width: min(100%, var(--phone-width), (100dvh - 2rem) * 5 / 7);
+  margin: auto;
+  aspect-ratio: 5 / 7;
   transition: scale var(--motion-fast, 120ms) ease-out;
 }
 
 /* A pressed card takes its cross along: the box around both gives way, not the card on its own. */
-.ww-truerole__card:has(> .ww-deal > [aria-pressed]:active) {
+.ww-truerole__card:has(.ww-deal > [aria-pressed]:active) {
   scale: 0.96;
 }
 
-.ww-truerole__card > .ww-deal[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
+.ww-truerole__card .ww-deal[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
   scale: none;
-}
-
-.ww-truerole .ww-deal {
-  width: 100%;
-  height: 100%;
 }
 
 .ww-truerole .ww-deal__face {

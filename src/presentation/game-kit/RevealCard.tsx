@@ -84,24 +84,31 @@ export function RevealCard({
     });
   }
   return (
-    <section aria-label={label} className={base} data-seen={seen || undefined} data-shown={shown}>
-      <button
-        aria-pressed={shown}
-        className={`${base}__face`}
-        data-art={art?.side}
-        {...(art ? { style: { backgroundImage: `url("${art.image}")` } } : {})}
-        onClick={(event) => {
-          if (!onToggle || turning.current) return;
-          // The same sound for every card: the table must not hear what it shows.
-          play("flip");
-          turn(event.currentTarget.parentElement ?? event.currentTarget, onToggle);
-        }}
-        type="button"
+    <div className="kit-card-room">
+      <section
+        aria-label={label}
+        className={`${base} kit-playing-card`}
+        data-seen={seen || undefined}
+        data-shown={shown}
       >
-        <span className={`${base}__body`}>{children}</span>
-        {tapLabel && <small className={`${base}__tap`}>{tapLabel}</small>}
-      </button>
-      {after}
-    </section>
+        <button
+          aria-pressed={shown}
+          className={`${base}__face`}
+          data-art={art?.side}
+          {...(art ? { style: { backgroundImage: `url("${art.image}")` } } : {})}
+          onClick={(event) => {
+            if (!onToggle || turning.current) return;
+            // The same sound for every card: the table must not hear what it shows.
+            play("flip");
+            turn(event.currentTarget.parentElement ?? event.currentTarget, onToggle);
+          }}
+          type="button"
+        >
+          <span className={`${base}__body`}>{children}</span>
+          {tapLabel && <small className={`${base}__tap`}>{tapLabel}</small>}
+        </button>
+        {after}
+      </section>
+    </div>
   );
 }

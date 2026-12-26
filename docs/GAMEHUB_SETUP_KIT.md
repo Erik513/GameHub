@@ -104,3 +104,32 @@ Nach jedem Schritt laufen alle Tests, Prettier, tsc und eslint.
 - **Typisierte Übersetzungsschlüssel:** die Umstellung ändert viele Schlüsselnamen; die Typprüfung meldet jede vergessene Stelle.
 - **Zu allgemein gebaut:** darum bewusst kein Einstellungs-Schema und keine Spiel-Engine (ADR-017).
 - **Gesteuerter Zustand:** mehr Code als `FormData`, dafür klare Schnittstelle. Das Formular der Spieleinstellungen bleibt unverändert.
+
+## Übergabe: Kartenrückseite `CardBack` (Al-12-20, 2026-12-26)
+
+- **Branch:** `gamehub/word-lists` (noch nicht committet).
+- **Fachlich:** Eine Rückseite für alle Kartenspiele, vom Auftraggeber ausgewählt. Keine Fremdgrafiken, kein Netzzugriff. Keine Spiellogik geändert.
+- **Dateien:** `src/presentation/game-kit/CardBack.tsx`, `CardBack.test.tsx`, Export in `index.ts`.
+- **Schnittstelle:** `<CardBack className?>` ist so groß, wie das Elternelement es zulässt, und steht darin immer hochkant (5:7) und mittig, nie gestreckt oder liegend (Vorgabe des Auftraggebers: die Karte muss überall richtig aussehen). Für Screenreader ausgeblendet (keine sichtbaren Texte, daher keine Übersetzungen).
+- **Konsequenz für die Oberfläche:** Ist die Vorderseite breiter als hoch, ist die Rückseite schmaler als sie. Wer eine Drehung baut, gibt der Karte am besten auch vorn die Hochkantform.
+- **Aufbau:** Ein Eckviertel wird dreimal gespiegelt, die Blüte in der Mitte nicht.
+- **Prüfungen:** `CardBack.test.tsx` (5 Tests) bestanden, TypeScript, ESLint und Prettier ohne Befund; Darstellung in Edge in Flächen verschiedener Form angesehen.
+- **Offen:** Einbau in die Umblätter-Animation der Tabu-Karte; Blick auf ein echtes Handy.
+
+## Übergabe: Umblättern bei Tabu (Al-12-21, 2026-12-26)
+
+- **Branch:** `gamehub/word-lists` (noch nicht committet).
+- **Fachlich:** Nach Richtig, Überspringen oder Verbotenem Wort blättert die oberste Karte nach links um und zeigt `CardBack`; darunter liegt die nächste. Kein neuer Ton. Spiellogik unverändert.
+- **Schnittstelle:** `<CardSlide turns>`: Kartenwechsel blättert um, Öffnen und Schließen der Ansicht schieben wie bisher. Bei reduzierter Bewegung wechselt die Karte sofort.
+- **Dateien:** `game-kit/CardSlide.tsx` (+ Test), `styles/kit-feedback.css`, `styles/games/taboo.css`, die vier Tabu-Rundenansichten.
+- **Oberfläche:** Die Tabu-Karte hat jetzt am Handy und am PC das Format 5:7 und liegt als Stapel da.
+- **Offen:** Blick des Auftraggebers auf ein echtes Gerät.
+
+## Übergabe: Eine Kartenform für alle Spiele (Al-12-22, 2026-12-26)
+
+- **Branch:** `gamehub/word-lists` (noch nicht committet).
+- **Fachlich:** Jede Spielkarte (Werwolf, Imposter, Tabu) ist am Handy und am PC gleich geformt (5:7, hochkant). Spiellogik unverändert.
+- **Schnittstelle:** Klassen `kit-card-room` (Raum) und darin `kit-playing-card` (Karte) in `styles/kit-feedback.css`; `RevealCard` setzt beide selbst, Tabu an seinen Karten. Neue Kartenspiele verwenden sie ebenfalls, ohne eigene Höhen- oder Breitenregeln.
+- **Nachgebessert:** Die Karte ragte bei mittlerer Fensterbreite über die Spalte hinaus. Sie richtet sich jetzt nach Höhe und Breite ihres Raums; bei 360, 375, 486, 660, 900, 1366 und 1600 px gemessen.
+- **Prüfungen:** Karten in allen drei Spielen bei 375x812, 320x900, 360x640 und 1366x768 gemessen (Verhältnis 0,714, aufgedeckt kein Überlauf).
+- **Offen:** Blick des Auftraggebers auf ein echtes Gerät.

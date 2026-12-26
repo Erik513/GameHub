@@ -81,7 +81,7 @@ export function TabooTiebreakRound({
 
   return (
     <section
-      className="taboo-round taboo-round--running focus-target"
+      className="taboo-round taboo-round--running kit-onepage focus-target"
       aria-label={t("tabooTiebreak.round")}
       ref={focus}
       tabIndex={-1}
@@ -95,44 +95,46 @@ export function TabooTiebreakRound({
         timerLabel={t("tabooTiebreak.timer", { time: formatSeconds(totalMs, i18n.language) })}
         title={teamName}
       />
-      <CardSlide cardKey={card.id}>
-        {paused ? (
-          <div className="taboo-round__card taboo-round__card--paused">
-            <h2>{t("tabooRound.paused")}</h2>
-            <p>{t("tabooRound.pausedHint")}</p>
-            <Button variant="success" onClick={onResume}>
-              {t("navigation.resume")}
-            </Button>
-            {/* Ending the attempt cannot be undone, so it needs a second tap like ending a round. */}
-            <ConfirmButton
-              armedLabel={t("tabooTiebreak.endAttemptConfirm")}
-              idleLabel={t("tabooTiebreak.endAttempt")}
-              onConfirm={() =>
-                dispatch({
-                  type: "endTiebreakAttempt",
-                  actionId,
-                  elapsedMs: totalMs,
-                })
-              }
+      <CardSlide cardKey={card.id} turns>
+        <div className="kit-card-room">
+          {paused ? (
+            <div className="kit-playing-card taboo-round__card taboo-round__card--paused">
+              <h2>{t("tabooRound.paused")}</h2>
+              <p>{t("tabooRound.pausedHint")}</p>
+              <Button variant="success" onClick={onResume}>
+                {t("navigation.resume")}
+              </Button>
+              {/* Ending the attempt cannot be undone, so it needs a second tap like ending a round. */}
+              <ConfirmButton
+                armedLabel={t("tabooTiebreak.endAttemptConfirm")}
+                idleLabel={t("tabooTiebreak.endAttempt")}
+                onConfirm={() =>
+                  dispatch({
+                    type: "endTiebreakAttempt",
+                    actionId,
+                    elapsedMs: totalMs,
+                  })
+                }
+              >
+                {t("tabooTiebreak.endAttempt")}
+              </ConfirmButton>
+              <EndGameButton onConfirm={onEndGame} />
+            </div>
+          ) : (
+            <div
+              className="kit-playing-card taboo-round__card"
+              aria-live="polite"
+              aria-atomic="true"
+              lang={card.language}
             >
-              {t("tabooTiebreak.endAttempt")}
-            </ConfirmButton>
-            <EndGameButton onConfirm={onEndGame} />
-          </div>
-        ) : (
-          <div
-            className="taboo-round__card"
-            aria-live="polite"
-            aria-atomic="true"
-            lang={card.language}
-          >
-            <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
-              {t(`tabooSetup.difficulties.${card.difficulty}`)}
-            </p>
-            <h2 key={card.id}>{card.term}</h2>
-            <TabooCardWords card={card} />
-          </div>
-        )}
+              <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
+                {t(`tabooSetup.difficulties.${card.difficulty}`)}
+              </p>
+              <h2 key={card.id}>{card.term}</h2>
+              <TabooCardWords card={card} />
+            </div>
+          )}
+        </div>
       </CardSlide>
       <TabooTurnActions
         disabled={() => false}

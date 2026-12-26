@@ -422,3 +422,80 @@ section[data-shown]:has(> [aria-pressed]:active:not(:disabled)) {
 .kit-card-slide {
   display: contents;
 }
+
+/*
+ * Every playing card of every game has the shape of a real one, upright, on a phone and at the PC. The room around it
+ * takes all the space the screen leaves; the card is as large as fits into it, by its height or by its width, and
+ * stands in the middle. Twice the class, so no game rule changes the shape.
+ */
+.kit-card-room {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  container-type: size;
+}
+
+.kit-playing-card.kit-playing-card {
+  box-sizing: border-box;
+  width: min(100cqw, 100cqh * 5 / 7);
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: 5 / 7;
+}
+
+/* The back of a turning card, kept ready to be copied. Not display: none, its pattern would not be drawn then. */
+.kit-card-turn__template {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* A card which is turned over like a leaf of a pile. */
+.kit-card-turn {
+  position: fixed;
+  z-index: 5;
+  perspective: 1100px;
+  pointer-events: none;
+}
+
+.kit-card-turn__leaf {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.kit-card-turn__front,
+.kit-card-turn__back {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* A hair in front of the back, so the two do not show through each other. */
+.kit-card-turn__leaf > .kit-card-turn__front {
+  box-shadow: none;
+  transform: translateZ(0.5px);
+}
+
+.kit-card-turn__back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* At the PC a card which is the only content of its screen takes both content rows (the slide around it is not a box). */
+@media (min-width: 64rem) {
+  .kit-turn-layout.kit-onepage:not(:has(> :nth-child(4))) > .kit-card-slide > .kit-card-room {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+}

@@ -433,7 +433,6 @@
   align-content: stretch;
 }
 
-.ww-night__stage:has(.ww-deal) .ww-deal,
 .ww-night__stage:has(.ww-deal) .ww-deal__face {
   height: 100%;
   min-height: 0;

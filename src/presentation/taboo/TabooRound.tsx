@@ -76,46 +76,48 @@ export function TabooRound({
         timerLabel={t("tabooRound.seconds", { seconds })}
         title={configuration.teams[teamIndex]?.name ?? ""}
       />
-      <CardSlide cardKey={card.id}>
-        {paused ? (
-          <div className="taboo-round__card taboo-round__card--paused">
-            <h2>{t("tabooRound.paused")}</h2>
-            <p>{t("tabooRound.pausedHint")}</p>
-            <Button variant="success" onClick={onResume}>
-              {t("navigation.resume")}
-            </Button>
-            {restartUnavailable && <p role="alert">{t("tabooRound.noNewCards")}</p>}
-            <ConfirmButton
-              armedLabel={t("tabooRound.restartRoundConfirm")}
-              idleLabel={t("tabooRound.restartRound")}
-              onConfirm={onRestart}
+      <CardSlide cardKey={card.id} turns>
+        <div className="kit-card-room">
+          {paused ? (
+            <div className="kit-playing-card taboo-round__card taboo-round__card--paused">
+              <h2>{t("tabooRound.paused")}</h2>
+              <p>{t("tabooRound.pausedHint")}</p>
+              <Button variant="success" onClick={onResume}>
+                {t("navigation.resume")}
+              </Button>
+              {restartUnavailable && <p role="alert">{t("tabooRound.noNewCards")}</p>}
+              <ConfirmButton
+                armedLabel={t("tabooRound.restartRoundConfirm")}
+                idleLabel={t("tabooRound.restartRound")}
+                onConfirm={onRestart}
+              >
+                {t("tabooRound.restartRound")}
+              </ConfirmButton>
+              {/* Ending the round cannot be undone, so it needs a second tap like the restart. */}
+              <ConfirmButton
+                armedLabel={t("tabooRound.endRoundConfirm")}
+                idleLabel={t("tabooRound.endRound")}
+                onConfirm={() => dispatch({ type: "endRound", turn })}
+              >
+                {t("tabooRound.endRound")}
+              </ConfirmButton>
+              <EndGameButton onConfirm={onEndGame} />
+            </div>
+          ) : (
+            <div
+              className="kit-playing-card taboo-round__card"
+              aria-live="polite"
+              aria-atomic="true"
+              lang={card.language}
             >
-              {t("tabooRound.restartRound")}
-            </ConfirmButton>
-            {/* Ending the round cannot be undone, so it needs a second tap like the restart. */}
-            <ConfirmButton
-              armedLabel={t("tabooRound.endRoundConfirm")}
-              idleLabel={t("tabooRound.endRound")}
-              onConfirm={() => dispatch({ type: "endRound", turn })}
-            >
-              {t("tabooRound.endRound")}
-            </ConfirmButton>
-            <EndGameButton onConfirm={onEndGame} />
-          </div>
-        ) : (
-          <div
-            className="taboo-round__card"
-            aria-live="polite"
-            aria-atomic="true"
-            lang={card.language}
-          >
-            <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
-              {t(`tabooSetup.difficulties.${card.difficulty}`)}
-            </p>
-            <h2 key={card.id}>{card.term}</h2>
-            <TabooCardWords card={card} />
-          </div>
-        )}
+              <p className="taboo-round__difficulty" data-difficulty={card.difficulty}>
+                {t(`tabooSetup.difficulties.${card.difficulty}`)}
+              </p>
+              <h2 key={card.id}>{card.term}</h2>
+              <TabooCardWords card={card} />
+            </div>
+          )}
+        </div>
       </CardSlide>
       <TurnSidebar
         keys={keyLines}

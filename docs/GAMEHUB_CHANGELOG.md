@@ -4,9 +4,39 @@
 
 - Al-08-35: Die Linie unter der Kopfleiste ist auf der Startseite, im Hauptmenü und im Spiel genau so breit wie der Inhalt darunter.
 
+
+## 2026-12-26 (Karten am PC wie am Handy)
+
+- Al-12-22: Die Spielkarten in Werwolf, Imposter und Tabu haben am PC dieselbe Form wie am Handy.
+
 ## 2026-12-26 (Trennlinie der Spielleiste)
 
 - Al-08-34: Die Linie unter der Leiste eines laufenden Spiels geht jetzt wie im Hauptmenü über die ganze Breite, und die Leiste ist gleich hoch. Bei Werwolf am Handy fehlte die Linie ganz.
+
+
+## 2026-12-26 (Tabu-Karten werden umgeblättert)
+
+- Al-12-21: Bei Tabu wird die Karte jetzt wie von einem Stapel umgeblättert und zeigt dabei die neue Rückseite. Die Karte ist hochkant, auch am PC.
+
+## 2026-12-26 (Gemeinsame Kartenrückseite)
+
+- Al-12-20: Neuer Baustein `CardBack` mit einer selbst gezeichneten Kartenrückseite (Schwarz, Akanthusranken, offene Blüte, feines Punktraster) für alle Kartenspiele. Noch in keinem Spiel eingebaut.
+
+## 2026-12-26 (Neuer Klang zum Spielende)
+
+- Al-12-16: Am Spielende folgt auf die Siegmelodie jetzt eine Antwort mit Schlussakkord, in allen Spielen.
+
+## 2026-12-26 (Seherin und Alte Vettel)
+
+- Al-12-16: Der Ton der Seherin ist leiser und ohne scharfe Höhen; das „Sch“ der Alten Vettel ist länger und leiser.
+
+## 2026-12-26 (Amor und Leibwächter)
+
+- Al-12-16: Bei Amor fliegt hörbar nur noch ein Pfeil; die Tür beim Leibwächter ist leiser.
+
+## 2026-12-26 (Sanftere Übergänge)
+
+- Al-12-16: Rollentöne und Kulissen der Rollen blenden gleich lang und langsamer aus; zwischen Nacht und Tag gibt es keine Stille mehr.
 
 ## 2026-12-26 (Protokoll des letzten Spiels)
 

@@ -1,4 +1,5 @@
 import { Component, createRef, type ContextType, type ReactNode } from "react";
+import { CardBack } from "./CardBack";
 import { FeedbackContext } from "./FeedbackContext";
 import { steppingBack } from "./slideDirection";
 
@@ -10,10 +11,16 @@ interface CardSlideProps {
   readonly leaves?: boolean;
   /** A quiet swipe is heard with every movement; only where no other sound belongs to the same moment. */
   readonly audible?: boolean;
+  /**
+   * A change of the card turns the old one over like a leaf, its back showing, instead of sliding it away; the
+   * cards lie as a pile. Opening and closing the view still slide.
+   */
+  readonly turns?: boolean;
 }
 
 const durationMs = 350;
 const timing = { duration: durationMs, easing: "ease-in-out" };
+const turnTiming = { duration: 550, easing: "ease-in-out", fill: "forwards" as const };
 
 function at(distance: number) {
   return { translate: `${distance}px 0` };
@@ -40,6 +47,25 @@ function pictureOf(card: HTMLElement): HTMLElement {
     pointerEvents: "none",
   });
   return copy;
+}
+
+/** The picture of a card as a leaf, hinged at its left edge, with the back of the card behind it. */
+function leafOf(copy: HTMLElement, back: Element): { stage: HTMLElement; leaf: HTMLElement } {
+  const stage = document.createElement("div");
+  stage.className = "kit-card-turn";
+  stage.setAttribute("aria-hidden", "true");
+  stage.setAttribute("inert", "");
+  const { left, top, width, height } = copy.style;
+  Object.assign(stage.style, { left, top, width, height });
+  const leaf = document.createElement("div");
+  leaf.className = "kit-card-turn__leaf";
+  Object.assign(copy.style, { position: "absolute", left: "0", top: "0" });
+  copy.classList.add("kit-card-turn__front");
+  const behind = back.cloneNode(true) as HTMLElement;
+  behind.className = "kit-card-turn__back";
+  leaf.append(copy, behind);
+  stage.append(leaf);
+  return { stage, leaf };
 }
 
 /** Empty shells of the elements around a card, so its picture keeps the styles of a screen that is gone. */
@@ -69,6 +95,8 @@ export class CardSlide extends Component<CardSlideProps> {
 
   private readonly holder = createRef<HTMLDivElement>();
 
+  private readonly back = createRef<HTMLDivElement>();
+
   private swipe() {
     if (this.props.audible) this.context.play("swipe");
   }
@@ -84,14 +112,24 @@ export class CardSlide extends Component<CardSlideProps> {
   override getSnapshotBeforeUpdate(previous: CardSlideProps): HTMLElement | null {
     const card = this.holder.current?.firstElementChild;
     if (previous.cardKey === this.props.cardKey || !animates(card)) return null;
-    return pictureOf(card);
+    // A turned card is turned itself, not the room around it.
+    const turned = this.props.turns ? card.querySelector<HTMLElement>(".kit-playing-card") : null;
+    return pictureOf(turned ?? card);
   }
 
   override componentDidUpdate(previous: CardSlideProps, _state: unknown, copy: HTMLElement | null) {
     const holder = this.holder.current;
     const card = holder?.firstElementChild;
     if (!copy || !holder || !(card instanceof HTMLElement)) return;
-    const { cardKey } = this.props;
+    const { cardKey, turns } = this.props;
+    if (turns && this.back.current) {
+      const { stage, leaf } = leafOf(copy, this.back.current);
+      holder.append(stage);
+      const gone = () => stage.remove();
+      const frames = [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-172deg)" }];
+      void leaf.animate(frames, turnTiming).finished.then(gone, gone);
+      return;
+    }
     const back =
       steppingBack() ||
       (typeof cardKey === "number" &&
@@ -132,6 +170,11 @@ export class CardSlide extends Component<CardSlideProps> {
     return (
       <div className="kit-card-slide" ref={this.holder}>
         {this.props.children}
+        {this.props.turns && (
+          <div aria-hidden="true" className="kit-card-turn__template" ref={this.back}>
+            <CardBack />
+          </div>
+        )}
       </div>
     );
   }
