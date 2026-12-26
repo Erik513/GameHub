@@ -83,14 +83,28 @@ textarea {
     var(--space-2) calc(var(--space-4) + var(--safe-left));
 }
 
-/* The band behind the bar goes over the whole window; its controls stay as wide as the content below them. */
+/* The band behind the bar goes over the whole window; its controls and the line below it stay as wide as the content
+   below them. */
 .site-header::before {
   position: absolute;
   z-index: -1;
   inset: 0 calc(50% - 50vw);
-  border-bottom: 1px solid var(--color-line);
   content: "";
   backdrop-filter: blur(14px);
+}
+
+/* The line below a bar: it takes over the side padding of the bar and paints only its content, so it starts and ends
+   where the controls do, whatever the padding is. */
+.site-header::after,
+.app-shell .kit-game-bar::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  padding-inline: inherit;
+  background: var(--color-line) content-box;
+  content: "";
 }
 
 .site-header .button {

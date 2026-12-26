@@ -366,3 +366,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-26 Trennlinie der Spielleiste (Al-08-34, Branch `gamehub/word-lists`, alle Spiele)
 
 - `styles/kit-setup.css`: Jede `.kit-game-bar`, auch die innerhalb eines Spielbildschirms, hat die Linie über die ganze Fensterbreite (`::before`) und die Höhe der App-Kopfzeile. Die eigene Linie in `kit-desktop.css` entfällt. Nur Darstellung.
+
+## 2026-12-26 Trennlinie so breit wie der Inhalt (Al-08-35, Branch `gamehub/word-lists`, alle Spiele)
+
+- Löst die durchgehende Linie aus Al-08-34 ab. `styles/global.css`: eine gemeinsame `::after`-Regel für `.site-header` und `.kit-game-bar` übernimmt das seitliche Padding der Leiste und malt nur den Inhaltsbereich. Höhe der Spielleiste bleibt. Nur Darstellung.

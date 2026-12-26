@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-26 (Trennlinie so breit wie der Inhalt)
+
+- Al-08-35: Die Linie unter der Kopfleiste ist auf der Startseite, im Hauptmenü und im Spiel genau so breit wie der Inhalt darunter.
+
 ## 2026-12-26 (Trennlinie der Spielleiste)
 
 - Al-08-34: Die Linie unter der Leiste eines laufenden Spiels geht jetzt wie im Hauptmenü über die ganze Breite, und die Leiste ist gleich hoch. Bei Werwolf am Handy fehlte die Linie ganz.

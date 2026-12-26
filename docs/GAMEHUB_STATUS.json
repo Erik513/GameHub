@@ -643,6 +643,12 @@
           "title": "Trennlinie und Höhe der Spielleiste wie im Hauptmenü",
           "status": "done",
           "validation": "Im eigenen Testbrowser bei 486 und 1600 Pixel gemessen, Oberflächentests, Prettier."
+        },
+        {
+          "id": "Al-08-35",
+          "title": "Trennlinie unter der Kopfleiste so breit wie der Inhalt",
+          "status": "done",
+          "validation": "Im eigenen Testbrowser bei 486, 900 und 1600 Pixel gemessen, Oberflächentests, Prettier."
         }
       ]
     },
