@@ -637,6 +637,12 @@
           "title": "Nach dem Plus-Button bleibt der Fokus im Namensfeld",
           "status": "done",
           "validation": "TypeScript, ESLint, Prettier, Oberflächen- und Übersetzungstests."
+        },
+        {
+          "id": "Al-08-34",
+          "title": "Trennlinie und Höhe der Spielleiste wie im Hauptmenü",
+          "status": "done",
+          "validation": "Im eigenen Testbrowser bei 486 und 1600 Pixel gemessen, Oberflächentests, Prettier."
         }
       ]
     },

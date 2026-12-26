@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-26 (Trennlinie der Spielleiste)
+
+- Al-08-34: Die Linie unter der Leiste eines laufenden Spiels geht jetzt wie im Hauptmenü über die ganze Breite, und die Leiste ist gleich hoch. Bei Werwolf am Handy fehlte die Linie ganz.
+
 ## 2026-12-26 (Protokoll des letzten Spiels)
 
 - We-01-275: Wird ein Werwolf-Spiel beendet oder neu gestartet, bleiben Rollen und Protokoll dieses Spiels auf dem Gerät gespeichert, bis das nächste Spiel entfernt wird. In der App ist es noch nicht sichtbar.

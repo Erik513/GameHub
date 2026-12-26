@@ -362,3 +362,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 - Neu `business/games/werewolf/gameArchive.ts`: `archiveWerewolfGame(state)` liefert Spieler mit Rolle, Sieger (oder null) und `history`; null, solange nur Rollen angesehen wurden.
 - `presentation/werewolf/useWerewolfSession.ts` schreibt das vor `end` und vor einem neuen `start` unter `werewolf.lastGame` (localStorage `gamehub.settings.werewolf.lastGame`).
 - Noch keine Anzeige in der App. Nachsehen in der Browser-Konsole: `JSON.parse(localStorage.getItem("gamehub.settings.werewolf.lastGame"))`.
+
+## 2026-12-26 Trennlinie der Spielleiste (Al-08-34, Branch `gamehub/word-lists`, alle Spiele)
+
+- `styles/kit-setup.css`: Jede `.kit-game-bar`, auch die innerhalb eines Spielbildschirms, hat die Linie über die ganze Fensterbreite (`::before`) und die Höhe der App-Kopfzeile. Die eigene Linie in `kit-desktop.css` entfällt. Nur Darstellung.

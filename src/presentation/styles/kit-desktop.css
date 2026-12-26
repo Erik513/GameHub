@@ -363,7 +363,6 @@
   .app-shell .kit-turn-layout > .kit-game-bar {
     margin-bottom: var(--space-2);
     padding: calc(var(--space-2) + var(--safe-top)) 0 var(--space-2);
-    border-bottom: 1px solid var(--color-line);
   }
 
   .app-shell .kit-turn-layout > .kit-game-bar .kit-game-bar__status {
