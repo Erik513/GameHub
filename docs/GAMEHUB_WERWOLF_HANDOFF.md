@@ -352,3 +352,7 @@ Branch: game/werewolf-ui. Befund 5 aus We-03-72 und die Nacharbeit an We-03-73 s
 ## 2026-12-26 Zusammenfassung mit eingekreisten Symbolen (We-01-273, Branch `gamehub/word-lists`)
 
 - `werewolf/GuideSummary.tsx`: Gerber-Sieg und behaltenes Amulett nutzen `WerewolfSymbol` mit `ring`. Übersicht und Morgenkasten behalten die farbigen Zustandsfelder. Nur Darstellung.
+
+## 2026-12-26 Ursache der Wunde beim Harten Burschen (We-01-274, Branch `gamehub/word-lists`)
+
+- Neu `causesOfDeath(sources)` in `business/games/werewolf/eventLog.ts`: nimmt bei einem Tod durch Verwundung auch `attackCause` mit. `selectors.ts` (Übersicht) und `narratorGuide.ts` (Morgenkasten) nutzen es; die Ursachenliste kann dadurch zwei Einträge haben (zum Beispiel `witchPoison`, `toughGuy`). Regeln und gespeicherte Spielstände unverändert.

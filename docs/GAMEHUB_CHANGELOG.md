@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-26 (Harter Bursche: Ursache der Wunde sichtbar)
+
+- We-01-274: Stirbt der Harte Bursche an seiner Wunde, stehen in der Übersicht und im Morgenkasten neben „Verwundet“ auch die Ursache (Gifttrank, Todeszauber oder Werwölfe).
+
 ## 2026-12-26 (Zusammenfassung nur mit eingekreisten Symbolen)
 
 - We-01-273: In der blauen Zusammenfassung stehen nur noch eingekreiste Symbole, auch beim gewonnenen Gerber (vorher goldenes Quadrat) und beim behaltenen Amulett.

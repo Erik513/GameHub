@@ -1,4 +1,4 @@
-import type { DeathCause } from "./eventLog";
+import { causesOfDeath, type DeathCause } from "./eventLog";
 import { roleVariantOf, type RoleVariantId } from "./roleVariant";
 import {
   transitionWerewolf,
@@ -146,10 +146,7 @@ export function describePlayers(state: WerewolfState, announce = true) {
     toughGuyDiesOn = next.toughGuyDiesOn;
     toughGuyWound = next.toughGuyWound;
     for (const entry of next.history.slice(state.history.length))
-      if (entry.kind === "death")
-        announcedCauses.set(entry.player, [
-          ...new Set(entry.sources.map((source) => source.cause)),
-        ]);
+      if (entry.kind === "death") announcedCauses.set(entry.player, causesOfDeath(entry.sources));
   }
   const marked = markedToDie(state);
   // How a person who is marked (not dead yet) or announced came to be a victim: the ability that hit him.
@@ -188,7 +185,7 @@ export function describePlayers(state: WerewolfState, announce = true) {
     // tough guy who will die names the ability, too).
     const causes: DeathCause[] =
       death?.kind === "death"
-        ? [...new Set(death.sources.map((source) => source.cause))]
+        ? causesOfDeath(death.sources)
         : (announcedCauses.get(player.name) ?? [
             ...causesNow(player.name),
             ...(delayedDeathNight !== null && toughGuyWound ? [toughGuyWound.cause] : []),

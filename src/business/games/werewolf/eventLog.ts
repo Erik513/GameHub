@@ -18,6 +18,20 @@ export interface DeathSource {
   readonly originNight: number;
   readonly attackCause?: WoundCause;
 }
+/**
+ * The causes of a death, each once. A death by a wound (the tough guy) also names what wounded him: the poison, the
+ * spell or the wolves, so the overview and the morning do not only say "wounded".
+ */
+export function causesOfDeath(sources: readonly DeathSource[]): DeathCause[] {
+  return [
+    ...new Set(
+      sources.flatMap((source) =>
+        source.attackCause ? [source.attackCause, source.cause] : [source.cause],
+      ),
+    ),
+  ];
+}
+
 interface LogBase {
   readonly id: number;
   readonly night: number;

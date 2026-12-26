@@ -13,8 +13,8 @@
     ],
     "progressRule": "done tasks / all tasks * 100; in_progress tasks receive no partial credit",
     "progress": {
-      "completedTasks": 568,
-      "totalTasks": 579,
+      "completedTasks": 569,
+      "totalTasks": 580,
       "percent": 98.1
     }
   },
@@ -3116,6 +3116,12 @@
           "title": "Zusammenfassung zeigt nur eingekreiste Symbole",
           "status": "done",
           "validation": "TypeScript, ESLint, Prettier, Oberflächen- und Übersetzungstests."
+        },
+        {
+          "id": "We-01-274",
+          "title": "Todesursache des verwundeten Harten Burschen mit anzeigen",
+          "status": "done",
+          "validation": "TypeScript, ESLint, Prettier, Werwolf-Logik-, Oberflächen- und Übersetzungstests; neuer Test für den vergifteten Harten Burschen."
         }
       ]
     },

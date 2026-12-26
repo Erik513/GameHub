@@ -74,3 +74,33 @@ it("shows the wounded tough guy dark red, also at the day, and before the attack
   // Attacked again the same night: the dark red stays (it is the stronger state).
   expect(toneOf(night(wounded, { victim: tough, wolfTarget: tough }), tough.name)).toBe("wounded");
 });
+
+it("names what wounded the tough guy, also after he has died of the wound", () => {
+  let state = createWerewolf(names, "Max", () => 0.3, ["toughGuy", "witch"], {
+    attackOnFirstNight: true,
+    toughGuy: "anyAttack",
+    wolfCount: 2,
+  })!;
+  const tough = state.players.find((player) => player.role === "toughGuy")!;
+  let poisoned = false;
+  const dead = () => !state.alive.some((player) => player.name === tough.name);
+  for (let step = 0; step < 300 && !dead() && state.status !== "finished"; step++) {
+    const events = eventChoices(state);
+    // The wolves leave the village alone; the witch poisons him once.
+    const event =
+      events.find(
+        (entry) => entry.type === "potions" && !poisoned && entry.poison === tough.name,
+      ) ??
+      events.find((entry) => entry.type === "attack" && entry.target === null) ??
+      events.find((entry) => entry.type === "endDay") ??
+      events.find((entry) => entry.type === "potions" && entry.poison === null && !entry.heal) ??
+      events[0]!;
+    if (event.type === "potions" && event.poison === tough.name) poisoned = true;
+    state = transitionWerewolf(state, event);
+  }
+  expect(dead()).toBe(true);
+  expect(describePlayers(state).find((player) => player.name === tough.name)!.causes).toEqual([
+    "witchPoison",
+    "toughGuy",
+  ]);
+});

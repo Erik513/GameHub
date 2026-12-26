@@ -17,6 +17,7 @@
  * the view and the operations. Names of the operations: choose* and set* put a choice in, undo*, unchoose* and reopen*
  * take one back, continueGuide and backGuide move between the steps, describe* only read.
  */
+import { causesOfDeath } from "./eventLog";
 import { countVotes } from "./stateVoting";
 import { backIsBlocked } from "./guideBack";
 import {
@@ -214,7 +215,7 @@ function previewDeaths(state: WerewolfState, event: WerewolfEvent | null): reado
           {
             amuletLost:
               state.amulet?.holder === entry.player && next.amulet?.holder !== entry.player,
-            causes: [...new Set(entry.sources.map((source) => source.cause))],
+            causes: causesOfDeath(entry.sources),
             masked: state.drunk?.player === entry.player && !state.drunk.revealed,
             name: entry.player,
             role: entry.role,
