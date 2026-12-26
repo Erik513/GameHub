@@ -2,6 +2,7 @@ export { CardBack } from "./CardBack";
 export { rateCard, type CardRating } from "./cardRating";
 export { CardSlide } from "./CardSlide";
 export { EndActions } from "./EndActions";
+export { PlayingCard } from "./PlayingCard";
 export { PlayedPool } from "./PlayedPool";
 export { parsePlayedIds } from "./parsePlayedIds";
 export { GameErrorBoundary } from "./GameErrorBoundary";

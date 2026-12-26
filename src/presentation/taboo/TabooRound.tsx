@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CardSlide, EndGameButton, TurnScreen, TurnSidebar } from "../game-kit";
+import { PlayingCard, CardSlide, EndGameButton, TurnScreen, TurnSidebar } from "../game-kit";
 import {
   countSkips,
   type TabooEvent,
@@ -77,9 +77,9 @@ export function TabooRound({
         title={configuration.teams[teamIndex]?.name ?? ""}
       />
       <CardSlide cardKey={card.id} fades>
-        <div className="kit-card-room">
+        <>
           {paused ? (
-            <div className="kit-playing-card taboo-round__card taboo-round__card--paused">
+            <PlayingCard className="taboo-round__card taboo-round__card--paused">
               <h2>{t("tabooRound.paused")}</h2>
               <p>{t("tabooRound.pausedHint")}</p>
               <Button variant="success" onClick={onResume}>
@@ -102,10 +102,10 @@ export function TabooRound({
                 {t("tabooRound.endRound")}
               </ConfirmButton>
               <EndGameButton onConfirm={onEndGame} />
-            </div>
+            </PlayingCard>
           ) : (
-            <div
-              className="kit-playing-card taboo-round__card"
+            <PlayingCard
+              className="taboo-round__card"
               aria-live="polite"
               aria-atomic="true"
               lang={card.language}
@@ -115,9 +115,9 @@ export function TabooRound({
               </p>
               <h2 key={card.id}>{card.term}</h2>
               <TabooCardWords card={card} />
-            </div>
+            </PlayingCard>
           )}
-        </div>
+        </>
       </CardSlide>
       <TurnSidebar
         keys={keyLines}

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { PlayingCard } from "../game-kit";
 import type { WordBombPromptKind, WordBombView } from "../../app/wordBombGame";
 import { taskParts } from "./taskParts";
 
@@ -16,7 +17,7 @@ export function TaskCard({
   const { t } = useTranslation();
   const { lead, value } = taskParts(prompt.text);
   return (
-    <div className="wb-stage wb-card" lang={prompt.language}>
+    <PlayingCard className="wb-card" lang={prompt.language}>
       <p className="wb-card__lead">
         {lead ??
           t(`wordBombGame.kinds.${prompt.kind as WordBombPromptKind}`, { lng: prompt.language })}
@@ -27,6 +28,6 @@ export function TaskCard({
       <span aria-hidden="true" className="wb-symbol" data-beat={beat}>
         <span className="wb-bomb">💣</span>
       </span>
-    </div>
+    </PlayingCard>
   );
 }

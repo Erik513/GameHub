@@ -1,5 +1,9 @@
 # GameHub Changelog
 
+## 2026-12-26 (Eine Karte für alle Spiele)
+
+- **Al-12-26:** Alle Spielkarten haben denselben blauen Rahmen und dasselbe Kartenformat, auch die Aufgabenkarte der Wortbombe. Die Kopfbox von Tabu und Wortbombe ist gleich aufgebaut und gleich hoch.
+
 ## 2026-12-26 (Überblenden beim Verlassen)
 
 - Al-12-25: Beim Beenden eines Spiels blendet der Bildschirm aus und das Hauptmenü ein.

@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { useCueOnShow } from "./FeedbackContext";
+import { TurnBox } from "./TurnBox";
 
 interface TimerHudProps {
   /**
@@ -8,7 +8,7 @@ interface TimerHudProps {
    */
   readonly fraction: number;
   /** At the left of the box: the round or the card number. */
-  readonly meta?: ReactNode;
+  readonly meta?: string;
   /** Remaining time in seconds; the display turns amber at 20 and red at 10 seconds. */
   readonly remainingSeconds: number;
   /** The time as shown, for example "42" or "12.3". */
@@ -19,7 +19,7 @@ interface TimerHudProps {
   readonly title: string;
 }
 
-/** The box of every running game (like `TurnBox`): the bar on top, below it the round (meta) at the left, the name in the middle and the time at the right. */
+/** The `TurnBox` of a turn against the clock: the bar on top, below it the round (meta) at the left, the name in the middle and the time at the right. */
 export function TimerHud({
   fraction,
   meta,
@@ -34,28 +34,30 @@ export function TimerHud({
   useCueOnShow("turn");
 
   return (
-    <div className="kit-hud-wrap kit-turn">
-      <div className="kit-hud__bar" aria-hidden="true" data-low={low} data-warn={warn}>
-        <span style={{ transform: `scaleX(${Math.max(0, fraction)})` }} />
-      </div>
-      <div className="kit-turn__row kit-hud">
-        <span className="kit-turn__round">{meta}</span>
-        <div className="kit-turn__main">
-          <p className="kit-hud__title">{title}</p>
-        </div>
-        <p
+    <TurnBox
+      aside={
+        <span
           // A new element for each of the last seconds, so it pulses again.
           key={remainingSeconds <= 5 ? remainingSeconds : "clock"}
           data-ending={remainingSeconds <= 5 || undefined}
           aria-label={timerLabel}
-          className="kit-turn__aside"
           data-low={low}
           data-warn={warn}
           role="timer"
         >
           {time}
-        </p>
-      </div>
-    </div>
+        </span>
+      }
+      bar={
+        <div className="kit-hud__bar" aria-hidden="true" data-low={low} data-warn={warn}>
+          <span style={{ transform: `scaleX(${Math.max(0, fraction)})` }} />
+        </div>
+      }
+      className="kit-hud kit-hud-wrap"
+      name={title}
+      nameClassName="kit-hud__title"
+      nameElement="p"
+      {...(meta ? { round: meta } : {})}
+    />
   );
 }

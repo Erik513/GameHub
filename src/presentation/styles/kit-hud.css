@@ -1,21 +1,7 @@
 /* Game kit block: the clock of a turn (`TimerHud`). */
 
-.kit-hud p {
-  margin: 0;
-}
-
-.kit-hud__title {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-  overflow-wrap: anywhere;
-}
-
-.kit-hud__meta {
-  color: var(--color-ink-muted);
-  font-size: var(--text-sm);
-}
-
 .kit-hud [role="timer"] {
+  display: block;
   min-width: 2ch;
   margin: 0;
   color: var(--color-ink);
@@ -28,11 +14,7 @@
 
 /* Round header: a thin time bar on top, below it one block with team, round, points and seconds. */
 
-/* The box is `.kit-turn` (the same in every game); the time at the right is large. */
-.kit-hud-wrap {
-  gap: 0;
-}
-
+/* The box is `TurnBox` (the same in every game); the time at the right is large. */
 .kit-hud-wrap > .kit-hud__bar {
   margin-bottom: var(--space-2);
 }

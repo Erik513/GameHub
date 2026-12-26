@@ -11,7 +11,7 @@ import type { TabooCard } from "../../business/games/taboo/model";
 import { raceActionId, type RaceActive, type RaceEvent } from "../../business/games/taboo/race";
 import type { TabooOutcome } from "../../business/games/taboo/stateMachine";
 import { Button, ConfirmButton } from "../components";
-import { TimerHud, useStopwatch } from "../game-kit";
+import { PlayingCard, TimerHud, useStopwatch } from "../game-kit";
 import { TabooCardWords } from "./TabooCardWords";
 import { formatSeconds } from "./formatTime";
 import { monotonicNow } from "../monotonicClock";
@@ -93,9 +93,9 @@ export function TabooRaceRun({
         title={teamName}
       />
       <CardSlide cardKey={card.id} fades>
-        <div className="kit-card-room">
+        <>
           {paused ? (
-            <div className="kit-playing-card taboo-round__card taboo-round__card--paused">
+            <PlayingCard className="taboo-round__card taboo-round__card--paused">
               <h2>{t("tabooRound.paused")}</h2>
               <p>{t("tabooRound.pausedHint")}</p>
               <Button variant="success" onClick={onResume}>
@@ -109,10 +109,10 @@ export function TabooRaceRun({
                 {t("tabooRace.restartRun")}
               </ConfirmButton>
               <EndGameButton onConfirm={onEndGame} />
-            </div>
+            </PlayingCard>
           ) : (
-            <div
-              className="kit-playing-card taboo-round__card"
+            <PlayingCard
+              className="taboo-round__card"
               aria-live="polite"
               aria-atomic="true"
               lang={card.language}
@@ -122,9 +122,9 @@ export function TabooRaceRun({
               </p>
               <h2 key={card.id}>{card.term}</h2>
               <TabooCardWords card={card} />
-            </div>
+            </PlayingCard>
           )}
-        </div>
+        </>
       </CardSlide>
       <TurnSidebar keys={keyLines} rows={standings} title={t("tabooSidebar.times")} />
       <TabooTurnActions

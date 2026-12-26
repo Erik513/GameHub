@@ -154,3 +154,10 @@ Nach jedem Schritt laufen alle Tests, Prettier, tsc und eslint.
 - **Fachlich:** Beim Beenden eines Spiels (Knopf, Zurück-Taste) und bei „Hauptmenü“ nach Spielende blendet der Bildschirm aus und das Menü ein; keine Karte schiebt sich mehr weg. Spiellogik unverändert.
 - **Schnittstelle:** `fadeToMenu(leave)` aus `game-kit` (View Transitions; ohne Unterstützung oder mit reduzierter Bewegung sofort). `EndGameButton` und `EndActions` nutzen es selbst.
 - **Dateien:** `game-kit/{fadeToMenu,CardSlide,EndGameButton,EndActions}`, `AppShell.tsx`, `styles/kit-feedback.css`.
+
+## Übergabe: Eine Karte und eine Kopfbox (Al-12-26, 2026-12-26)
+
+- **Branch:** `gamehub/word-lists`.
+- **Fachlich:** Ein Rahmen und ein Format für alle Spielkarten; der doppelte Rahmen der noch verdeckten Imposter-Karte entfällt. Kopfbox nur dort, wo es schon eine gab, dann gleich: Runde links, Name in der Mitte, Uhr rechts, immer gleich hoch. Spiellogik unverändert.
+- **Schnittstelle:** neu `<PlayingCard>` aus `game-kit`; `TurnBox` hat zusätzlich `bar`, `className`, `nameClassName`, `nameElement`; `TimerHud` baut auf `TurnBox` auf, `meta` ist jetzt Text.
+- **Dateien:** `game-kit/{PlayingCard,TurnBox,TimerHud}.tsx`, Kit-Styles, Styles von Imposter/Tabu/Wortbombe, die vier Tabu-Rundenansichten, `wordBomb/TaskCard.tsx`.

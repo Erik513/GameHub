@@ -1579,6 +1579,12 @@ body:has(.kit-onepage) {
 
 /* Whose turn it is (TurnBox). */
 .kit-turn {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: center;
+  /* One height, with or without a bar or a line above the name. */
+  min-height: 5.5rem;
   container-type: inline-size;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-line);
@@ -1594,6 +1600,8 @@ body:has(.kit-onepage) {
   grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
   align-items: center;
   gap: var(--space-2);
+  /* As high as with a clock, so the box is the same in every game. */
+  min-height: 3.5rem;
 }
 
 .kit-turn__round,
@@ -1610,20 +1618,6 @@ body:has(.kit-onepage) {
   text-align: end;
 }
 
-/* A narrow box without a value at the right: the round has a line of its own, so the name stays in the middle
-   and nothing is squeezed. */
-@container (max-width: 34rem) {
-  .kit-turn__row:has(> .kit-turn__aside:empty) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .kit-turn__row:has(> .kit-turn__aside:empty) > .kit-turn__round:empty,
-  .kit-turn__row > .kit-turn__aside:empty {
-    display: none;
-  }
-}
-
 .kit-turn span {
   color: var(--color-ink-muted);
   font-size: var(--text-xs);
@@ -1632,9 +1626,11 @@ body:has(.kit-onepage) {
   text-transform: uppercase;
 }
 
-.kit-turn h2 {
+.kit-turn h2,
+.kit-turn .kit-hud__title {
   margin: 0;
-  font-size: 2rem;
+  font-size: 1.5rem;
+  font-weight: var(--weight-bold);
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
@@ -1655,11 +1651,7 @@ body:has(.kit-onepage) {
   gap: var(--space-3);
   min-height: 0;
   padding: var(--space-4);
-  border: 1px solid var(--color-line);
-  border-top: 4px solid var(--color-accent);
-  border-radius: var(--radius-lg);
   color: var(--color-ink);
-  background: var(--color-surface);
   font: inherit;
   cursor: pointer;
   user-select: none;
